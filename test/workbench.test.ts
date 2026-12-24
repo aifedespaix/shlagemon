@@ -6,6 +6,7 @@ import { craftablePotions, craftParts, fusionOf, matchRecipe, recipes, UPGRADE_C
 import { useGameStore } from '../src/stores/game'
 import { useInventoryStore } from '../src/stores/inventory'
 import { useShlagedexStore } from '../src/stores/shlagedex'
+import { useStatsStore } from '../src/stores/stats'
 import { useWorkbenchStore } from '../src/stores/workbench'
 
 describe('établi', () => {
@@ -150,5 +151,26 @@ describe('établi', () => {
       if (fusion)
         expect(3 * price(id) + fusion.fee).toBeGreaterThanOrEqual(Math.floor(price(fusion.to) / 2))
     }
+  })
+
+  it('annule une fonte : potions et frais reviennent, sans compter de gain, et pas après usage', () => {
+    const inventory = useInventoryStore()
+    const game = useGameStore()
+    const workbench = useWorkbenchStore()
+    inventory.add('attack-potion', 6)
+    game.addShlagidolar(1000)
+    const stats = useStatsStore()
+    const earned = stats.dollarsEarned
+    expect(workbench.fuse('attack-potion', 2).kind).toBe('fused')
+    expect(workbench.unfuse('attack-potion', 2)).toBe(true)
+    expect(inventory.items['attack-potion']).toBe(6)
+    expect(inventory.items['super-attack-potion']).toBeUndefined()
+    expect(game.shlagidolar).toBe(1000)
+    expect(stats.dollarsEarned).toBe(earned)
+    expect(stats.dollarsSpent).toBe(0)
+    workbench.fuse('attack-potion', 1)
+    inventory.remove('super-attack-potion')
+    expect(workbench.unfuse('attack-potion', 1)).toBe(false)
+    expect(inventory.items['attack-potion']).toBe(3)
   })
 })

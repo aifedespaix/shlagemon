@@ -266,6 +266,7 @@ declare global {
   const useBroadcastChannel: typeof import('@vueuse/core').useBroadcastChannel
   const useBrowserLocation: typeof import('@vueuse/core').useBrowserLocation
   const useBusyShlagemonIds: typeof import('./composables/useBusyShlagemonIds').useBusyShlagemonIds
+  const useBuyPotion: typeof import('./composables/useBuyPotion').useBuyPotion
   const useCached: typeof import('@vueuse/core').useCached
   const useCaptureLimitModalStore: typeof import('./stores/captureLimitModal').useCaptureLimitModalStore
   const useCaptureStatus: typeof import('./composables/useCaptureStatus').useCaptureStatus
@@ -1109,6 +1110,7 @@ declare module 'vue' {
     readonly useBroadcastChannel: UnwrapRef<typeof import('@vueuse/core')['useBroadcastChannel']>
     readonly useBrowserLocation: UnwrapRef<typeof import('@vueuse/core')['useBrowserLocation']>
     readonly useBusyShlagemonIds: UnwrapRef<typeof import('./composables/useBusyShlagemonIds')['useBusyShlagemonIds']>
+    readonly useBuyPotion: UnwrapRef<typeof import('./composables/useBuyPotion')['useBuyPotion']>
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
     readonly useCaptureLimitModalStore: UnwrapRef<typeof import('./stores/captureLimitModal')['useCaptureLimitModalStore']>
     readonly useCaptureStatus: UnwrapRef<typeof import('./composables/useCaptureStatus')['useCaptureStatus']>

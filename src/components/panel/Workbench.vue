@@ -1,86 +1,78 @@
 <script setup lang="ts">
 import type { CraftOutcome } from '~/stores/workbench'
 import type { DialogNode } from '~/type/dialog'
-import type { Item } from '~/type/item'
 import { elizabethHomeless } from '~/data/characters/elizabeth-homeless'
-import { allItems } from '~/data/items'
-import { recipeCost, recipes, SECRET_AFTER } from '~/data/workbench'
 
 /**
  * « L'Établi », la caravane-laboratoire d'Elizabeth Homeless à Fiente-sur-Mer :
- * les énigmes à gauche, la machine à droite sur grand écran ; sur téléphone une
- * énigme touchée remplace la liste, sans fenêtre par-dessus.
+ * quatre ateliers autour de la même machine. Sur un panneau assez large,
+ * Elizabeth se tient à côté, en pied.
  */
 const panel = useMainPanelStore()
-const inventory = useInventoryStore()
 const workbench = useWorkbenchStore()
 const { t } = useI18n()
 
-const byId = Object.fromEntries((allItems as readonly Item[]).map(i => [i.id, i]))
-const root = ref<HTMLElement | null>(null)
-const { width } = useElementSize(root)
-const wide = computed(() => width.value >= 640)
+const TABS = [
+  { id: 'riddles', icon: 'i-carbon-help' },
+  { id: 'melt', icon: 'i-game-icons:magic-potion' },
+  { id: 'armory', icon: 'i-game-icons:grenade' },
+  { id: 'rings', icon: 'i-game-icons:diamond-ring' },
+] as const
+type Tab = typeof TABS[number]['id']
 
-const tab = ref<'riddles' | 'melt'>('riddles')
-const picked = ref<string | null>(null)
-/** Sur grand écran la machine n'est jamais vide. */
-const selected = computed(() => picked.value
-  ?? (wide.value
-    ? (recipes.find(r => !workbench.done(r.result)) ?? recipes[0]).result
-    : null))
+const tab = ref<Tab>('riddles')
+/** La stat demandée en touchant une hyper sur l'étagère de « Fondre ». */
+const armoryStart = ref<number>()
 const outcome = ref<CraftOutcome | null>(null)
+const said = ref('')
+const hint = ref('')
+const mixing = ref(false)
 
 const QUIPS = 3
 const welcome = 1 + Math.floor(Math.random() * QUIPS)
-const mixing = ref(false)
 const quip = computed(() => {
   if (mixing.value)
     return t('components.panel.Workbench.quips.mixing')
+  // L'énoncé reste sous les yeux : avant, pendant qu'on verse, et après un essai.
+  if (tab.value === 'riddles') {
+    return said.value
+      ? `${said.value} « ${hint.value} »`
+      : `« ${hint.value} »`
+  }
+  if (said.value)
+    return said.value
   if (outcome.value)
     return t(`components.panel.Workbench.quips.${outcome.value.kind}`)
-  return t(`components.panel.Workbench.quips.welcome${welcome}`)
+  return tab.value === 'melt'
+    ? t(`components.panel.Workbench.quips.welcome${welcome}`)
+    : t(`components.panel.Workbench.quips.${tab.value}`)
 })
 
-const solved = computed(() => recipes.filter(r => workbench.done(r.result)).length)
-/** Les brevets sortent une fois assez d'énigmes de base résolues (et ne se rangent plus ensuite). */
-const basics = computed(() => recipes.filter(r => !r.grade && workbench.done(r.result)).length)
-const secretsOpen = computed(() => basics.value >= SECRET_AFTER
-  || recipes.some(r => r.grade === 'secret' && workbench.known[r.result]))
-
-/** Recette connue, payable tout de suite, et pas déjà au fond du sac. */
-function ready(recipe: typeof recipes[number]) {
-  return !!workbench.known[recipe.result]
-    && !(recipe.kind === 'gear' && workbench.owns(recipe.result))
-    && Object.entries(recipeCost(recipe)).every(([id, n]) => (inventory.items[id] ?? 0) >= n)
+function say(text: string) {
+  said.value = text
 }
-
-const groups = computed(() => (['gear', 'cocktail', 'master', 'secret'] as const)
-  .filter(kind => kind !== 'secret' || secretsOpen.value)
-  .map(kind => ({
-    kind,
-    tiles: recipes
-      .map((recipe, index) => ({
-        recipe,
-        number: index + 1,
-        item: byId[recipe.result],
-        known: !!workbench.known[recipe.result],
-        done: workbench.done(recipe.result),
-        ready: ready(recipe),
-      }))
-      .filter(tile => (tile.recipe.grade ?? tile.recipe.kind) === kind),
-  })))
-
-function open(id: string | null) {
-  picked.value = id
-  outcome.value = null
+function done(value: CraftOutcome | null) {
+  outcome.value = value
+  said.value = ''
 }
-function show(id: 'riddles' | 'melt') {
+function busy(value: boolean) {
+  mixing.value = value
+  if (value)
+    said.value = ''
+}
+function show(id: Tab) {
+  if (mixing.value)
+    return
   tab.value = id
+  armoryStart.value = undefined
   outcome.value = null
+  said.value = ''
 }
-/** Sur téléphone, la machine prend tout l'écran du lieu. */
-const detail = computed(() => !wide.value && tab.value === 'riddles' && !!picked.value)
-useBackLayer(() => open(null), detail)
+function toArmory(stat: number) {
+  show('armory')
+  armoryStart.value = stat
+  say(t('components.panel.Workbench.quips.tooHigh'))
+}
 
 const rulesOpen = ref(false)
 
@@ -118,191 +110,250 @@ const intro = workbench.met
     :play-character-track="false"
     @exit="panel.showVillage()"
   >
-    <div ref="root" class="lab dark mx-auto max-w-5xl min-h-0 w-full flex flex-1 flex-col gap-2 overflow-hidden rounded-2xl p-2 text-sm">
-      <div v-if="!detail" class="flex shrink-0 items-center gap-2">
-        <div class="avatar">
-          <CharacterImage :id="elizabethHomeless.id" :alt="elizabethHomeless.name" class="object-cover object-top" />
-        </div>
-        <p class="bubble" role="status" aria-live="polite">
-          <span class="sr-only">{{ elizabethHomeless.name }} :</span>
-          {{ quip }}
-        </p>
-        <button type="button" class="help" :aria-label="t('components.panel.Workbench.rulesTitle')" @click="rulesOpen = true">
-          ?
-        </button>
-      </div>
-
-      <div v-if="!detail" class="tabs" role="tablist">
-        <button
-          v-for="id in (['riddles', 'melt'] as const)"
-          :key="id"
-          type="button"
-          role="tab"
-          :aria-selected="tab === id"
-          @click="show(id)"
-        >
-          {{ t(`components.panel.Workbench.tabs.${id}`) }}
-          <span v-if="id === 'riddles'" class="font-normal tabular-nums">{{ solved }}/{{ recipes.length }}</span>
-        </button>
-      </div>
-
-      <div v-if="tab === 'riddles'" class="min-h-0 flex flex-1 gap-2">
-        <div v-if="wide || !picked" class="tiny-scrollbar min-h-0 flex flex-col gap-2 overflow-y-auto" :class="wide ? 'w-48 shrink-0' : 'flex-1'">
-          <section v-for="group in groups" :key="group.kind" class="flex flex-col gap-1">
-            <h3 class="font-bold">
-              {{ t(`components.panel.Workbench.groups.${group.kind}`) }}
-            </h3>
-            <div class="grid gap-2" :class="wide ? 'grid-cols-2' : 'grid-cols-2 min-[340px]:grid-cols-4'">
-              <button
-                v-for="tile in group.tiles"
-                :key="tile.recipe.result"
-                v-tooltip="tile.known ? t(tile.item.name) : t('components.panel.Workbench.riddle', { n: tile.number })"
-                type="button"
-                class="tile"
-                :class="{ ready: tile.ready, current: selected === tile.recipe.result }"
-                :data-recipe="tile.recipe.result"
-                @click="open(tile.recipe.result)"
-              >
-                <span
-                  :class="[tile.item.icon, tile.known ? tile.item.iconClass : 'op-35']"
-                  class="text-3xl"
-                  aria-hidden="true"
-                />
-                <span class="line-clamp-2 text-[11px] leading-tight">
-                  {{ tile.known ? t(tile.item.name) : t('components.panel.Workbench.riddle', { n: tile.number }) }}
-                </span>
-                <span v-if="tile.done" class="i-carbon-checkmark-filled mint absolute right-1 top-1" :aria-label="t('components.panel.Workbench.solved')" />
-                <span v-else-if="!tile.known" class="absolute right-1.5 top-0.5 font-bold op-50" aria-hidden="true">?</span>
-              </button>
-            </div>
-          </section>
-          <p v-if="!secretsOpen" class="secrets" data-test="secrets-locked">
-            <span class="i-carbon-locked shrink-0" aria-hidden="true" />
-            {{ t('components.panel.Workbench.secretLocked', { n: basics, total: SECRET_AFTER }) }}
+    <div class="lab mx-auto max-w-5xl min-h-0 w-full flex flex-1 flex-col overflow-hidden rounded-2xl text-sm">
+      <div class="room">
+        <div class="eliza">
+          <div class="face">
+            <CharacterImage :id="elizabethHomeless.id" :alt="elizabethHomeless.name" class="face-img" />
+          </div>
+          <p class="bubble tiny-scrollbar" role="status" aria-live="polite" data-test="bubble">
+            <span class="sr-only">{{ elizabethHomeless.name }} :</span>
+            {{ quip }}
           </p>
-          <p class="mt-auto text-center text-xs op-60">
-            {{ t('components.panel.Workbench.barTip') }}
-          </p>
+          <button type="button" class="help" :aria-label="t('components.panel.Workbench.rulesTitle')" @click="rulesOpen = true">
+            ?
+          </button>
         </div>
-        <WorkbenchBench
-          v-if="selected && (wide || picked)"
-          :key="selected"
-          :recipe-id="selected"
-          :back="!wide"
-          class="min-w-0 flex-1"
-          @back="open(null)"
-          @mixing="mixing = $event; if ($event) { picked = selected; outcome = null }"
-          @done="outcome = $event"
-        />
-      </div>
 
-      <template v-else>
-        <div class="tiny-scrollbar mx-auto max-w-xl min-h-0 w-full flex-1 overflow-y-auto">
-          <WorkbenchMelt @mixing="mixing = $event; if ($event) outcome = null" @done="outcome = $event" />
+        <div class="tabs" role="tablist">
+          <button
+            v-for="entry in TABS"
+            :key="entry.id"
+            type="button"
+            role="tab"
+            :aria-selected="tab === entry.id"
+            :data-tab="entry.id"
+            @click="show(entry.id)"
+          >
+            <span :class="entry.icon" class="tab-icon" aria-hidden="true" />
+            {{ t(`components.panel.Workbench.tabs.${entry.id}`) }}
+          </button>
         </div>
-        <div class="mx-auto max-w-xl w-full shrink-0">
-          <WorkbenchProgress v-if="mixing" :duration="900" />
-          <WorkbenchOutcome v-else-if="outcome" :outcome="outcome" details />
+
+        <div class="bench">
+          <WorkbenchBench v-if="tab === 'riddles'" @done="done" @mixing="busy" @say="say" @hint="hint = $event" />
+          <WorkbenchMelt v-else-if="tab === 'melt'" @done="done" @mixing="busy" @say="say" @armory="toArmory" />
+          <WorkbenchArmory v-else-if="tab === 'armory'" :start="armoryStart" @melt="show('melt')" @done="done" @mixing="busy" @say="say" />
+          <WorkbenchRings v-else @done="done" @mixing="busy" @say="say" />
         </div>
-      </template>
+      </div>
     </div>
 
     <UiModal v-model="rulesOpen" :title="t('components.panel.Workbench.rulesTitle')" size="sm">
       <p class="text-sm">
         {{ t('components.panel.Workbench.rules') }}
       </p>
+      <p class="mt-2 text-xs op-70">
+        {{ t('components.panel.Workbench.barTip') }}
+      </p>
     </UiModal>
   </PanelPoiDialogFlow>
 </template>
 
 <style scoped>
-/* La caravane est toujours dans le noir : un seul accent, le vert « start-up ». */
+/* La paroi de la caravane : claire ou sombre comme le reste du jeu. */
 .lab {
-  --mint: #7cf2c8;
-  background: #0e1b1d;
-  color: #e6f4f1;
+  --wall: #cfdde6;
+  --rib: #c3d3de;
+  --panel: #ffffff;
+  --panel2: #e9f0f5;
+  --metal: #7b93a5;
+  --line: #9fb4c4;
+  --text: #14202a;
+  --soft: #4c6272;
+  --wood: #a8703f;
+  --mint: rgb(var(--brand-solid));
+  container: lab / size;
+  background: repeating-linear-gradient(90deg, var(--wall) 0 46px, var(--rib) 46px 50px);
+  color: var(--text);
 }
-.mint {
-  color: var(--mint);
+:global(html.dark .lab) {
+  --wall: #1d2a33;
+  --rib: #21303a;
+  --panel: #111a21;
+  --panel2: #1a2630;
+  --line: #33485a;
+  --text: #eef4f7;
+  --soft: #a9bdcb;
+  --wood: #8a5a36;
 }
-.avatar {
-  width: 3rem;
-  height: 3rem;
+.room {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.375rem;
+}
+.eliza {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+}
+.face {
+  width: 2.75rem;
+  height: 2.75rem;
   flex: none;
   overflow: hidden;
-  border-radius: 50%;
-  border: 2px solid var(--mint);
-  background: #15282b;
+  border: 2px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--panel2);
+}
+.face-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 .bubble {
-  flex: 1;
+  display: flex;
   min-width: 0;
+  min-height: 2.75rem;
+  max-height: 4rem;
+  flex: 1;
+  align-items: center;
+  overflow-y: auto;
   margin: 0;
-  background: rgb(255 255 255 / 0.08);
-  border-radius: 14px;
-  padding: 0.45rem 0.75rem;
-  font-size: 0.8rem;
-  line-height: 1.3;
+  border-radius: 0.25rem 0.85rem 0.85rem;
+  background: var(--panel);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
 }
 .help {
   width: 2.5rem;
   height: 2.5rem;
   flex: none;
-  border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 0.25);
-  font-weight: 800;
+  border-radius: 0.7rem;
+  background: var(--panel);
+  font-weight: 900;
   cursor: pointer;
 }
 .tabs {
   display: grid;
   flex: none;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.2rem;
   border-radius: 0.75rem;
-  background: #15282b;
-  padding: 0.25rem;
+  background: var(--panel);
+  padding: 0.2rem;
 }
 .tabs button {
-  min-height: 2.5rem;
-  border-radius: 0.55rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-.tabs button[aria-selected='true'] {
-  background: var(--mint);
-  color: #06201a;
-}
-.secrets {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  border: 1px dashed rgb(255 255 255 / 0.25);
-  border-radius: 0.75rem;
-  padding: 0.6rem;
-  font-size: 0.75rem;
-}
-.tile {
-  position: relative;
   display: flex;
   min-width: 0;
-  min-height: 4.75rem;
+  min-height: 2.5rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
-  border: 2px solid transparent;
-  border-radius: 0.75rem;
-  background: #15282b;
-  padding: 0.4rem 0.25rem;
-  text-align: center;
+  border-radius: 0.55rem;
+  color: var(--soft);
+  font-size: 0.7rem;
+  font-weight: 800;
   cursor: pointer;
 }
-.tile.ready {
-  border-color: rgb(124 242 200 / 0.45);
+.tab-icon {
+  display: none;
 }
-.tile.current {
-  border-color: var(--mint);
-  background: #1c373a;
+.tabs button[aria-selected='true'] {
+  background: var(--panel2);
+  box-shadow: inset 0 -3px 0 rgb(var(--brand-solid));
+  color: var(--text);
+}
+.bench {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+@container lab (min-height: 560px) {
+  .tab-icon {
+    display: block;
+    font-size: 1rem;
+  }
+  .face {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .bubble {
+    min-height: 3.5rem;
+    max-height: 5rem;
+    font-size: 0.8rem;
+  }
+}
+@container lab (min-width: 880px) {
+  .room {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .tabs {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .eliza {
+    grid-area: 2 / 1;
+    min-height: 0;
+    flex-direction: column;
+  }
+  .help {
+    order: -1;
+    align-self: flex-end;
+  }
+  .bubble {
+    flex: none;
+    width: 100%;
+    max-height: 10rem;
+  }
+  .face {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    border: 0;
+    background: none;
+  }
+  .face-img {
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .face {
+    order: 1;
+  }
+  .bench {
+    grid-area: 2 / 2;
+  }
+}
+@container lab (max-height: 500px) {
+  .room {
+    gap: 0.25rem;
+    padding: 0.25rem;
+  }
+  .face {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .help {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .bubble {
+    min-height: 2.25rem;
+    max-height: 2.25rem;
+    font-size: 0.68rem;
+    line-height: 1.15;
+  }
+  .tabs button {
+    min-height: 2rem;
+  }
 }
 </style>

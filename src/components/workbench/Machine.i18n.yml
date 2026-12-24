@@ -1,0 +1,26 @@
+en:
+  label: The Edison machine
+  remove: 'Empty tube {n}'
+  serious: Rigour
+  funding: Funding round
+  sticker: Certified by me
+  screen:
+    ready: READY. 100% RELIABLE*
+    busy: ANALYSING ONE DROP…
+    lacking: SAMPLE TOO SMALL
+    done: 'RESULT: PERFECT*'
+    guess: GUESS MY RECIPE
+    patent: PATENT FILED
+fr:
+  label: La machine Edison
+  remove: 'Vider le tube {n}'
+  serious: Sérieux
+  funding: Levée de fonds
+  sticker: Certifié par moi
+  screen:
+    ready: PRÊT. FIABLE À 100 %*
+    busy: ANALYSE D’UNE GOUTTE…
+    lacking: ÉCHANTILLON INSUFFISANT
+    done: 'RÉSULTAT : PARFAIT*'
+    guess: DEVINE MA RECETTE
+    patent: BREVET DÉPOSÉ

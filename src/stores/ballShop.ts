@@ -1,5 +1,7 @@
+import type { Item } from '~/type/item'
 import type { SavageZone, VillageZone } from '~/type/zone'
 import { defineStore } from 'pinia'
+import { allItems } from '~/data/items'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -25,7 +27,7 @@ export const useBallShopStore = defineStore('ballShop', () => {
   const { accessibleZones } = useZoneAccess(toRef(dex, 'highestLevel'))
 
   /** Cible en attente de l'arrivée : village à boutique ou labo. */
-  const target = ref<'village' | 'laboratory' | null>(null)
+  const target = ref<'village' | 'laboratory' | 'item' | null>(null)
   /** Demande d'ouverture de la modale Boutique du labo, consommée par le Hub. */
   const labStoreRequested = ref(false)
 
@@ -42,6 +44,42 @@ export const useBallShopStore = defineStore('ballShop', () => {
     )
   }
 
+  /** Rayon à ouvrir pour un achat précis. */
+  let wantedCategory: string = 'passif'
+
+  /** Village accessible le plus proche (celui où l'on est en premier) qui vend cet objet. */
+  function itemVillage(itemId: string): VillageZone | undefined {
+    const here = zonesData.findIndex(z => z.id === zone.currentId)
+    const distance = (v: VillageZone) => Math.abs(zonesData.findIndex(z => z.id === v.id) - here)
+    // Le village où l'on se tient compte toujours, quoi que dise la progression.
+    const open = zonesData.filter(z => z.id === zone.currentId || accessibleZones.value.some(a => a.id === z.id))
+    return open
+      .filter((z): z is VillageZone =>
+        z.type === 'village'
+        && Object.values(z.pois).some(p => p.type === 'shop' && p.items?.some(i => i.id === itemId)),
+      )
+      .sort((a, b) => distance(a) - distance(b))[0]
+  }
+
+  /** « Aller en acheter » : la boutique qui vend l'objet, même si c'est celle d'à côté. */
+  function goToItemShop(itemId: string): boolean {
+    const village = itemVillage(itemId)
+    if (!village) {
+      say('noShop')
+      return false
+    }
+    if (zone.currentId !== village.id && !shortcut.goTo(village.id)) {
+      say('blocked')
+      return false
+    }
+    wantedCategory = (allItems as readonly Item[]).find(i => i.id === itemId)?.category ?? 'passif'
+    mobile.set('game')
+    target.value = 'item'
+    if (!travel.active)
+      nextTick(arrive)
+    return true
+  }
+
   function arrive() {
     const what = target.value
     target.value = null
@@ -52,6 +90,11 @@ export const useBallShopStore = defineStore('ballShop', () => {
     else if (what === 'village') {
       // La boutique s'ouvre directement sur l'onglet des balls.
       shopFilter.category = 'activable'
+      panel.showShop()
+    }
+    else if (what === 'item') {
+      shopFilter.category = wantedCategory as typeof shopFilter.category
+      shopFilter.hideLower = false
       panel.showShop()
     }
   }
@@ -139,6 +182,8 @@ export const useBallShopStore = defineStore('ballShop', () => {
     labStoreRequested,
     goToBallShop,
     goToLatestBallShop,
+    goToItemShop,
+    itemVillage,
     latestBallVillage,
     goFarm,
   }

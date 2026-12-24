@@ -1,24 +1,36 @@
 en:
-  potions: Three of a kind, one grade up
-  rings: Upgrade a ring
-  throwables: 'Three hypers: {n} items to throw in a fight'
+  inStock: 'in stock: {n}'
+  fee: '${n} per melt, non-refundable. Unless you cancel.'
+  need: 'You need {n} vials (you have {have})'
+  missingMoney: '${n} short'
   melt: Melt
-  upgrade: Forge
-  all: 'Melt {qty} times into {item}'
-  have: 'You have {n}'
-  cost: 'costs {need} of your {n}'
-  tooPoor: too broke
-  worn: 'worn: take it off first'
-  empty: 'Nothing to melt. Come back with {n} identical potions.'
+  meltTimes: 'Melt {n} times'
+  for: 'for ${n}'
+  after: '${n} left after.'
+  capped: Limited by your cash.
+  all: 'Melt all {n} colours'
+  confirm: 'Confirm: −${n}'
+  undo: Undo
+  sure: All at once? Tap again to confirm.
+  undone: Undone. Officially, nothing happened.
+  tooLate: Too late, you already used some of it.
+  needStock: The village shop sells them. I do not do advances.
+  needMoney: No cash, no science. House motto.
 fr:
-  potions: Trois pareilles, un cran au-dessus
-  rings: Monter un anneau
-  throwables: 'Trois hyper : {n} objets à lancer en combat'
+  inStock: 'en stock : {n}'
+  fee: 'Frais : {n} $ par fonte. La maison ne rembourse pas, sauf si tu annules.'
+  need: 'Il faut {n} fioles (tu en as {have})'
+  missingMoney: 'Il manque {n} $'
   melt: Fondre
-  upgrade: Forger
-  all: 'Fondre {qty} fois en {item}'
-  have: 'Tu en as {n}'
-  cost: 'coûte {need} sur tes {n}'
-  tooPoor: pas assez de thunes
-  worn: 'porté : retire-le d’abord'
-  empty: 'Rien à fondre. Reviens avec {n} potions identiques.'
+  meltTimes: 'Fondre {n} fois'
+  for: 'pour {n} $'
+  after: 'Il te restera {n} $.'
+  capped: Limité par tes $.
+  all: 'Fondre les {n} couleurs'
+  confirm: 'Confirmer : −{n} $'
+  undo: Annuler
+  sure: Tout d’un coup ? Retouche pour confirmer.
+  undone: Annulé. Officiellement, il ne s’est rien passé.
+  tooLate: Trop tard, tu t’en es déjà servi.
+  needStock: La boutique du village en vend. Moi je ne fais pas l’avance.
+  needMoney: Pas de sous, pas de science. C’est la devise de la maison.

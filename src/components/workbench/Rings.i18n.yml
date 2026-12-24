@@ -1,0 +1,34 @@
+en:
+  recipe: 'Ring + {n} × {potion}'
+  note: 'A ring is one of a kind: you upgrade it, you do not multiply it.'
+  go: Upgrade the ring
+  free: no fee
+  max: at the top
+  noRing: no ring
+  label:
+    top: Already at the top
+    none: You have no ring
+    worn: The ring is being worn
+    short: 'Vials still missing: {n}'
+  why:
+    top: Any higher and it is a cult.
+    none: Bring me a ring first. I do not ask where from, neither should you.
+    worn: Take it off your Shlagémon first. I do not operate on the living.
+    short: '{n} vials. Melt some or buy some.'
+fr:
+  recipe: 'Anneau + {n} × {potion}'
+  note: 'Un anneau est unique : on le monte, on ne le multiplie pas.'
+  go: Monter l’anneau
+  free: sans frais
+  max: au sommet
+  noRing: pas d’anneau
+  label:
+    top: Déjà au sommet
+    none: Tu n’as pas cet anneau
+    worn: L’anneau est porté
+    short: 'Fioles manquantes : {n}'
+  why:
+    top: Plus haut, c’est une secte.
+    none: Apporte d’abord un anneau. Je ne demande pas d’où il vient, fais pareil.
+    worn: Retire-le d’abord à ton Shlagémon. Je n’opère pas sur du vivant.
+    short: 'Il faut {n} fioles. Fonds-en ou achètes-en.'
