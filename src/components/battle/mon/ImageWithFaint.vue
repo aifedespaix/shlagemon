@@ -15,7 +15,7 @@ interface Props {
   flipped?: boolean
   /** Play the knock-out animation. */
   fainted?: boolean
-  /** Brief white flash when the Shlagémon takes a hit. */
+  /** True for a short time when the Shlagémon takes a hit: flashes it red. */
   flash?: boolean
   /**
    * Incremented by the parent on each manual hit: every change plays a
@@ -42,6 +42,38 @@ const emit = defineEmits<{ (e: 'faintAnimEnd'): void }>()
 const hitEl = ref<HTMLElement | null>(null)
 /** Conteneur des ombres : rejoue le déplacement horizontal du sprite (transform/opacité seulement). */
 const shadowEl = ref<HTMLElement | null>(null)
+
+/** Couche rouge à la forme du sprite, invisible hors des coups. */
+const redEl = ref<HTMLElement | null>(null)
+let lastRedAt = 0
+/** Deux coups plus rapprochés que ça : le rouge reste doux au lieu de clignoter. */
+const RED_SPAM_MS = 320
+
+watch(() => props.flash, (flash) => {
+  if (!flash)
+    return
+  const now = Date.now()
+  const spam = now - lastRedAt < RED_SPAM_MS
+  lastRedAt = now
+  playMotion(
+    redEl.value,
+    spam
+      ? [
+          { opacity: 0.4 },
+          { opacity: 0.4, offset: 0.5 },
+          { opacity: 0 },
+        ]
+      : [
+          { opacity: 0 },
+          { opacity: 0.68, offset: 0.2 },
+          { opacity: 0 },
+        ],
+    {
+      duration: spam ? RED_SPAM_MS : 180,
+      easing: 'ease-out',
+    },
+  )
+})
 
 /**
  * Recoil: the sprite is pushed back and squashed, then springs back.
@@ -133,7 +165,7 @@ function onAnimationEnd() {
         <ShlagemonImage :id="props.id" :shiny="props.shiny" :ultra="props.ultra" class="max-h-full" />
       </div>
     </div>
-    <div ref="hitEl" class="relative h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash, 'corrupted': props.corrupted }">
+    <div ref="hitEl" class="relative h-full min-h-0 w-full" :class="{ corrupted: props.corrupted }">
       <ShlagemonImage
         :id="props.id"
         :alt="props.alt"
@@ -143,6 +175,9 @@ function onAnimationEnd() {
         :class="{ faint: props.fainted }"
         @animationend="onAnimationEnd"
       />
+      <div ref="redEl" class="hit-red" aria-hidden="true">
+        <ShlagemonImage :id="props.id" :shiny="props.shiny" :ultra="props.ultra" class="max-h-full" :class="{ faint: props.fainted }" />
+      </div>
     </div>
     <div class="dust" :class="{ active: props.fainted }" />
   </div>
@@ -222,8 +257,18 @@ function onAnimationEnd() {
   background: radial-gradient(closest-side, rgb(192 77 255 / 0.45), rgb(192 77 255 / 0) 100%);
   animation: corrupt-glow 2.4s ease-in-out infinite alternate;
 }
-.hit-flash {
-  animation: hit-flash 0.12s ease-out;
+/*
+ * Silhouette rouge posée sur le sprite : le filtre est fixe (rendu une fois dans son
+ * calque), seule l'opacité est animée à chaque coup.
+ */
+.hit-red {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  filter: brightness(0) saturate(100%) invert(14%) sepia(99%) saturate(7404%) hue-rotate(1deg) brightness(99%)
+    contrast(118%);
+  will-change: opacity;
 }
 /* KO : petit saut, flash, puis le Shlagémon est éjecté vers l'arrière. */
 .faint {
@@ -265,14 +310,6 @@ function onAnimationEnd() {
 html.reduce-motion .corrupted,
 html.reduce-motion .corrupted::after {
   animation: none;
-}
-@keyframes hit-flash {
-  from {
-    filter: brightness(2.2) saturate(0.4);
-  }
-  to {
-    filter: brightness(1) saturate(1);
-  }
 }
 @keyframes faint {
   0% {

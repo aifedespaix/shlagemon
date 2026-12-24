@@ -3,6 +3,8 @@ import type { ActiveEffect } from '~/type/effect'
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { DifficultyEstimate } from '~/utils/battleDifficulty'
 import type { CaptureState } from '~/utils/captureProgress'
+import type { CardExit } from '~/utils/cardMotion'
+import { playCardEnter, playCardExit } from '~/utils/cardMotion'
 
 /** Réaction visuelle de la carte à un évènement de combat. */
 export type InfoCardReaction = 'damage' | 'crit' | 'heal' | 'xp' | 'capture' | 'potion-heal' | 'potion-hit'
@@ -48,7 +50,16 @@ const props = withDefaults(defineProps<{
   effects?: ActiveEffect[]
   /** Effets des objets lancés (filet, couvercle…) : icône et courte valeur. */
   tags?: { id: string, icon: string, value: string, label: string }[]
+  /** La carte vit avec son Shlagémon : elle entre, tombe au K.O. ou part dans la ball. */
+  animated?: boolean
+  /** Raison du départ de la carte ; elle reste cachée tant qu'elle est donnée. */
+  exit?: CardExit | null
+  /** Zone de la ball qui aspire la carte à la capture. */
+  suckTarget?: HTMLElement | null
 }>(), {
+  animated: false,
+  exit: null,
+  suckTarget: null,
   barKind: 'none',
   tags: () => [],
   barValue: 0,
@@ -101,12 +112,38 @@ watch(() => props.reactionKey, (next, prev) => {
   })
 })
 onBeforeUnmount(() => clearTimeout(reactionTimer))
+
+const cardEl = ref<HTMLElement | null>(null)
+const direction = computed(() => props.side === 'enemy'
+  ? 1
+  : -1)
+/** Après un changement de Shlagémon, l'ancien sprite s'efface d'abord (0,3 s) avant que le nouveau n'arrive. */
+const SWAP_DELAY_MS = 380
+onMounted(() => {
+  if (props.animated && !props.exit && cardEl.value)
+    playCardEnter(cardEl.value, direction.value, 120)
+})
+watch(() => [props.mon.id, props.exit] as const, ([id, exit], [oldId, oldExit]) => {
+  const el = cardEl.value
+  if (!props.animated || !el)
+    return
+  if (exit) {
+    if (exit !== oldExit)
+      playCardExit(el, exit, direction.value, props.suckTarget)
+  }
+  else if (oldExit || id !== oldId) {
+    playCardEnter(el, direction.value, id === oldId
+      ? 120
+      : SWAP_DELAY_MS)
+  }
+}, { flush: 'post' })
 </script>
 
 <template>
   <div
+    ref="cardEl"
     class="info-card"
-    :class="[`side-${side}`, activeReaction ? `react-${activeReaction}` : '', { 'has-extension': !!$slots.extension, 'capture-on': !!capture, 'capture-ok': capture?.phase === 'caught', 'capture-ko': capture?.phase === 'escape' }]"
+    :class="[{ gone: !!exit }, `side-${side}`, activeReaction ? `react-${activeReaction}` : '', { 'has-extension': !!$slots.extension, 'capture-on': !!capture, 'capture-ok': capture?.phase === 'caught', 'capture-ko': capture?.phase === 'escape' }]"
     :style="{ '--type': typeColor, '--gauge': color }"
   >
     <div class="main">
@@ -236,6 +273,14 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 }
 .side-enemy {
   --edge: #ef4444;
+}
+/* Carte partie (K.O., capture) : l'animation de sortie se joue par-dessus cet état. */
+.info-card.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+.info-card.gone * {
+  pointer-events: none;
 }
 .side-player {
   --edge: #3b82f6;
