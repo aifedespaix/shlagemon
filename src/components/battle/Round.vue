@@ -964,7 +964,7 @@ function onClick(e: MouseEvent) {
           </div>
         </Transition>
         <BattleNetCage
-          v-if="throws.netted === displayedEnemy.id && enemyHp > 0"
+          v-if="throws.netted === displayedEnemy.id && caughtEnemyId !== displayedEnemy.id && enemyHp > 0"
           :key="displayedEnemy.id"
           :tight="capturing"
         />
