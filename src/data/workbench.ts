@@ -1,25 +1,37 @@
 import type { BoostStat } from './items/cocktails'
 import type { Item } from '~/type/item'
 import { allItems } from './items'
-import { demiPeche, diabolo, grog, jaja } from './items/cocktails'
+import { bouillie, cuvee, demiPeche, diabolo, elixir, grog, jaja } from './items/cocktails'
 import { throwables } from './items/throwables'
+import { attackAmulet } from './items/wearables/attackRing'
 import { binLid } from './items/wearables/binLid'
+import { armoredLid, cofounderBat, firstDrop, premiumDrip, rollingSchoolbag, turtleneck } from './items/wearables/craftGear'
+import { defenseAmulet } from './items/wearables/defenseRing'
 import { merdantSatchel } from './items/wearables/merdantSatchel'
 import { nailBat } from './items/wearables/nailBat'
 import { pastisDrip } from './items/wearables/pastisDrip'
+import { vitalityAmulet } from './items/wearables/vitalityRing'
+import { xpAmulet } from './items/wearables/xpRing'
 
 /**
- * Une énigme de l'Établi : trois potions, dans n'importe quel ordre.
- * Le matos se fabrique une fois, les cocktails à volonté.
+ * Une énigme de l'Établi : trois ingrédients, dans n'importe quel ordre.
+ * Le matos se fabrique une fois, les cocktails à volonté. Les chefs-d'œuvre et
+ * les brevets secrets repartent d'objets déjà bricolés.
  */
 export interface Recipe {
   kind: 'gear' | 'cocktail'
+  /** Au-delà du palier de base : chef-d'œuvre, ou brevet caché. */
+  grade?: 'master' | 'secret'
   result: string
   ingredients: [string, string, string]
 }
 
 /** Potions consommées par emplacement : le matos coûte cher, le cocktail une dose. */
 export const RECIPE_COST: Record<Recipe['kind'], number> = { gear: 5, cocktail: 1 }
+/** Potions par emplacement d'un chef-d'œuvre ou d'un brevet. */
+export const GRADED_GEAR_COST = 10
+/** Énigmes de base à résoudre avant qu'Elizabeth sorte ses brevets secrets. */
+export const SECRET_AFTER = 4
 
 function gear(result: string, ...ingredients: Recipe['ingredients']): Recipe {
   return { kind: 'gear', result, ingredients }
@@ -27,6 +39,10 @@ function gear(result: string, ...ingredients: Recipe['ingredients']): Recipe {
 
 function mix(result: string, ...ingredients: Recipe['ingredients']): Recipe {
   return { kind: 'cocktail', result, ingredients }
+}
+
+function graded(grade: NonNullable<Recipe['grade']>, recipe: Recipe): Recipe {
+  return { ...recipe, grade }
 }
 
 export const recipes: Recipe[] = [
@@ -38,6 +54,14 @@ export const recipes: Recipe[] = [
   mix(grog.id, 'defense-potion', 'defense-potion', 'vitality-potion'),
   mix(diabolo.id, 'capture-potion', 'capture-potion', 'xp-potion'),
   mix(demiPeche.id, 'attack-potion', 'attack-potion', 'defense-potion'),
+  graded('master', gear(cofounderBat.id, nailBat.id, attackAmulet.id, 'hyper-attack-potion')),
+  graded('master', gear(armoredLid.id, binLid.id, defenseAmulet.id, 'hyper-defense-potion')),
+  graded('master', gear(premiumDrip.id, pastisDrip.id, vitalityAmulet.id, 'hyper-vitality-potion')),
+  graded('master', gear(rollingSchoolbag.id, merdantSatchel.id, xpAmulet.id, 'hyper-xp-potion')),
+  graded('secret', gear(turtleneck.id, armoredLid.id, bouillie.id, 'hyper-capture-potion')),
+  graded('secret', gear(firstDrop.id, cofounderBat.id, jaja.id, bouillie.id)),
+  graded('secret', mix(cuvee.id, jaja.id, demiPeche.id, 'hyper-xp-potion')),
+  graded('secret', mix(elixir.id, grog.id, bouillie.id, 'hyper-vitality-potion')),
 ]
 
 /** Ce qui peut aller sur l'Établi. */
@@ -55,11 +79,23 @@ export function matchRecipe(ingredients: readonly string[]): Recipe | undefined 
   return recipes.find(r => [...r.ingredients].sort().join('+') === key)
 }
 
-/** Quantité de chaque potion qu'une fabrication consomme. */
+/** Ingrédients des recettes qui ne sont pas des potions : objets et verres déjà fabriqués. */
+export const craftParts: string[] = [
+  ...new Set(recipes.flatMap(r => r.ingredients)),
+]
+  .filter(id => !craftablePotions.includes(id))
+
+/** Quantité de chaque ingrédient qu'une fabrication consomme. */
 export function recipeCost(recipe: Recipe): Record<string, number> {
+  const perPotion = recipe.grade && recipe.kind === 'gear'
+    ? GRADED_GEAR_COST
+    : RECIPE_COST[recipe.kind]
   const cost: Record<string, number> = {}
-  for (const id of recipe.ingredients)
-    cost[id] = (cost[id] ?? 0) + RECIPE_COST[recipe.kind]
+  for (const id of recipe.ingredients) {
+    cost[id] = (cost[id] ?? 0) + (craftablePotions.includes(id)
+      ? perPotion
+      : 1)
+  }
   return cost
 }
 

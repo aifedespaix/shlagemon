@@ -595,6 +595,43 @@ fr:
         title: Battre 15 rois
         line: '« Quinze rois. Ensuite il faudra bien que quelqu''un commande. Je dis ça, je dis rien. J''ai un costume, c''est tout. »'
         hint: Bats le roi de 15 zones différentes.
+  etabli:
+    title: L’Établi d’Elizabeth
+    reward: 'Elizabeth t’offre des parts de La Goutte™. Elles ne valent rien, mais la pochette est jolie.'
+    outro: 'Elizabeth, voix grave : « Tu es officiellement cofondateur. En cas de procès, c’est toi le fondateur. »'
+    steps:
+      '1':
+        title: La cliente zéro
+        line: '« Passe me voir. Je ne vends rien, je cherche des… partenaires stratégiques. Avec des potions. »'
+        hint: 'Va voir Elizabeth à l’Établi, à Fiente-sur-Mer (zone 50).'
+      '2':
+        title: Trois en un
+        line: '« Trois potions entrent, une sort. C’est de la synergie. Les deux autres ont été libérées. »'
+        hint: 'Établi, onglet Fondre : fonds 3 potions identiques.'
+      '3':
+        title: Protocole breveté
+        line: '« J’ai des énigmes. Ce sont mes brevets, mais sans les réponses, pour des raisons juridiques. »'
+        hint: 'Établi, onglet Énigmes : réussis un mélange.'
+      '4':
+        title: Bijouterie d’appoint
+        line: '« Un anneau, quinze potions, et personne ne demande où est passé le reste. Ma valorisation était comme ça. »'
+        hint: 'Établi, onglet Fondre : monte un anneau (15 potions super ou hyper).'
+      '5':
+        title: Levée de fonds
+        line: '« Quatre résultats et je montre ça aux investisseurs. Trois, je les montre quand même, avec Photoshop. »'
+        hint: Résous 4 énigmes à l’Établi.
+      '6':
+        title: Pivot défense
+        line: '« La santé, c’est fini. On pivote sur l’armement. Trois hyper identiques, et ne pose pas de question sur la goupille. »'
+        hint: 'Établi, onglet Fondre : forge des objets avec 3 potions hyper.'
+      '7':
+        title: Essais cliniques
+        line: '« Il me faut dix cobayes. Ils ne signeront rien, c’est l’avantage quand on leur jette le produit dessus. »'
+        hint: Lance 10 objets en combat (le bouton sous la carte de ton Shlagémon).
+      '8':
+        title: Le brevet qui marche
+        line: '« Les meilleurs produits ne s’achètent pas. Ils se montent, avec d’autres produits. C’est de la synergie au carré. »'
+        hint: 'Établi : réussis un chef-d’œuvre ou un brevet secret.'
   dodo:
     title: Professionnel du sommeil
     reward: 'Elizabeth te cède le meilleur lit de son étude clinique. L''étude n''existe pas, le lit si.'
@@ -1256,6 +1293,43 @@ en:
         title: Beat 15 kings
         line: '''Fifteen kings. After that someone will have to take charge. Just saying. I own a uniform, that''s all.'''
         hint: Beat the king of 15 different zones.
+  etabli:
+    title: 'Elizabeth''s Workbench'
+    reward: 'Elizabeth gives you shares in The Drop™. They are worth nothing, but the folder is pretty.'
+    outro: 'Elizabeth, deep voice: ‘You are officially a co-founder. If there is a lawsuit, you are the founder.’'
+    steps:
+      '1':
+        title: Customer zero
+        line: '‘Come and see me. I am not selling anything, I am looking for… strategic partners. With potions.’'
+        hint: 'Visit Elizabeth at the Workbench, in Fiente-sur-Mer (zone 50).'
+      '2':
+        title: Three in one
+        line: '‘Three potions go in, one comes out. That is synergy. The other two were let go.’'
+        hint: 'Workbench, Melt tab: melt 3 identical potions.'
+      '3':
+        title: Patented protocol
+        line: '‘I have riddles. They are my patents, minus the answers, for legal reasons.’'
+        hint: 'Workbench, Riddles tab: get one mix right.'
+      '4':
+        title: Side jewellery
+        line: '‘One ring, fifteen potions, and nobody asks where the rest went. My valuation worked like that.’'
+        hint: 'Workbench, Melt tab: upgrade a ring (15 super or hyper potions).'
+      '5':
+        title: Fundraising
+        line: '‘Four results and I show them to investors. Three, I show them anyway, with Photoshop.’'
+        hint: Solve 4 riddles at the Workbench.
+      '6':
+        title: Pivot to defence
+        line: '‘Health is over. We pivot to weapons. Three identical hypers, and do not ask about the pin.’'
+        hint: 'Workbench, Melt tab: forge items from 3 hyper potions.'
+      '7':
+        title: Clinical trials
+        line: '‘I need ten guinea pigs. They will not sign anything, that is the perk of throwing the product at them.’'
+        hint: 'Throw 10 items in battle (the button under your Shlagémon''s card).'
+      '8':
+        title: The patent that works
+        line: '‘The best products cannot be bought. You build them, out of other products. It is synergy squared.’'
+        hint: 'Workbench: make a masterpiece or a secret patent.'
   dodo:
     title: Professional sleeper
     reward: 'Elizabeth gives you the best bed in her clinical trial. The trial does not exist, the bed does.'

@@ -2221,14 +2221,16 @@ components:
       groups:
         gear: Gear
         cocktail: Cocktails
-      intro1: Shh. You are standing at One Drop™, the first disruptive lab in Veaux du Gland. I used to have nine billion and a turtleneck. I still have the turtleneck.
+        master: Masterpieces
+        secret: Secret patents
+      intro1: Shh. You are standing at One Drop™, the first disruptive lab in Fiente-sur-Mer. I used to have nine billion and a turtleneck. I still have the turtleneck.
       answer1: And this thing?
       intro2: This is the Edison™. It was meant to run two hundred tests on a single drop of blood. It never ran one. It does stir beautifully, though.
       answer2: What do I put in it?
       intro3: Three potions in, something comes out. What exactly? Confidential. Sign this NDA with your thumb.
       answer3: Sign without reading
       rulesTitle: How it works
-      rules: 'Riddles: find the right three potions, gear or a cocktail comes out. A wrong mix eats all three and leaves Gunk. Melt: three identical potions become one of the next grade, for a fee.'
+      rules: 'Riddles: find the right three potions, gear or a cocktail comes out. A wrong mix eats the potions and drinks (never the gear) and leaves Gunk. Masterpieces are built from gear you already made. Melt: three identical potions become one of the next grade, for a fee.'
       quips:
         welcome1: One drop is all it takes. Well, three potions.
         welcome2: Around here we pivot. Mostly the test tubes.
@@ -2244,6 +2246,7 @@ components:
         identical: Three of a kind? That is not an experiment, that is a photocopy.
         empty: No sample, no result. For once I admit it.
         forged: Throwable products. My lawyers advised against the word “weapons”.
+      secretLocked: 'Secret patents: solve {total} riddles ({n}/{total}).'
     Nightclub:
       title: The Schlagumba
       leaveTitle: Leave mid-dance?
@@ -6482,9 +6485,9 @@ components:
       slot: Empty slot
       remove: Remove {item}
       try: Submit my mix
-      place: 'Potions still to place: {n}'
+      place: 'Ingredients still to place: {n}'
       craft: Craft
-      missing: Not enough potions
+      missing: Ingredients missing
       owned: Already yours
       noPotion: No potion to tinker with.
       tiers:
@@ -6500,6 +6503,16 @@ components:
         cocktail-grog: The shell twice over, and a hot drink for your health.
         cocktail-diabolo: Hit on two people, take notes.
         cocktail-peche: Two slaps given, one guard raised.
+        cofounder-bat: Take your first thing to hit with, give it the finest jewel of anger, and water it at the highest grade.
+        armored-lid: What closed the bin, the shell’s own talisman, and a top grade drop to weld it.
+        premium-drip: The hospital round, the heart you wear around your neck, and concentrated health.
+        rolling-schoolbag: The professor’s bag, the top pupil’s medal, and one last private lesson.
+        turtleneck: 'A collar up to the chin: your best protection, soaked in a failure, plus something to catch investors with.'
+        first-drop: Your finest weapon, a glass of house wine, and everything you ever botched.
+        cocktail-cuvee: Two glasses served to people who hit, topped with the most expensive lesson.
+        cocktail-elixir: Grandpa’s remedy, the failure of the day, and health at the highest grade.
+      parts: Gear and drinks
+      worn: 'Some of it is worn or held: put it back in the bag first.'
   nightclub:
     Game:
       pause: Pause
@@ -6976,6 +6989,31 @@ data:
           name: Box of Beaujolais
           description: Five litres of courage, zero of caution.
           details: Attack +45%, Shlagédollars +15% in wild fights, but defence −15%.
+      craftGear:
+        cofounderBat:
+          name: Competition paddle
+          description: Attack +60%. Made at the Workbench.
+          details: Approved by nobody. That is what makes it competitive.
+        armoredLid:
+          name: Armoured lid
+          description: Defense +60%. Made at the Workbench.
+          details: The original bin no longer recognises it.
+        premiumDrip:
+          name: Premium drip
+          description: Health +60%. Made at the Workbench.
+          details: Monthly subscription, cannot be cancelled.
+        rollingSchoolbag:
+          name: Wheeled schoolbag
+          description: Experience +60%. Made at the Workbench.
+          details: Prestige, on little wheels.
+        turtleneck:
+          name: Black turtleneck
+          description: Defense +80%. Secret patent.
+          details: It goes up to the chin and no question gets through.
+        firstDrop:
+          name: The Original Drop
+          description: Attack +80%. Secret patent.
+          details: The only drop that ever did anything.
     defensePotion:
       name: Defense Potion
       description: Temporarily increases defense.
@@ -7182,6 +7220,14 @@ data:
         name: Gunk
         description: A failed mix. Drink it, you never know.
         details: A random effect, from a nice boost to pure shame.
+      cuvee:
+        name: Investor's Reserve
+        description: Attack and XP, +60 %.
+        details: Boosts attack and XP gains by 60 % for ten minutes. Served to people about to lose money.
+      elixir:
+        name: Fundraising Elixir
+        description: Defense and HP, +60 %.
+        details: Boosts defense and HP by 60 % for ten minutes. Contains no funds.
     throwables:
       grenade:
         name: Grenade
@@ -11716,6 +11762,43 @@ data:
           title: End of the World Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
           hint: 'At the hide: win the card duel.'
+    etabli:
+      title: Elizabeth's Workbench
+      reward: Elizabeth gives you shares in The Drop™. They are worth nothing, but the folder is pretty.
+      outro: 'Elizabeth, deep voice: ‘You are officially a co-founder. If there is a lawsuit, you are the founder.’'
+      steps:
+        '1':
+          title: Customer zero
+          line: ‘Come and see me. I am not selling anything, I am looking for… strategic partners. With potions.’
+          hint: Visit Elizabeth at the Workbench, in Fiente-sur-Mer (zone 50).
+        '2':
+          title: Three in one
+          line: ‘Three potions go in, one comes out. That is synergy. The other two were let go.’
+          hint: 'Workbench, Melt tab: melt 3 identical potions.'
+        '3':
+          title: Patented protocol
+          line: ‘I have riddles. They are my patents, minus the answers, for legal reasons.’
+          hint: 'Workbench, Riddles tab: get one mix right.'
+        '4':
+          title: Side jewellery
+          line: ‘One ring, fifteen potions, and nobody asks where the rest went. My valuation worked like that.’
+          hint: 'Workbench, Melt tab: upgrade a ring (15 super or hyper potions).'
+        '5':
+          title: Fundraising
+          line: ‘Four results and I show them to investors. Three, I show them anyway, with Photoshop.’
+          hint: Solve 4 riddles at the Workbench.
+        '6':
+          title: Pivot to defence
+          line: ‘Health is over. We pivot to weapons. Three identical hypers, and do not ask about the pin.’
+          hint: 'Workbench, Melt tab: forge items from 3 hyper potions.'
+        '7':
+          title: Clinical trials
+          line: ‘I need ten guinea pigs. They will not sign anything, that is the perk of throwing the product at them.’
+          hint: Throw 10 items in battle (the button under your Shlagémon's card).
+        '8':
+          title: The patent that works
+          line: ‘The best products cannot be bought. You build them, out of other products. It is synergy squared.’
+          hint: 'Workbench: make a masterpiece or a secret patent.'
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -13264,10 +13347,13 @@ stores:
       craft:
         '1':
           t: Sunday tinkerer
-          d: Solve a riddle at the Workbench (Veaux du Gland).
+          d: Solve a riddle at the Workbench (Fiente-sur-Mer).
         '4':
           t: Back-room workshop
-          d: Solve 4 riddles at the Workbench (Veaux du Gland).
+          d: Solve 4 riddles at the Workbench (Fiente-sur-Mer).
+        '10':
+          t: Unlicensed patent office
+          d: Solve 10 riddles at the Workbench (Fiente-sur-Mer).
       dance:
         '1':
           t: First hip shake

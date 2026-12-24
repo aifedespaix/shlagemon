@@ -1,5 +1,6 @@
 import type { Upgrade } from '~/data/workbench'
 import { defineStore } from 'pinia'
+import { allItems } from '~/data/items'
 import { bouillie } from '~/data/items/cocktails'
 import { THROW_BATCH } from '~/data/items/throwables'
 import { FUSION_SIZE, fusionOf, matchRecipe, recipeCost, recipes, throwableFrom, UPGRADE_COST } from '~/data/workbench'
@@ -65,6 +66,7 @@ export const useWorkbenchStore = defineStore('workbench', () => {
     useGameStore().addShlagidolar(-fusion.fee * times, { source: 'shop' })
     inventory.remove(id, FUSION_SIZE * times)
     inventory.add(fusion.to, times)
+    notifyAchievement({ type: 'tally', key: 'fuse', n: times })
     return { kind: 'fused', item: fusion.to, qty: times }
   }
 
@@ -76,6 +78,7 @@ export const useWorkbenchStore = defineStore('workbench', () => {
       return { kind: 'empty' }
     inventory.remove(id, FUSION_SIZE * times)
     inventory.add(item, THROW_BATCH * times)
+    notifyAchievement({ type: 'tally', key: 'forge', n: times })
     return { kind: 'forged', item, qty: THROW_BATCH * times }
   }
 
@@ -89,6 +92,7 @@ export const useWorkbenchStore = defineStore('workbench', () => {
     inventory.remove(from)
     inventory.remove(potion, UPGRADE_COST)
     inventory.add(to)
+    notifyAchievement({ type: 'tally', key: 'ringup' })
     return { kind: 'crafted', item: to }
   }
 
@@ -108,8 +112,11 @@ export const useWorkbenchStore = defineStore('workbench', () => {
       return { kind: 'identical' }
     const recipe = matchRecipe(ingredients)
     if (!recipe) {
-      for (const [id, n] of Object.entries(needed))
-        inventory.remove(id, n)
+      // Un raté avale les potions et les verres, jamais le matos.
+      for (const [id, n] of Object.entries(needed)) {
+        if (!allItems.some(i => i.id === id && 'wearable' in i && i.wearable))
+          inventory.remove(id, n)
+      }
       inventory.add(bouillie.id)
       return { kind: 'mush' }
     }
