@@ -6718,7 +6718,6 @@ components:
   appeau:
     CaseModal:
       title: Étui à appeaux
-      help: Les appeaux s’activent et se rangent à la Palombière, au Village Boule.
       grand: Appeau de l’espace
       charges: '{n}/{max} charges'
       empty: Vide
@@ -6729,10 +6728,15 @@ components:
       use: Utiliser
       quest: Quête ›
       locked: Zone fermée
-      putAway: Ranger (niveaux de la zone)
-      silent: Aucun sifflet ne sonne.
+      putAway: Ranger
       exact: Niveau {n}
-      go: Aller à la Palombière
+      go: Aller à la Palombière (épreuves et récap)
+      none: Pas encore de sifflet. Ils se gagnent à la Palombière, au Village Boule.
+      activate: Activer
+      full: Tous les sifflets sont pleins.
+      paused: La recharge attend que tu ranges l’appeau qui sonne.
+      next: +1 charge à chacun dans {n} victoire. | +1 charge à chacun dans {n} victoires.
+      closed: Zones de ce niveau fermées.
     Contest:
       title: Concours d'appeau
       round: Manche {n} / {total}
