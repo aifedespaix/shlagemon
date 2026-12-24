@@ -3,7 +3,7 @@ import type { LootTierId } from '~/type/lootbox'
 
 /** Où mène le bouton « Y aller » d'une quête. */
 export type QuestTarget
-  = | { kind: 'zone', zone: string, king?: boolean }
+  = | { kind: 'zone', zone: string, king?: boolean, rematch?: boolean }
     | { kind: 'poi', poi: 'arena' | 'breeding' | 'dojo' | 'factory' | 'laboratory' | 'bar' | 'shop' | 'restHome' | 'couch' | 'poulailler' | 'emmosuce' | 'casino' | 'minigame' | 'palombiere' | 'workbench' | 'nightclub', zone?: string, app?: PcLockedApp }
     | { kind: 'missing' }
     | { kind: 'multiExp' }

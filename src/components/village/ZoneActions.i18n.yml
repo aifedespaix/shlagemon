@@ -38,7 +38,8 @@ fr:
   barNews: '{n} nouveau | {n} nouveaux'
   fightKing: 'Défier la {label} de la zone'
   fightKingHint: Un combat décisif t'attend
-  kingDefeated: '{label} vaincu{suffix} !'
+  rematch: 'Revanche contre {label}'
+  rematchHint: Une équipe plus forte à chaque fois
 en:
   palombiere: Hunting hide
   palombiereHint: Éric Zemmerde's sorting post
@@ -79,4 +80,5 @@ en:
   barNews: '{n} new | {n} new'
   fightKing: 'Challenge the {label} of the zone'
   fightKingHint: A decisive fight awaits
-  kingDefeated: '{label} defeated!'
+  rematch: 'Rematch against {label}'
+  rematchHint: A stronger team every time

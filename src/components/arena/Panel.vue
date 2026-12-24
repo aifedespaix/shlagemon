@@ -134,6 +134,9 @@ function grantFirstWinBox(arenaId: string): string | null {
 
 /** Défi réussi : palier mémorisé, une boîte à chaque victoire (rejouable). */
 function earnChallenge(): string | null {
+  // Un palier rejoué ne monte plus le compteur : les quêtes le lisent à part.
+  if (arena.challenge <= progress.getChallengeCleared(zone.current.id))
+    notifyAchievement({ type: 'tally', key: 'challengerematch' })
   progress.clearChallenge(zone.current.id, arena.challenge)
   toast.success(t('components.arena.ResultView.challengeTitle', { n: arena.challenge }), { category: 'combat', level: 1 })
   const boxId = lootBox.grantDaily(arenaChallengeTier[arena.challenge], 'arena-challenge', challengeKey(arena.arenaData?.id ?? zone.current.id, arena.challenge))

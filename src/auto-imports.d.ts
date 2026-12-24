@@ -29,6 +29,7 @@ declare global {
   const GRENADE_SHARE: typeof import('./stores/throwables').GRENADE_SHARE
   const HEADER_STAT_IDS: typeof import('./stores/headerStats').HEADER_STAT_IDS
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
+  const KING_REMATCH_MAX: typeof import('./stores/zoneProgress').KING_REMATCH_MAX
   const LID_FACTOR: typeof import('./stores/throwables').LID_FACTOR
   const LID_HITS: typeof import('./stores/throwables').LID_HITS
   const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
@@ -872,6 +873,7 @@ declare module 'vue' {
     readonly GRENADE_HITS: UnwrapRef<typeof import('./stores/throwables')['GRENADE_HITS']>
     readonly HEADER_STAT_IDS: UnwrapRef<typeof import('./stores/headerStats')['HEADER_STAT_IDS']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
+    readonly KING_REMATCH_MAX: UnwrapRef<typeof import('./stores/zoneProgress')['KING_REMATCH_MAX']>
     readonly LID_FACTOR: UnwrapRef<typeof import('./stores/throwables')['LID_FACTOR']>
     readonly LID_HITS: UnwrapRef<typeof import('./stores/throwables')['LID_HITS']>
     readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>

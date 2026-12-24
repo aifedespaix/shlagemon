@@ -30,6 +30,24 @@ export interface TrainerRosterContext {
   playerLevel?: number
   /** L'anomalie est active : la rareté sauvage monte jusqu'à 200 (utile aux duos). */
   anomalyActive?: boolean
+  /** Rang de la revanche contre un roi (0 = premier combat). */
+  rematch?: number
+}
+
+/** Niveaux et rareté gagnés par l'équipe d'un roi à chaque revanche. */
+export const REMATCH_LEVELS = 4
+export const REMATCH_RARITY = 4
+
+/** Une évolution toutes les deux revanches, tant que l'espèce en a. */
+export function rematchForm(base: BaseShlagemon, rank: number): BaseShlagemon {
+  let form = base
+  for (let i = 0; i < Math.floor(rank / 2); i++) {
+    const next = form.evolution ?? form.evolutions?.[0]
+    if (!next)
+      break
+    form = next.base
+  }
+  return form
 }
 
 /** Un roi suit le meilleur niveau du joueur moins ce retard (le dernier Shlagémon du roi). */
@@ -114,20 +132,27 @@ export function createTrainerRoster(trainer: Trainer, context: TrainerRosterCont
   const duoRange = duoRarityRange(context.highestWildLevel, Boolean(context.anomalyActive))
   const bossIndex = trainerBossIndex(trainer.shlagemons.length, context.isKing)
   return trainer.shlagemons.flatMap((spec, index) => {
-    const base = findBase(typeof spec === 'string'
+    const rank = context.isKing
+      ? context.rematch ?? 0
+      : 0
+    const found = findBase(typeof spec === 'string'
       ? spec
       : spec.baseId)
-    if (!base)
+    if (!found)
       return []
+    const base = rematchForm(found, rank)
     const baseLevel = trainerMonLevel(trainer, index, context.zoneMaxLevel)
-    const level = context.isKing && typeof spec === 'string'
+    const adapted = context.isKing && typeof spec === 'string'
       ? adaptiveKingLevel(baseLevel, trainer.shlagemons.length - 1 - index, context.playerLevel)
       : baseLevel
+    const level = rank
+      ? Math.max(adapted, Math.min(context.anomalyActive ? 200 : 99, adapted + rank * REMATCH_LEVELS))
+      : adapted
     const mon = index === bossIndex
       ? createDexShlagemon(base, false, level, Math.min(TRAINER_BOSS_MAX_RARITY, level), Math.min(TRAINER_BOSS_MAX_RARITY, level))
       : duo
         ? createDexShlagemon(base, false, level, ...duoRarity(duoRange))
-        : createDexShlagemon(base, false, level, max, min)
+        : createDexShlagemon(base, false, level, max, Math.min(max, min + rank * REMATCH_RARITY))
     applyEnemyKit(mon, rollEnemyKit(level, context.isKing))
     return [mon]
   })

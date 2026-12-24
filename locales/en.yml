@@ -221,6 +221,7 @@ components:
       locked: '{n} more enemy to defeat to challenge {label} | {n} more enemies to defeat to challenge {label}'
       defeatedMale: King defeated
       defeatedFemale: Queen defeated
+      rematch: Rematch against {label}
     Main:
       captureTooltip:
         all: You captured all Shlagemon in the area
@@ -276,6 +277,8 @@ components:
       trainerPur: +{n} Pure Schlags
       tierceWon: 'Winning slip: {amount} Shlagidiamonds!'
       tierceLost: 'Losing slip: the trainer keeps everything.'
+      rematchChallenge: 'Rematch {n}: zone {label}'
+      rematchReward: 'Top rematch: for honour, XP only.'
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:
@@ -3193,6 +3196,8 @@ components:
       nightclubHint: Dance to the beat for tips
       palombiere: Hunting hide
       palombiereHint: Éric Zemmerde's sorting post
+      rematch: Rematch against {label}
+      rematchHint: A stronger team every time
     Map:
       ariaLabel: Village map
     Progress:
@@ -6044,9 +6049,11 @@ components:
           blackjack: Play {n} blackjack hands
           expedition: Send an expedition
           purs: Earn {n} pure Schlags
+          rematch: 'Rematch: beat the king or queen ({zone})'
       secretFound: 'Secret quest found: {title}'
     Progress:
       waitLevel: Counts once zones of level {level} are open.
+      kingAt: 'Next one: {zone}.'
   stats:
     Adventure:
       playtime: Play time
@@ -11648,7 +11655,7 @@ data:
         '4':
           title: Snotty Brat Call 4/6
           line: '"Topple a king. Only because he is the wrong one."'
-          hint: Beat a king or queen.
+          hint: Beat a king or queen (rematches count).
         '5':
           title: Snotty Brat Call 5/6
           line: '"Clear the mines. They put them everywhere. Who is they? A very suspicious question."'
@@ -11804,7 +11811,7 @@ data:
         '43':
           title: Trailer Park Call 1/6
           line: '"Ten kings. I only oppose monarchy until someone offers it to me."'
-          hint: Beat kings or queens 10 times.
+          hint: Beat kings or queens 10 times, rematches included.
         '44':
           title: Trailer Park Call 2/6
           line: '"A challenge. A real one, not a debate: in debates I cut the mic."'
@@ -11868,7 +11875,7 @@ data:
         '59':
           title: End of the World Call 5/6
           line: '"Twenty crowns. One will be left for me. That is a fact."'
-          hint: Beat kings or queens 20 times.
+          hint: Beat kings or queens 20 times, rematches included.
         '60':
           title: End of the World Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -12787,7 +12794,7 @@ data:
         '1': Win 3 noughts and crosses in Village Boule.
         '2': "At Caillou's, Village Boule: one TV session on the couch."
         '3': Win 100 fights.
-        '4': Beat a king or queen.
+        '4': Beat a king or queen (rematches count).
         '5': Win minesweeper on the Veaux du Gland computer.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Sounds like a runny nose. Zemmerde files under it everyone born after him.
@@ -12854,7 +12861,7 @@ data:
     cassos:
       name: Trailer Park Call
       steps:
-        '1': Beat kings or queens 10 times.
+        '1': Beat kings or queens 10 times, rematches included.
         '2': Clear one arena challenge.
         '3': Finish 5 dojo sessions.
         '4': Solve a sokoban level on the Cassos Land computer.
@@ -12878,7 +12885,7 @@ data:
         '2': Win 3 arena fights during the anomaly.
         '3': Clear 20 asteroid waves.
         '4': Win 500 fights.
-        '5': Beat kings or queens 20 times.
+        '5': Beat kings or queens 20 times, rematches included.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Zemmerde has announced it every night for thirty years. This time it works.
 layouts:

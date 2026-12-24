@@ -62,12 +62,14 @@ export const useAppeauStore = defineStore('appeau', () => {
       case 'pairs': return miniGame()['village-giga-schlag'] ?? 0
       case 'mines': case 'chess': case 'sudoku': case 'picross': case 'sokoban': return pcWins()[key] ?? 0
       case 'wins': return achieved().wins
-      case 'kings': return achieved().kings
+      // Les revanches comptent : sinon, tous les rois vaincus, l'épreuve bloquait.
+      case 'kings': return achieved().kings + (achieved().tallies.kingrematch ?? 0)
       case 'captures': return achieved().captures
       case 'shiny': return achieved().shiny
       case 'barRounds': return achieved().barRounds
       case 'arenaAnomaly': return achieved().arenaAnomalyWins
       case 'challenge': return Object.values(useZoneProgressStore().challengeCleared).reduce((sum, n) => sum + n, 0)
+        + (achieved().tallies.challengerematch ?? 0)
       case 'donate': return useEmmosuceStore().donatedItems
       case 'implant': return useFactoryStore().totalLevels
       case 'wave': return useLaboratoryStore().wavesWon

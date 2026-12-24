@@ -1,4 +1,6 @@
 en:
   waitLevel: Counts once zones of level {level} are open.
+  kingAt: 'Next one: {zone}.'
 fr:
   waitLevel: Compte dès que les zones de niveau {level} sont ouvertes.
+  kingAt: 'À aller voir : {zone}.'
