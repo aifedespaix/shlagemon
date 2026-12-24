@@ -16,6 +16,8 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
   const { isVisible, open, close } = createModalStore()
 
   const rules = ref<FinishRules>({ ...DEFAULT_FINISH_RULES })
+  /** Version des règles par défaut déjà appliquée à cette partie. */
+  const defaultsVersion = ref(0)
   /** « Plus tard » sur le bandeau : jusqu'au prochain rechargement. */
   const snoozed = ref(false)
 
@@ -89,6 +91,7 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
 
   return {
     rules,
+    defaultsVersion,
     snoozed,
     limits,
     finished,
@@ -108,7 +111,7 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
   }
 }, {
   persist: {
-    pick: ['rules'],
+    pick: ['rules', 'defaultsVersion'],
     // Ancienne règle « dernière forme » : remplacée par « lignée terminée ».
     afterHydrate: (ctx: any) => {
       const r = ctx.store.rules as Record<string, boolean>
@@ -117,6 +120,16 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
         delete r.finalForm
       }
       r.lineageComplete ??= true
+      // Les anciens réglages par défaut (lignée + niveau et rareté max) passent
+      // à la lignée seule, une fois ; un choix personnalisé est gardé.
+      if (ctx.store.defaultsVersion < 1) {
+        const on = Object.keys(r).filter(k => r[k]).sort().join()
+        if (on === 'lineageComplete,maxLevel,maxRarity') {
+          r.maxLevel = false
+          r.maxRarity = false
+        }
+        ctx.store.defaultsVersion = 1
+      }
     },
   },
 })

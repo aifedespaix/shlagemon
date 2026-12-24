@@ -36,8 +36,8 @@ export interface FinishLimits {
 
 export const DEFAULT_FINISH_RULES: Readonly<FinishRules> = {
   lineageComplete: true,
-  maxLevel: true,
-  maxRarity: true,
+  maxLevel: false,
+  maxRarity: false,
   needShiny: false,
   needUltra: false,
   anomalyLevel: false,
