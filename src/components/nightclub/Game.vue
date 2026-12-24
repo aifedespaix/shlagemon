@@ -306,8 +306,11 @@ const cheer = computed(() => Math.floor(hud.combo / 25))
 const multiplier = computed(() => comboMultiplier(hud.combo))
 const drinkFeedback = ref(false)
 
+const drinkSound = useDrinkSound()
+
 function drink() {
   if (bar.takeDrink()) {
+    drinkSound()
     drinkFeedback.value = true
     useTimeoutFn(() => drinkFeedback.value = false, 700)
   }

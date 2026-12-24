@@ -12,7 +12,10 @@
 /** L'Établi : un coup de marteau sur l'enclume, puis la cloche de fin. */
 export type CraftSfxKind = 'craftHammer' | 'craftDone'
 
-export type SynthSfxKind = CraftSfxKind | 'click' | 'playerAttack' | 'enemyAttack' | 'cardFlip' | CrySfxKind | WhistleSfxKind | LootSfxKind | CaptureSfxKind
+/** Après le verre : le hoquet et le rot du fêtard. */
+export type DrinkSfxKind = 'drinkHiccup' | 'drinkBurp'
+
+export type SynthSfxKind = DrinkSfxKind | CraftSfxKind | 'click' | 'playerAttack' | 'enemyAttack' | 'cardFlip' | CrySfxKind | WhistleSfxKind | LootSfxKind | CaptureSfxKind
 
 /** Les quatre cris du concours d'appeau : canard, chouette, sanglier, vache. */
 export type CrySfxKind = 'cry0' | 'cry1' | 'cry2' | 'cry3'
@@ -788,6 +791,40 @@ function cardFlip(ctx: BaseAudioContext, dest: AudioNode, volume: number): void 
   })
 }
 
+const DRINK_PLAYERS: Record<DrinkSfxKind, (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void> = {
+  // « Hic ! » : la glotte claque et la voix saute vers l'aigu.
+  drinkHiccup: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    const tune = 0.85 + Math.random() * 0.3
+    sweep(ctx, o, 0, 0.03, 1800, 900, 0.35, 1.2)
+    note(ctx, o, {
+      at: 0.01,
+      f: 240 * tune,
+      to: 720 * tune,
+      d: 0.11,
+      wave: 'triangle',
+      g: 0.8,
+    })
+  },
+  // Rot : une voix grave qui descend, hachée par petits paquets.
+  drinkBurp: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.6)
+    const tune = 0.85 + Math.random() * 0.3
+    for (let i = 0; i < 9; i++) {
+      const f = (135 - i * 7 + Math.random() * 18) * tune
+      note(ctx, o, {
+        at: i * 0.042,
+        f,
+        to: f * 0.8,
+        d: 0.06,
+        wave: 'sawtooth',
+        g: 0.95 - i * 0.05,
+      })
+    }
+    sweep(ctx, o, 0, 0.38, 520 * tune, 260 * tune, 0.6, 3)
+  },
+}
+
 const CRAFT_PLAYERS: Record<CraftSfxKind, (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void> = {
   // Coup de marteau : choc sourd, puis l'enclume qui tinte sur deux partiels faux.
   craftHammer: (ctx, dest, v) => {
@@ -855,6 +892,10 @@ export function playSynthSfx(
     return
   if (kind in LOOT_PLAYERS) {
     LOOT_PLAYERS[kind as LootSfxKind](ctx, lootOutput(ctx, destination), volume * LOOT_GAIN[kind as LootSfxKind])
+    return
+  }
+  if (kind in DRINK_PLAYERS) {
+    DRINK_PLAYERS[kind as DrinkSfxKind](ctx, destination, volume)
     return
   }
   if (kind in CRAFT_PLAYERS) {
