@@ -5,6 +5,8 @@ en:
   melt: Melt
   upgrade: Forge
   all: 'Melt {qty} times into {item}'
+  have: 'You have {n}'
+  cost: 'costs {need} of your {n}'
   tooPoor: too broke
   worn: 'worn: take it off first'
   empty: 'Nothing to melt. Come back with {n} identical potions.'
@@ -15,6 +17,8 @@ fr:
   melt: Fondre
   upgrade: Forger
   all: 'Fondre {qty} fois en {item}'
+  have: 'Tu en as {n}'
+  cost: 'coûte {need} sur tes {n}'
   tooPoor: pas assez de thunes
   worn: 'porté : retire-le d’abord'
   empty: 'Rien à fondre. Reviens avec {n} potions identiques.'
