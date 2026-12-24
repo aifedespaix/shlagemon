@@ -102,6 +102,7 @@ function openPanel() {
         <QuestStep
           v-for="step in chapter.steps"
           :key="step.id"
+          :quest="step.id"
           :label="quests.stepText(step)"
           :done="!!store.done[step.id]"
           :current="quests.current.value?.step.id === step.id"

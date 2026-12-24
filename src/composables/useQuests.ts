@@ -12,6 +12,7 @@ import { appeaux } from '~/data/appeaux'
 import { getArenaByZoneId } from '~/data/arenas'
 import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
+import { allShlagemons } from '~/data/shlagemons'
 import { recipes } from '~/data/workbench'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
@@ -21,6 +22,7 @@ import { useQuestsStore } from '~/stores/quests'
 import { dailyClaimable, drawDaily, drawReplacement } from '~/utils/dailyQuests'
 import { dayKey } from '~/utils/dayKey'
 import { featureAchievementValues } from '~/utils/featureAchievementValues'
+import { LAB_UNLOCK_SPECIES } from '~/utils/labObjective'
 import { dollarsPerWin } from '~/utils/lootEconomy'
 import { actionBlockedReason, isZoneReachable, nearestTravelAction, openAction, travelToZoneAction } from '~/utils/notificationActions'
 import { chapterComplete, currentStep, nextArcStep, ownsSpecies, satisfiedQuests, visibleChapters } from '~/utils/quests'
@@ -63,6 +65,15 @@ const PANEL_OF: Record<PoiTarget, string> = {
   shop: 'shop',
   workbench: 'workbench',
 }
+
+export interface StepProgress {
+  value: number
+  min: number
+  /** Pourquoi le compte n'avance pas encore. */
+  note?: string
+}
+
+const legendaries = allShlagemons.filter(m => m.speciality === 'legendary')
 
 export interface QuestReward {
   dollars?: number
@@ -142,10 +153,49 @@ export const useQuests = createSharedComposable(() => {
 
   const stats = computed(() => seriesStats(multiExp.unlocked && multiExp.receivers.length > 0))
 
+  /**
+   * Étapes de la quête principale qui se comptent. Les autres sont des gestes
+   * à faire une fois.
+   */
+  const mainCounts: Partial<Record<string, () => [number, number]>> = {
+    lab: () => [dex.shlagemons.filter(m => m.base.speciality !== 'legendary').length, LAB_UNLOCK_SPECIES],
+    legends: () => [legendaries.filter(m => m.id in owned.value).length, legendaries.length],
+    fulldex: () => [Object.keys(owned.value).length, allShlagemons.length],
+  }
+
+  /** Épreuve d'appeau en cours : son compte est tenu par le store des appeaux. */
+  function appeauProgress(stat: string): StepProgress | null {
+    const goal = appeau.goal
+    if (!goal || goal.need <= 1 || stat !== `appeau-${appeau.tier + 1}-${appeau.step + 1}`)
+      return null
+    return {
+      value: goal.value,
+      min: goal.need,
+      // Rien ne compte tant que la tranche de l'appeau n'est pas atteinte.
+      note: appeau.available
+        ? undefined
+        : i18n.global.t('components.quest.Progress.waitLevel', { level: appeau.current!.min }),
+    }
+  }
+
   /** Où en est une étape à quantité (« 4 sur 10 ») ; rien pour celles à faire une fois. */
-  function stepProgress(id: string): { value: number, min: number } | null {
+  function stepProgress(id: string): StepProgress | null {
+    if (store.done[id])
+      return null
+    const main = mainCounts[id]
+    if (main) {
+      const [value, min] = main()
+      return {
+        value: Math.min(min, value),
+        min,
+      }
+    }
     const step = questSeries.flatMap(s => s.steps).find(s => s.id === id)
-    if (!step || step.min <= 1 || store.done[id])
+    if (!step)
+      return null
+    if (step.stat.startsWith('appeau-'))
+      return appeauProgress(step.stat)
+    if (step.min <= 1)
       return null
     return {
       value: Math.min(step.min, Math.floor(stats.value[step.stat] ?? 0)),

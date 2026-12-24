@@ -673,7 +673,7 @@ declare global {
   export type { PwaEnvironment } from './composables/usePwaEnvironment'
   import('./composables/usePwaEnvironment')
   // @ts-ignore
-  export type { ZoneQuest, QuestPlace, QuestReward } from './composables/useQuests'
+  export type { ZoneQuest, QuestPlace, StepProgress, QuestReward } from './composables/useQuests'
   import('./composables/useQuests')
   // @ts-ignore
   export type { SeoHead } from './composables/useSeoHead'

@@ -6047,6 +6047,8 @@ components:
           expedition: Envoyer une expédition
           purs: Gagner {n} Schlags purs
       secretFound: 'Quête secrète découverte : {title}'
+    Progress:
+      waitLevel: Compte dès que les zones de niveau {level} sont ouvertes.
   stats:
     Adventure:
       playtime: Temps de jeu

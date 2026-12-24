@@ -12,17 +12,22 @@ const text = computed(() => progress.value
 </script>
 
 <template>
-  <div v-if="progress" class="flex items-center gap-2" data-test="quest-progress">
-    <div
-      class="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
-      role="progressbar"
-      aria-valuemin="0"
-      :aria-valuemax="progress.min"
-      :aria-valuenow="progress.value"
-      :aria-valuetext="text"
-    >
-      <div class="h-full bg-emerald-600" :style="{ width: `${progress.value / progress.min * 100}%` }" />
+  <div v-if="progress" data-test="quest-progress">
+    <div class="flex items-center gap-2">
+      <div
+        class="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
+        role="progressbar"
+        aria-valuemin="0"
+        :aria-valuemax="progress.min"
+        :aria-valuenow="progress.value"
+        :aria-valuetext="text"
+      >
+        <div class="h-full bg-emerald-600" :style="{ width: `${progress.value / progress.min * 100}%` }" />
+      </div>
+      <span class="flex-none text-[11px] font-bold tabular-nums">{{ text }}</span>
     </div>
-    <span class="flex-none text-[11px] font-bold tabular-nums">{{ text }}</span>
+    <div v-if="progress.note" class="text-[11px] text-slate-500 dark:text-slate-400">
+      {{ progress.note }}
+    </div>
   </div>
 </template>

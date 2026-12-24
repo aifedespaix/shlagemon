@@ -1,0 +1,4 @@
+en:
+  waitLevel: Counts once zones of level {level} are open.
+fr:
+  waitLevel: Compte dès que les zones de niveau {level} sont ouvertes.

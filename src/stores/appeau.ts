@@ -95,7 +95,7 @@ export const useAppeauStore = defineStore('appeau', () => {
   })
 
   function begin() {
-    if (!met.value || baseline.value !== null || !currentStep.value || !available.value)
+    if (baseline.value !== null || !currentStep.value || !available.value)
       return
     ambushStreak.value = 0
     baseline.value = counter(currentStep.value.counter)
@@ -134,8 +134,10 @@ export const useAppeauStore = defineStore('appeau', () => {
       toast.success(t('stores.appeau.grand'), { category: 'achievement', level: 0, pop: true })
   }
 
+  // Le journal des quêtes annonce les épreuves : elles comptent sans attendre
+  // une visite à la Palombière (la sauvegarde est relue au tour suivant).
+  void nextTick(begin)
   watch(() => [
-    met.value,
     tier.value,
     step.value,
     available.value,

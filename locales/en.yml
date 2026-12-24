@@ -6040,6 +6040,8 @@ components:
           expedition: Send an expedition
           purs: Earn {n} pure Schlags
       secretFound: 'Secret quest found: {title}'
+    Progress:
+      waitLevel: Counts once zones of level {level} are open.
   stats:
     Adventure:
       playtime: Play time
