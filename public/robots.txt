@@ -6,4 +6,4 @@ Disallow: /fr/sauvegarde/
 Disallow: /en/save/
 Disallow: /save/
 
-Sitemap: https://shlagemons.aifedespaix.com/sitemap.xml
+Sitemap: https://shlagemon.aifedespaix.com/sitemap.xml

@@ -50,10 +50,10 @@ describe('useSeoHead', () => {
 
     const head = await renderHead('/fr', routes)
 
-    expect(head).toContain('<link rel="canonical" href="https://shlagemons.aifedespaix.com/fr"')
-    expect(head).toContain('<link rel="alternate" hreflang="fr" href="https://shlagemons.aifedespaix.com/fr"')
-    expect(head).toContain('<link rel="alternate" hreflang="en" href="https://shlagemons.aifedespaix.com/en"')
-    expect(head).toContain('<link rel="alternate" hreflang="x-default" href="https://shlagemons.aifedespaix.com/"')
+    expect(head).toContain('<link rel="canonical" href="https://shlagemon.aifedespaix.com/fr"')
+    expect(head).toContain('<link rel="alternate" hreflang="fr" href="https://shlagemon.aifedespaix.com/fr"')
+    expect(head).toContain('<link rel="alternate" hreflang="en" href="https://shlagemon.aifedespaix.com/en"')
+    expect(head).toContain('<link rel="alternate" hreflang="x-default" href="https://shlagemon.aifedespaix.com/"')
   })
 
   it('uses default locale for x-default on internal pages', async () => {
@@ -74,10 +74,10 @@ describe('useSeoHead', () => {
 
     const head = await renderHead('/fr/shlagedex', routes)
 
-    expect(head).toContain('<link rel="canonical" href="https://shlagemons.aifedespaix.com/fr/shlagedex"')
-    expect(head).toContain('<link rel="alternate" hreflang="fr" href="https://shlagemons.aifedespaix.com/fr/shlagedex"')
-    expect(head).toContain('<link rel="alternate" hreflang="en" href="https://shlagemons.aifedespaix.com/en/shlagedex"')
-    expect(head).toContain('<link rel="alternate" hreflang="x-default" href="https://shlagemons.aifedespaix.com/en/shlagedex"')
+    expect(head).toContain('<link rel="canonical" href="https://shlagemon.aifedespaix.com/fr/shlagedex"')
+    expect(head).toContain('<link rel="alternate" hreflang="fr" href="https://shlagemon.aifedespaix.com/fr/shlagedex"')
+    expect(head).toContain('<link rel="alternate" hreflang="en" href="https://shlagemon.aifedespaix.com/en/shlagedex"')
+    expect(head).toContain('<link rel="alternate" hreflang="x-default" href="https://shlagemon.aifedespaix.com/en/shlagedex"')
   })
 
   describe('fallback when locale is missing', () => {
@@ -113,10 +113,10 @@ describe('useSeoHead', () => {
 
       const head = await renderHead('/fr/partial', routes)
 
-      expect(head).toContain('<link rel="canonical" href="https://shlagemons.aifedespaix.com/en/partial"')
-      expect(head).toContain('<link rel="alternate" hreflang="fr" href="https://shlagemons.aifedespaix.com/en/partial"')
-      expect(head).toContain('<link rel="alternate" hreflang="en" href="https://shlagemons.aifedespaix.com/en/partial"')
-      expect(head).toContain('<link rel="alternate" hreflang="x-default" href="https://shlagemons.aifedespaix.com/en/partial"')
+      expect(head).toContain('<link rel="canonical" href="https://shlagemon.aifedespaix.com/en/partial"')
+      expect(head).toContain('<link rel="alternate" hreflang="fr" href="https://shlagemon.aifedespaix.com/en/partial"')
+      expect(head).toContain('<link rel="alternate" hreflang="en" href="https://shlagemon.aifedespaix.com/en/partial"')
+      expect(head).toContain('<link rel="alternate" hreflang="x-default" href="https://shlagemon.aifedespaix.com/en/partial"')
     })
   })
 })
