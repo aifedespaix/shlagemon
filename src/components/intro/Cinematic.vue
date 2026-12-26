@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { FAST_BEAT, playFairytale, playScratch, playStampede, playSuspense, playTitle } from '~/utils/introScore'
+import cacanus from '~/data/shlagemons/20-25/cacanus'
+import rhinofaringite from '~/data/shlagemons/80-85/rhinofaringite'
+import coloscopie from '~/data/shlagemons/evolutions/coloscopie'
+import raichiotte from '~/data/shlagemons/evolutions/raichiotte'
+import { FAST_BEAT, playFairytale, playPortrait, playStampede, playSuspense, playTitle } from '~/utils/introScore'
 import '../anomaly/stage.css'
 import '../finale/finale.css'
 
 /**
- * Cinématique d'ouverture d'une nouvelle partie, environ vingt secondes : un
- * faux conte mielleux, la débandade des Shlagémons, la Shlagéball qui désigne
- * le joueur, puis le titre. Elle ne dit rien de l'histoire. Aucun geste à faire
+ * Cinématique d'ouverture d'une nouvelle partie, environ vingt-cinq secondes :
+ * un conte mielleux sur des « créatures ultra mignonnes » que leurs noms et
+ * leurs têtes démentent (le texte, lui, ne le dit jamais franchement), la
+ * débandade, la Shlagéball qui désigne le joueur, puis le titre. Elle ne dit
+ * rien de l'histoire. Aucun geste à faire
  * pendant qu'elle joue, et un seul toucher la passe.
  *
  * Le navigateur bloque le son tant que le joueur n'a rien touché : en arrivant
@@ -19,13 +25,14 @@ const reduced = useReducedMotion()
 const score = useAnomalyScore({ precompute: false })
 const mounted = useMounted()
 
-/** Les bestioles présentées une à une, puis toutes celles de la mêlée. */
-const STARS = [
-  { id: 'carapouffe', word: 'stinks', color: '#1668c9' },
-  { id: 'salamiches', word: 'drinks', color: '#c92f14' },
-  { id: 'bulgrosboule', word: 'sticks', color: '#14804a' },
-  { id: 'ptitrat', word: 'bites', color: '#7a2fc4' },
-] as const
+/** Les « mignonnes » présentées une à une, puis toutes celles de la mêlée. */
+const CUTIES = [
+  raichiotte,
+  cacanus,
+  rhinofaringite,
+  coloscopie,
+]
+const PORTRAIT_SECONDS = 2.3
 const CROWD = [
   'pikachiant',
   'racaillou',
@@ -43,10 +50,9 @@ const CROWD = [
 
 /** Actes, avec leur durée en secondes. */
 const ACTS = [
-  { id: 'tale', seconds: 5 },
-  { id: 'nope', seconds: 1.8 },
-  { id: 'stars', seconds: STARS.length * 3 * FAST_BEAT },
-  { id: 'crowd', seconds: CROWD.length * FAST_BEAT / 2 + FAST_BEAT * 2 },
+  { id: 'tale', seconds: 4.4 },
+  { id: 'cuties', seconds: CUTIES.length * PORTRAIT_SECONDS },
+  { id: 'crowd', seconds: CROWD.length * FAST_BEAT / 2 + FAST_BEAT * 3 },
   { id: 'chosen', seconds: 4.6 },
   { id: 'title', seconds: 4.4 },
 ] as const
@@ -55,25 +61,25 @@ type Act = typeof ACTS[number]['id']
 const act = ref<Act | 'gate'>('gate')
 /** Secondes écoulées dans l'acte : l'horloge s'arrête quand l'onglet est caché. */
 const elapsed = ref(0)
-const star = computed(() => STARS[Math.min(STARS.length - 1, Math.floor(elapsed.value / (3 * FAST_BEAT)))])
+const portrait = computed(() => Math.min(CUTIES.length - 1, Math.floor(elapsed.value / PORTRAIT_SECONDS)))
+const cutie = computed(() => CUTIES[portrait.value])
+watch(portrait, i => act.value === 'cuties' && i > 0 && playPortrait(score, i))
 const crowdCount = computed(() => Math.min(CROWD.length, 1 + Math.floor(elapsed.value / (FAST_BEAT / 2))))
 
 function sound(id: Act) {
   if (id === 'tale')
     playFairytale(score)
-  else if (id === 'nope')
-    playScratch(score)
-  else if (id === 'stars')
-    playStampede(score, STARS.length * 3 + CROWD.length / 2 + 2)
+  else if (id === 'cuties')
+    playPortrait(score, 0)
+  else if (id === 'crowd')
+    playStampede(score, CROWD.length / 2 + 3)
   else if (id === 'chosen')
-    playSuspense(score, ACTS[4].seconds)
+    playSuspense(score, ACTS[3].seconds)
   else if (id === 'title')
     playTitle(score)
 }
 function enter(id: Act) {
-  // La mêlée continue sur le morceau des présentations.
-  if (id !== 'crowd')
-    score.cut()
+  score.cut()
   act.value = id
   elapsed.value = 0
   sound(id)
@@ -129,7 +135,7 @@ onMounted(() => {
   window.addEventListener('keydown', onKey, true)
   // Images chargées d'avance : une image en retard rate son temps.
   for (const id of [
-    ...STARS.map(s => s.id),
+    ...CUTIES.map(c => c.id),
     ...CROWD,
   ])
     new Image().src = `/shlagemons/${id}/${id}.webp`
@@ -165,24 +171,21 @@ onBeforeUnmount(() => {
         <p class="story">
           <AnomalyWords :text="t('components.intro.Cinematic.tale.one')" :gap="0.16" />
         </p>
-        <p v-if="elapsed > 2.2" class="story">
+        <p v-if="elapsed > 1.9" class="story">
           <AnomalyWords :text="t('components.intro.Cinematic.tale.two')" :gap="0.16" />
         </p>
       </div>
 
-      <div v-else-if="act === 'nope'" class="anomaly-scene nope">
-        <p class="anomaly-heavy huge anomaly-slam">
-          {{ t('components.intro.Cinematic.nope') }}
-        </p>
-      </div>
-
-      <div v-else-if="act === 'stars'" class="anomaly-scene stars" :style="{ background: star.color }">
-        <i :key="`rays-${star.id}`" class="rays" data-motion-only aria-hidden="true" />
-        <div :key="star.id" class="star">
-          <ShlagemonImage :id="star.id" :alt="star.id" />
+      <div v-else-if="act === 'cuties'" class="anomaly-scene cuties">
+        <i v-for="n in 10" :key="n" class="heart i-carbon-favorite-filled" :style="{ left: `${(n * 41) % 96}%`, animationDelay: `${n * 0.23}s` }" data-motion-only aria-hidden="true" />
+        <div :key="cutie.id" class="cutie anomaly-pop">
+          <ShlagemonImage :id="cutie.id" :alt="t(cutie.name)" />
         </div>
-        <p :key="star.word" class="anomaly-heavy word anomaly-slam">
-          {{ t(`components.intro.Cinematic.words.${star.word}`) }}
+        <p :key="`n-${cutie.id}`" class="name anomaly-pop">
+          {{ t(cutie.name) }}
+        </p>
+        <p class="story line">
+          <AnomalyWords :text="t(`components.intro.Cinematic.cuties.${cutie.id}`)" :gap="0.1" />
         </p>
       </div>
 
@@ -216,7 +219,7 @@ onBeforeUnmount(() => {
         </p>
       </div>
 
-      <i v-if="!reduced && (act === 'nope' || act === 'title')" :key="act" class="flash" aria-hidden="true" />
+      <i v-if="!reduced && (act === 'crowd' || act === 'title')" :key="act" class="flash" aria-hidden="true" />
 
       <button type="button" class="skip" @click="finish">
         {{ t('components.intro.Cinematic.skip') }}
@@ -271,7 +274,7 @@ onBeforeUnmount(() => {
 .story {
   text-wrap: balance;
   z-index: 2;
-  max-width: 18ch;
+  max-width: 20ch;
   min-height: 2.6em;
   font-family: var(--poster);
   font-size: 8.5cqmin;
@@ -299,31 +302,45 @@ onBeforeUnmount(() => {
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   animation: twinkle 1.4s ease-in-out infinite both;
 }
-.nope {
-  background: #000;
-  animation: anomaly-shake 0.45s;
-}
-.huge {
-  font-size: 38cqmin;
-  color: var(--red);
-}
 .rays {
   position: absolute;
   inset: -50%;
   background: repeating-conic-gradient(rgb(255 255 255 / 0.16) 0 9deg, transparent 9deg 18deg);
   animation: turn 9s linear infinite;
 }
-.star {
-  position: relative;
-  width: 72cqmin;
-  height: 60cqmin;
-  animation: charge 0.22s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+.cuties {
+  background: radial-gradient(circle at 50% 36%, #fff 0, #ffd9ec 45%, #f7b6da);
+  color: #4b2a66;
 }
-.star :deep(img),
+.heart {
+  position: absolute;
+  top: 100%;
+  font-size: 4cqmin;
+  color: #ff6fa8;
+  animation: float 3s linear infinite both;
+}
+.cutie {
+  position: relative;
+  width: 70cqmin;
+  height: 52cqmin;
+}
+.cutie :deep(img),
 .one :deep(img) {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+.name {
+  z-index: 2;
+  padding: 1cqmin 4cqmin;
+  border-radius: 999px;
+  background: #fff;
+  color: #c2185b;
+  font-family: var(--poster);
+  font-size: 6.5cqmin;
+}
+.line {
+  font-size: 7cqmin;
 }
 .word {
   position: relative;
@@ -333,6 +350,12 @@ onBeforeUnmount(() => {
 }
 .crowd {
   background: #ffd23f;
+}
+.crowd .word {
+  max-width: 17ch;
+  text-wrap: balance;
+  font-size: 9.5cqmin;
+  line-height: 1.15;
 }
 .pile {
   display: grid;
@@ -344,6 +367,10 @@ onBeforeUnmount(() => {
 .one {
   min-height: 0;
   rotate: var(--tilt);
+}
+.chosen .ball {
+  width: 28cqmin;
+  height: 28cqmin;
 }
 .chosen {
   background: radial-gradient(circle at 50% 50%, #2b1f4d, var(--night) 70%);
@@ -428,10 +455,23 @@ onBeforeUnmount(() => {
     rotate: 360deg;
   }
 }
-@keyframes charge {
-  from {
-    translate: 70cqw 0;
-    scale: 1.5;
+@container (orientation: landscape) {
+  .story {
+    max-width: 28ch;
+    min-height: 0;
+  }
+  .crowd .word {
+    max-width: 32ch;
+  }
+  .pile {
+    width: min(92cqw, 90cqh);
+    height: 62cqh;
+  }
+}
+@keyframes float {
+  to {
+    translate: 0 -108cqh;
+    rotate: 30deg;
   }
 }
 @keyframes drop {

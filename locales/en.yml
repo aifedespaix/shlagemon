@@ -6922,19 +6922,24 @@ components:
       skip: Skip
       tale:
         one: Once upon a time, in a wonderful world…
-        two: full of adorable creatures.
+        two: full of the cutest little creatures…
       nope: NOPE.
       words:
         stinks: They stink.
         drinks: They drink.
         sticks: They're sticky.
         bites: They bite.
-      crowd: And they breed.
+      crowd: Hundreds of them would love a cuddle.
       chosen:
-        one: Somebody had to pick them all up.
+        one: Somebody had to hug them all.
         two: It had to be you.
       logo: Shlagémon
       motto: Catch them. Then wash your hands.
+      cuties:
+        raichiotte: with the sweet scent of low tide,
+        cacanus: leaving little keepsakes everywhere,
+        rhinofaringite: whose kisses stay with you all week,
+        coloscopie: and a curiosity that runs… very deep.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

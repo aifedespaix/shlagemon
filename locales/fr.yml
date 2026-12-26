@@ -6929,19 +6929,24 @@ components:
       skip: Passer
       tale:
         one: Il était une fois un monde merveilleux…
-        two: peuplé de créatures adorables.
+        two: peuplé de créatures ultra mignonnes…
       nope: NON.
       words:
         stinks: Ça pue.
         drinks: Ça boit.
         sticks: Ça colle.
         bites: Ça mord.
-      crowd: Et ça pullule.
+      crowd: Elles sont des centaines à vouloir un câlin.
       chosen:
-        one: Il fallait quelqu'un pour tous les ramasser.
+        one: Il fallait quelqu'un pour les serrer très fort.
         two: C'est tombé sur toi.
       logo: Shlagémon
       motto: Attrape-les. Désinfecte-toi.
+      cuties:
+        raichiotte: au doux parfum de marée basse,
+        cacanus: qui sèment partout de petits souvenirs,
+        rhinofaringite: aux bisous qu'on garde toute la semaine,
+        coloscopie: et à la curiosité… très profonde.
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

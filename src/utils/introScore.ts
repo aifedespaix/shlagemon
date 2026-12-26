@@ -2,8 +2,8 @@ import type { AnomalyScore } from '~/utils/anomalyScore'
 
 /**
  * Musique de la cinématique d'ouverture, synthétisée avec les instruments de
- * `anomalyScore`. Quatre morceaux différents qui se suivent (boîte à musique,
- * disque rayé, punk à toute allure, fanfare) : rien n'y tourne en boucle.
+ * `anomalyScore`. Des morceaux différents qui se suivent (boîte à musique,
+ * ritournelles, punk à toute allure, fanfare) : rien n'y tourne en boucle.
  * Les heures sont en secondes, depuis le début de chaque acte.
  */
 
@@ -64,27 +64,35 @@ export function playFairytale(score: AnomalyScore) {
   }
 }
 
-/** Le disque qui déraille, puis le « non ». */
-export function playScratch(score: AnomalyScore) {
-  score.tone(84, 0.16, {
-    vol: 0.2,
-    to: 45,
-    cutoff: 3500,
-    wet: 0.1,
+/**
+ * Une ritournelle par bestiole, toujours mignonne… sauf la dernière note, un
+ * peu fausse.
+ */
+export function playPortrait(score: AnomalyScore, index: number) {
+  const up = [0, 2, 5, 7][index % 4]
+  const notes = [72, 76, 79, 84].map(midi => midi + up)
+  notes.forEach((midi, i) => {
+    score.tone(midi, 0.4, {
+      type: 'triangle',
+      vol: 0.11,
+      attack: 0.005,
+      wet: 0.8,
+    }, i * 0.18)
   })
-  score.tone(50, 0.12, {
-    vol: 0.2,
-    to: 72,
-    cutoff: 3000,
-    wet: 0.1,
-  }, 0.17)
-  score.tone(74, 0.3, {
-    vol: 0.2,
-    to: 28,
-    cutoff: 2500,
-    wet: 0.2,
-  }, 0.3)
-  score.noise(0.4, 0.14, 2200, 'bandpass')
+  score.tone(82 + up, 0.7, {
+    type: 'triangle',
+    vol: 0.1,
+    to: 80.5 + up,
+    wet: 0.8,
+  }, 0.9)
+  for (const midi of [48, 55, 64]) {
+    score.tone(midi + up, 2, {
+      type: 'triangle',
+      vol: 0.05,
+      attack: 0.3,
+      wet: 0.7,
+    })
+  }
 }
 
 /** Batterie, basse et riff : `beats` temps qui montent d'un cran toutes les quatre. */

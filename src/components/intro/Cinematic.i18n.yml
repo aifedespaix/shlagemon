@@ -4,16 +4,15 @@ fr:
   skip: Passer
   tale:
     one: Il était une fois un monde merveilleux…
-    two: peuplé de créatures adorables.
-  nope: NON.
-  words:
-    stinks: Ça pue.
-    drinks: Ça boit.
-    sticks: Ça colle.
-    bites: Ça mord.
-  crowd: Et ça pullule.
+    two: peuplé de créatures ultra mignonnes…
+  cuties:
+    raichiotte: au doux parfum de marée basse,
+    cacanus: qui sèment partout de petits souvenirs,
+    rhinofaringite: aux bisous qu'on garde toute la semaine,
+    coloscopie: et à la curiosité… très profonde.
+  crowd: Elles sont des centaines à vouloir un câlin.
   chosen:
-    one: Il fallait quelqu'un pour tous les ramasser.
+    one: Il fallait quelqu'un pour les serrer très fort.
     two: C'est tombé sur toi.
   logo: Shlagémon
   motto: Attrape-les. Désinfecte-toi.
@@ -23,16 +22,15 @@ en:
   skip: Skip
   tale:
     one: Once upon a time, in a wonderful world…
-    two: full of adorable creatures.
-  nope: NOPE.
-  words:
-    stinks: They stink.
-    drinks: They drink.
-    sticks: They're sticky.
-    bites: They bite.
-  crowd: And they breed.
+    two: full of the cutest little creatures…
+  cuties:
+    raichiotte: with the sweet scent of low tide,
+    cacanus: leaving little keepsakes everywhere,
+    rhinofaringite: whose kisses stay with you all week,
+    coloscopie: and a curiosity that runs… very deep.
+  crowd: Hundreds of them would love a cuddle.
   chosen:
-    one: Somebody had to pick them all up.
+    one: Somebody had to hug them all.
     two: It had to be you.
   logo: Shlagémon
   motto: Catch them. Then wash your hands.
