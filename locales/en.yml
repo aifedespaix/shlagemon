@@ -5672,6 +5672,7 @@ components:
       belt:
         title: Capture belt
         text: Own a Shlagemon at level 200 and rarity 200. It then goes on sale at the Laboratory shop.
+      ending: Replay the ending
     Reveal:
       aria: Anomaly cinematic
       firstFight: First fight ▸
@@ -6801,6 +6802,116 @@ components:
         title: Lost
         retry: Rematch
         back: Back to the hide
+  finale:
+    Cinematic:
+      aria: Final cinematic
+      quit: Close
+      next: Next scene
+      whoMerdant: Professor Merdant
+      whoDisease: The disease
+      end: Back to the game
+      skip:
+        button: Skip the cinematic
+        question: Skip the ending?
+        why: You can watch it again with the virus button at the top of the game.
+        stay: Keep watching
+        leave: Skip
+      strike:
+        wait: Wait. We can talk.
+        lesson: No debating me, is that it? You learn your lessons well.
+        hold: Hold to finish it off
+        press: Don't let go!
+        boom: BAM
+      vats:
+        title: The vats
+        left: shiny copies
+        merdant: Did you… did you tidy up my vats? I can't find anything now.
+      tapes:
+        rec: REC
+        day1: DAY 1
+        day4: DAY 4
+        day9: DAY 9
+        later: DAY 9, LATER
+        now: TODAY
+        text1: The spore comes from space. Alone, it does not take. It needs soil.
+        text4a: "Exposed at Boule's bar: nothing, they were talking football."
+        text4b: "Same bar, when someone says it is all the others' fault: it doubled."
+        text9a: Purely for method, I ranked the subjects. The good ones left, the others right.
+        text9b: The spore loved it. It is only method… right?
+        textLater: The trainer ranks too. Level, rarity, stars. I will let them carry on.
+        present: You like your rankings too.
+        careful: Do be careful. I mean… you do. Sorry.
+        good: THE GOOD ONES
+        others: THE OTHERS
+      escape:
+        title: It is looking for a new host
+        hint: Tap it to chase it off
+        taunt0: Get off me, brat.
+        taunt1: Missed.
+        taunt2: Your fingers stink.
+        ondejeune: They stole your queen's seat!
+        ondejeuneReply: Get lost, you stink. I'm eating.
+        caillou: I'm on TV. Watch me.
+        caillouReply: No ads in my house, dickhead.
+        sachatte: Catch me. I'm a shiny.
+        sachatteReply: I have five hundred and three. You, I don't want. Piece of shit.
+        proute: Any room in there?
+        prouteFull: It's full.
+        prouteReply: You can't even get infected in this country anymore!
+      nobody:
+        title: No more audience
+        zone: 'Region freed: {n} / {total}'
+        quotes:
+          marine-lahaine: This is not a defeat, it is embezzled victory. I have assistants for that.
+          eric-zemmerde: At least my convictions were popular.
+          jordan-bavardella: The French expect answers. So do I, Marine stopped replying.
+          donald-trompe: Guilty thirty-four times, and a game with underpants buries me? RIGGED!
+          vladimir-putain: Strategic withdrawal. Who opened that fucking window?
+        props:
+          marine-lahaine: Even the cat left
+          eric-zemmerde: 'Book signing: 0 people'
+          jordan-bavardella: 0 live viewers
+          donald-trompe: Wrong side of the wall
+          vladimir-putain: Open window
+      party:
+        banner: '{name} WRECKED THEM'
+        champion: Champion
+        chant: Get lost, you giant assholes!
+        tap: Tap to the beat
+        credits: Credits
+        time: Time spent saving the world
+        captures: Shlagemon caught
+        clicks: Finger hits
+        maxed: Shlagemon at 200 / 200
+        infections: Infections left
+        by: A game by aife
+        thanks: No fascist was spared during filming
+      breakout:
+        money: OUR HOUSE
+        purs: OUTSIDE
+        march: In step
+        good: THE GOOD ONES
+        others: THE OTHERS
+        marching: It makes everyone march in step.
+        hold: Touch it. Hold it back!
+        late: Too late, champion.
+        outside: (1) Outside
+        enemy: Professor Merdant · Lv. 200
+        nav:
+          quests: Quests
+          dex: Dex
+          map: Map
+          bag: Bag
+          notifs: Alerts
+        win: Victory
+      fall:
+        line1: Ah. It is at your place, now.
+        line2: In here, you had potions.
+        line3: Out there, I never made any.
+        error: Unable to save.
+        a: YOUR
+        de: TURN TO
+        play: PLAY.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

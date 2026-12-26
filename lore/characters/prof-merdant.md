@@ -35,3 +35,7 @@ Séries `rois`, `bureau`, `these` ; Cartable de Merdant à l'Établi. La nuit, m
 ## 8. Lignes rouges
 
 Ce qui est moqué est le classement des êtres, jamais ceux qu'on classe.
+
+## Cinématique finale
+
+Guéri, il vouvoie (« Faites attention. Enfin… fais. Pardon. »). Il a fabriqué la maladie « par pure méthode » (les bons à gauche, les autres à droite) et a laissé faire le classement du dresseur. Il ne retrouve plus ses cuves, et n'a pas fabriqué de potion pour dehors.

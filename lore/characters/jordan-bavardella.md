@@ -60,3 +60,7 @@ Modèles :
 
 On vise l'absence de fond et l'opportunisme, pas son physique au-delà du
 brushing assumé, ni sa vie privée.
+
+## Cinématique finale
+
+Zéro spectateur en direct : « Les Français attendent des réponses. Moi aussi, Marine répond plus. »

@@ -78,3 +78,7 @@ dans l'état exact de la procédure.
 
 Adversaire tiré au sort à la table de Bernard Tapi-Vert. Voix : vocabulaire administratif et euphémismes (« raccompagner », « bon sens »), chat sous le bras ; joueuse serrée.
 Répliques (relance, suivi, coucher, tapis, victoire, défaite, « tic » de bluff, enchères du tarot) dans `src/utils/casino/lines.i18n.yml`. À garder en phase avec la fiche.
+
+## Cinématique finale
+
+Plus de public, même son chat est parti : « Ce n'est pas une défaite, c'est un détournement de victoire. J'ai des assistants pour ça. » (pas de gag sur le bracelet : pourvoi en cassation en cours).

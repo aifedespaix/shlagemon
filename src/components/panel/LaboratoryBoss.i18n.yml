@@ -22,12 +22,6 @@ fr:
       step3: "Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, un reste de moi soignera tes survivants et tu auras de nouveau trois potions de soin. Tiens bon."
       start: Lancer le combat
       next: Suivant
-    victory:
-      step1: "Je… je ne brille plus. Ça a lâché. La maladie reflue vers l'espace."
-      step2: "Mais le monde garde la marque : niveaux de 1 à 200, raretés jusqu'à 200. L'anomalie ne s'en ira pas."
-      step3: 'Les défis de complétion sont à toi, champion. Moi, je retourne à mes cultures. Sans brillant, cette fois.'
-      next: Continuer
-      end: Quitter l'arène
     defeat:
       step1: "Ils t'ont terrassé. Je te remets au dernier point de sauvegarde, avec les Shlagémons qui tenaient encore debout à ce moment-là."
       step2: 'Monte tes raretés, ramène du renfort, et reviens. Si ça ne passe plus, je peux aussi tout reprendre depuis le premier.'
@@ -57,12 +51,6 @@ en:
       step3: 'They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, what is left of me will heal your survivors and you get three healing potions again. Hold on.'
       start: Start the fight
       next: Next
-    victory:
-      step1: "I… I'm not glowing anymore. It let go. The disease is flowing back to space."
-      step2: 'But the world keeps the mark: levels from 1 to 200, rarities up to 200. The anomaly will not leave.'
-      step3: "The completion challenges are yours, champion. I'm going back to my cultures. Without the sparkle, this time."
-      next: Continue
-      end: Leave the arena
     defeat:
       step1: 'They floored you. I am sending you back to the last checkpoint, with the Shlagemon that were still standing back then.'
       step2: 'Raise your rarities, bring reinforcements, and come back. If it is hopeless, I can also start over from the first one.'
