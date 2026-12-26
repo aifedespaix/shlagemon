@@ -13,7 +13,7 @@ import { isLowPowerDevice } from '~/utils/lowPower'
  * Le contexte de Howler n'existe qu'après le premier son chargé : à défaut on
  * en crée un, ce qui évite une cinématique muette.
  */
-export function useAnomalyScore(): AnomalyScore & {
+export function useAnomalyScore(options: { precompute?: boolean } = {}): AnomalyScore & {
   start: () => void
   /** Fige ou relance tout le son, notes déjà programmées comprises. */
   hold: (on: boolean) => void
@@ -92,6 +92,8 @@ export function useAnomalyScore(): AnomalyScore & {
       ctx,
       destination,
       isLowPowerDevice(),
+      false,
+      options.precompute,
     )
   }
 

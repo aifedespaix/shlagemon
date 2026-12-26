@@ -10,4 +10,5 @@ useZoneTravelDirector()
   <SettingsMotionPromptHost />
   <SettingsReducedMotionPrompt />
   <FinalePreview />
+  <IntroPreview />
 </template>

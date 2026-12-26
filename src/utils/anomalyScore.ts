@@ -192,6 +192,8 @@ export function createAnomalyScore(
   light = false,
   /** Écrit tout d'un coup, sans compresseur : pour calculer un morceau d'avance. */
   offline = false,
+  /** Calcule d'avance la montée et la fanfare (inutile hors de la cinématique de l'anomalie). */
+  precompute = true,
 ): AnomalyScore {
   // Colle du mixage, puis limiteur : rien ne sature, même sur la fête.
   const comp = ctx.createDynamicsCompressor()
@@ -675,7 +677,7 @@ export function createAnomalyScore(
       tracks[track] = await studio.startRendering()
     }
   }
-  if (!offline)
+  if (!offline && precompute)
     prepare().catch(() => {})
 
   function dropBuses() {
