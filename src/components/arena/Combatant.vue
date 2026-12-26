@@ -44,6 +44,28 @@ defineProps<{
   container: scene / inline-size;
   min-width: 0;
 }
+/* Carte étroite (téléphone) : entre l'onglet de niveau et le bouton d'infos, le nom se
+   coupait en plein mot. Il prend donc sa propre ligne, sur toute la largeur. */
+@container scene (max-width: 179px) {
+  .cq :deep(.head) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 2px;
+    padding: 3px 6px 4px;
+  }
+  .cq :deep(.head .info-dot),
+  .cq :deep(.head .owned),
+  .cq :deep(.head .held) {
+    order: 1;
+    margin-block: calc((var(--seal-h) - 20px) / 2);
+  }
+  .cq :deep(.head .name) {
+    order: 2;
+    flex: 0 0 100%;
+    font-size: 13px;
+    text-align: center;
+  }
+}
 /* Étroit : le nom prime sur les PV (qui sont ceux du combat, pas un critère de choix). */
 .cq:deep(.hp-inline) {
   display: none;
