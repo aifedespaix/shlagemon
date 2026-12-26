@@ -125,7 +125,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
       gained += levels
     }
     if (gained)
-      useAudioStore().playSfx('lvl-up')
+      useAudioStore().playSynthSfx('levelUp')
   }
 
   /** Suit la montée en niveaux d'une équipe revenue, pour l'afficher. */

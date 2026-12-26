@@ -44,6 +44,8 @@ const props = withDefaults(defineProps<{
   trainerCorrupted?: boolean
   /** Dernier Shlagémon de l'équipe adverse : sa chute fait réagir le dresseur par une défaite. */
   lastEnemy?: boolean
+  /** Titre de l'entrée « VS » face au dresseur ; vide : pas d'entrée. */
+  versusTitle?: string
   /** Combat prêté (duel d'appeau) : rien ne va dans les statistiques. */
   untracked?: boolean
 }>(), {
@@ -59,6 +61,7 @@ const props = withDefaults(defineProps<{
   foeItem: null,
   trainer: undefined,
   lastEnemy: false,
+  versusTitle: '',
   untracked: false,
 })
 
@@ -111,6 +114,9 @@ let holdToken = 0
 onBeforeUnmount(() => {
   holdToken++
 })
+
+/** Face-à-face annoncé avant que notre ball ne parte. */
+const versus = ref(openWithBall && Boolean(props.trainer && props.versusTitle))
 
 const displayedPlayer = ref(props.player)
 const nextPlayer = ref<DexShlagemon | null>(null)
@@ -876,8 +882,20 @@ async function sendOut() {
   if (await throwBall(token))
     release()
 }
+/** L'entrée « VS », puis la ball. */
+async function faceOff() {
+  const token = ++holdToken
+  audio.playSynthSfx('versus')
+  await battlePause(BATTLE_PAUSE.versus, props.tickDelay)
+  versus.value = false
+  if (token === holdToken)
+    sendOut()
+}
+
 onMounted(() => {
-  if (openWithBall)
+  if (versus.value)
+    faceOff()
+  else if (openWithBall)
     sendOut()
   else
     enterField(fieldKey())
@@ -1042,6 +1060,38 @@ const playerCardExit = computed(() => {
   return playerFainted.value ? 'ko' : null
 })
 
+/** Sous ce seuil de PV, le cœur de notre Shlagémon s'emballe. */
+const CRITICAL_HP = 0.2
+const HEARTBEATS = 6
+const critical = computed(() => playerHp.value > 0
+  && playerHp.value < playerMaxHp.value * CRITICAL_HP
+  && !holding.value
+  && !playerFainted.value)
+/** Quelques battements à l'entrée dans le rouge : en continu, ça userait les nerfs. */
+let beatsLeft = HEARTBEATS
+const { pause: stopHeart, resume: startHeart } = useIntervalFn(() => {
+  if (beatsLeft <= 0) {
+    stopHeart()
+    return
+  }
+  if (!battleActive.value || (typeof document !== 'undefined' && document.hidden))
+    return
+  beatsLeft--
+  audio.playSynthSfx('heartbeat')
+}, 900, { immediate: false })
+watch(critical, (value) => {
+  if (value)
+    startHeart()
+  else
+    stopHeart()
+}, { immediate: true })
+// Le compte repart une fois sorti du rouge, ou avec un autre Shlagémon.
+watch(() => [displayedPlayer.value.id, playerHp.value >= playerMaxHp.value * CRITICAL_HP] as const, () => {
+  beatsLeft = HEARTBEATS
+  if (critical.value)
+    startHeart()
+})
+
 const sceneEl = ref<HTMLElement | null>(null)
 /** Emplacement du raccourci de capture, au-dessus de la carte du joueur (mobile). */
 const shortcutEl = ref<HTMLElement | null>(null)
@@ -1134,7 +1184,7 @@ function onClick(e: MouseEvent) {
 
       <!-- Joueur : bas gauche. -->
       <div ref="playerArea" class="zone-player">
-        <span v-if="deploy === 'ball'" class="deploy-ball" aria-hidden="true"><BallIcon class="h-12 w-12" /></span>
+        <span v-if="deploy === 'ball' && !versus" class="deploy-ball" aria-hidden="true"><BallIcon class="h-12 w-12" /></span>
         <span v-else-if="deploy === 'out'" class="deploy-flash" aria-hidden="true" />
         <Transition name="fade-scale" mode="out-in">
           <div :key="displayedPlayer?.id" class="relative h-full w-full" :class="deploy ? `deploy-${deploy}-mon` : ''">
@@ -1160,6 +1210,13 @@ function onClick(e: MouseEvent) {
       </div>
 
       <BattleTrainerActor v-if="props.trainer" :character="props.trainer" :corrupted="props.trainerCorrupted" :event="trainerEvent" />
+
+      <BattleVersusIntro
+        v-if="versus && props.trainer"
+        :title="props.versusTitle"
+        :mon="displayedPlayer"
+        :trainer="props.trainer"
+      />
 
       <BattleInfoCard
         class="card-enemy"

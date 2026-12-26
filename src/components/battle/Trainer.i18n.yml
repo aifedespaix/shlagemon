@@ -14,6 +14,9 @@ fr:
     lose: Je reviendrai.
   continue: Continuer
   defeat: Défaite...
+  versusAmbush: Attaque surprise !
+  versusKing: '{label} de la zone'
+  versusTrainer: Combat de dresseur
   queen: reine
   king: roi
   zoneKingChallenge: 'Défi : {label} de la zone'
@@ -39,6 +42,9 @@ en:
     lose: I'll be back.
   continue: Continue
   defeat: Defeat...
+  versusAmbush: Surprise attack!
+  versusKing: 'Zone {label}'
+  versusTrainer: Trainer battle
   queen: queen
   king: king
   zoneKingChallenge: 'Challenge: zone {label}'

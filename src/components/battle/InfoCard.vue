@@ -95,6 +95,8 @@ const percent = computed(() => props.maxHp > 0
   ? Math.max(0, Math.min(100, props.hp / props.maxHp * 100))
   : 0)
 const low = computed(() => percent.value > 0 && percent.value < 25)
+/** Notre Shlagémon à bout : la carte bat comme un cœur. */
+const critical = computed(() => props.side === 'player' && percent.value > 0 && percent.value < 20)
 
 /** Classe de réaction, retirée après l'animation puis rejouée à chaque clé. */
 const activeReaction = ref<InfoCardReaction | null>(null)
@@ -143,7 +145,7 @@ watch(() => [props.mon.id, props.exit] as const, ([id, exit], [oldId, oldExit]) 
   <div
     ref="cardEl"
     class="info-card"
-    :class="[{ gone: !!exit }, `side-${side}`, activeReaction ? `react-${activeReaction}` : '', { 'has-extension': !!$slots.extension, 'capture-on': !!capture, 'capture-ok': capture?.phase === 'caught', 'capture-ko': capture?.phase === 'escape' }]"
+    :class="[{ gone: !!exit, critical }, `side-${side}`, activeReaction ? `react-${activeReaction}` : '', { 'has-extension': !!$slots.extension, 'capture-on': !!capture, 'capture-ok': capture?.phase === 'caught', 'capture-ko': capture?.phase === 'escape' }]"
     :style="{ '--type': typeColor, '--gauge': color }"
   >
     <div class="main">
@@ -518,6 +520,34 @@ watch(() => [props.mon.id, props.exit] as const, ([id, exit], [oldId, oldExit]) 
 }
 .fine-fill {
   background: #8b5cf6;
+}
+
+/* Sous 20 % de PV : un halo rouge en double battement, sans toucher aux réactions. */
+.info-card.critical::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 3px #ef4444,
+    0 0 14px 4px rgb(239 68 68 / 0.6);
+  pointer-events: none;
+  animation: heartbeat 0.9s ease-out infinite;
+}
+@keyframes heartbeat {
+  0%,
+  30%,
+  100% {
+    opacity: 0.15;
+  }
+  10%,
+  40% {
+    opacity: 1;
+  }
+}
+html.reduce-motion .info-card.critical::before {
+  animation: none;
+  opacity: 0.8;
 }
 
 .info-card::after {
