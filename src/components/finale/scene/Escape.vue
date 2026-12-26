@@ -3,8 +3,8 @@ import FinaleFrame from '../Frame.vue'
 import FinaleVirus from '../Virus.vue'
 
 /**
- * La spore cherche un nouvel hôte : quatre tentatives, quatre rejets. On peut la
- * toucher pour la chasser, elle proteste et saute ailleurs.
+ * La spore cherche un nouvel hôte : quatre tentatives, quatre rejets. Rien à
+ * toucher : on regarde.
  */
 type Speaker = 'disease' | 'host'
 interface Beat { host: string, key: string, by: Speaker, seconds: number }
@@ -13,55 +13,55 @@ const BEATS: Beat[] = [
     host: 'ondejeune',
     key: 'ondejeune',
     by: 'disease',
-    seconds: 2.6,
+    seconds: 1.8,
   },
   {
     host: 'ondejeune',
     key: 'ondejeuneReply',
     by: 'host',
-    seconds: 2.6,
+    seconds: 1.8,
   },
   {
     host: 'caillou',
     key: 'caillou',
     by: 'disease',
-    seconds: 2.4,
+    seconds: 1.7,
   },
   {
     host: 'caillou',
     key: 'caillouReply',
     by: 'host',
-    seconds: 2.6,
+    seconds: 1.8,
   },
   {
     host: 'sachatte',
     key: 'sachatte',
     by: 'disease',
-    seconds: 2.6,
+    seconds: 1.8,
   },
   {
     host: 'sachatte',
     key: 'sachatteReply',
     by: 'host',
-    seconds: 3.8,
+    seconds: 2.7,
   },
   {
     host: 'pascal-proute',
     key: 'proute',
     by: 'disease',
-    seconds: 2.4,
+    seconds: 1.7,
   },
   {
     host: 'pascal-proute',
     key: 'prouteFull',
     by: 'disease',
-    seconds: 1.6,
+    seconds: 1.2,
   },
   {
     host: 'pascal-proute',
     key: 'prouteReply',
     by: 'host',
-    seconds: 3.4,
+    seconds: 2.4,
   },
 ]
 const NAMES: Record<string, string> = {
@@ -76,23 +76,21 @@ const PITCH: Record<string, number> = {
   'sachatte': 66,
   'pascal-proute': 58,
 }
-const BREATH = 0.9
+const BREATH = 0.45
 
 const { t } = useI18n()
 const { score, burst, shake, next, at, every, speak } = useAnomalyScene()
 const key = (k: string) => t(`components.finale.Cinematic.escape.${k}`)
+const { sneak } = useFinaleMusic(score, every)
 
 const index = ref(0)
 const beat = computed(() => BEATS[index.value])
 /** Position de la spore dans la scène, de 0 à 1. */
 const spot = ref({ x: 0.5, y: 0.4 })
-const taunt = ref('')
-let hits = 0
 
 function play(i: number) {
   const previous = BEATS[i - 1]
   index.value = i
-  taunt.value = ''
   const { key: id, by, seconds, host } = BEATS[i]
   if (previous?.host !== host) {
     burst('#b83dff')
@@ -122,29 +120,8 @@ function play(i: number) {
   speak(key(id), seconds, 40, 'murmur')
 }
 
-function chase() {
-  spot.value = {
-    x: Math.random(),
-    y: Math.random() * 0.85,
-  }
-  taunt.value = key(`taunt${hits++ % 3}`)
-  score.tone(70, 0.16, { type: 'sawtooth', vol: 0.14, to: 92 })
-  score.tone(90, 0.2, {
-    type: 'triangle',
-    vol: 0.1,
-    to: 62,
-    wet: 0.4,
-  }, 0.12)
-  shake()
-}
-
 onMounted(() => {
-  score.music(16, 2)
-  // Elle couine en sautillant.
-  let step = 0
-  every(312, () => {
-    score.tone(74 + [0, 3, 7, 6][step++ % 4], 0.07, { type: 'square', vol: 0.035 })
-  })
+  sneak()
   let seconds = 0.6
   BEATS.forEach((line, i) => {
     at(seconds / 0.625, () => play(i))
@@ -165,18 +142,12 @@ onMounted(() => {
       <CharacterImage :id="beat.host" :alt="NAMES[beat.host]" />
     </div>
     <div class="track">
-      <button type="button" class="spore" :style="{ left: `${spot.x * 100}%`, top: `${spot.y * 100}%` }" :aria-label="key('hint')" @pointerdown.prevent="chase" @keydown.enter.prevent="chase">
+      <span class="spore" aria-hidden="true" :style="{ left: `${spot.x * 100}%`, top: `${spot.y * 100}%` }">
         <FinaleVirus />
-      </button>
+      </span>
     </div>
     <template #caption>
-      <span v-if="taunt">{{ taunt }}</span>
-      <AnomalySpoken v-else :key="beat.key" :text="key(beat.key)" :seconds="beat.seconds" />
-    </template>
-    <template #action>
-      <p class="hint">
-        {{ key('hint') }}
-      </p>
+      <AnomalySpoken :key="beat.key" :text="key(beat.key)" :seconds="beat.seconds" />
     </template>
   </FinaleFrame>
 </template>
@@ -213,11 +184,6 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   animation: wob 0.28s infinite alternate;
-}
-.hint {
-  font-family: var(--vhs);
-  font-size: max(19px, 4cqmin);
-  color: #d7bfff;
 }
 @keyframes wob {
   from {

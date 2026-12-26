@@ -2,8 +2,8 @@
 import FinaleFrame from '../Frame.vue'
 
 /** Le dernier coup : la maladie veut discuter, on maintient pour l'achever. */
-const HOLD_SECONDS = 4.5
-const SECONDS = { wait: 2.2, lesson: 4.4 }
+const HOLD_SECONDS = 2.8
+const SECONDS = { wait: 1.6, lesson: 3 }
 
 const { t } = useI18n()
 const { score, crew, burst, shake, pulse, next, at, every, clear, speak } = useAnomalyScene()
@@ -34,7 +34,7 @@ function strike() {
   for (let i = 0; i < 18; i++)
     score.tone(88 - i * 3, 0.16, { type: 'triangle', vol: 0.1, wet: 0.7 }, 0.15 + i * 0.05)
   // Puis rien : deux temps de vrai silence avant les cuves.
-  at(7, next)
+  at(5, next)
 }
 
 /** Un battement de cœur, de plus en plus pressé tant qu'on tient. */
@@ -62,7 +62,7 @@ watch(held, () => !struck.value && heart())
 onMounted(() => {
   score.tone(22, 9, { vol: 0.14, attack: 2, cutoff: 300 })
   heart()
-  at(2.5, () => say('wait'))
+  at(1.5, () => say('wait'))
   let last = performance.now()
   every(33, () => {
     const now = performance.now()

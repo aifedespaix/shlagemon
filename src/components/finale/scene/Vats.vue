@@ -4,7 +4,7 @@ import FinaleFrame from '../Frame.vue'
 
 /** Les cuves cassent une à une, de plus en plus vite, et les copies s'évaporent. */
 const COUNT = 24
-const TALK_SECONDS = 4.6
+const TALK_SECONDS = 3.2
 
 const { t } = useI18n()
 const { score, crew, landscape, burst, shake, next, at, speak } = useAnomalyScene()
@@ -42,12 +42,12 @@ onMounted(() => {
     burst('#b83dff')
     score.boom()
   })
-  at(beat + 4, () => {
+  at(beat + 3, () => {
     talking.value = true
     score.music(2, 1)
     speak(t('components.finale.Cinematic.vats.merdant'), TALK_SECONDS, 52)
   })
-  at(beat + 15, next)
+  at(beat + 10, next)
 })
 </script>
 

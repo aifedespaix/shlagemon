@@ -9,14 +9,11 @@ import FinaleFrame from '../Frame.vue'
  * La fête au bar de Boule puis le générique, avec les chiffres de la partie. Il
  * finit sur « contaminations restantes : 0 », qui passe à 1.
  */
-const CARD_SECONDS = 2.8
+const STAT_SECONDS = 1.5
+const TEXT_SECONDS = 3
 const VILLAGES = [
   'village10',
   'village20',
-  'village40',
-  'village50',
-  'village60',
-  'village80',
   'village100',
 ] as const
 const CONFETTI = [
@@ -30,6 +27,7 @@ const CONFETTI = [
 const { t, locale } = useI18n()
 const { score, crew, reduced, burst, shake, pulse, next, at, every } = useAnomalyScene()
 const key = (k: string) => t(`components.finale.Cinematic.party.${k}`)
+const { disco, stop: stopMusic } = useFinaleMusic(score, every)
 
 const dex = useShlagedexStore()
 const player = usePlayerStore()
@@ -68,6 +66,7 @@ const cards: Card[] = [
   },
 ]
 
+const STATS = 4
 const card = ref(-1)
 const infections = ref<0 | 1 | null>(null)
 const confetti = ref<Array<{ id: number, x: number, color: string, delay: number }>>([])
@@ -109,16 +108,22 @@ onMounted(() => {
     if (beat % 4 === 0)
       throwConfetti(8)
   })
-  const first = 10
-  cards.forEach((_, i) => at(first + i * CARD_SECONDS / BEAT_SECONDS, () => {
-    card.value = i
-    score.tone(74 + (i % 5) * 2, 0.2, { type: 'triangle', vol: 0.12, wet: 0.5 })
-  }))
-  // La fanfare repart tant que le générique défile.
-  const length = first + cards.length * CARD_SECONDS / BEAT_SECONDS
-  for (let loop = 1; loop * 25 < length - 8; loop++)
-    at(loop * 25, () => score.anthem())
+  const first = 6
+  let start = first
+  cards.forEach((_, i) => {
+    at(start, () => {
+      card.value = i
+      score.tone(74 + (i % 5) * 2, 0.2, { type: 'triangle', vol: 0.12, wet: 0.5 })
+    })
+    start += (i < STATS
+      ? STAT_SECONDS
+      : TEXT_SECONDS) / BEAT_SECONDS
+  })
+  // Après la fanfare, on passe en boîte : la fête change d'air au lieu de boucler.
+  at(21, () => disco())
+  const length = start
   at(length, () => {
+    stopMusic()
     score.cut()
     card.value = -1
     confetti.value = []
@@ -177,7 +182,7 @@ onMounted(() => {
     <template v-if="card >= 0" #caption>
       <span :key="card" class="card anomaly-pop">
         <small>{{ cards[card].title }}</small>
-        <span :class="{ big: card < 4 }">{{ cards[card].value }}</span>
+        <span :class="{ big: card < STATS }">{{ cards[card].value }}</span>
       </span>
     </template>
     <template #action>

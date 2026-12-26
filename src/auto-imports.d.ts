@@ -356,6 +356,7 @@ declare global {
   const useFileDialog: typeof import('@vueuse/core').useFileDialog
   const useFileSystemAccess: typeof import('@vueuse/core').useFileSystemAccess
   const useFinalBossStore: typeof import('./stores/finalBoss').useFinalBossStore
+  const useFinaleMusic: typeof import('./composables/useFinaleMusic').useFinaleMusic
   const useFloatingNumbers: typeof import('./composables/useFloatingNumbers').useFloatingNumbers
   const useFocus: typeof import('@vueuse/core').useFocus
   const useFocusWithin: typeof import('@vueuse/core').useFocusWithin
@@ -688,7 +689,7 @@ declare global {
   export type { SeoHead } from './composables/useSeoHead'
   import('./composables/useSeoHead')
   // @ts-ignore
-  export type { SlidingPuzzle, PuzzleDirection } from './composables/useSlidingPuzzle'
+  export type { SlidingPuzzle, PuzzleDirection, SlidingHint } from './composables/useSlidingPuzzle'
   import('./composables/useSlidingPuzzle')
   // @ts-ignore
   export type { SwipeDirection, SwipeHandleOptions } from './composables/useSwipeHandle'
@@ -1205,6 +1206,7 @@ declare module 'vue' {
     readonly useFileDialog: UnwrapRef<typeof import('@vueuse/core')['useFileDialog']>
     readonly useFileSystemAccess: UnwrapRef<typeof import('@vueuse/core')['useFileSystemAccess']>
     readonly useFinalBossStore: UnwrapRef<typeof import('./stores/finalBoss')['useFinalBossStore']>
+    readonly useFinaleMusic: UnwrapRef<typeof import('./composables/useFinaleMusic')['useFinaleMusic']>
     readonly useFloatingNumbers: UnwrapRef<typeof import('./composables/useFloatingNumbers')['useFloatingNumbers']>
     readonly useFocus: UnwrapRef<typeof import('@vueuse/core')['useFocus']>
     readonly useFocusWithin: UnwrapRef<typeof import('@vueuse/core')['useFocusWithin']>

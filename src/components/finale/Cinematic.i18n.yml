@@ -40,10 +40,6 @@ fr:
     others: LES AUTRES
   escape:
     title: Elle cherche un nouvel hôte
-    hint: Touche-la pour la chasser
-    taunt0: Lâche-moi, sale gosse.
-    taunt1: Raté.
-    taunt2: T'as les doigts qui puent.
     ondejeune: Ils t'ont piqué ta place de reine !
     ondejeuneReply: Dégage, tu pues. Je mange.
     caillou: Je passe à la télé. Regarde-moi.
@@ -72,7 +68,7 @@ fr:
     banner: '{name} LES A DÉFONCÉS'
     champion: Champion
     chant: Cassez-vous, gros trous du cul !
-    tap: Tape en rythme
+    tap: Lance les confettis
     credits: Générique
     time: Temps passé à sauver le monde
     captures: Shlagémons capturés
@@ -88,7 +84,7 @@ fr:
     good: LES BONS
     others: LES AUTRES
     marching: Elle fait marcher tout le monde au pas.
-    hold: Touche-la. Retiens-la !
+    hold: Elle s'échappe !
     late: Trop tard, champion.
     outside: (1) Dehors
     enemy: Professeur Merdant · Niv. 200
@@ -149,10 +145,6 @@ en:
     others: THE OTHERS
   escape:
     title: It is looking for a new host
-    hint: Tap it to chase it off
-    taunt0: Get off me, brat.
-    taunt1: Missed.
-    taunt2: Your fingers stink.
     ondejeune: They stole your queen's seat!
     ondejeuneReply: Get lost, you stink. I'm eating.
     caillou: I'm on TV. Watch me.
@@ -181,7 +173,7 @@ en:
     banner: '{name} WRECKED THEM'
     champion: Champion
     chant: Get lost, you giant assholes!
-    tap: Tap to the beat
+    tap: Throw confetti
     credits: Credits
     time: Time spent saving the world
     captures: Shlagemon caught
@@ -197,7 +189,7 @@ en:
     good: THE GOOD ONES
     others: THE OTHERS
     marching: It makes everyone march in step.
-    hold: Touch it. Hold it back!
+    hold: She's getting away!
     late: Too late, champion.
     outside: (1) Outside
     enemy: Professor Merdant · Lv. 200

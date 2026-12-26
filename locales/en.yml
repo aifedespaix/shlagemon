@@ -6877,7 +6877,7 @@ components:
         banner: '{name} WRECKED THEM'
         champion: Champion
         chant: Get lost, you giant assholes!
-        tap: Tap to the beat
+        tap: Throw confetti
         credits: Credits
         time: Time spent saving the world
         captures: Shlagemon caught
@@ -6893,7 +6893,7 @@ components:
         good: THE GOOD ONES
         others: THE OTHERS
         marching: It makes everyone march in step.
-        hold: Touch it. Hold it back!
+        hold: She's getting away!
         late: Too late, champion.
         outside: (1) Outside
         enemy: Professor Merdant · Lv. 200

@@ -3,7 +3,7 @@
  * La chute : Merdant seul dans le noir, l'écran qui renvoie un reflet, l'erreur
  * de sauvegarde, puis l'appel au joueur en très grand.
  */
-const SECONDS = { line1: 3, line2: 2.4, line3: 2.8 }
+const SECONDS = { line1: 2.2, line2: 1.6, line3: 2 }
 
 const { t } = useI18n()
 const { score, replay, burst, shake, finish, at, speak } = useAnomalyScene()
@@ -40,24 +40,24 @@ function slam(n: number) {
 onMounted(() => {
   const CUES: Array<[number, () => void]> = [
     [
-      2.2,
+      1.2,
       () => (doc.value = true),
     ],
     [
-      3.6,
+      2,
       () => say('line1'),
     ],
     [
-      8.4,
+      5.4,
       () => say('line2'),
     ],
     [
-      12,
+      7.8,
       () => say('line3'),
     ],
     // Silence complet.
     [
-      17,
+      11,
       () => {
         line.value = ''
         doc.value = false
@@ -65,7 +65,7 @@ onMounted(() => {
       },
     ],
     [
-      19.6,
+      12.6,
       () => {
         error.value = true
         score.tone(64, 0.18, { type: 'square', vol: 0.13 })
@@ -73,26 +73,26 @@ onMounted(() => {
       },
     ],
     [
-      23,
+      15,
       () => {
         error.value = false
         glass.value = false
       },
     ],
     [
-      24.2,
+      15.8,
       () => slam(1),
     ],
     [
-      24.8,
+      16.4,
       () => slam(2),
     ],
     [
-      25.4,
+      17,
       () => slam(3),
     ],
     [
-      29.5,
+      20,
       () => (done.value = true),
     ],
   ]

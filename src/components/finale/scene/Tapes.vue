@@ -3,21 +3,22 @@ import FinaleFrame from '../Frame.vue'
 
 /** Les enregistrements de Merdant : d'où vient la maladie, et qui l'a nourrie. */
 const TAPES = [
-  { id: 'text1', day: 'day1', seconds: 4.6 },
-  { id: 'text4a', day: 'day4', seconds: 3.6 },
-  { id: 'text4b', day: 'day4', seconds: 4.6 },
-  { id: 'text9a', day: 'day9', seconds: 4.8 },
-  { id: 'text9b', day: 'day9', seconds: 4 },
-  { id: 'textLater', day: 'later', seconds: 4.8 },
-  { id: 'present', day: 'now', seconds: 2.8 },
-  { id: 'careful', day: 'now', seconds: 3.4 },
+  { id: 'text1', day: 'day1', seconds: 3.4 },
+  { id: 'text4a', day: 'day4', seconds: 2.6 },
+  { id: 'text4b', day: 'day4', seconds: 3.4 },
+  { id: 'text9a', day: 'day9', seconds: 3.4 },
+  { id: 'text9b', day: 'day9', seconds: 2.8 },
+  { id: 'textLater', day: 'later', seconds: 3.6 },
+  { id: 'present', day: 'now', seconds: 2.2 },
+  { id: 'careful', day: 'now', seconds: 2.6 },
 ] as const
 /** Silence après chaque réplique, en secondes. */
-const BREATH = 1.4
+const BREATH = 0.8
 
 const { t } = useI18n()
-const { score, crew, burst, shake, next, at, speak } = useAnomalyScene()
+const { score, crew, burst, shake, next, at, every, speak } = useAnomalyScene()
 const key = (k: string) => t(`components.finale.Cinematic.tapes.${k}`)
+const { musicBox } = useFinaleMusic(score, every)
 
 const index = ref(0)
 const tape = computed(() => TAPES[index.value])
@@ -54,6 +55,7 @@ function play(i: number) {
 }
 
 onMounted(() => {
+  musicBox()
   let seconds = 0.4
   TAPES.forEach((line, i) => {
     at(seconds / 0.625, () => play(i))

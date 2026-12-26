@@ -9,8 +9,8 @@ const LOSERS = [
   { id: 'donald-trompe', name: 'Donald Trompe', pitch: 38 },
   { id: 'vladimir-putain', name: 'Vladimir Putain', pitch: 33 },
 ] as const
-const TALK_SECONDS = 4.6
-const TURN_SECONDS = 6.6
+const TALK_SECONDS = 3
+const TURN_SECONDS = 4.6
 const SKIES = [
   '#2b1240',
   '#10304a',
@@ -20,8 +20,9 @@ const SKIES = [
 ]
 
 const { t } = useI18n()
-const { score, burst, shake, next, at, speak } = useAnomalyScene()
+const { score, burst, shake, next, at, every, speak } = useAnomalyScene()
 const key = (k: string) => t(`components.finale.Cinematic.nobody.${k}`)
+const { circus } = useFinaleMusic(score, every)
 
 const index = ref(0)
 const loser = computed(() => LOSERS[index.value])
@@ -44,11 +45,11 @@ function show(i: number) {
   fanfare(i)
   burst(SKIES[i])
   shake()
-  at(1.4, () => speak(t(`components.finale.Cinematic.nobody.quotes.${LOSERS[i].id}`), TALK_SECONDS, LOSERS[i].pitch))
+  at(0.8, () => speak(t(`components.finale.Cinematic.nobody.quotes.${LOSERS[i].id}`), TALK_SECONDS, LOSERS[i].pitch))
 }
 
 onMounted(() => {
-  score.music(18, 2, 2)
+  circus()
   LOSERS.forEach((_, i) => at(i * TURN_SECONDS / 0.625 + 0.5, () => show(i)))
   at(LOSERS.length * TURN_SECONDS / 0.625 + 2, next)
 })
@@ -74,7 +75,7 @@ onMounted(() => {
       </p>
     </div>
     <template #caption>
-      <AnomalyWords :key="loser.id" :text="t(`components.finale.Cinematic.nobody.quotes.${loser.id}`)" :gap="0.22" />
+      <AnomalyWords :key="loser.id" :text="t(`components.finale.Cinematic.nobody.quotes.${loser.id}`)" :gap="0.16" />
     </template>
   </FinaleFrame>
 </template>

@@ -6884,7 +6884,7 @@ components:
         banner: '{name} LES A DÉFONCÉS'
         champion: Champion
         chant: Cassez-vous, gros trous du cul !
-        tap: Tape en rythme
+        tap: Lance les confettis
         credits: Générique
         time: Temps passé à sauver le monde
         captures: Shlagémons capturés
@@ -6900,7 +6900,7 @@ components:
         good: LES BONS
         others: LES AUTRES
         marching: Elle fait marcher tout le monde au pas.
-        hold: Touche-la. Retiens-la !
+        hold: Elle s'échappe !
         late: Trop tard, champion.
         outside: (1) Dehors
         enemy: Professeur Merdant · Niv. 200

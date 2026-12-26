@@ -109,12 +109,8 @@ function rotten() {
   })
 }
 
-function touch() {
-  squeal()
-  shake()
-  vibrate(40)
-  move(Math.random(), 0.1 + Math.random() * 0.7, spot.value.size)
-}
+/** Resserre toute la scène d'un coup. */
+const PACE = 0.85
 
 /** Chaque étape : [temps de la scène, en secondes, ce qui se passe]. */
 const CUES: Array<[number, () => void]> = [
@@ -231,7 +227,7 @@ const CUES: Array<[number, () => void]> = [
 ]
 
 onMounted(() => {
-  CUES.forEach(([seconds, fn]) => at(seconds / BEAT_SECONDS, fn))
+  CUES.forEach(([seconds, fn]) => at(seconds * PACE / BEAT_SECONDS, fn))
   every(520, () => {
     if (sick.value && step.value >= 4)
       score.tone(31, 0.2, { type: 'square', vol: 0.12, cutoff: 400 })
@@ -287,9 +283,9 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div v-if="!clean && step >= 1" class="track">
-      <button type="button" class="spore" :style="{ left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, transform: `scale(${spot.size})` }" :aria-label="key('hold')" @pointerdown.prevent="touch">
+      <span class="spore" aria-hidden="true" :style="{ left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, transform: `scale(${spot.size})` }">
         <FinaleVirus />
-      </button>
+      </span>
     </div>
     <p v-if="message && !clean" :key="message" class="message anomaly-slam">
       {{ message }}
@@ -496,12 +492,6 @@ onBeforeUnmount(() => {
   position: absolute;
   width: var(--size);
   height: var(--size);
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  pointer-events: auto;
-  touch-action: manipulation;
   transition:
     left 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
     top 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
