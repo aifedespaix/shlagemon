@@ -867,6 +867,40 @@ const CRAFT_PLAYERS: Record<CraftSfxKind, (ctx: BaseAudioContext, dest: AudioNod
  * @param kind - Which sound to play.
  * @param volume - Volume between 0 and 1.
  */
+/** Deux niveaux plus rapprochés que ça (s) ne font qu'un son. */
+const LEVEL_GAP = 0.11
+/** Sans nouveau niveau pendant ce temps (s), la fanfare entière revient. */
+const LEVEL_BURST = 1.2
+/** Gamme pentatonique (demi-tons depuis le la) : n'importe quelle suite sonne juste. */
+const LEVEL_SCALE = [15, 17, 19, 22, 24, 27, 29, 31]
+let levelHeardAt = Number.NEGATIVE_INFINITY
+let levelRank = 0
+
+/**
+ * Rang du niveau dans la rafale en cours : 0 pour la fanfare, 1, 2… pour les
+ * notes qui la suivent, `null` quand le précédent sonne encore de trop près.
+ *
+ * @param now - Horloge audio, en secondes.
+ */
+export function levelUpRank(now: number): number | null {
+  const since = now - levelHeardAt
+  if (since >= 0 && since < LEVEL_GAP)
+    return null
+  levelRank = since >= 0 && since < LEVEL_BURST
+    ? levelRank + 1
+    : 0
+  levelHeardAt = now
+  return levelRank
+}
+
+/** Demi-ton de la note de rafale : elle monte, puis tourne sur le haut de la gamme. */
+export function levelUpPitch(rank: number): number {
+  const i = rank - 1
+  return i < LEVEL_SCALE.length
+    ? LEVEL_SCALE[i]
+    : LEVEL_SCALE[LEVEL_SCALE.length - 4 + i % 4]
+}
+
 const BATTLE_PLAYERS: Record<BattleSfxKind, (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void> = {
   // Ouverture : « clac » du couvercle, souffle qui s'élargit et deux notes claires.
   ballOpen: (ctx, dest, v) => {
@@ -991,7 +1025,21 @@ const BATTLE_PLAYERS: Record<BattleSfxKind, (ctx: BaseAudioContext, dest: AudioN
   },
   // Niveau gagné : montée vive do-mi-sol, accord tenu et pluie d'étincelles.
   levelUp: (ctx, dest, v) => {
+    const rank = levelUpRank(ctx.currentTime)
+    if (rank === null)
+      return
     const o = bus(ctx, dest, v, 2.3)
+    // En rafale, juste une petite note douce : la fanfare répétée fatiguerait.
+    if (rank > 0) {
+      note(ctx, o, {
+        at: 0,
+        f: hz(levelUpPitch(rank)),
+        d: 0.16,
+        wave: 'triangle',
+        g: 0.13,
+      })
+      return
+    }
     ;[3, 7, 10].forEach((semi, i) => note(ctx, o, {
       at: i * 0.07,
       f: hz(semi),
