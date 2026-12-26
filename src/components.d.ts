@@ -216,6 +216,8 @@ declare module 'vue' {
     IconShlagidolar: typeof import('./components/icon/Shlagidolar.vue')['default']
     IconShlagpur: typeof import('./components/icon/Shlagpur.vue')['default']
     IconXp: typeof import('./components/icon/Xp.vue')['default']
+    IntroCinematic: typeof import('./components/intro/Cinematic.vue')['default']
+    IntroPreview: typeof import('./components/intro/Preview.vue')['default']
     InventoryChromaticPotionModal: typeof import('./components/inventory/ChromaticPotionModal.vue')['default']
     InventoryEvolutionItemModal: typeof import('./components/inventory/EvolutionItemModal.vue')['default']
     InventoryHolderBadge: typeof import('./components/inventory/HolderBadge.vue')['default']
