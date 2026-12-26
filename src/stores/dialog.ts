@@ -27,6 +27,7 @@ import SpaceCroaDialog from '~/components/dialog/SpaceCroaDialog.vue'
 import DialogStarter from '~/components/dialog/Starter.vue'
 import WearableItemDialog from '~/components/dialog/WearableItemDialog.vue'
 import WemHintDialog from '~/components/dialog/WemHintDialog.vue'
+import IntroCinematic from '~/components/intro/Cinematic.vue'
 import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY } from '~/constants/progression'
 import {
   advancedAttackRing,
@@ -98,6 +99,12 @@ export const useDialogStore = defineStore('dialog', () => {
       inventoryOpened.value = true
   }, { immediate: true, flush: 'sync' })
   const dialogs: Array<DialogItem | DialogItem<WearableItemDialogProps>> = [
+    {
+      // Cinématique d'ouverture d'une nouvelle partie, avant le choix du starter.
+      id: 'intro',
+      component: markRaw(IntroCinematic),
+      condition: () => !gameState.hasPokemon,
+    },
     {
       id: 'starter',
       component: markRaw(DialogStarter),
@@ -357,6 +364,8 @@ export const useDialogStore = defineStore('dialog', () => {
           if (gameState.hasPokemon && dex.shlagemons.length === 0) {
             gameState.setHasPokemon(false)
             delete done.value.starter
+            // La partie n'est pas nouvelle : pas de cinématique d'ouverture.
+            done.value.intro = true
           }
         }, 2000)
       },

@@ -1,0 +1,38 @@
+fr:
+  aria: Cinématique d'ouverture
+  tap: Touche la ball
+  skip: Passer
+  tale:
+    one: Il était une fois un monde merveilleux…
+    two: peuplé de créatures adorables.
+  nope: NON.
+  words:
+    stinks: Ça pue.
+    drinks: Ça boit.
+    sticks: Ça colle.
+    bites: Ça mord.
+  crowd: Et ça pullule.
+  chosen:
+    one: Il fallait quelqu'un pour tous les ramasser.
+    two: C'est tombé sur toi.
+  logo: Shlagémon
+  motto: Attrape-les. Désinfecte-toi.
+en:
+  aria: Opening cinematic
+  tap: Tap the ball
+  skip: Skip
+  tale:
+    one: Once upon a time, in a wonderful world…
+    two: full of adorable creatures.
+  nope: NOPE.
+  words:
+    stinks: They stink.
+    drinks: They drink.
+    sticks: They're sticky.
+    bites: They bite.
+  crowd: And they breed.
+  chosen:
+    one: Somebody had to pick them all up.
+    two: It had to be you.
+  logo: Shlagémon
+  motto: Catch them. Then wash your hands.

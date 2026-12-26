@@ -6915,6 +6915,26 @@ components:
         a: YOUR
         de: TURN TO
         play: PLAY.
+  intro:
+    Cinematic:
+      aria: Opening cinematic
+      tap: Tap the ball
+      skip: Skip
+      tale:
+        one: Once upon a time, in a wonderful world…
+        two: full of adorable creatures.
+      nope: NOPE.
+      words:
+        stinks: They stink.
+        drinks: They drink.
+        sticks: They're sticky.
+        bites: They bite.
+      crowd: And they breed.
+      chosen:
+        one: Somebody had to pick them all up.
+        two: It had to be you.
+      logo: Shlagémon
+      motto: Catch them. Then wash your hands.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
