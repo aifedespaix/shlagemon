@@ -1396,13 +1396,16 @@ components:
       time: Temps
       preview: Voir l'image à reconstituer
       numbers: Afficher les numéros
-      hint: Un coup d'aide
+      hint: Guide pas à pas
       shuffling: On mélange…
       board: Taquin, {n} par {n}
       tile: Tuile {n}
       solved: Bravo !
       summary: '{moves} coups en {time}'
       keys: Touche une tuile, glisse le doigt ou utilise les flèches.
+      guide: Pousse la pièce fléchée.
+      remaining: Encore {n} coup | Encore {n} coups
+      stuck: Coincé ? L'ampoule te guide jusqu'au bout.
     battleship:
       Board:
         free: pas encore visée

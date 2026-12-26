@@ -2,6 +2,7 @@ import type { Ref } from 'vue'
 import { computed, isRef, ref } from 'vue'
 import { allShlagemons } from '~/data/shlagemons'
 import { useAudioStore } from '~/stores/audio'
+import { solveSlidingPuzzle } from '~/utils/slidingPuzzleSolver'
 
 export interface SlidingPuzzle {
   tiles: number[]
@@ -11,6 +12,15 @@ export interface SlidingPuzzle {
 }
 
 export type PuzzleDirection = 'up' | 'down' | 'left' | 'right'
+
+export interface SlidingHint {
+  /** Case de la tuile à pousser. */
+  index: number
+  /** Sens dans lequel elle glisse. */
+  direction: PuzzleDirection
+  /** Coups restants en suivant le guide, celui-ci compris. */
+  remaining: number
+}
 
 export function useSlidingPuzzle(size: number | Ref<number>) {
   const sizeRef = isRef(size)
@@ -23,6 +33,9 @@ export function useSlidingPuzzle(size: number | Ref<number>) {
   const audio = useAudioStore()
   const shuffling = ref(false)
   const moves = ref(0)
+  // Le guide garde sa solution : tant que le plateau reste dessus, il la suit sans recalculer,
+  // ce qui garantit qu'en lui obéissant on finit toujours l'image.
+  let plan = new Map<string, { path: number[], step: number }>()
 
   function init() {
     tiles.value = Array.from({ length: sizeRef.value * sizeRef.value }, (_, i) => i)
@@ -62,11 +75,15 @@ export function useSlidingPuzzle(size: number | Ref<number>) {
       lastDir = dir
       await new Promise(r => setTimeout(r, delay))
     }
+    // Le hasard peut ramener l'image en place : on remélange alors un peu.
+    if (solved.value && count > 0)
+      return shuffleBoard(count, delay)
     shuffling.value = false
     moves.value = 0
   }
 
   function reset() {
+    plan = new Map()
     moves.value = 0
     const mon = allShlagemons[Math.floor(Math.random() * allShlagemons.length)]
     image.value = `/shlagemons/${mon.id}/${mon.id}.webp`
@@ -130,33 +147,53 @@ export function useSlidingPuzzle(size: number | Ref<number>) {
     return true
   }
 
-  /** Tuile à pousser pour se rapprocher de la solution (somme des distances), ou -1. */
-  function hint(avoid = -1): number {
+  function computePlan(board: number[]) {
     const n = sizeRef.value
-    const dist = (id: number, pos: number) =>
-      Math.abs(Math.floor(id / n) - Math.floor(pos / n)) + Math.abs((id % n) - (pos % n))
-    let best = -1
-    let bestGain = -Infinity
-    for (const [dr, dc] of [
-      [1, 0],
-      [-1, 0],
-      [0, 1],
-      [0, -1],
-    ]) {
-      const r = Math.floor(emptyIndex.value / n) + dr
-      const c = (emptyIndex.value % n) + dc
-      if (r < 0 || r >= n || c < 0 || c >= n)
-        continue
-      const idx = r * n + c
-      const gain = dist(tiles.value[idx], idx) - dist(tiles.value[idx], emptyIndex.value) - (idx === avoid
-        ? 2
-        : 0)
-      if (gain > bestGain) {
-        bestGain = gain
-        best = idx
-      }
+    const path = solveSlidingPuzzle(board, n)
+    const state = board.slice()
+    let empty = state.indexOf(n * n - 1)
+    plan = new Map()
+    path.forEach((idx, step) => {
+      plan.set(state.join(), { path, step })
+      ;[state[empty], state[idx]] = [state[idx], state[empty]]
+      empty = idx
+    })
+  }
+
+  /** Prochain coup du guide, ou `null` si l'image est reconstituée. */
+  function hint(): SlidingHint | null {
+    const n = sizeRef.value
+    const board = tiles.value.slice()
+    if (board.every((v, i) => v === i))
+      return null
+    if (!plan.has(board.join()))
+      computePlan(board)
+    const entry = plan.get(board.join())
+    if (!entry)
+      return null
+    const { path, step } = entry
+    // Les pas alignés dans le même sens se font en une seule poussée : on les regroupe.
+    const empty = emptyIndex.value
+    const delta = path[step] - empty
+    const at = (k: number) => path[k] - (k === step
+      ? empty
+      : path[k - 1])
+    let end = step
+    let remaining = 1
+    while (end + 1 < path.length && at(end + 1) === delta)
+      end++
+    for (let k = end + 1; k < path.length; k++) {
+      if (k === end + 1 || at(k) !== at(k - 1))
+        remaining++
     }
-    return best
+    const direction: PuzzleDirection = delta === 1
+      ? 'left'
+      : delta === -1
+        ? 'right'
+        : delta === n
+          ? 'up'
+          : 'down'
+    return { index: path[end], direction, remaining }
   }
 
   const board = computed(() => tiles.value.map((t, i) => ({ id: t, index: i })))

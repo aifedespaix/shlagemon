@@ -27,7 +27,7 @@ const boardSize = computed(() => Math.max(0, Math.floor(Math.min(width.value, he
 
 const showPreview = ref(false)
 const showNumbers = ref(false)
-const hintTile = ref(-1)
+const showGuide = ref(false)
 const elapsed = ref(0)
 const won = ref(false)
 
@@ -35,9 +35,6 @@ const { start: startWinTimer, stop: stopWinTimer } = useTimeoutFn(() => emit('wi
 const { start: startShuffle, stop: stopShuffle } = useTimeoutFn(async () => {
   await puzzle.shuffleBoard(50, 70)
 }, 600, { immediate: false })
-const { start: clearHint, stop: stopClearHint } = useTimeoutFn(() => {
-  hintTile.value = -1
-}, 1600, { immediate: false })
 
 // Le chrono démarre au premier coup du joueur et s'arrête à la victoire.
 const clock = useIntervalFn(() => {
@@ -47,16 +44,20 @@ const clock = useIntervalFn(() => {
 const locked = computed(() => puzzle.shuffling.value || won.value)
 const formatted = computed(() => `${Math.floor(elapsed.value / 60)}:${String(elapsed.value % 60).padStart(2, '0')}`)
 
-let lastMoved = -1
+const guide = computed(() => showGuide.value && !locked.value
+  ? puzzle.hint()
+  : null)
+const arrows: Record<PuzzleDirection, string> = {
+  up: 'i-carbon:arrow-up',
+  down: 'i-carbon:arrow-down',
+  left: 'i-carbon:arrow-left',
+  right: 'i-carbon:arrow-right',
+}
+
 watch(puzzle.moves, (m, old) => {
-  hintTile.value = -1
   if (m === 1 && old === 0 && !won.value)
     clock.resume()
 })
-watch(() => puzzle.emptyIndex.value, (_, old) => {
-  lastMoved = old
-})
-
 watch(puzzle.solved, (v) => {
   if (!v || puzzle.shuffling.value || puzzle.moves.value === 0)
     return
@@ -74,14 +75,6 @@ function pushTile(idx: number) {
   if (!locked.value)
     puzzle.moveTile(idx)
 }
-function askHint() {
-  if (locked.value)
-    return
-  hintTile.value = puzzle.hint(lastMoved)
-  stopClearHint()
-  clearHint()
-}
-
 useSwipe(area, {
   threshold: 24,
   onSwipeEnd(_: Event, dir: PuzzleDirection | 'none') {
@@ -97,6 +90,7 @@ useDirectionKeys(move, {
 function begin() {
   puzzle.reset()
   won.value = false
+  showGuide.value = false
   elapsed.value = 0
   clock.pause()
   stopShuffle()
@@ -107,7 +101,6 @@ watch(size, begin)
 onBeforeUnmount(() => {
   stopShuffle()
   stopWinTimer()
-  stopClearHint()
   clock.pause()
 })
 
@@ -153,9 +146,11 @@ function faceStyle(id: number) {
           v-tooltip="t('components.minigame.Taquin.hint')"
           type="button"
           class="tool"
-          :disabled="locked"
+          :class="{ on: showGuide }"
+          :disabled="won"
+          :aria-pressed="showGuide"
           :aria-label="t('components.minigame.Taquin.hint')"
-          @click="askHint"
+          @click="showGuide = !showGuide"
         >
           <span class="i-carbon:idea h-5 w-5" aria-hidden="true" />
         </button>
@@ -190,7 +185,7 @@ function faceStyle(id: number) {
             'hole': tile.id === holeId,
             'hole-shown': tile.id === holeId && won,
             'placed': tile.idx === tile.id && !won && tile.id !== holeId,
-            'hinted': tile.idx === hintTile,
+            'hinted': tile.idx === guide?.index,
           }"
           :style="tileStyle(tile)"
           :tabindex="tile.id === holeId ? -1 : 0"
@@ -200,6 +195,9 @@ function faceStyle(id: number) {
         >
           <span class="face" :style="faceStyle(tile.id)">
             <span v-if="showNumbers && tile.id !== holeId" class="num">{{ tile.id + 1 }}</span>
+            <span v-if="guide && tile.idx === guide.index" class="arrow" :class="guide.direction" aria-hidden="true">
+              <span class="h-6 w-6" :class="arrows[guide.direction]" />
+            </span>
           </span>
         </button>
 
@@ -219,8 +217,15 @@ function faceStyle(id: number) {
         </Transition>
       </div>
     </div>
-    <p class="hidden text-xs text-gray-500 sm:block dark:text-gray-400">
-      {{ t('components.minigame.Taquin.keys') }}
+    <p class="help" aria-live="polite">
+      <template v-if="guide">
+        {{ t('components.minigame.Taquin.guide') }}
+        <b>{{ t('components.minigame.Taquin.remaining', guide.remaining) }}</b>
+      </template>
+      <template v-else-if="!won">
+        <span class="sm:hidden">{{ t('components.minigame.Taquin.stuck') }}</span>
+        <span class="hidden sm:inline">{{ t('components.minigame.Taquin.keys') }}</span>
+      </template>
     </p>
   </div>
 </template>
@@ -252,7 +257,8 @@ function faceStyle(id: number) {
   background: rgb(0 0 0 / 0.14);
 }
 .tool.on {
-  background: rgb(var(--brand-solid));
+  /* Doit passer devant le survol (qui reste collé après un toucher) et le thème sombre. */
+  background: rgb(var(--brand-solid)) !important;
   color: #fff;
 }
 .tool:disabled {
@@ -313,8 +319,41 @@ function faceStyle(id: number) {
   box-shadow: inset 0 0 0 2px rgb(var(--brand-solid) / 0.75);
 }
 .tile.hinted .face {
-  animation: taquin-hint 0.5s ease-in-out 3;
-  box-shadow: inset 0 0 0 3px rgb(var(--brand-solid));
+  box-shadow: inset 0 0 0 4px rgb(var(--brand-solid));
+}
+.arrow {
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgb(var(--brand-solid));
+  color: #fff;
+  box-shadow: 0 0 0 2px #fff;
+  animation: taquin-nudge 0.9s ease-in-out infinite;
+}
+.arrow.up {
+  --dy: -0.4rem;
+}
+.arrow.down {
+  --dy: 0.4rem;
+}
+.arrow.left {
+  --dx: -0.4rem;
+}
+.arrow.right {
+  --dx: 0.4rem;
+}
+.help {
+  min-height: 1.25rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: rgb(107 114 128);
+}
+:global(.dark .help) {
+  color: rgb(156 163 175);
 }
 .tile.hole {
   opacity: 0;
@@ -380,9 +419,9 @@ function faceStyle(id: number) {
 .board.won {
   animation: taquin-win 0.6s ease-out;
 }
-@keyframes taquin-hint {
+@keyframes taquin-nudge {
   50% {
-    transform: scale(0.88);
+    transform: translate(var(--dx, 0), var(--dy, 0));
   }
 }
 @keyframes taquin-win {

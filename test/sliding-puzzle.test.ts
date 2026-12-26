@@ -21,13 +21,32 @@ describe('useSlidingPuzzle', () => {
     expect(p.moves.value).toBe(0)
   })
 
-  it('suggère une tuile adjacente au trou qui rapproche de la solution', () => {
+  it('guide vers la tuile à pousser et dit dans quel sens', () => {
     const p = useSlidingPuzzle(3)
     p.move('down')
-    const idx = p.hint()
-    expect(idx).toBe(8)
-    expect(idx).not.toBe(-1)
+    expect(p.hint()).toEqual({ index: 8, direction: 'up', remaining: 1 })
   })
+
+  it('mène toujours à l\'image complète quand on suit le guide', async () => {
+    for (const size of [3, 4]) {
+      for (let game = 0; game < 10; game++) {
+        const p = useSlidingPuzzle(size)
+        await p.shuffleBoard(size === 3
+          ? 50
+          : 200, 0)
+        let pushes = 0
+        let expected = p.hint()!.remaining
+        while (!p.solved.value) {
+          const hint = p.hint()!
+          expect(hint.remaining).toBeLessThanOrEqual(expected)
+          expected = hint.remaining - 1
+          expect(p.moveTile(hint.index)).toBe(true)
+          expect(++pushes).toBeLessThan(300)
+        }
+        expect(p.hint()).toBeNull()
+      }
+    }
+  }, 60_000)
 
   it('détecte la victoire après un aller-retour', () => {
     const p = useSlidingPuzzle(3)

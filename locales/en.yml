@@ -1389,13 +1389,16 @@ components:
       time: Time
       preview: Show the target picture
       numbers: Show tile numbers
-      hint: Give me a hint
+      hint: Step-by-step guide
       shuffling: Shuffling…
       board: Sliding puzzle, {n} by {n}
       tile: Tile {n}
       solved: Well done!
       summary: '{moves} moves in {time}'
       keys: Tap a tile, swipe, or use the arrow keys.
+      guide: Push the arrowed tile.
+      remaining: '{n} move left | {n} moves left'
+      stuck: Stuck? The light bulb guides you to the end.
     battleship:
       Board:
         free: not targeted yet

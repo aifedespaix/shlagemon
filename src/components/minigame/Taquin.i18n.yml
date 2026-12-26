@@ -3,7 +3,10 @@ fr:
   time: Temps
   preview: Voir l'image à reconstituer
   numbers: Afficher les numéros
-  hint: Un coup d'aide
+  hint: Guide pas à pas
+  guide: Pousse la pièce fléchée.
+  remaining: 'Encore {n} coup | Encore {n} coups'
+  stuck: Coincé ? L'ampoule te guide jusqu'au bout.
   shuffling: On mélange…
   board: Taquin, {n} par {n}
   tile: Tuile {n}
@@ -15,7 +18,10 @@ en:
   time: Time
   preview: Show the target picture
   numbers: Show tile numbers
-  hint: Give me a hint
+  hint: Step-by-step guide
+  guide: Push the arrowed tile.
+  remaining: '{n} move left | {n} moves left'
+  stuck: Stuck? The light bulb guides you to the end.
   shuffling: Shuffling…
   board: Sliding puzzle, {n} by {n}
   tile: Tile {n}
