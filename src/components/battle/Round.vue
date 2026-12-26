@@ -46,6 +46,8 @@ const props = withDefaults(defineProps<{
   lastEnemy?: boolean
   /** Titre de l'entrée « VS » face au dresseur ; vide : pas d'entrée. */
   versusTitle?: string
+  /** Qui annoncer dans le « VS » quand aucun dresseur n'est en scène (boss final). */
+  versusFoe?: Character
   /** Combat prêté (duel d'appeau) : rien ne va dans les statistiques. */
   untracked?: boolean
 }>(), {
@@ -62,6 +64,7 @@ const props = withDefaults(defineProps<{
   trainer: undefined,
   lastEnemy: false,
   versusTitle: '',
+  versusFoe: undefined,
   untracked: false,
 })
 
@@ -99,7 +102,7 @@ const landed = Date.now() - travel.arrivalAt < 1500
 if (landed)
   travel.arrivalAt = 0
 /** Le combat s'ouvre par notre ball (première arrivée, nouvelle zone, dresseur). */
-const openWithBall = canPace() && (landed || !isOnField(fieldKey()))
+const openWithBall = canPace() && (landed || Boolean(props.versusTitle) || !isOnField(fieldKey()))
 /** Temps mort : personne ne frappe tant que la transition n'est pas jouée. */
 const holding = ref(openWithBall)
 /** Entrée en jeu de notre Shlagémon : la ball vole, puis il en sort. */
@@ -116,7 +119,8 @@ onBeforeUnmount(() => {
 })
 
 /** Face-à-face annoncé avant que notre ball ne parte. */
-const versus = ref(openWithBall && Boolean(props.trainer && props.versusTitle))
+const versusAgainst = computed(() => props.versusFoe ?? props.trainer)
+const versus = ref(openWithBall && Boolean(props.versusTitle && (props.versusFoe ?? props.trainer)))
 
 const displayedPlayer = ref(props.player)
 const nextPlayer = ref<DexShlagemon | null>(null)
@@ -376,10 +380,12 @@ function reactEnemy(kind: InfoCardReaction) {
 }
 
 let lastRefillAt = 0
-function playRefill() {
+/** Part des PV à rendre pour que le soin s'entende : en dessous, il reviendrait à chaque combat. */
+const REFILL_HEARD = 0.25
+function playRefill(restored: number) {
   reactPlayer('heal')
   // Soin de victoire et gain de niveau arrivent coup sur coup : un seul bruitage.
-  if (Date.now() - lastRefillAt > 700)
+  if (restored >= playerMaxHp.value * REFILL_HEARD && Date.now() - lastRefillAt > 700)
     audio.playSynthSfx('hpRefill')
   lastRefillAt = Date.now()
 }
@@ -396,7 +402,7 @@ watch(playerHp, (hp, old) => {
     reactPlayer('heal')
   // Entre deux combats : notre Shlagémon se refait une santé, ça s'entend.
   else if (hp > old && old > 0 && !battleActive.value && !deploy.value && !playerFainted.value && canPace())
-    playRefill()
+    playRefill(hp - old)
 })
 watch(enemyHp, (hp, old) => {
   if (hp < old)
@@ -861,7 +867,8 @@ async function intermission(fallen: 'enemy' | 'player' | null) {
   displayedEnemy.value = props.enemy
   startBattle()
   engageCroa()
-  if (props.trainer)
+  // La ball adverse ne s'entend que seule : par-dessus la nôtre et l'annonce, ça ferait bouillie.
+  if (props.trainer && !needsBall)
     audio.playSynthSfx('ballOpen')
   if (needsBall) {
     if (!await throwBall(token))
@@ -911,6 +918,14 @@ watch(
       : enemyFainted.value ? 'enemy' : null
     stopCroa()
     stopBattle()
+    // Notre ball est déjà en l'air (changement de Shlagémon, qui relance la rencontre) :
+    // on change l'adversaire sans l'interrompre.
+    if (deploy.value && !fallen) {
+      displayedEnemy.value = props.enemy
+      startBattle()
+      engageCroa()
+      return
+    }
     // Premier affichage, capture (déjà assez longue) ou changement en cours de combat : sans attendre.
     if (oldId !== undefined && canPace() && (holding.value || fallen || !isOnField(fieldKey()))) {
       intermission(fallen)
@@ -1212,10 +1227,10 @@ function onClick(e: MouseEvent) {
       <BattleTrainerActor v-if="props.trainer" :character="props.trainer" :corrupted="props.trainerCorrupted" :event="trainerEvent" />
 
       <BattleVersusIntro
-        v-if="versus && props.trainer"
+        v-if="versus && versusAgainst"
         :title="props.versusTitle"
         :mon="displayedPlayer"
-        :trainer="props.trainer"
+        :trainer="versusAgainst"
       />
 
       <BattleInfoCard

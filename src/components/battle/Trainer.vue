@@ -55,11 +55,15 @@ const kingLabel = computed(() =>
 )
 
 /** Annonce en travers de la scène avant le premier coup. */
-const versusTitle = computed(() => isAmbush.value
-  ? t('components.battle.Trainer.versusAmbush')
-  : isZoneKing.value
-    ? t('components.battle.Trainer.versusKing', { label: kingLabel.value })
-    : t('components.battle.Trainer.versusTrainer'))
+/** Déjà annoncé : une relève en duo ne rejoue pas le « VS » en plein combat. */
+const announced = ref(false)
+const versusTitle = computed(() => announced.value
+  ? ''
+  : isAmbush.value
+    ? t('components.battle.Trainer.versusAmbush')
+    : isZoneKing.value
+      ? t('components.battle.Trainer.versusKing', { label: kingLabel.value })
+      : t('components.battle.Trainer.versusTrainer'))
 
 /**
  * Revanche contre un roi déjà vaincu : on se bat pour l'XP et les quêtes, sans
@@ -313,6 +317,7 @@ function startFight() {
     return
   }
   enemyIndex.value = 0
+  announced.value = false
   levelHealBudget.usedPercent = 0
   duo.begin()
   // A king fight always starts at full health: entering the zone only healed
@@ -387,6 +392,7 @@ async function showLastFall() {
 }
 
 async function settle(type: 'capture' | 'win' | 'lose' | 'draw') {
+  announced.value = true
   const defeated = enemy.value
   // Victoire : la scène (et notre Shlagémon) reste montée jusqu'à l'adversaire suivant.
   if (type !== 'win')
@@ -573,11 +579,12 @@ onUnmounted(() => {
         </div>
         <BattleKingScouting class="max-w-xl" :team="roster" :trainer-name="trainer.character.name" />
       </template>
+      <!-- Le thème du dresseur tient du défi au mot de la fin ; la musique de zone revient en quittant l'écran. -->
       <DialogBox
         :class="{ 'ambush-aura': isAmbush }"
         :character="trainer.character"
         :dialog-tree="beforeDialogTree"
-        :keep-music-on-exit="isZoneKing"
+        keep-music-on-exit
       />
     </div>
     <template v-else-if="stage === 'battle' && dex.activeShlagemon && enemy">
@@ -617,7 +624,7 @@ onUnmounted(() => {
         :class="{ 'ambush-aura': isAmbush }"
         :character="trainer.character"
         :dialog-tree="afterDialogTree"
-        :keep-music-on-exit="isZoneKing"
+        keep-music-on-exit
       />
     </div>
   </div>

@@ -1737,6 +1737,8 @@ const ui = useUIStore()
               <BattleRound
                 :player="activePlayer"
                 :enemy="finaleEnemy"
+                :versus-title="t(boss.isFinal ? 'components.panel.LaboratoryBoss.battle.titleFinal' : 'components.panel.LaboratoryBoss.battle.title')"
+                :versus-foe="profMerdant"
                 items="forbidden"
                 :capture-enabled="false"
                 :force-show-owned-ball="true"
@@ -1745,15 +1747,13 @@ const ui = useUIStore()
                 @end="onFinaleBattleEnd"
               >
                 <template #header>
-                  <div class="mb-2 flex flex-col items-center justify-center gap-1 rounded-lg bg-slate-950/75 px-4 py-2 text-center text-slate-100">
-                    <span class="text-xl font-bold tracking-[0.3em] uppercase">
+                  <div class="mb-1 flex flex-col items-center justify-center gap-0.5 rounded-lg bg-slate-950/75 px-3 py-1.5 text-center text-slate-100">
+                    <span class="text-sm font-bold tracking-wider uppercase md:text-xl md:tracking-[0.3em]">
                       {{ t(boss.isFinal ? 'components.panel.LaboratoryBoss.battle.titleFinal' : 'components.panel.LaboratoryBoss.battle.title') }}
                     </span>
                     <span class="text-xs text-slate-300/80">{{ t('components.panel.LaboratoryBoss.battle.progress', { current: boss.index + 1, total: boss.total, saved: boss.checkpoint }) }}</span>
                   </div>
-                </template>
-                <template #default>
-                  <div class="mt-3 flex items-center justify-center gap-2">
+                  <div class="mb-2 flex flex-wrap items-center justify-center gap-2">
                     <UiButton
                       size="sm"
                       type="default"
