@@ -110,7 +110,7 @@ export function fileSfxCategory(id: SfxId): SoundCategory {
     return 'shiny'
   if (id === 'rarity-100')
     return 'rarity'
-  if (id === 'lvl-up' || id === 'evolution' || id === 'evolued')
+  if (id === 'evolution' || id === 'evolued')
     return 'evolution'
   if (id === 'die' || id === 'kill')
     return 'combat'
@@ -148,6 +148,9 @@ export const SYNTH_SFX_CATEGORY: Record<SynthSfxKind | HitSfxKind | PcSfxKind | 
   ballOpen: 'combat',
   hpRefill: 'combat',
   duelCall: 'combat',
+  versus: 'combat',
+  heartbeat: 'combat',
+  levelUp: 'evolution',
   hitClick: 'clicks',
   hitClickBig: 'clicks',
   cardFlip: 'navigation',

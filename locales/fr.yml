@@ -287,6 +287,9 @@ components:
       tierceLost: 'Tiercé perdu : le dresseur garde tout.'
       rematchChallenge: 'Revanche {n} : {label} de la zone'
       rematchReward: 'Revanche au plus haut : pour l’honneur, de l’XP seulement.'
+      versusAmbush: Attaque surprise !
+      versusKing: '{label} de la zone'
+      versusTrainer: Combat de dresseur
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
     RewardPops:
