@@ -283,6 +283,9 @@ components:
       tierceLost: 'Losing slip: the trainer keeps everything.'
       rematchChallenge: 'Rematch {n}: zone {label}'
       rematchReward: 'Top rematch: for honour, XP only.'
+      versusAmbush: Surprise attack!
+      versusKing: Zone {label}
+      versusTrainer: Trainer battle
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:

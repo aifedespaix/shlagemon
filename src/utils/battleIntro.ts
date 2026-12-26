@@ -9,6 +9,8 @@ export const BATTLE_PAUSE = {
   enemyKo: 600,
   /** Un peu plus long quand c'est le nôtre : il doit ensuite revenir. */
   playerKo: 750,
+  /** Face-à-face « VS » avant un combat de dresseur. */
+  versus: 1500,
   /** Vol de notre ball jusqu'au sol. */
   throw: 420,
   /** Le Shlagémon sort de la ball et se pose. */

@@ -785,8 +785,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         mon.rarity = mon.lvl
         maybePlayRaritySfx(mon, before)
       }
-      if (!silent)
-        audio.playSfx('lvl-up')
+      // Une seule fois quand plusieurs niveaux tombent d'un coup.
+      if (!silent && mon.lvl === startLevel + 1)
+        audio.playSynthSfx('levelUp')
       const prevHp = mon.hpCurrent
       if (mon.rarityFollowsLevel)
         applyStats(mon)

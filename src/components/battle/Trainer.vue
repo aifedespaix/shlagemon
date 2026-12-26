@@ -54,6 +54,13 @@ const kingLabel = computed(() =>
     : t('components.battle.Trainer.king'),
 )
 
+/** Annonce en travers de la scène avant le premier coup. */
+const versusTitle = computed(() => isAmbush.value
+  ? t('components.battle.Trainer.versusAmbush')
+  : isZoneKing.value
+    ? t('components.battle.Trainer.versusKing', { label: kingLabel.value })
+    : t('components.battle.Trainer.versusTrainer'))
+
 /**
  * Revanche contre un roi déjà vaincu : on se bat pour l'XP et les quêtes, sans
  * butin. Relevé à l'arrivée du dresseur, avant que la victoire ne s'enregistre.
@@ -582,6 +589,7 @@ onUnmounted(() => {
         capture-lock="trainer"
         :items="isZoneKing || isAmbush ? 'king' : 'trainer'"
         :trainer="trainer?.character"
+        :versus-title="versusTitle"
         :foe-item="foeItem"
         :trainer-corrupted="isAmbush"
         :last-enemy="enemyIndex >= roster.length - 1"

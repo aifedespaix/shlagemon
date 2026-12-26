@@ -13,8 +13,8 @@ export type CraftSfxKind = 'craftHammer' | 'craftDone'
 /** Après le verre : le hoquet et le rot du fêtard. */
 export type DrinkSfxKind = 'drinkHiccup' | 'drinkBurp'
 
-/** Entre deux combats : la ball qui libère un Shlagémon, puis sa vie qui remonte. */
-export type BattleSfxKind = 'ballOpen' | 'hpRefill' | 'duelCall' | 'duelCall'
+/** En combat : la ball, la vie qui remonte, les annonces, le cœur à bout de PV et le niveau gagné. */
+export type BattleSfxKind = 'ballOpen' | 'hpRefill' | 'duelCall' | 'versus' | 'heartbeat' | 'levelUp'
 
 export type SynthSfxKind = BattleSfxKind | DrinkSfxKind | CraftSfxKind | 'click' | 'cardFlip' | CrySfxKind | WhistleSfxKind | LootSfxKind | CaptureSfxKind
 
@@ -939,6 +939,80 @@ const BATTLE_PLAYERS: Record<BattleSfxKind, (ctx: BaseAudioContext, dest: AudioN
       wave: 'square',
       g: 0.14,
     })
+  },
+  // Entrée « VS » : deux coups de cuivres, l'impact, puis l'accord qui tient.
+  versus: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.5)
+    ;[0, 0.16].forEach(at => [-14, -7].forEach(semi => note(ctx, o, {
+      at,
+      f: hz(semi),
+      d: 0.12,
+      wave: 'sawtooth',
+      g: 0.12,
+    })))
+    note(ctx, o, {
+      at: 0.38,
+      f: 150,
+      to: 55,
+      d: 0.35,
+      wave: 'sine',
+      g: 0.6,
+    })
+    sweep(ctx, o, 0.38, 0.3, 3000, 500, 0.3, 0.9)
+    ;[-12, -5, 0, 4].forEach(semi => note(ctx, o, {
+      at: 0.38,
+      f: hz(semi),
+      d: 0.8,
+      wave: 'sawtooth',
+      g: 0.08,
+    }))
+  },
+  // Battement de cœur : « boum-boum » sourd, avec assez d'aigu pour un téléphone.
+  heartbeat: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.5)
+    ;[0, 0.2].forEach((at, i) => {
+      note(ctx, o, {
+        at,
+        f: 130,
+        to: 55,
+        d: 0.14,
+        wave: 'sine',
+        g: i ? 0.45 : 0.6,
+      })
+      note(ctx, o, {
+        at,
+        f: 260,
+        to: 110,
+        d: 0.08,
+        wave: 'triangle',
+        g: i ? 0.12 : 0.18,
+      })
+    })
+  },
+  // Niveau gagné : montée vive do-mi-sol, accord tenu et pluie d'étincelles.
+  levelUp: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 2.3)
+    ;[3, 7, 10].forEach((semi, i) => note(ctx, o, {
+      at: i * 0.07,
+      f: hz(semi),
+      d: 0.12,
+      wave: 'square',
+      g: 0.11,
+    }))
+    ;[15, 10, 7].forEach((semi, i) => note(ctx, o, {
+      at: 0.21,
+      f: hz(semi),
+      d: 0.55,
+      wave: 'triangle',
+      g: i ? 0.14 : 0.3,
+    }))
+    ;[22, 27, 31, 34].forEach((semi, i) => note(ctx, o, {
+      at: 0.3 + i * 0.06,
+      f: hz(semi),
+      d: 0.18,
+      wave: 'sine',
+      g: 0.09,
+    }))
   },
 }
 

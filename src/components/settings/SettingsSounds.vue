@@ -40,7 +40,7 @@ const samples: Record<SoundCategory, () => unknown> = {
   clicks: synth('click'),
   capture: synth('capCatch'),
   potions: file('items-active-potion'),
-  evolution: file('lvl-up'),
+  evolution: synth('levelUp'),
   rewards: synth('lootRare'),
   notifications: file('toast-default'),
   dialogs: file('confirm'),
