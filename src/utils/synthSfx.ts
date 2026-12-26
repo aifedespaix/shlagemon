@@ -867,38 +867,20 @@ const CRAFT_PLAYERS: Record<CraftSfxKind, (ctx: BaseAudioContext, dest: AudioNod
  * @param kind - Which sound to play.
  * @param volume - Volume between 0 and 1.
  */
-/** Deux niveaux plus rapprochés que ça (s) ne font qu'un son. */
-const LEVEL_GAP = 0.11
-/** Sans nouveau niveau pendant ce temps (s), la fanfare entière revient. */
-const LEVEL_BURST = 1.2
-/** Gamme pentatonique (demi-tons depuis le la) : n'importe quelle suite sonne juste. */
-const LEVEL_SCALE = [15, 17, 19, 22, 24, 27, 29, 31]
+/** Un niveau qui suit le précédent de moins que ça (s) reste muet : un son suffit à la rafale. */
+const LEVEL_QUIET = 0.6
 let levelHeardAt = Number.NEGATIVE_INFINITY
-let levelRank = 0
 
 /**
- * Rang du niveau dans la rafale en cours : 0 pour la fanfare, 1, 2… pour les
- * notes qui la suivent, `null` quand le précédent sonne encore de trop près.
+ * Faut-il sonner ce niveau ? Chaque appel repousse le silence, donc trente niveaux
+ * à la file ne durent pas plus qu'un seul.
  *
  * @param now - Horloge audio, en secondes.
  */
-export function levelUpRank(now: number): number | null {
+export function levelUpHeard(now: number): boolean {
   const since = now - levelHeardAt
-  if (since >= 0 && since < LEVEL_GAP)
-    return null
-  levelRank = since >= 0 && since < LEVEL_BURST
-    ? levelRank + 1
-    : 0
   levelHeardAt = now
-  return levelRank
-}
-
-/** Demi-ton de la note de rafale : elle monte, puis tourne sur le haut de la gamme. */
-export function levelUpPitch(rank: number): number {
-  const i = rank - 1
-  return i < LEVEL_SCALE.length
-    ? LEVEL_SCALE[i]
-    : LEVEL_SCALE[LEVEL_SCALE.length - 4 + i % 4]
+  return since < 0 || since >= LEVEL_QUIET
 }
 
 const BATTLE_PLAYERS: Record<BattleSfxKind, (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void> = {
@@ -1025,39 +1007,27 @@ const BATTLE_PLAYERS: Record<BattleSfxKind, (ctx: BaseAudioContext, dest: AudioN
   },
   // Niveau gagné : montée vive do-mi-sol, accord tenu et pluie d'étincelles.
   levelUp: (ctx, dest, v) => {
-    const rank = levelUpRank(ctx.currentTime)
-    if (rank === null)
+    if (!levelUpHeard(ctx.currentTime))
       return
     const o = bus(ctx, dest, v, 2.3)
-    // En rafale, juste une petite note douce : la fanfare répétée fatiguerait.
-    if (rank > 0) {
-      note(ctx, o, {
-        at: 0,
-        f: hz(levelUpPitch(rank)),
-        d: 0.16,
-        wave: 'triangle',
-        g: 0.13,
-      })
-      return
-    }
     ;[3, 7, 10].forEach((semi, i) => note(ctx, o, {
-      at: i * 0.07,
+      at: i * 0.055,
       f: hz(semi),
-      d: 0.12,
+      d: 0.09,
       wave: 'square',
       g: 0.11,
     }))
     ;[15, 10, 7].forEach((semi, i) => note(ctx, o, {
-      at: 0.21,
+      at: 0.165,
       f: hz(semi),
-      d: 0.55,
+      d: 0.33,
       wave: 'triangle',
       g: i ? 0.14 : 0.3,
     }))
-    ;[22, 27, 31, 34].forEach((semi, i) => note(ctx, o, {
-      at: 0.3 + i * 0.06,
+    ;[22, 27, 31].forEach((semi, i) => note(ctx, o, {
+      at: 0.22 + i * 0.05,
       f: hz(semi),
-      d: 0.18,
+      d: 0.13,
       wave: 'sine',
       g: 0.09,
     }))

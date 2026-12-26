@@ -15,6 +15,11 @@ interface Props {
   priority?: boolean
 }
 
+/**
+ * class, style… donnés au composant vont sur le <picture>. Pas de commentaire à la
+ * racine du template : gardé au build, il en fait un fragment, et les styles
+ * `scoped` du parent ne s'appliquent plus à l'image en production.
+ */
 const props = withDefaults(defineProps<Props>(), {
   alt: '',
   widths: () => [320, 640, 960, 1280, 1920],
@@ -63,7 +68,6 @@ const decoding = computed(() => (props.priority ? 'sync' : 'async'))
 </script>
 
 <template>
-  <!-- On propage class/style/… donnés au composant vers le <picture> -->
   <picture :style="style" v-bind="$attrs">
     <source
       v-for="fmt in props.formats"
