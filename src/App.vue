@@ -9,4 +9,5 @@ useZoneTravelDirector()
   <NotificationToasts />
   <SettingsMotionPromptHost />
   <SettingsReducedMotionPrompt />
+  <FinalePreview />
 </template>
