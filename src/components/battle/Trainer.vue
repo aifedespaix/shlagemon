@@ -9,6 +9,7 @@ import { useWildLevelStore } from '~/stores/wildLevel'
 import { KING_REMATCH_MAX } from '~/stores/zoneProgress'
 import { AMBUSH_FIRST_BOX_TIER, ambushShlagpur, createAmbushRoster } from '~/utils/ambush'
 import { shlagpurForTrainer } from '~/utils/anomalyReward'
+import { BATTLE_PAUSE, battlePause, canPace } from '~/utils/battleIntro'
 import { duoMinPartnerLevel, isDuoRequired } from '~/utils/duo'
 import { isFachHour } from '~/utils/fachHour'
 import { formatCompact } from '~/utils/formatCompact'
@@ -17,6 +18,7 @@ import { cloneForBattle, createTrainerRoster } from '~/utils/trainerRoster'
 import DialogBox from '../dialog/Box.vue'
 
 const dex = useShlagedexStore()
+const audio = useAudioStore()
 const multiExp = useMultiExpStore()
 const trainerStore = useTrainerBattleStore()
 const battleStats = useBattleStatsStore()
@@ -357,9 +359,31 @@ function nextBattle() {
   return true
 }
 
+/** Un seul verdict à la fois : la scène reste à l'écran pendant qu'on le règle. */
+let settling = false
 async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
+  if (settling)
+    return
+  settling = true
+  try {
+    await settle(type)
+  }
+  finally {
+    settling = false
+  }
+}
+
+/** Avant le dialogue de fin, le temps de voir qui est tombé. */
+async function showLastFall() {
+  if (canPace())
+    await battlePause(BATTLE_PAUSE.trainerEnd, 1000 / trainerStore.speed)
+}
+
+async function settle(type: 'capture' | 'win' | 'lose' | 'draw') {
   const defeated = enemy.value
-  enemy.value = null
+  // Victoire : la scène (et notre Shlagémon) reste montée jusqu'à l'adversaire suivant.
+  if (type !== 'win')
+    enemy.value = null
   if (!defeated) {
     enemy.value = createEnemy()
     return
@@ -375,6 +399,8 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
     }
     const finished = nextBattle()
     if (finished) {
+      await showLastFall()
+      enemy.value = null
       if (isAmbush.value) {
         settleAmbush()
       }
@@ -390,6 +416,7 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
         wonBoxes.value = lootBox.grantKing(zone.current.id, zone.current.maxLevel)
       if (!isZoneKing.value)
         useStatsStore().recordTrainer()
+      audio.playSfx('trainer-win')
       result.value = 'win'
       stage.value = 'after'
       return
@@ -417,6 +444,10 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
       notifyAchievement({ type: 'battle-loss' })
     }
     result.value = 'lose'
+    // La scène reste visible, le temps de voir tomber le nôtre.
+    enemy.value = defeated
+    await showLastFall()
+    enemy.value = null
     stage.value = 'after'
     return
   }

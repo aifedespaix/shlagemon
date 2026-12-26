@@ -13,7 +13,10 @@ export type CraftSfxKind = 'craftHammer' | 'craftDone'
 /** Après le verre : le hoquet et le rot du fêtard. */
 export type DrinkSfxKind = 'drinkHiccup' | 'drinkBurp'
 
-export type SynthSfxKind = DrinkSfxKind | CraftSfxKind | 'click' | 'cardFlip' | CrySfxKind | WhistleSfxKind | LootSfxKind | CaptureSfxKind
+/** Entre deux combats : la ball qui libère un Shlagémon, puis sa vie qui remonte. */
+export type BattleSfxKind = 'ballOpen' | 'hpRefill' | 'duelCall' | 'duelCall'
+
+export type SynthSfxKind = BattleSfxKind | DrinkSfxKind | CraftSfxKind | 'click' | 'cardFlip' | CrySfxKind | WhistleSfxKind | LootSfxKind | CaptureSfxKind
 
 /** Les quatre cris du concours d'appeau : canard, chouette, sanglier, vache. */
 export type CrySfxKind = 'cry0' | 'cry1' | 'cry2' | 'cry3'
@@ -864,6 +867,81 @@ const CRAFT_PLAYERS: Record<CraftSfxKind, (ctx: BaseAudioContext, dest: AudioNod
  * @param kind - Which sound to play.
  * @param volume - Volume between 0 and 1.
  */
+const BATTLE_PLAYERS: Record<BattleSfxKind, (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void> = {
+  // Ouverture : « clac » du couvercle, souffle qui s'élargit et deux notes claires.
+  ballOpen: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.6)
+    note(ctx, o, {
+      at: 0,
+      f: 260,
+      to: 120,
+      d: 0.07,
+      wave: 'square',
+      g: 0.25,
+    })
+    sweep(ctx, o, 0.02, 0.32, 600, 4200, 0.35, 1.2)
+    note(ctx, o, {
+      at: 0.06,
+      f: hz(3),
+      d: 0.16,
+      wave: 'triangle',
+      g: 0.26,
+    })
+    note(ctx, o, {
+      at: 0.13,
+      f: hz(10),
+      d: 0.28,
+      wave: 'triangle',
+      g: 0.26,
+    })
+  },
+  // Soin : six petites notes qui grimpent, comme une jauge qui se remplit.
+  hpRefill: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.7)
+    ;[-9, -5, -2, 3, 7, 10].forEach((semi, i) => note(ctx, o, {
+      at: i * 0.075,
+      f: hz(semi),
+      d: 0.11,
+      wave: 'sine',
+      g: 0.28,
+    }))
+    note(ctx, o, {
+      at: 0.45,
+      f: hz(15),
+      d: 0.3,
+      wave: 'triangle',
+      g: 0.2,
+    })
+  },
+  // Annonce d'un duel : un coup de gong et deux notes qui lancent le combat.
+  duelCall: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.6)
+    note(ctx, o, {
+      at: 0,
+      f: 130,
+      to: 104,
+      d: 0.7,
+      wave: 'triangle',
+      g: 0.5,
+    })
+    sweep(ctx, o, 0, 0.25, 2400, 700, 0.25, 1)
+    note(ctx, o, {
+      at: 0.18,
+      f: hz(-2),
+      d: 0.12,
+      wave: 'square',
+      g: 0.14,
+    })
+    note(ctx, o, {
+      at: 0.32,
+      f: hz(5),
+      d: 0.3,
+      wave: 'square',
+      g: 0.14,
+    })
+  },
+}
+
 export function playSynthSfx(
   ctx: BaseAudioContext,
   destination: AudioNode,
@@ -882,6 +960,10 @@ export function playSynthSfx(
   }
   if (kind in CRAFT_PLAYERS) {
     CRAFT_PLAYERS[kind as CraftSfxKind](ctx, destination, volume)
+    return
+  }
+  if (kind in BATTLE_PLAYERS) {
+    BATTLE_PLAYERS[kind as BattleSfxKind](ctx, destination, volume)
     return
   }
   if (kind in CAPTURE_PLAYERS) {

@@ -134,6 +134,18 @@ export function useBattleCore(options: BattleCoreOptions) {
     startInterval()
   }
 
+  /**
+   * Met un adversaire en place sans lancer le combat (temps mort entre deux
+   * rencontres). Les PV du joueur restent ceux affichés : l'appelant les fait remonter.
+   */
+  function prepareBattle(foe: DexShlagemon) {
+    stopBattle()
+    enemy.value = foe
+    enemyHp.value = foe.hpCurrent
+    playerFainted.value = false
+    enemyFainted.value = false
+  }
+
   function attack() {
     if (travel.active || evolution.blocking || !battleActive.value || !enemy.value || !dex.activeShlagemon)
       return false
@@ -271,6 +283,7 @@ export function useBattleCore(options: BattleCoreOptions) {
     enemyVariant,
     showEffect,
     startBattle,
+    prepareBattle,
     stopBattle,
     attack,
     syncEnemyHp,

@@ -274,6 +274,11 @@ watch(() => [props.mon.id, props.exit] as const, ([id, exit], [oldId, oldExit]) 
 .side-enemy {
   --edge: #ef4444;
 }
+/* Retour en forme entre deux combats : la jauge monte assez lentement pour se voir. */
+.react-heal .gauge-fill,
+.react-heal .gauge-trail {
+  transition: width 0.6s ease-out;
+}
 /* Carte partie (K.O., capture) : l'animation de sortie se joue par-dessus cet état. */
 .info-card.gone {
   opacity: 0;

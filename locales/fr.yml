@@ -123,6 +123,10 @@ components:
     PotionsPaused:
       label: Potions en pause
       tooltip: En arène, les potions n'ont aucun effet et leur durée est gelée. Elles reprennent à la sortie.
+    DuelCall:
+      duel: Duel {n}/{total}
+      last: Dernier duel !
+      versus: contre
   audio:
     SettingsModal:
       title: Son

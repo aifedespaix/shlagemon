@@ -9,6 +9,7 @@ import { throwables } from '~/data/items/throwables'
 import { toast } from '~/modules/toast'
 import { shlagpurForCapture } from '~/utils/anomalyReward'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
+import { BATTLE_PAUSE, battlePause, canPace, enterField, isOnField, leaveField } from '~/utils/battleIntro'
 import { getCaptureInterest, getDuplicateOutcome } from '~/utils/captureInterest'
 import { ultraShinySfx } from '~/utils/celebrationSound'
 import { clickDamageRange, clickPower } from '~/utils/clickDamage'
@@ -87,27 +88,28 @@ if (props.items === 'forbidden')
   throws.clearEffects()
 watch(() => zone.current.id, () => throws.clearEffects())
 const travel = useZoneTravelStore()
-const reducedMotion = useReducedMotion()
 
-/**
- * Short arrival (about 0.4 s) when the scene comes back from the map: our
- * Shlagémon leaves its ball, the enemy slides in. Pure CSS on transform and
- * opacity, nothing waits for it: the fight goes on underneath. Never in front
- * of a trainer, who already has her own entrance.
- */
-const ARRIVAL_MS = 450
-const arriving = ref(false)
-function playArrival(): void {
-  if (props.trainer || reducedMotion.value || Date.now() - travel.arrivalAt > 1500)
-    return
+/** Tant que cette clef ne change pas, notre Shlagémon reste sur le terrain d'un combat à l'autre. */
+const fieldKey = () => `${props.player.id}|${props.trainer?.id ?? 'wild'}|${zone.current.id}`
+/** De retour d'un voyage sur la carte : on relance la ball, même sur la même zone. */
+const landed = Date.now() - travel.arrivalAt < 1500
+if (landed)
   travel.arrivalAt = 0
-  arriving.value = true
-  setTimeout(() => (arriving.value = false), ARRIVAL_MS)
-}
-onMounted(playArrival)
-watch(() => travel.arrivalAt, (at) => {
-  if (at)
-    playArrival()
+/** Le combat s'ouvre par notre ball (première arrivée, nouvelle zone, dresseur). */
+const openWithBall = canPace() && (landed || !isOnField(fieldKey()))
+/** Temps mort : personne ne frappe tant que la transition n'est pas jouée. */
+const holding = ref(openWithBall)
+/** Entrée en jeu de notre Shlagémon : la ball vole, puis il en sort. */
+const deploy = ref<'ball' | 'out' | null>(openWithBall ? 'ball' : null)
+/**
+ * Un seul verdict par combat : la fin de l'animation et son minuteur de secours
+ * peuvent tous deux arriver, et la scène reste maintenant à l'écran entre les deux.
+ */
+let settled = false
+/** Jeton de la transition en cours : une nouvelle annule la précédente. */
+let holdToken = 0
+onBeforeUnmount(() => {
+  holdToken++
 })
 
 const displayedPlayer = ref(props.player)
@@ -284,6 +286,7 @@ const {
   enemyVariant,
   battleActive,
   startBattle: coreStartBattle,
+  prepareBattle,
   stopBattle,
   attack,
   syncEnemyHp,
@@ -366,6 +369,14 @@ function reactEnemy(kind: InfoCardReaction) {
   enemyReactionKey.value++
 }
 
+let lastRefillAt = 0
+function playRefill() {
+  reactPlayer('heal')
+  // Soin de victoire et gain de niveau arrivent coup sur coup : un seul bruitage.
+  if (Date.now() - lastRefillAt > 700)
+    audio.playSynthSfx('hpRefill')
+  lastRefillAt = Date.now()
+}
 /** Fin de la fenêtre où la réaction de la potion du roi prime sur les réactions ordinaires. */
 let potionUntil = 0
 /** Effet de la potion du roi en cours (sur le joueur pour un soin, sur l'ennemi pour des dégâts). */
@@ -377,6 +388,9 @@ watch(playerHp, (hp, old) => {
     reactPlayer('damage')
   else if (hp > old && Date.now() >= potionUntil && battleActive.value && Date.now() - lastBattleStart >= 150)
     reactPlayer('heal')
+  // Entre deux combats : notre Shlagémon se refait une santé, ça s'entend.
+  else if (hp > old && old > 0 && !battleActive.value && !deploy.value && !playerFainted.value && canPace())
+    playRefill()
 })
 watch(enemyHp, (hp, old) => {
   if (hp < old)
@@ -699,11 +713,17 @@ function startBattle() {
   // Croa engagé : aucun combat tant qu'il n'a pas capturé ou renoncé.
   if (captureState.value || croaActive)
     return
+  if (holding.value) {
+    dex.setActiveShlagemon(displayedPlayer.value)
+    prepareBattle(displayedEnemy.value)
+    return
+  }
   clearResumeTimer()
   lastBattleStart = Date.now()
   clickDamageQueue.length = 0
   clearClickPops()
   fightHitByGesture = false
+  settled = false
   dex.setActiveShlagemon(displayedPlayer.value)
   coreStartBattle(displayedEnemy.value)
 }
@@ -713,6 +733,9 @@ function emitResult(result: 'win' | 'lose' | 'draw') {
 }
 
 function handleEnd() {
+  if (settled)
+    return
+  settled = true
   const win = enemyHp.value <= 0 && playerHp.value > 0
   const lose = playerHp.value <= 0 && enemyHp.value > 0
   if (!props.untracked) {
@@ -778,15 +801,104 @@ async function onCaptureEnd(success: boolean) {
   }
 }
 
+const pause = (ms: number) => battlePause(ms, props.tickDelay)
+/** PV que notre Shlagémon aura au prochain coup (un K.O. repart à fond). */
+function readyHp(): number {
+  const mon = displayedPlayer.value
+  return mon.hpCurrent > 0
+    ? mon.hpCurrent
+    : dex.maxHp(mon)
+}
+
+/** La ball vole, s'ouvre, le Shlagémon sort et sa vie remonte. Faux si une autre transition a pris la main. */
+async function throwBall(token: number): Promise<boolean> {
+  deploy.value = 'ball'
+  enterField(fieldKey())
+  audio.playSynthSfx('capThrow', 'combat')
+  await battlePause(BATTLE_PAUSE.throw)
+  if (token !== holdToken)
+    return false
+  deploy.value = 'out'
+  playerHp.value = readyHp()
+  audio.playSynthSfx('ballOpen')
+  await battlePause(BATTLE_PAUSE.appear)
+  return token === holdToken
+}
+
+function release() {
+  // Une transition interrompue n'a pas forcément posé le dernier adversaire.
+  displayedEnemy.value = props.enemy
+  deploy.value = null
+  holding.value = false
+  startBattle()
+}
+
+/**
+ * Temps mort avant l'adversaire suivant : on laisse voir qui est tombé, le nouveau
+ * arrive, puis notre Shlagémon revient (ball) ou se refait une santé.
+ */
+async function intermission(fallen: 'enemy' | 'player' | null) {
+  const token = ++holdToken
+  holding.value = true
+  if (fallen) {
+    await pause(fallen === 'player'
+      ? BATTLE_PAUSE.playerKo
+      : BATTLE_PAUSE.enemyKo)
+    if (token !== holdToken)
+      return
+  }
+  const needsBall = fallen === 'player' || !isOnField(fieldKey())
+  // Avant de remettre les compteurs à zéro : sinon le K.O. réapparaît une image.
+  if (needsBall)
+    deploy.value = 'ball'
+  displayedPlayer.value = props.player
+  displayedEnemy.value = props.enemy
+  startBattle()
+  engageCroa()
+  if (props.trainer)
+    audio.playSynthSfx('ballOpen')
+  if (needsBall) {
+    if (!await throwBall(token))
+      return
+  }
+  else {
+    deploy.value = null
+    await pause(BATTLE_PAUSE.arrive)
+  }
+  if (token === holdToken)
+    release()
+}
+
+/** Changement de Shlagémon, ou tout premier envoi : par la ball. */
+async function sendOut() {
+  const token = ++holdToken
+  holding.value = true
+  if (await throwBall(token))
+    release()
+}
+onMounted(() => {
+  if (openWithBall)
+    sendOut()
+  else
+    enterField(fieldKey())
+})
+
 watch(
   () => props.enemy.id,
   (id, oldId) => {
     if (id === oldId)
       return
-    const val = props.enemy
+    const fallen = playerFainted.value
+      ? 'player'
+      : enemyFainted.value ? 'enemy' : null
     stopCroa()
     stopBattle()
-    displayedEnemy.value = val
+    // Premier affichage, capture (déjà assez longue) ou changement en cours de combat : sans attendre.
+    if (oldId !== undefined && canPace() && (holding.value || fallen || !isOnField(fieldKey()))) {
+      intermission(fallen)
+      return
+    }
+    displayedEnemy.value = props.enemy
     startBattle()
     engageCroa()
   },
@@ -805,10 +917,15 @@ watch(
     if (playerFainted.value) {
       nextPlayer.value = val
     }
-    else {
+    // Adversaire tombé : le changement se fera avec le suivant (voir `intermission`).
+    else if (!enemyFainted.value || !canPace()) {
       stopBattle()
+      const swapped = val.id !== displayedPlayer.value.id
       displayedPlayer.value = val
-      startBattle()
+      if (swapped && canPace())
+        sendOut()
+      else
+        startBattle()
     }
   },
   { immediate: true },
@@ -835,7 +952,10 @@ async function onPlayerFaintEnd() {
   if (nextPlayer.value) {
     displayedPlayer.value = nextPlayer.value
     nextPlayer.value = null
-    startBattle()
+    if (canPace())
+      sendOut()
+    else
+      startBattle()
   }
 }
 
@@ -847,10 +967,13 @@ watch(enemyFainted, (val) => {
 })
 
 watch(playerFainted, (val) => {
-  if (val)
+  if (val) {
+    leaveField()
     startPlayerFaintFallback()
-  else
+  }
+  else {
     stopPlayerFaintFallback()
+  }
 })
 
 function onMouseMove(e: MouseEvent) {
@@ -913,7 +1036,11 @@ const enemyCardExit = computed(() => {
     ? 'captured'
     : null
 })
-const playerCardExit = computed(() => playerFainted.value ? 'ko' : null)
+const playerCardExit = computed(() => {
+  if (deploy.value === 'ball')
+    return 'away'
+  return playerFainted.value ? 'ko' : null
+})
 
 const sceneEl = ref<HTMLElement | null>(null)
 /** Emplacement du raccourci de capture, au-dessus de la carte du joueur (mobile). */
@@ -943,7 +1070,7 @@ function onClick(e: MouseEvent) {
     tout ce qui est positionné de façon absolue vit dans `.stage`, donc ne peut jamais
     passer sous l'entête, quelle que soit sa hauteur.
   -->
-  <div ref="sceneEl" class="scene relative min-h-0 w-full flex flex-1 flex-col overflow-hidden rounded-lg" :class="{ 'has-trainer': props.trainer, 'is-arriving': arriving }">
+  <div ref="sceneEl" class="scene relative min-h-0 w-full flex flex-1 flex-col overflow-hidden rounded-lg" :class="{ 'has-trainer': props.trainer }">
     <BattleSceneBackground :zone-id="zone.current.id" :tint="enemyTint" />
 
     <div class="relative z-20 flex-none">
@@ -967,7 +1094,7 @@ function onClick(e: MouseEvent) {
         @mouseenter="onMouseEnter"
         @mouseleave="onMouseLeave"
       >
-        <Transition name="foe" mode="out-in">
+        <Transition name="foe" mode="out-in" appear>
           <div
             :key="displayedEnemy?.id"
             class="enemy-wrap relative h-full w-full"
@@ -1007,9 +1134,10 @@ function onClick(e: MouseEvent) {
 
       <!-- Joueur : bas gauche. -->
       <div ref="playerArea" class="zone-player">
-        <span v-if="arriving" class="arrival-ball" aria-hidden="true"><BallIcon class="h-8 w-8" /></span>
+        <span v-if="deploy === 'ball'" class="deploy-ball" aria-hidden="true"><BallIcon class="h-12 w-12" /></span>
+        <span v-else-if="deploy === 'out'" class="deploy-flash" aria-hidden="true" />
         <Transition name="fade-scale" mode="out-in">
-          <div :key="displayedPlayer?.id" class="relative h-full w-full">
+          <div :key="displayedPlayer?.id" class="relative h-full w-full" :class="deploy ? `deploy-${deploy}-mon` : ''">
             <BattleShlagemon
               :mon="displayedPlayer"
               :hp="playerHp"
@@ -1242,15 +1370,16 @@ function onClick(e: MouseEvent) {
   }
 }
 
-/* Arrivée depuis la carte : sortie de ball du joueur, glissement de l'ennemi. */
-.is-arriving .zone-player > :not(.arrival-ball) {
-  animation: arrival-out 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+/* Entrée en jeu : la ball arrive en cloche, s'ouvre dans un éclat et le Shlagémon en sort. */
+.deploy-ball-mon {
+  opacity: 0;
+}
+.deploy-out-mon {
+  animation: deploy-out 0.4s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
   transform-origin: 50% 85%;
 }
-.is-arriving .zone-enemy {
-  animation: arrival-in 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) 0.08s both;
-}
-.arrival-ball {
+.deploy-ball,
+.deploy-flash {
   position: absolute;
   left: 50%;
   bottom: 22%;
@@ -1260,65 +1389,54 @@ function onClick(e: MouseEvent) {
   width: 3.5rem;
   height: 3.5rem;
   translate: -50% 0;
-  border-radius: 9999px;
   pointer-events: none;
-  animation: arrival-ball 0.4s ease-out both;
 }
-.arrival-ball::before {
-  content: '';
-  position: absolute;
-  inset: 0;
+.deploy-ball {
+  animation: deploy-throw 0.42s linear both;
+}
+.deploy-flash {
   border-radius: 9999px;
   background: radial-gradient(circle, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%);
-  animation: arrival-flash 0.4s ease-out both;
+  animation: deploy-flash 0.45s ease-out both;
 }
-@keyframes arrival-out {
-  0%,
-  20% {
-    opacity: 0;
-    transform: scale(0.25);
-    filter: brightness(3);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    filter: none;
-  }
-}
-@keyframes arrival-in {
+@keyframes deploy-out {
   from {
     opacity: 0;
-    transform: translate(18%, -6%) scale(0.9);
+    transform: scale(0.15);
+    filter: brightness(3);
+  }
+  35% {
+    opacity: 1;
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: scale(1);
+    filter: brightness(1);
   }
 }
-@keyframes arrival-ball {
+/* Lancée depuis le bas à gauche : montée, puis chute jusqu'au point d'ouverture. */
+@keyframes deploy-throw {
   0% {
     opacity: 0;
-    transform: translateY(-1.5rem) scale(0.6);
+    transform: translate(-7rem, 1rem) rotate(-360deg) scale(0.7);
   }
-  30% {
+  15% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+  }
+  55% {
+    transform: translate(-2.5rem, -6rem) rotate(-130deg) scale(1.1);
   }
   100% {
-    opacity: 0;
-    transform: scale(1.5);
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
   }
 }
-@keyframes arrival-flash {
-  0%,
-  25% {
-    opacity: 0;
+@keyframes deploy-flash {
+  from {
+    opacity: 1;
     transform: scale(0.4);
   }
-  45% {
-    opacity: 1;
-  }
-  100% {
+  to {
     opacity: 0;
     transform: scale(3.2);
   }

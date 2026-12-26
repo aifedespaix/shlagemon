@@ -4,10 +4,12 @@ import type { DexShlagemon } from '~/type/shlagemon'
 import { arenaChallengeTier, arenaFirstWinTier, arenaChallengeKey as challengeKey } from '~/data/lootbox/tiers'
 import { toast } from '~/modules/toast'
 import { isLevelTooLow, pickBestTeam } from '~/utils/arenaMatchup'
+import { BATTLE_PAUSE, battlePause, canPace } from '~/utils/battleIntro'
 import { cloneDexShlagemon } from '~/utils/clone'
 import { delay } from '~/utils/delay'
 
 const dex = useShlagedexStore()
+const audio = useAudioStore()
 const arena = useArenaStore()
 const featureLock = useFeatureLockStore()
 const multiExp = useMultiExpStore()
@@ -211,17 +213,29 @@ async function rewardDuelXp() {
   await multiExp.distribute(xp, defeated.lvl, true)
 }
 
+/** Avant l'écran de fin, le temps de voir qui est tombé. Faux si le combat a été abandonné entre-temps. */
+async function showLastFall(): Promise<boolean> {
+  if (canPace())
+    await battlePause(BATTLE_PAUSE.trainerEnd, 1000 / arena.speed)
+  return showDuel.value && arena.result === 'none'
+}
+
 async function onDuelEnd(win: boolean) {
   arena.recordDuel(win)
   if (win)
     await rewardDuelXp()
   if (!win) {
+    if (!await showLastFall())
+      return
     arena.finish(false)
     showDuel.value = false
     return
   }
 
   if (arena.currentIndex >= arena.team.length - 1) {
+    if (!await showLastFall())
+      return
+    audio.playSfx('trainer-win')
     arena.finish(true)
     showDuel.value = false
   }
@@ -291,7 +305,7 @@ onUnmounted(() => {
       :initial="currentSelection"
       @select="onMonSelected"
     />
-    <div v-if="showDuel" class="tiny-scrollbar h-full w-full flex flex-1 flex-col items-center gap-2 overflow-auto py-2">
+    <div v-if="showDuel" class="tiny-scrollbar relative h-full w-full flex flex-1 flex-col items-center gap-2 overflow-auto py-2">
       <ArenaDuel
         :player="arena.team[arena.currentIndex]"
         :enemy="arena.enemyTeam[arena.currentIndex]"
@@ -303,6 +317,7 @@ onUnmounted(() => {
           <ArenaBattleHeader @give-up="giveUp" />
         </template>
       </ArenaDuel>
+      <ArenaDuelCall :key="arena.currentIndex" />
     </div>
   </LayoutTitledPanel>
 </template>

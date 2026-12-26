@@ -119,6 +119,10 @@ components:
     PotionsPaused:
       label: Potions paused
       tooltip: In the arena, potions have no effect and their timers are frozen. They resume when you leave.
+    DuelCall:
+      duel: Duel {n}/{total}
+      last: Last duel!
+      versus: vs
   audio:
     SettingsModal:
       title: Sound

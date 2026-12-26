@@ -1,7 +1,7 @@
 import { isMotionReduced } from '~/utils/motion'
 
-/** Pourquoi la carte de combat s'en va : K.O. ou parti dans la ball. */
-export type CardExit = 'ko' | 'captured'
+/** Pourquoi la carte de combat s'en va : K.O., parti dans la ball, ou pas encore sorti de la sienne. */
+export type CardExit = 'ko' | 'captured' | 'away'
 
 /** Sens du mouvement : 1 pour l'adversaire (vient de la droite), -1 pour le joueur. */
 export type CardDirection = 1 | -1
@@ -27,6 +27,9 @@ export function playCardExit(el: HTMLElement, exit: CardExit, direction: CardDir
   if (!canAnimate(el))
     return
   el.getAnimations().forEach(a => a.cancel())
+  // Pas encore arrivé : la carte est simplement cachée.
+  if (exit === 'away')
+    return
   if (exit === 'ko') {
     el.animate([
       { opacity: 1, filter: 'grayscale(0)', transform: 'none' },

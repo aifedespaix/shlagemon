@@ -1,0 +1,8 @@
+fr:
+  duel: Duel {n}/{total}
+  last: Dernier duel !
+  versus: contre
+en:
+  duel: Duel {n}/{total}
+  last: Last duel!
+  versus: vs
