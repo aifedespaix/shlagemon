@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://shlagemon.aife.io/">
-    <img src="https://img.shields.io/badge/Jouer%20maintenant-shlagemon.aife.io-10b981?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Jouer maintenant – shlagemon.aife.io" />
+  <a href="https://shlagemons.aifedespaix.com/">
+    <img src="https://img.shields.io/badge/Jouer%20maintenant-shlagemons.aifedespaix.com-10b981?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Jouer maintenant – shlagemons.aifedespaix.com" />
   </a>
   <br />
   <sub>👉 Cliquez pour lancer le jeu</sub>
