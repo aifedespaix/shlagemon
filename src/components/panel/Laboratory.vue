@@ -199,7 +199,7 @@ const legendaryShiny = ref(false)
 /** Rencontre ultra shiny (rare, une fois l'anomalie ouverte). */
 const legendaryUltra = ref(false)
 
-const finaleState = ref<'idle' | 'intro' | 'battle' | 'victory' | 'defeat'>('idle')
+const finaleState = ref<'idle' | 'intro' | 'battle' | 'defeat'>('idle')
 const boss = useFinalBossStore()
 const anomaly = useAnomalyStore()
 const finaleEnemy = ref<DexShlagemon | null>(null)
@@ -656,43 +656,6 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
       },
     ]
   }
-  if (finaleState.value === 'victory') {
-    return [
-      {
-        id: 'finale-victory-1',
-        text: t('components.panel.LaboratoryBoss.dialog.victory.step1'),
-        responses: [
-          {
-            label: t('components.panel.LaboratoryBoss.dialog.victory.next'),
-            nextId: 'finale-victory-2',
-            type: 'primary',
-          },
-        ],
-      },
-      {
-        id: 'finale-victory-2',
-        text: t('components.panel.LaboratoryBoss.dialog.victory.step2'),
-        responses: [
-          {
-            label: t('components.panel.LaboratoryBoss.dialog.victory.next'),
-            nextId: 'finale-victory-3',
-            type: 'primary',
-          },
-        ],
-      },
-      {
-        id: 'finale-victory-3',
-        text: t('components.panel.LaboratoryBoss.dialog.victory.step3'),
-        responses: [
-          {
-            label: t('components.panel.LaboratoryBoss.dialog.victory.end'),
-            type: 'valid',
-            action: finishFinaleEncounter,
-          },
-        ],
-      },
-    ]
-  }
   if (finaleState.value === 'defeat') {
     return [
       {
@@ -760,7 +723,7 @@ watch(finaleState, state => boss.setFighting(state === 'intro' || state === 'bat
 onBeforeUnmount(() => boss.setFighting(false))
 
 /** La bande originale du labo joue pendant la chasse, jamais pendant une vague ou un dialogue. */
-const scoreActive = computed(() => isInteractive.value && !wave.active.value)
+const scoreActive = computed(() => isInteractive.value && !wave.active.value && !anomaly.finaleShowing)
 
 function mountScene() {
   if (!rendererHost.value || sceneCleanup || !hasStarted.value)
@@ -1621,10 +1584,9 @@ function rewardFinaleVictory() {
 function advanceFinaleEnemy() {
   const cleared = boss.advance()
   if (cleared) {
-    finaleState.value = 'victory'
-    finaleEnemy.value = null
+    // La suite se joue en cinématique (`finale/Watcher.vue`).
+    finishFinaleEncounter()
     rewardFinaleVictory()
-    audio.fadeToMusic(defaultMusic)
     return
   }
   const nextBase = boss.currentBase

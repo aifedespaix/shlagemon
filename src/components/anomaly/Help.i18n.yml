@@ -1,4 +1,5 @@
 fr:
+  ending: Revoir la fin
   button: 'Anomalie : règles et objectif'
   title: L'anomalie
   intro: La maladie de l'espace est tombée sur la région. Elle ne rend pas fort, elle rend facho. Et elle ne repartira pas.
@@ -43,6 +44,7 @@ fr:
   replayBusy: La vidéo se revoit une fois le combat terminé.
   ok: Compris
 en:
+  ending: Replay the ending
   button: 'Anomaly: rules and goal'
   title: The anomaly
   intro: The space disease has fallen on the region. It doesn't make anyone strong, it makes them fascist. And it isn't going away.

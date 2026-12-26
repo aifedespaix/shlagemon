@@ -67,3 +67,7 @@ Modèles :
 
 Ne jamais reprendre ses thèses sans qu'elles se retournent contre lui. Pas de
 blague sur son origine ni sur sa religion.
+
+## Cinématique finale
+
+Dédicace à zéro personne : « Mes condamnations, au moins, elles avaient du succès. »

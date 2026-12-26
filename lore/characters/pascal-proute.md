@@ -64,3 +64,7 @@ Modèles :
 
 Jamais les immigrés comme cible : c'est son obsession qui est ridicule.
 Pas de délit inventé.
+
+## Cinématique finale
+
+La spore le trouve complet. « On ne peut même plus être contaminé dans ce pays ! »

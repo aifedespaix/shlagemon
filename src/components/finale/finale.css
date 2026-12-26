@@ -1,0 +1,31 @@
+/* Typographies de la fin, embarquées : affiches (Anton) et magnétoscope (VT323). */
+@font-face {
+  font-family: 'Shlag Poster';
+  src: url('~/assets/fonts/anton-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Shlag VHS';
+  src: url('~/assets/fonts/vt323-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+.anomaly-stage.finale {
+  --poster: 'Shlag Poster', Impact, 'Arial Narrow', system-ui, sans-serif;
+  --vhs: 'Shlag VHS', ui-monospace, Menlo, monospace;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+/* Anton n'a qu'une graisse : pas de faux gras par-dessus. */
+.anomaly-stage.finale .anomaly-heavy,
+.anomaly-stage.finale .press {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.anomaly-stage.finale .anomaly-kicker {
+  font-family: var(--vhs);
+  font-weight: 400;
+  font-size: max(17px, 3.4cqmin);
+}
+/* La remise à zéro des boutons (`[type='button']`) effacerait leur fond. */
+.anomaly-stage.finale .anomaly-cta {
+  background: var(--yellow);
+}

@@ -61,6 +61,12 @@ function replay() {
 
 onBeforeUnmount(() => (anomaly.replaying = false))
 
+const ending = ref(false)
+function replayEnding() {
+  open.value = false
+  ending.value = true
+}
+
 const epilogue = ref(false)
 function showEpilogue() {
   open.value = false
@@ -173,9 +179,15 @@ function showEpilogue() {
         <p v-if="busy" class="text-center text-xs opacity-70">
           {{ t('components.anomaly.Help.replayBusy') }}
         </p>
-        <UiButton v-if="anomaly.bossDefeated" variant="outline" class="self-center" @click="showEpilogue">
-          {{ t('components.anomaly.Epilogue.open') }}
-        </UiButton>
+        <div v-if="anomaly.bossDefeated" class="flex justify-center gap-2">
+          <UiButton variant="outline" :disabled="busy" @click="replayEnding">
+            <span class="i-carbon-play-filled" aria-hidden="true" />
+            {{ t('components.anomaly.Help.ending') }}
+          </UiButton>
+          <UiButton variant="outline" @click="showEpilogue">
+            {{ t('components.anomaly.Epilogue.open') }}
+          </UiButton>
+        </div>
         <div class="flex justify-center gap-2">
           <UiButton variant="outline" :disabled="busy" @click="replay">
             <span class="i-carbon-play-filled" aria-hidden="true" />
@@ -190,5 +202,6 @@ function showEpilogue() {
   </UiModal>
 
   <AnomalyReveal v-if="anomaly.replaying" replay @done="anomaly.replaying = false" />
+  <FinaleCinematic v-if="ending" replay @done="ending = false" />
   <AnomalyEpilogue v-model="epilogue" />
 </template>

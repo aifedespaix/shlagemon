@@ -60,3 +60,7 @@ Parodie Pokémon, pas cohérente comme roi : retiré des rois, à garder comme
 personnage de bar.
 Mis en œuvre le 8 décembre 2026 : contact du cybercafé, qui écrit au joueur dès
 le début et donne des astuces de base.
+
+## Cinématique finale
+
+Refuse la spore qui flatte sa place de reine perdue : « Dégage, tu pues. Je mange. »

@@ -81,3 +81,9 @@ Le combat final est un secret : rien ne l'annonce pendant l'anomalie. Quand
 tout le Shlagédex atteint 200 / 200, le professeur Merdant, que la maladie a
 fini par prendre tout entier, se retourne contre le monde et veut le détruire.
 Le vaincre au laboratoire est la dernière épreuve.
+
+## 8. La fin (cinématique après le boss)
+
+- La spore vient de l'espace mais ne prend que sur un terrain : quelqu'un qui dit que c'est la faute des autres, ou qui classe les gens en « bons » et « autres ». Merdant l'a cultivée « par pure méthode ».
+- Elle cherche un nouvel hôte et se fait jeter par Ondéjeune, Caillou et Sachatte ; Pascal Proute est « complet ».
+- Sans public, les fascistes s'effondrent. Fête au bar, puis « contaminations restantes : 1 » : elle sort de l'écran, chez le joueur, où il n'y a ni potions ni sauvegarde. « À toi de jouer. »

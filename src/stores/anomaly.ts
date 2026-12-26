@@ -32,6 +32,10 @@ export const useAnomalyStore = defineStore('anomaly', () => {
 
   /** La cinématique est revue depuis l'aide (jamais sauvegardé) : le combat de zone attend. */
   const replaying = ref(false)
+  /** La cinématique finale a été vue jusqu'au bout (ou passée). */
+  const finaleSeen = ref(false)
+  /** Elle est à l'écran (jamais sauvegardé) : le labo se tait. */
+  const finaleShowing = ref(false)
 
   function activate() {
     active.value = true
@@ -49,11 +53,14 @@ export const useAnomalyStore = defineStore('anomaly', () => {
     active.value = false
     bossDefeated.value = false
     finalRevealed.value = false
+    finaleSeen.value = false
   }
 
   return {
     active,
     replaying,
+    finaleSeen,
+    finaleShowing,
     bossDefeated,
     finalRevealed,
     finalAvailable,
@@ -67,6 +74,6 @@ export const useAnomalyStore = defineStore('anomaly', () => {
   }
 }, {
   persist: {
-    omit: ['replaying'],
+    omit: ['replaying', 'finaleShowing'],
   },
 })

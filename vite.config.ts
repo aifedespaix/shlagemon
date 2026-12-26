@@ -125,7 +125,7 @@ export default defineConfig({
       manifestFilename: 'manifest.webmanifest',
 
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,svg,png,jpg,jpeg,webp,avif}'],
+        globPatterns: ['**/*.{js,css,html,ico,svg,png,jpg,jpeg,webp,avif,woff2}'],
         // Les illustrations volumineuses (Shlagémons, personnages, carte, icônes) et tous les sons
         // ne sont pas pré-cachés : ils passent par le cache à l'usage (runtimeCaching ci-dessous),
         // ce qui évite de télécharger des dizaines de Mo à l'installation du service worker.

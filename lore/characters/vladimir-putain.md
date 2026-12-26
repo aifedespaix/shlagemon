@@ -69,3 +69,7 @@ Jamais de blague sur les Ukrainiens ni sur les victimes de la guerre.
 
 Adversaire tiré au sort à la table de Bernard Tapi-Vert. Voix : euphémismes militaires (« opération spéciale », « repli stratégique »), menaces polies sur les fenêtres ; agressif.
 Répliques (relance, suivi, coucher, tapis, victoire, défaite, « tic » de bluff, enchères du tarot) dans `src/utils/casino/lines.i18n.yml`. À garder en phase avec la fiche.
+
+## Cinématique finale
+
+S'enfuit par la fenêtre : « Repli stratégique. Qui a ouvert cette putain de fenêtre ? »

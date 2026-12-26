@@ -5672,6 +5672,7 @@ components:
       belt:
         title: Ceinture de capture
         text: Aie un Shlagémon niveau 200 et rareté 200. Elle se vend alors à la boutique du Laboratoire.
+      ending: Revoir la fin
     Reveal:
       aria: Cinématique de l'anomalie
       firstFight: Premier combat ▸
@@ -6801,6 +6802,116 @@ components:
         title: Perdu
         retry: Revanche
         back: Retour à la Palombière
+  finale:
+    Cinematic:
+      aria: Cinématique finale
+      quit: Fermer
+      next: Scène suivante
+      whoMerdant: Professeur Merdant
+      whoDisease: La maladie
+      end: Retourner jouer
+      skip:
+        button: Passer la cinématique
+        question: Passer la fin ?
+        why: Tu pourras la revoir avec le bouton virus, en haut du jeu.
+        stay: Continuer à regarder
+        leave: Passer
+      strike:
+        wait: Attends. On peut discuter.
+        lesson: On ne discute pas avec moi, c'est ça ? Tu retiens bien les leçons.
+        hold: Maintiens pour l'achever
+        press: Lâche rien !
+        boom: BAM
+      vats:
+        title: Les cuves
+        left: copies chromatiques
+        merdant: Vous… vous avez rangé mes cuves ? Je ne retrouve plus rien.
+      tapes:
+        rec: REC
+        day1: JOUR 1
+        day4: JOUR 4
+        day9: JOUR 9
+        later: JOUR 9, PLUS TARD
+        now: AUJOURD'HUI
+        text1: La spore vient de l'espace. Seule, elle ne prend pas. Il lui faut un terrain.
+        text4a: 'Exposée au bar de Boule : rien, ils parlaient de foot.'
+        text4b: "Même bar, quand quelqu'un dit que c'est la faute des autres : elle a doublé."
+        text9a: Par pure méthode, j'ai classé les sujets. Les bons à gauche, les autres à droite.
+        text9b: La spore a adoré. Ce n'est que de la méthode… non ?
+        textLater: Le dresseur classe aussi. Niveau, rareté, étoiles. Je vais le laisser faire.
+        present: Toi aussi, tu aimes bien les classements.
+        careful: Faites attention. Enfin… fais. Pardon.
+        good: LES BONS
+        others: LES AUTRES
+      escape:
+        title: Elle cherche un nouvel hôte
+        hint: Touche-la pour la chasser
+        taunt0: Lâche-moi, sale gosse.
+        taunt1: Raté.
+        taunt2: T'as les doigts qui puent.
+        ondejeune: Ils t'ont piqué ta place de reine !
+        ondejeuneReply: Dégage, tu pues. Je mange.
+        caillou: Je passe à la télé. Regarde-moi.
+        caillouReply: Pas de pub chez moi, connard.
+        sachatte: Attrape-moi. Je suis une chromatique.
+        sachatteReply: J'en ai cinq cent trois. Toi, je te veux pas. Sale merde.
+        proute: Il y a de la place, là-dedans ?
+        prouteFull: C'est complet.
+        prouteReply: On ne peut même plus être contaminé dans ce pays !
+      nobody:
+        title: Plus de public
+        zone: 'Région libérée : {n} / {total}'
+        quotes:
+          marine-lahaine: Ce n'est pas une défaite, c'est un détournement de victoire. J'ai des assistants pour ça.
+          eric-zemmerde: Mes condamnations, au moins, elles avaient du succès.
+          jordan-bavardella: Les Français attendent des réponses. Moi aussi, Marine répond plus.
+          donald-trompe: Trente-quatre fois coupable, et c'est un jeu avec des slips qui m'enterre ? TRUQUÉ !
+          vladimir-putain: Repli stratégique. Qui a ouvert cette putain de fenêtre ?
+        props:
+          marine-lahaine: Même le chat est parti
+          eric-zemmerde: 'Dédicace : 0 personne'
+          jordan-bavardella: 0 spectateur en direct
+          donald-trompe: Du mauvais côté du mur
+          vladimir-putain: Fenêtre ouverte
+      party:
+        banner: '{name} LES A DÉFONCÉS'
+        champion: Champion
+        chant: Cassez-vous, gros trous du cul !
+        tap: Tape en rythme
+        credits: Générique
+        time: Temps passé à sauver le monde
+        captures: Shlagémons capturés
+        clicks: Coups donnés au doigt
+        maxed: Shlagémons à 200 / 200
+        infections: Contaminations restantes
+        by: Un jeu d'aife
+        thanks: Aucun facho n'a été épargné pendant le tournage
+      breakout:
+        money: CHEZ NOUS
+        purs: DEHORS
+        march: Au pas
+        good: LES BONS
+        others: LES AUTRES
+        marching: Elle fait marcher tout le monde au pas.
+        hold: Touche-la. Retiens-la !
+        late: Trop tard, champion.
+        outside: (1) Dehors
+        enemy: Professeur Merdant · Niv. 200
+        nav:
+          quests: Quêtes
+          dex: Dex
+          map: Carte
+          bag: Sac
+          notifs: Notifs
+        win: Victoire
+      fall:
+        line1: Ah. Elle est chez vous, maintenant.
+        line2: Ici, vous aviez des potions.
+        line3: Dehors, je n'en ai pas fabriqué.
+        error: Sauvegarde impossible.
+        a: À TOI
+        de: DE
+        play: JOUER.
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
