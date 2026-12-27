@@ -5,7 +5,9 @@ import type { Bets, Pocket } from '~/utils/casino/roulette'
 import type { SlotSymbol } from '~/utils/casino/slots'
 import type { TarotState } from '~/utils/casino/tarotGame'
 import { defineStore } from 'pinia'
+import { questSeries } from '~/data/questSeries'
 import { notifyAchievement } from '~/stores/achievements'
+import { useAppeauStore } from '~/stores/appeau'
 import { useQuestsStore } from '~/stores/quests'
 import {
   BJ_MAX_STAKE,
@@ -34,6 +36,9 @@ import { SLOT_MAX_STAKE, SLOT_MIN_STAKE, slotPayout, spinReels } from '~/utils/c
 import { TAROT_DEPOSIT_MULT, TAROT_STAKES } from '~/utils/casino/tarot'
 import { newTarotGame } from '~/utils/casino/tarotGame'
 import { dayKey } from '~/utils/dayKey'
+
+/** Tant de parties perdues pendant la quête, et la suivante est offerte. */
+const POKER_LOSSES_BEFORE_FREE_WIN = 2
 
 export interface BlackjackHand {
   stake: number
@@ -82,6 +87,8 @@ export const useCasinoStore = defineStore('casino', () => {
   const tarotPaid = ref(false)
   const poker = ref<PokerState | null>(null)
   const pokerPaid = ref(false)
+  /** Parties de poker perdues d'affilée pendant qu'une quête en demande une gagnée. */
+  const pokerLosses = ref(0)
 
   const level = computed(() => wild.highestWildLevel)
 
@@ -322,13 +329,30 @@ export const useCasinoStore = defineStore('casino', () => {
     tarotPaid.value = false
   }
 
+  /** Une quête attend une partie de poker gagnée (épreuve d'appeau ou série de Balkanusse). */
+  const pokerQuest = computed(() => {
+    const appeau = useAppeauStore()
+    if (appeau.currentStep?.counter === 'poker' && appeau.baseline !== null)
+      return true
+    const series = questSeries.find(s => s.steps.some(step => step.stat === 'poker'))
+    if (!series)
+      return false
+    const { done } = useQuestsStore()
+    const i = series.steps.findIndex(step => step.stat === 'poker')
+    return !done[series.steps[i].id] && (i === 0 || !!done[series.steps[i - 1].id])
+  })
+  /** La prochaine table est gagnée d'avance. */
+  const pokerFreeWin = computed(() => pokerQuest.value && pokerLosses.value >= POKER_LOSSES_BEFORE_FREE_WIN)
+
   function pokerStart(buyIn: number, opponents?: string[], rng?: () => number): boolean {
     if (pokerLive.value || !stakeOk(buyIn, POKER_BUY_INS[0], chips.value))
       return false
     chips.value -= buyIn
     totalWagered.value += buyIn
     useStatsStore().recordCasino('poker', buyIn, 0)
-    poker.value = newPokerGame(buyIn, opponents ?? drawOpponents(4, rng), rng)
+    const table = newPokerGame(buyIn, opponents ?? drawOpponents(4, rng), rng)
+    table.rigged = pokerFreeWin.value
+    poker.value = table
     pokerPaid.value = false
     return true
   }
@@ -344,6 +368,11 @@ export const useCasinoStore = defineStore('casino', () => {
       totalWon.value += back
       useStatsStore().recordCasino('poker', 0, back)
       pokerPaid.value = true
+      // Compté avant le succès : la quête peut se valider à cet instant.
+      if (back > s.buyIn)
+        pokerLosses.value = 0
+      else if (pokerQuest.value)
+        pokerLosses.value += 1
       if (back > s.buyIn)
         notifyAchievement({ type: 'tally', key: 'poker' })
       noteOutcome(s.buyIn, back)
@@ -371,6 +400,7 @@ export const useCasinoStore = defineStore('casino', () => {
     tarotPaid.value = false
     poker.value = null
     pokerPaid.value = false
+    pokerLosses.value = 0
     totalWagered.value = 0
     totalWon.value = 0
     lastExchange.value = null
@@ -388,6 +418,9 @@ export const useCasinoStore = defineStore('casino', () => {
     tarotPaid,
     poker,
     pokerPaid,
+    pokerLosses,
+    pokerQuest,
+    pokerFreeWin,
     tarotLive,
     pokerLive,
     tarotStart,
@@ -431,6 +464,7 @@ export const useCasinoStore = defineStore('casino', () => {
       'tarotPaid',
       'poker',
       'pokerPaid',
+      'pokerLosses',
       'totalWagered',
       'totalWon',
       'lastExchange',

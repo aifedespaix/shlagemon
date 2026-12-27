@@ -1,6 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { act, aiDecide, legalActions, startHand } from '~/utils/casino/pokerGame'
+import { useAppeauStore } from '~/stores/appeau'
+import { act, aiDecide, legalActions, quitTable, startHand } from '~/utils/casino/pokerGame'
 import { discardable } from '~/utils/casino/tarot'
 import { aiStep, callKing, doDiscard, legalCards, placeBid, playCard } from '~/utils/casino/tarotGame'
 
@@ -105,5 +106,43 @@ describe('casino store : tarot et poker', () => {
     expect(casino.pokerPaid).toBe(true)
     const stack = casino.poker!.stacks[0]
     expect(casino.chips).toBe(400 + stack)
+  })
+
+  it('après deux parties perdues pendant la quête, la suivante est gagnée d\'avance', () => {
+    const casino = useCasinoStore()
+    const appeau = useAppeauStore()
+    appeau.tier = 2
+    appeau.step = 2
+    appeau.baseline = 0
+    casino.chips = 1000
+    const rng = seeded(3)
+    for (let i = 0; i < 2; i++) {
+      expect(casino.pokerFreeWin).toBe(false)
+      casino.pokerStart(100, undefined, rng)
+      casino.pokerRun(x => quitTable(x))
+      casino.pokerLeave()
+    }
+    expect(casino.pokerFreeWin).toBe(true)
+    for (let seed = 1; seed <= 40; seed++) {
+      casino.pokerLosses = 2
+      casino.chips = 1000
+      casino.pokerStart(100, undefined, seeded(seed))
+      casino.pokerRun(x => startHand(x, seeded(seed * 7)))
+      let guard = 0
+      while (!casino.poker!.between && guard++ < 200) {
+        const s = casino.poker!
+        const l = legalActions(s, s.turn)
+        const call = {
+          kind: l.canCheck ? 'check' as const : 'call' as const,
+        }
+        casino.pokerRun(x => act(x, s.turn === 0
+          ? call
+          : aiDecide(x, x.turn, rng).action))
+      }
+      expect(casino.poker!.stacks[0]).toBeGreaterThan(100)
+      casino.pokerRun(x => quitTable(x))
+      expect(casino.pokerLosses).toBe(0)
+      casino.pokerLeave()
+    }
   })
 })

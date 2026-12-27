@@ -64,6 +64,10 @@ export interface PokerState {
   over: 'bust' | 'alone' | 'quit' | null
   /** Main en attente de la suivante. */
   between: boolean
+  /** Partie offerte (quête) : les mains du joueur sont truquées tant qu'il n'a pas de gain. */
+  rigged?: boolean
+  /** La main en cours est imperdable au jeu (le joueur a un carré que rien ne bat). */
+  golden?: boolean
 }
 
 type Rng = () => number
@@ -145,6 +149,9 @@ export function startHand(state: PokerState, rng: Rng = Math.random): boolean {
   state.pots = []
   state.result = null
   state.between = false
+  state.golden = !!state.rigged && state.stacks[0] <= state.buyIn
+  if (state.golden)
+    rigHand(state, rng)
   const { small, big } = blindsFor(state.buyIn)
   const headsUp = alive.filter(Boolean).length === 2
   const sb = headsUp
@@ -167,6 +174,42 @@ export function startHand(state: PokerState, rng: Rng = Math.random): boolean {
       nextStreet(state)
   }
   return true
+}
+
+/**
+ * Donne au joueur une paire et pose les deux cartes du même rang au flop. Les trois
+ * autres cartes du tableau ont des rangs différents et des couleurs différentes :
+ * personne ne peut faire un carré plus haut ni une quinte flush.
+ */
+function rigHand(state: PokerState, rng: Rng) {
+  const rank = 11 + Math.floor(rng() * 4)
+  const card = (suit: number, r: number) => suit * 13 + r - 2
+  const [a, b, c, d] = [0, 1, 2, 3].map(suit => card(suit, rank))
+  const deck = shuffleDeck(rng).filter(x => rankOf(x) !== rank)
+  const kickers: PokerCard[] = []
+  for (let suit = 0; suit < 3; suit++) {
+    const i = deck.findIndex(x => suitOf(x) === suit && kickers.every(k => rankOf(k) !== rankOf(x)))
+    kickers.push(...deck.splice(i, 1))
+  }
+  state.hole = state.inHand.map((alive, i) => {
+    if (i === 0)
+      return [a, b]
+    return alive
+      ? [
+          deck.pop() as number,
+          deck.pop() as number,
+        ]
+      : []
+  })
+  // Le tableau se tire par la fin du paquet : flop, turn, river.
+  state.deck = [
+    ...deck,
+    kickers[2],
+    kickers[1],
+    kickers[0],
+    d,
+    c,
+  ]
 }
 
 function canAct(state: PokerState, i: number): boolean {

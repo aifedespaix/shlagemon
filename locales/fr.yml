@@ -5558,6 +5558,12 @@ components:
         callOdds: 'Main correcte ({strength} %) pour une cote de {odds} % : suivre vaut le coup.'
         callCheap: 'Mise modeste ({odds} % du pot) : suis pour voir la suite.'
         foldWeak: 'Main faible ({strength} %) face à une cote de {odds} % : mieux vaut te coucher.'
+      quest:
+        pending: "Quête : {n}/2 parties perdues. Ensuite, la suivante est gagnée d'avance."
+        free: "Quête : cette partie est gagnée d'avance."
+        golden: 'Main offerte : impossible à perdre'
+        noFold: 'Imbattable : ne te couche pas'
+        cash: Encaisser ✓
     Hall:
       sign: Casino de Paume
       tagline: Ici, la chance a du mal à sortir

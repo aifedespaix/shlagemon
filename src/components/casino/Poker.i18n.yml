@@ -76,6 +76,12 @@ fr:
   leaveText: 'Tu repars avec ton tapis de {n} jetons. La main en cours est perdue.'
   stay: Rester
   standUpConfirm: Me lever
+  quest:
+    pending: 'Quête : {n}/2 parties perdues. Ensuite, la suivante est gagnée d''avance.'
+    free: 'Quête : cette partie est gagnée d''avance.'
+    golden: 'Main offerte : impossible à perdre'
+    noFold: 'Imbattable : ne te couche pas'
+    cash: Encaisser ✓
 en:
   you: You
   youTag: The hero
@@ -154,3 +160,9 @@ en:
   leaveText: 'You leave with your stack of {n} chips. The current hand is lost.'
   stay: Stay
   standUpConfirm: Stand up
+  quest:
+    pending: 'Quest: {n}/2 games lost. After that, the next one is a sure win.'
+    free: 'Quest: this game is a sure win.'
+    golden: 'Free hand: you cannot lose it'
+    noFold: 'Unbeatable: do not fold'
+    cash: Cash out ✓

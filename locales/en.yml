@@ -5551,6 +5551,12 @@ components:
         callOdds: 'Decent hand ({strength}%) at {odds}% pot odds: calling is worth it.'
         callCheap: 'Small bet ({odds}% of the pot): call and see more.'
         foldWeak: 'Weak hand ({strength}%) against {odds}% odds: better fold.'
+      quest:
+        pending: 'Quest: {n}/2 games lost. After that, the next one is a sure win.'
+        free: 'Quest: this game is a sure win.'
+        golden: 'Free hand: you cannot lose it'
+        noFold: 'Unbeatable: do not fold'
+        cash: Cash out ✓
     Hall:
       sign: Paume Casino
       tagline: Where luck struggles to get out
