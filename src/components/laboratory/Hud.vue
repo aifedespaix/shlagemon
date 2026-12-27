@@ -51,6 +51,8 @@ interface LaboratoryHudProps {
   waveKills?: number
   waveTarget?: number
   waveSeconds?: number
+  /** Épreuve d'appeau en cours : astéroïdes détruits sur le total demandé. */
+  trial?: { value: number, need: number } | null
 }
 
 const props = withDefaults(defineProps<LaboratoryHudProps>(), {
@@ -87,6 +89,7 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   waveKills: 0,
   waveTarget: 0,
   waveSeconds: 0,
+  trial: null,
 })
 
 const wavePercentage = computed(() => props.waveTarget > 0
@@ -263,6 +266,10 @@ defineExpose({ updateAim })
             :style="{ width: barWidthStyle }"
           />
         </div>
+      </div>
+
+      <div v-if="trial" class="rounded-full bg-slate-950/70 px-3 py-1 text-xs text-amber-100 font-semibold tabular-nums" role="status" data-test="appeau-asteroids">
+        {{ t('components.panel.Laboratory.appeauTrial', { value: trial.value, need: trial.need }) }}
       </div>
 
       <div

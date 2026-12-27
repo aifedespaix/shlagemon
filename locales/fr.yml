@@ -1895,6 +1895,7 @@ components:
         lootMaster: '{n} Master Ball'
         lootBox: '{tier}'
         lootSp: +{sp} Schlags purs
+      appeauTrial: 'Appeau : {value}/{need} astéroïdes'
     Bar:
       title: Cybercafé
       exit: Quitter le cybercafé
@@ -11525,9 +11526,9 @@ data:
           line: « Vous avez trouvé Slip Road. Nous n'y sommes pas. Nous y sommes le plus gros vendeur. »
           hint: Slip Road se trouve dans le logiciel Oignon. Au cybercafé de Clito Land, ouvre la Corbeille et lance « oignon-portable.exe », puis fais un échange dans Oignon.
         '5':
-          title: Repousser 10 vagues au labo
+          title: Détruire 300 astéroïdes au labo
           line: « La concurrence tente de s'approvisionner chez nous. Défendez le patrimoine familial. »
-          hint: 'Laboratoire : repousse les vagues du combat spatial.'
+          hint: 'Laboratoire : tire sur les astéroïdes.'
     volore:
       title: Vu à la télé
       reward: Volloré te consacre un reportage très sympathique. Tu n'as pas été consulté.
@@ -11970,7 +11971,7 @@ data:
         '31':
           title: Appeau à Lourdauds 1/6
           line: « Repousse le ciel. Tout ce qui vient d'ailleurs doit y retourner, météorites comprises. »
-          hint: 5 vagues d'astéroïdes repoussées au labo.
+          hint: 150 astéroïdes détruits au labo.
         '32':
           title: Appeau à Lourdauds 2/6
           line: "« Trois expéditions. Moi, je reste : quelqu'un doit commenter. »"
@@ -12073,8 +12074,8 @@ data:
           hint: 3 victoires d'arène pendant l'anomalie.
         '57':
           title: Appeau à Fin du Monde 3/6
-          line: « Vingt vagues. Je les avais annoncées, au tome onze, sous un autre nom. »
-          hint: 20 vagues d'astéroïdes repoussées.
+          line: « Cinq cents cailloux. Je les avais annoncés, au tome onze, sous un autre nom. »
+          hint: 500 astéroïdes détruits au labo.
         '58':
           title: Appeau à Fin du Monde 4/6
           line: « Cinq cents combats. Une guerre de civilisation, menée par toi, commentée par moi. »
@@ -13048,7 +13049,7 @@ data:
     lourdauds:
       name: Appeau à Lourdauds
       steps:
-        '1': 5 vagues d'astéroïdes repoussées au labo.
+        '1': 150 astéroïdes détruits au labo.
         '2': 3 expéditions menées au labo.
         '3': Un sudoku résolu sur le PC de Clito Land.
         '4': Une donne de tarot gagnée.
@@ -13090,7 +13091,7 @@ data:
       steps:
         '1': 3 attaques surprises repoussées d'affilée.
         '2': 3 victoires d'arène pendant l'anomalie.
-        '3': 20 vagues d'astéroïdes repoussées.
+        '3': 500 astéroïdes détruits au labo.
         '4': 500 combats gagnés.
         '5': 20 victoires contre des rois ou des reines, revanches comprises.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.

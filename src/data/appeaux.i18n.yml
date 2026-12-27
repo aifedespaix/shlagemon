@@ -53,7 +53,7 @@ en:
     name: Clumsy Oaf Call
     lore: 'Heavy to carry, heavier to hear. The neighbours moved away.'
     steps:
-      '1': Clear 5 asteroid waves at the lab.
+      '1': Destroy 150 asteroids at the lab.
       '2': Run 3 lab expeditions.
       '3': Solve a sudoku on the Clito Land computer.
       '4': Win one deal of tarot.
@@ -95,7 +95,7 @@ en:
     steps:
       '1': Beat 3 surprise attacks in a row.
       '2': Win 3 arena fights during the anomaly.
-      '3': Clear 20 asteroid waves.
+      '3': Destroy 500 asteroids at the lab.
       '4': Win 500 fights.
       '5': 'Beat kings or queens 20 times, rematches included.'
       '6': Beat Zemmerde in a card duel at the hide.
@@ -154,7 +154,7 @@ fr:
     name: Appeau à Lourdauds
     lore: 'Lourd à porter, pire à entendre. Les voisins ont déménagé.'
     steps:
-      '1': '5 vagues d''astéroïdes repoussées au labo.'
+      '1': 150 astéroïdes détruits au labo.
       '2': 3 expéditions menées au labo.
       '3': Un sudoku résolu sur le PC de Clito Land.
       '4': Une donne de tarot gagnée.
@@ -196,7 +196,7 @@ fr:
     steps:
       '1': '3 attaques surprises repoussées d''affilée.'
       '2': '3 victoires d''arène pendant l''anomalie.'
-      '3': '20 vagues d''astéroïdes repoussées.'
+      '3': 500 astéroïdes détruits au labo.
       '4': 500 combats gagnés.
       '5': '20 victoires contre des rois ou des reines, revanches comprises.'
       '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'

@@ -1888,6 +1888,7 @@ components:
         lootMaster: '{n} Master Ball'
         lootBox: '{tier}'
         lootSp: +{sp} pure Schlags
+      appeauTrial: 'Decoy call: {value}/{need} asteroids'
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé
@@ -11523,9 +11524,9 @@ data:
           line: "'You found Slip Road. We are not on it. We are its top seller.'"
           hint: Slip Road lives in the Oignon app. At the Clito Land cybercafé, open the trash, launch “oignon-portable.exe”, then make a trade in Oignon.
         '5':
-          title: Clear 10 waves at the lab
+          title: Destroy 300 asteroids at the lab
           line: "'The competition is trying to source from us. Defend the family heritage.'"
-          hint: 'Laboratory: clear waves in the space fight.'
+          hint: 'Laboratory: shoot the asteroids.'
     volore:
       title: As seen on TV
       reward: Volloré runs a very kind report about you. Nobody asked you.
@@ -11968,7 +11969,7 @@ data:
         '31':
           title: Clumsy Oaf Call 1/6
           line: '"Push back the sky. Whatever comes from elsewhere goes back, meteorites included."'
-          hint: Clear 5 asteroid waves at the lab.
+          hint: Destroy 150 asteroids at the lab.
         '32':
           title: Clumsy Oaf Call 2/6
           line: '"Three expeditions. I stay: someone has to comment."'
@@ -12071,8 +12072,8 @@ data:
           hint: Win 3 arena fights during the anomaly.
         '57':
           title: End of the World Call 3/6
-          line: '"Twenty waves. I announced them in volume eleven, under another name."'
-          hint: Clear 20 asteroid waves.
+          line: '"Five hundred rocks. I announced them in volume eleven, under another name."'
+          hint: Destroy 500 asteroids at the lab.
         '58':
           title: End of the World Call 4/6
           line: '"Five hundred fights. A war of civilisations, fought by you, narrated by me."'
@@ -13046,7 +13047,7 @@ data:
     lourdauds:
       name: Clumsy Oaf Call
       steps:
-        '1': Clear 5 asteroid waves at the lab.
+        '1': Destroy 150 asteroids at the lab.
         '2': Run 3 lab expeditions.
         '3': Solve a sudoku on the Clito Land computer.
         '4': Win one deal of tarot.
@@ -13088,7 +13089,7 @@ data:
       steps:
         '1': Beat 3 surprise attacks in a row.
         '2': Win 3 arena fights during the anomaly.
-        '3': Clear 20 asteroid waves.
+        '3': Destroy 500 asteroids at the lab.
         '4': Win 500 fights.
         '5': Beat kings or queens 20 times, rematches included.
         '6': Beat Zemmerde in a card duel at the hide.

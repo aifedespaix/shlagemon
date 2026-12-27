@@ -22,6 +22,7 @@ fr:
   ultraSignal: 'Signal ULTRA détecté : un ultra shiny ! Master Shlagéball obligatoire.'
   shinySignal: 'Signal chromatique détecté : capture-le pour rendre sa fiche chromatique !'
   finaleReward: "Boss final vaincu : une boîte légendaire t'attend !"
+  appeauTrial: 'Appeau : {value}/{need} astéroïdes'
   wave:
     title: Vague d'astéroïdes
     progress: '{kills}/{target}'
@@ -143,6 +144,7 @@ en:
   ultraSignal: 'ULTRA signal detected: an ultra shiny! Master Shlagéball required.'
   shinySignal: 'Shiny signal detected: capture it to make its entry shiny!'
   finaleReward: 'Final boss defeated: a legendary box awaits!'
+  appeauTrial: 'Decoy call: {value}/{need} asteroids'
   wave:
     title: Asteroid wave
     progress: '{kills}/{target}'

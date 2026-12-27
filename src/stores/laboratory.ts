@@ -23,6 +23,8 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
   /** Records locaux. */
   const bestCombo = ref(0)
   const wavesWon = ref(0)
+  /** Astéroïdes détruits, à la main comme par les armes automatiques. */
+  const asteroidsDestroyed = ref(0)
   /** Case cochée dans le champ : aucun Taurus ne lance de vague ni d'élite. */
   const fightsDisabled = ref(false)
 
@@ -127,6 +129,10 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     wavesWon.value += 1
   }
 
+  function recordAsteroids(count: number) {
+    asteroidsDestroyed.value += count
+  }
+
   function setLegendaryBattleActive(value: boolean) {
     legendaryBattleActive.value = value
   }
@@ -139,6 +145,7 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     legendaryEncounters.value = 0
     bestCombo.value = 0
     wavesWon.value = 0
+    asteroidsDestroyed.value = 0
   }
 
   watch(legendaryBattleThreshold, (threshold) => {
@@ -166,6 +173,8 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     legendaryBattleActive,
     bestCombo,
     wavesWon,
+    asteroidsDestroyed,
+    recordAsteroids,
     fightsDisabled,
     recordCombo,
     recordWaveWon,
@@ -197,6 +206,7 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
       'legendaryEncounters',
       'bestCombo',
       'wavesWon',
+      'asteroidsDestroyed',
       'fightsDisabled',
     ],
   },

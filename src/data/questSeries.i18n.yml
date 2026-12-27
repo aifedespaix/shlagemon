@@ -127,7 +127,7 @@ fr:
       '31':
         title: Appeau à Lourdauds 1/6
         line: '« Repousse le ciel. Tout ce qui vient d''ailleurs doit y retourner, météorites comprises. »'
-        hint: '5 vagues d''astéroïdes repoussées au labo.'
+        hint: 150 astéroïdes détruits au labo.
       '32':
         title: Appeau à Lourdauds 2/6
         line: '« Trois expéditions. Moi, je reste : quelqu''un doit commenter. »'
@@ -230,8 +230,8 @@ fr:
         hint: '3 victoires d''arène pendant l''anomalie.'
       '57':
         title: Appeau à Fin du Monde 3/6
-        line: '« Vingt vagues. Je les avais annoncées, au tome onze, sous un autre nom. »'
-        hint: '20 vagues d''astéroïdes repoussées.'
+        line: '« Cinq cents cailloux. Je les avais annoncés, au tome onze, sous un autre nom. »'
+        hint: 500 astéroïdes détruits au labo.
       '58':
         title: Appeau à Fin du Monde 4/6
         line: '« Cinq cents combats. Une guerre de civilisation, menée par toi, commentée par moi. »'
@@ -341,9 +341,9 @@ fr:
         line: « Vous avez trouvé Slip Road. Nous n'y sommes pas. Nous y sommes le plus gros vendeur. »
         hint: Slip Road se trouve dans le logiciel Oignon. Au cybercafé de Clito Land, ouvre la Corbeille et lance « oignon-portable.exe », puis fais un échange dans Oignon.
       '5':
-        title: Repousser 10 vagues au labo
+        title: Détruire 300 astéroïdes au labo
         line: « La concurrence tente de s'approvisionner chez nous. Défendez le patrimoine familial. »
-        hint: 'Laboratoire : repousse les vagues du combat spatial.'
+        hint: 'Laboratoire : tire sur les astéroïdes.'
   volore:
     title: Vu à la télé
     reward: Volloré te consacre un reportage très sympathique. Tu n'as pas été consulté.
@@ -858,7 +858,7 @@ en:
       '31':
         title: Clumsy Oaf Call 1/6
         line: '"Push back the sky. Whatever comes from elsewhere goes back, meteorites included."'
-        hint: Clear 5 asteroid waves at the lab.
+        hint: Destroy 150 asteroids at the lab.
       '32':
         title: Clumsy Oaf Call 2/6
         line: '"Three expeditions. I stay: someone has to comment."'
@@ -961,8 +961,8 @@ en:
         hint: Win 3 arena fights during the anomaly.
       '57':
         title: End of the World Call 3/6
-        line: '"Twenty waves. I announced them in volume eleven, under another name."'
-        hint: Clear 20 asteroid waves.
+        line: '"Five hundred rocks. I announced them in volume eleven, under another name."'
+        hint: Destroy 500 asteroids at the lab.
       '58':
         title: End of the World Call 4/6
         line: '"Five hundred fights. A war of civilisations, fought by you, narrated by me."'
@@ -1072,9 +1072,9 @@ en:
         line: '''You found Slip Road. We are not on it. We are its top seller.'''
         hint: Slip Road lives in the Oignon app. At the Clito Land cybercafé, open the trash, launch “oignon-portable.exe”, then make a trade in Oignon.
       '5':
-        title: Clear 10 waves at the lab
+        title: Destroy 300 asteroids at the lab
         line: '''The competition is trying to source from us. Defend the family heritage.'''
-        hint: 'Laboratory: clear waves in the space fight.'
+        hint: 'Laboratory: shoot the asteroids.'
   volore:
     title: As seen on TV
     reward: Volloré runs a very kind report about you. Nobody asked you.

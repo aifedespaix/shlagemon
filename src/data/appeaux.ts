@@ -54,7 +54,7 @@ const TARGETS = {
   dojo: poi('dojo'),
   implant: poi('factory'),
   rest: poi('restHome'),
-  wave: poi('laboratory'),
+  asteroids: poi('laboratory'),
   expedition: poi('laboratory'),
 } satisfies Record<string, QuestTarget | undefined>
 
@@ -126,7 +126,7 @@ export const appeaux: Appeau[] = [
     ['contest', 1],
   ]),
   appeau(5, 'lourdauds', '#7c3aed', [
-    ['wave', 5],
+    ['asteroids', 150],
     ['expedition', 3],
     ['sudoku', 1],
     ['tarot', 1],
@@ -156,7 +156,7 @@ export const appeaux: Appeau[] = [
   appeau(9, 'apocalypse', '#b91c1c', [
     ['ambush', 3],
     ['arenaAnomaly', 3],
-    ['wave', 20],
+    ['asteroids', 500],
     ['wins', 500],
     ['kings', 20],
   ]),

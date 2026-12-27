@@ -20,6 +20,8 @@ export const useAppeauStore = defineStore('appeau', () => {
   const step = ref(0)
   /** Compteur relevé au début de l'épreuve. */
   const baseline = ref<number | null>(null)
+  /** Compteur que ce relevé mesure. */
+  const baselineFor = ref<AppeauCounter | null>(null)
   /** Appeau sorti de l'étui : 0 à 9, `SPACE_APPEAU`, ou aucun. */
   const active = ref<number | null>(null)
   const grandLevel = ref(100)
@@ -72,7 +74,7 @@ export const useAppeauStore = defineStore('appeau', () => {
         + (achieved().tallies.challengerematch ?? 0)
       case 'donate': return useEmmosuceStore().donatedItems
       case 'implant': return useFactoryStore().totalLevels
-      case 'wave': return useLaboratoryStore().wavesWon
+      case 'asteroids': return useLaboratoryStore().asteroidsDestroyed
       case 'troc': return useStatsStore().slip.trades
       case 'password': return passwordsFound.value
       case 'contest': return contestsWon.value
@@ -97,10 +99,16 @@ export const useAppeauStore = defineStore('appeau', () => {
   })
 
   function begin() {
-    if (baseline.value !== null || !currentStep.value || !available.value)
+    if (!currentStep.value || !available.value)
+      return
+    const key = currentStep.value.counter
+    // Une épreuve en cours qui a changé de compteur (les vagues devenues des
+    // astéroïdes) repart de zéro au lieu de traîner l'ancien relevé.
+    if (baseline.value !== null && (key !== 'asteroids' || baselineFor.value === key))
       return
     ambushStreak.value = 0
-    baseline.value = counter(currentStep.value.counter)
+    baseline.value = counter(key)
+    baselineFor.value = key
   }
 
   function grant() {
@@ -232,6 +240,7 @@ export const useAppeauStore = defineStore('appeau', () => {
     tier.value = 0
     step.value = 0
     baseline.value = null
+    baselineFor.value = null
     active.value = null
     grandLevel.value = 100
     charges.value = Array.from({ length: SPACE_APPEAU + 1 }, (_, i) => maxCharges(i))
@@ -247,6 +256,7 @@ export const useAppeauStore = defineStore('appeau', () => {
     tier,
     step,
     baseline,
+    baselineFor,
     active,
     grandLevel,
     charges,

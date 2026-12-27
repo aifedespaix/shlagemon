@@ -179,8 +179,8 @@ const allSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'bar', zone: 'village-clitoland' },
     ],
     [
-      'wave',
-      10,
+      'asteroids',
+      300,
       { kind: 'poi', poi: 'laboratory' },
     ],
   ], 'i-carbon-delivery'),

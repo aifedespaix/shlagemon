@@ -37,6 +37,11 @@ interface HudHandle {
 }
 
 const laboratory = useLaboratoryStore()
+const appeauTrial = useAppeauStore()
+/** L'épreuve d'appeau qui se joue ici : son compte reste sous les yeux. */
+const asteroidTrial = computed(() => appeauTrial.goal?.counter === 'asteroids' && appeauTrial.available
+  ? { value: appeauTrial.goal.value, need: appeauTrial.goal.need }
+  : null)
 const audio = useAudioStore()
 const inventory = useInventoryStore()
 const lootBox = useLootBoxStore()
@@ -358,6 +363,7 @@ function payAutoKills(kills: Array<{ type: AsteroidType, rewardMultiplier: numbe
     ? WEEKLY_TYPE_BONUS
     : 1))
   game.addShlagpur(gain)
+  laboratory.recordAsteroids(kills.length)
   autoShooter.lastGain = gain
   // Comme un astéroïde ordinaire : un peu de recherche, jamais plus, et jamais de vague.
   if (!isResearchReady.value)
@@ -1378,6 +1384,7 @@ function fireManualShot(ndcX: number, ndcY: number) {
   else if (relicHit && Math.random() < 0.5) {
     grantBonus()
   }
+  laboratory.recordAsteroids(kills.length)
   wave.addKills(kills.length)
   const outcome = wave.tick()
   if (outcome) {
@@ -1940,6 +1947,7 @@ const ui = useUIStore()
             :wave-kills="wave.kills.value"
             :wave-target="wave.target.value"
             :wave-seconds="wave.remainingSeconds.value"
+            :trial="asteroidTrial"
           />
         </template>
 

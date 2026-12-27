@@ -55,6 +55,7 @@ export function featureAchievementValues(tallies: Record<string, number>): Recor
     donate: () => emmosuce.donatedItems,
     chips: () => casino.totalWagered,
     wave: () => laboratory.wavesWon,
+    asteroids: () => laboratory.asteroidsDestroyed,
     combo: () => laboratory.bestCombo,
     pcwin: () => Object.values(pcGamesStore.wins).reduce((sum, n) => sum + (n ?? 0), 0),
     pclevels: () => Object.keys(pcGamesStore.rewardDay).length,
