@@ -16,22 +16,31 @@ onMounted(() => audio.playSynthSfx('duelCall'))
 </script>
 
 <template>
-  <div v-if="ally && foe" class="call" role="status">
-    <strong>{{ last ? t('components.arena.DuelCall.last') : t('components.arena.DuelCall.duel', { n: arena.currentIndex + 1, total }) }}</strong>
-    <span class="names">
-      <span class="ally">{{ t(ally.base.name) }}</span>
-      <small>{{ t('components.arena.DuelCall.versus') }}</small>
-      <span class="foe">{{ t(foe.base.name) }}</span>
-    </span>
+  <!-- La bande glisse hors de la scène et y reste garée : le cadre la rogne, sinon l'arène défile en largeur. -->
+  <div v-if="ally && foe" class="frame">
+    <div class="call" role="status">
+      <strong>{{ last ? t('components.arena.DuelCall.last') : t('components.arena.DuelCall.duel', { n: arena.currentIndex + 1, total }) }}</strong>
+      <span class="names">
+        <span class="ally">{{ t(ally.base.name) }}</span>
+        <small>{{ t('components.arena.DuelCall.versus') }}</small>
+        <span class="foe">{{ t(foe.base.name) }}</span>
+      </span>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.frame {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  overflow: clip;
+  pointer-events: none;
+}
 .call {
   position: absolute;
   top: 46%;
   inset-inline: 0;
-  z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,7 +49,6 @@ onMounted(() => audio.playSynthSfx('duelCall'))
   background: rgb(15 23 42 / 0.88);
   color: #fff;
   text-align: center;
-  pointer-events: none;
   animation: call 1.4s ease both;
 }
 strong {
