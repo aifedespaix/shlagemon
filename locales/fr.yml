@@ -6819,6 +6819,9 @@ components:
         title: Perdu
         retry: Revanche
         back: Retour à la Palombière
+    CardStats:
+      attack: Attaque
+      defense: Défense
   finale:
     Cinematic:
       aria: Cinématique finale

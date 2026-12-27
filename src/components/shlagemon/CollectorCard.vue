@@ -10,7 +10,7 @@ import { hasShiny } from '~/utils/shiny'
  * duel d'appeau), la description laisse la place à l'image et le toucher est
  * confié au parent.
  */
-const props = defineProps<{ mon: DexShlagemon, compact?: boolean }>()
+const props = defineProps<{ mon: DexShlagemon, compact?: boolean, showLevel?: boolean }>()
 const emit = defineEmits<{ (e: 'press'): void }>()
 const flipped = defineModel<boolean>('flipped', { default: false })
 
@@ -113,6 +113,7 @@ watch(desc, el => el && nextTick(measure))
             <span class="floor" aria-hidden="true" />
             <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" class="sprite" />
             <span v-if="!props.compact" class="stamp">{{ legendary ? t('components.shlagemon.CollectorCard.legendary') : t('components.shlagemon.CollectorCard.rarity', { n: mon.rarity }) }}</span>
+            <span v-if="props.compact && props.showLevel" class="lvl-chip">{{ t('components.shlagemon.CollectorCard.level', { n: mon.lvl }) }}</span>
           </button>
           <div class="types">
             <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
@@ -321,6 +322,19 @@ watch(desc, el => el && nextTick(measure))
   font:
     3.7cqw 'Shlag Marker',
     cursive;
+}
+.lvl-chip {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  border-radius: 0 6cqw 0 1cqw;
+  background: #2b2318;
+  padding: 1cqw 4cqw;
+  color: #f1e7cd;
+  font-size: max(9px, 11cqw);
+  font-weight: 800;
+  line-height: 1.3;
 }
 .types {
   position: absolute;

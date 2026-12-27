@@ -7,7 +7,8 @@ import { appeaux } from './appeaux'
 /**
  * Le duel qui clôt chaque suite d'appeau : trois Shlagémons de Zemmerde contre
  * trois cartes prêtées parmi dix. Les équipes sont les mêmes à chaque essai
- * (on apprend), tout le monde a le même niveau et la même rareté.
+ * (on apprend) et la rareté aussi ; les cartes prêtées diffèrent en niveau, PV,
+ * attaque et défense.
  */
 export type DuelRule = 'none' | 'fog' | 'half' | 'austerity'
 
@@ -30,11 +31,73 @@ export function duelRule(index: number): DuelRule {
 
 export const DECK_SIZE = 10
 export const TEAM_SIZE = 3
-/** Zemmerde triche, et de plus en plus : de +2 % au premier duel à +20 % au dernier. */
+/** Zemmerde triche, et de plus en plus : de +4 % au premier duel à +24 % au dernier. */
 export function foeEdge(index: number): number {
-  return 1.02 + index * 0.02
+  return 1.04 + index * 0.022
 }
 const DUEL_RARITY = 50
+
+/** Ce qui distingue une carte prêtée : écart de niveau, puis PV, attaque et défense en %. */
+export interface DuelProfile {
+  lvl: number
+  hp: number
+  attack: number
+  defense: number
+}
+
+/** Dix tempéraments pour dix cartes : chacun gagne quelque chose et, souvent, le paie. */
+export const DUEL_PROFILES: DuelProfile[] = [
+  { lvl: 5, hp: 0, attack: 0, defense: 0 },
+  {
+    lvl: 3,
+    hp: 10,
+    attack: -15,
+    defense: 0,
+  },
+  {
+    lvl: 0,
+    hp: -20,
+    attack: 35,
+    defense: 0,
+  },
+  {
+    lvl: 0,
+    hp: 40,
+    attack: -20,
+    defense: 0,
+  },
+  {
+    lvl: 0,
+    hp: 0,
+    attack: -15,
+    defense: 60,
+  },
+  {
+    lvl: 0,
+    hp: -30,
+    attack: 55,
+    defense: -25,
+  },
+  { lvl: 0, hp: 0, attack: 0, defense: 0 },
+  {
+    lvl: -3,
+    hp: 30,
+    attack: 0,
+    defense: 25,
+  },
+  {
+    lvl: -5,
+    hp: 0,
+    attack: 30,
+    defense: 0,
+  },
+  {
+    lvl: -3,
+    hp: -10,
+    attack: 0,
+    defense: 0,
+  },
+]
 
 function shuffle<T>(list: T[], rng: () => number): T[] {
   const out = [...list]
@@ -74,8 +137,17 @@ export function duelSpecies(index: number): { foes: BaseShlagemon[], deck: BaseS
   return { foes, deck }
 }
 
+/**
+ * Les cartes à choisir, chacune avec son tempérament. Comme les espèces, il est
+ * fixé par le duel : on apprend d'un essai à l'autre.
+ */
+export function duelDeck(index: number, level: number): DexShlagemon[] {
+  const profiles = shuffle(DUEL_PROFILES, seededRng(`appeau-profiles-${appeaux[index]?.id ?? index}`))
+  return duelSpecies(index).deck.map((base, i) => duelMon(base, level, 1, profiles[i]))
+}
+
 /** Une carte prêtée : sans gènes, sans objet, hors du Shlagédex. */
-export function duelMon(base: BaseShlagemon, level: number, edge = 1): DexShlagemon {
+export function duelMon(base: BaseShlagemon, level: number, edge = 1, profile?: DuelProfile): DexShlagemon {
   const mon = createDexShlagemon(base, false, level, DUEL_RARITY, DUEL_RARITY)
   mon.id = `lent-${mon.id}`
   mon.genes = { hp: 0, attack: 0, defense: 0 }
@@ -83,5 +155,13 @@ export function duelMon(base: BaseShlagemon, level: number, edge = 1): DexShlage
   applyCurrentStats(mon)
   mon.attack = Math.round(mon.attack * edge)
   mon.defense = Math.round(mon.defense * edge)
+  if (profile) {
+    mon.lvl = Math.max(1, level + profile.lvl)
+    applyCurrentStats(mon)
+    mon.hp = Math.round(mon.hp * (1 + profile.hp / 100))
+    mon.hpCurrent = mon.hp
+    mon.attack = Math.round(mon.attack * edge * (1 + profile.attack / 100))
+    mon.defense = Math.round(mon.defense * edge * (1 + profile.defense / 100))
+  }
   return mon
 }

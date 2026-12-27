@@ -6812,6 +6812,9 @@ components:
         title: Lost
         retry: Rematch
         back: Back to the hide
+    CardStats:
+      attack: Attack
+      defense: Defense
   finale:
     Cinematic:
       aria: Final cinematic

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DuelItem } from '~/data/appeauDuels'
 import type { DexShlagemon } from '~/type/shlagemon'
-import { DUEL_ITEMS, duelMon, duelRule, duelSpecies, foeEdge, TEAM_SIZE } from '~/data/appeauDuels'
+import { DUEL_ITEMS, duelDeck, duelMon, duelRule, duelSpecies, foeEdge, TEAM_SIZE } from '~/data/appeauDuels'
 import { appeaux } from '~/data/appeaux'
 import { zemmerde } from '~/data/bar/regulars'
 import { APPEAU_DUEL_MUSIC, PALOMBIERE_MUSIC } from '~/data/music'
@@ -43,12 +43,9 @@ const zoomed = ref<DexShlagemon | null>(null)
 const zoomOpen = ref(false)
 
 function drawDeck() {
-  return [...species.deck]
+  return duelDeck(index, entry.max)
     .sort(() => Math.random() - 0.5)
-    .map(base => ({
-      mon: duelMon(base, entry.max),
-      down: true,
-    }))
+    .map(mon => ({ mon, down: true }))
 }
 function drawFoes() {
   return species.foes.map(base => duelMon(base, entry.max, foeEdge(index)))
@@ -107,6 +104,18 @@ const goLabel = computed(() => {
   return t(`${k}.fight`)
 })
 const ready = computed(() => !disease.active && picked.value.length === TEAM_SIZE && bag.value.length === itemLimit)
+
+// Les trois cartes prises, on amène les objets à l'écran : ils sont souvent sous le bord.
+const items = ref<HTMLElement | null>(null)
+const reducedMotion = useReducedMotion()
+watch(() => picked.value.length, (count) => {
+  if (count === TEAM_SIZE) {
+    nextTick(() => items.value?.scrollIntoView({
+      block: 'nearest',
+      behavior: reducedMotion.value ? 'auto' : 'smooth',
+    }))
+  }
+})
 
 /* ---------- Combat ---------- */
 const team = ref<DexShlagemon[]>([])
@@ -293,8 +302,11 @@ onUnmounted(() => {
         </header>
 
         <div class="flex justify-center gap-2" :aria-label="t(`${k}.foes`)">
-          <div v-for="foe in foes" :key="foe.id" class="slot w-16 [@media(max-height:700px)]:w-12 md:w-24">
-            <ShlagemonCollectorCard :mon="foe" :flipped="rule === 'fog'" compact />
+          <div v-for="foe in foes" :key="foe.id" class="w-16 [@media(max-height:700px)]:w-14 md:w-24">
+            <div class="slot mx-auto [@media(max-height:700px)]:w-12">
+              <ShlagemonCollectorCard :mon="foe" :flipped="rule === 'fog'" compact show-level />
+            </div>
+            <AppeauCardStats :mon="foe" :class="rule === 'fog' ? 'invisible' : ''" />
           </div>
         </div>
 
@@ -303,47 +315,51 @@ onUnmounted(() => {
           <span class="tabular-nums">{{ picked.length }}/{{ TEAM_SIZE }}</span>
         </div>
         <div class="grid grid-cols-5 gap-x-1.5 gap-y-2">
-          <div
-            v-for="card in deck"
-            :key="card.mon.id"
-            class="slot relative rounded-md"
-            :class="picked.includes(card.mon.id) ? 'picked' : ''"
-            @pointerdown="pressStart(card)"
-            @pointerup="pressEnd"
-            @pointerleave="pressEnd"
-            @pointercancel="pressEnd"
-            @contextmenu.prevent
-          >
-            <ShlagemonCollectorCard :mon="card.mon" :flipped="card.down" compact @press="touch(card)" />
-            <span v-if="picked.includes(card.mon.id)" class="rank">{{ picked.indexOf(card.mon.id) + 1 }}</span>
+          <div v-for="card in deck" :key="card.mon.id" class="min-w-0">
+            <div
+              class="slot relative rounded-md"
+              :class="picked.includes(card.mon.id) ? 'picked' : ''"
+              @pointerdown="pressStart(card)"
+              @pointerup="pressEnd"
+              @pointerleave="pressEnd"
+              @pointercancel="pressEnd"
+              @contextmenu.prevent
+            >
+              <ShlagemonCollectorCard :mon="card.mon" :flipped="card.down" compact show-level @press="touch(card)" />
+              <span v-if="picked.includes(card.mon.id)" class="rank">{{ picked.indexOf(card.mon.id) + 1 }}</span>
+            </div>
+            <!-- La place est réservée : la grille ne bouge pas quand une carte se retourne. -->
+            <AppeauCardStats :mon="card.mon" :class="card.down ? 'invisible' : ''" />
           </div>
         </div>
         <p v-if="deck.every(c => c.down)" class="m-0 text-center text-xs op-70 [@media(max-height:700px)]:hidden">
           {{ t(`${k}.cardHint`) }}
         </p>
 
-        <div class="flex justify-between text-sm font-bold">
-          <span>{{ t(`${k}.pickItems`) }}</span>
-          <span class="tabular-nums">{{ bag.length }}/{{ itemLimit }}</span>
+        <div ref="items" class="flex shrink-0 flex-col gap-2">
+          <div class="flex justify-between text-sm font-bold">
+            <span>{{ t(`${k}.pickItems`) }}</span>
+            <span class="tabular-nums">{{ bag.length }}/{{ itemLimit }}</span>
+          </div>
+          <div class="grid grid-cols-6 gap-1.5">
+            <UiButton
+              v-for="item in DUEL_ITEMS"
+              :key="item.id"
+              v-tooltip="t(`${k}.items.${item.id}.name`)"
+              native-type="button"
+              :variant="bag.includes(item.id) ? 'plain' : 'outline'"
+              :tone="bag.includes(item.id) ? 'brand' : 'neutral'"
+              :aria-label="t(`${k}.items.${item.id}.name`)"
+              :aria-pressed="bag.includes(item.id)"
+              @click="toggleItem(item.id)"
+            >
+              <span class="text-2xl" :class="item.icon" aria-hidden="true" />
+            </UiButton>
+          </div>
+          <p v-if="hint" class="m-0 text-center text-xs">
+            <b>{{ t(`${k}.items.${hint}.name`) }}</b> : {{ t(`${k}.items.${hint}.effect`) }}
+          </p>
         </div>
-        <div class="grid grid-cols-6 gap-1.5">
-          <UiButton
-            v-for="item in DUEL_ITEMS"
-            :key="item.id"
-            v-tooltip="t(`${k}.items.${item.id}.name`)"
-            native-type="button"
-            :variant="bag.includes(item.id) ? 'plain' : 'outline'"
-            :tone="bag.includes(item.id) ? 'brand' : 'neutral'"
-            :aria-label="t(`${k}.items.${item.id}.name`)"
-            :aria-pressed="bag.includes(item.id)"
-            @click="toggleItem(item.id)"
-          >
-            <span class="text-2xl" :class="item.icon" aria-hidden="true" />
-          </UiButton>
-        </div>
-        <p v-if="hint" class="m-0 text-center text-xs">
-          <b>{{ t(`${k}.items.${hint}.name`) }}</b> : {{ t(`${k}.items.${hint}.effect`) }}
-        </p>
       </div>
       <UiButton variant="plain" native-type="button" block size="lg" :disabled="!ready" @click="fight">
         {{ goLabel }}
