@@ -37,7 +37,7 @@ const name = computed(() => props.mon
     <div class="min-w-0 flex-1">
       <div class="flex items-center gap-1.5">
         <span class="truncate text-sm font-semibold">{{ name }}</span>
-        <span class="shrink-0 text-xs text-gray-600 font-bold tabular-nums dark:text-gray-300">
+        <span v-if="job.points" class="shrink-0 text-xs text-gray-600 font-bold tabular-nums dark:text-gray-300">
           {{ job.fromRarity }}
           <span class="i-carbon-arrow-right inline-block align-middle" aria-hidden="true" />
           {{ job.targetRarity }}
@@ -59,7 +59,8 @@ const name = computed(() => props.mon
           <span class="tabular-nums">{{ t('components.dojo.JobRow.remaining', { time: formatCountdown(seconds) }) }}</span>
           <span>{{ t('components.dojo.JobRow.endsAt', { time: clock }) }}</span>
         </template>
-        <span>{{ t('components.dojo.JobRow.points', { n: job.points }, job.points) }}</span>
+        <span v-if="job.points">{{ t('components.dojo.JobRow.points', { n: job.points }, job.points) }}</span>
+        <span v-else>{{ t('components.panel.Dojo.sparring.title') }}</span>
       </div>
     </div>
     <UiButton

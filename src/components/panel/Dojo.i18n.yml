@@ -6,14 +6,15 @@ fr:
     running: Ton Shlagémon s'entraîne. Reviens plus tard pour voir les résultats.
     idle: Aucun entraînement en cours. Reviens quand tu veux renforcer tes Shlagémons.
   selectMon: Entraîner un Shlagémon
-  allMaxed: Tous tes Shlagémons sont au maximum.
+  sparring:
+    title: Séance pour la forme
+    explain: Déjà à {n} de rareté, rien à gagner. La séance compte quand même pour les missions.
   selected: Shlagémon sélectionné
   controls: Contrôles
   rarity:
     current: Rareté actuelle
     after: Rareté après
     points: Points d’entraînement
-    limitReached: Impossible de dépasser 100 de rareté.
   cost:
     label: Coût
     insufficient: Fonds insuffisants
@@ -38,6 +39,7 @@ fr:
     started: Entraînement lancé !
     finished: Entraînement terminé ! Récupère ton Shlagémon.
     collected: Shlagémon récupéré ! Rareté améliorée.
+    sparred: Shlagémon récupéré ! Il a transpiré pour rien, mais ça compte.
   during:
     unselected:
       - Le chemin de la perfection commence par un premier pas. Choisis ton disciple.
@@ -45,6 +47,9 @@ fr:
     selected:
       - '{shlagemon_name} a du potentiel. Règle ses points, et que la sueur coule.'
       - "Chaque point de rareté, c'est une minute de souffrance pour {shlagemon_name}."
+    maxed:
+      - "{shlagemon_name} n'a plus rien à apprendre. Il va quand même transpirer, en paix."
+      - "La perfection est atteinte. Recommence, ou je t'en colle une. Avec amour."
     running:
       - "Tes disciples transpirent. C'est bon signe."
       - La patience est la plus puante des vertus.
@@ -72,14 +77,15 @@ en:
     running: Your Shlagémon is training. Come back later to see the results.
     idle: No training in progress. Come back whenever you want to strengthen your Shlagémons.
   selectMon: Train a Shlagémon
-  allMaxed: All your Shlagémons are maxed out.
+  sparring:
+    title: Just-for-show session
+    explain: Already at {n} rarity, nothing to gain. The session still counts for missions.
   selected: Selected Shlagémon
   controls: Controls
   rarity:
     current: Current rarity
     after: Rarity after
     points: Training points
-    limitReached: Cannot exceed 100 rarity.
   cost:
     label: Cost
     insufficient: Insufficient funds
@@ -104,6 +110,7 @@ en:
     started: Training started!
     finished: Training finished! Retrieve your Shlagémon.
     collected: Shlagémon retrieved! Rarity improved.
+    sparred: Shlagémon retrieved! All that sweat for nothing, but it counts.
   during:
     unselected:
       - The path to perfection starts with a first step. Pick your disciple.
@@ -111,6 +118,9 @@ en:
     selected:
       - '{shlagemon_name} has potential. Set its points and let the sweat flow.'
       - 'Each rarity point is one minute of suffering for {shlagemon_name}.'
+    maxed:
+      - '{shlagemon_name} has nothing left to learn. It will sweat anyway, in peace.'
+      - Perfection is reached. Do it again or I slap you. With love.
     running:
       - "Your disciples are sweating. That's a good sign."
       - Patience is the smelliest of virtues.

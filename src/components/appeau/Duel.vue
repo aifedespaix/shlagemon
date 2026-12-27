@@ -290,10 +290,10 @@ onUnmounted(() => {
 
 <template>
   <LayoutTitledPanel title="" village :show-footer="false" @exit="emit('close')">
-    <div v-if="stage === 'prep'" class="mx-auto h-full max-w-lg min-h-0 w-full flex flex-col gap-2 p-2">
-      <div class="tiny-scrollbar min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto">
+    <div v-if="stage === 'prep'" class="prep mx-auto h-full max-w-lg min-h-0 w-full flex flex-col gap-2 p-2">
+      <div class="tiny-scrollbar min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto px-1.5 pt-1">
         <header class="flex items-end gap-2">
-          <img src="/characters/eric-zemmerde/eric-zemmerde-w512.webp" :alt="zemmerde.name" class="h-22 w-22 shrink-0 object-contain [@media(max-height:700px)]:hidden md:h-36 md:w-36">
+          <img src="/characters/eric-zemmerde/eric-zemmerde-w512.webp" :alt="zemmerde.name" class="boss shrink-0 object-contain [@media(max-height:700px)]:hidden">
           <div class="min-w-0 flex-1 pb-1">
             <b class="block">{{ t(`data.appeaux.${entry.id}.name`) }}</b>
             <span class="block text-sm italic [@media(max-height:700px)]:hidden">{{ t(`${k}.taunt`) }}</span>
@@ -302,7 +302,7 @@ onUnmounted(() => {
         </header>
 
         <div class="flex justify-center gap-2" :aria-label="t(`${k}.foes`)">
-          <div v-for="foe in foes" :key="foe.id" class="w-16 [@media(max-height:700px)]:w-14 md:w-24">
+          <div v-for="foe in foes" :key="foe.id" class="foe w-16 [@media(max-height:700px)]:w-14">
             <div class="slot mx-auto [@media(max-height:700px)]:w-12">
               <ShlagemonCollectorCard :mon="foe" :flipped="rule === 'fog'" compact show-level />
             </div>
@@ -337,15 +337,17 @@ onUnmounted(() => {
         </p>
 
         <div ref="items" class="flex shrink-0 flex-col gap-2">
-          <div class="flex justify-between text-sm font-bold">
-            <span>{{ t(`${k}.pickItems`) }}</span>
+          <!-- L'effet de l'objet touché remplace le titre : rien ne s'ajoute sous la rangée. -->
+          <div class="flex justify-between gap-2 text-sm font-bold">
+            <span v-if="hint" class="font-normal" role="status"><b>{{ t(`${k}.items.${hint}.name`) }}</b> : {{ t(`${k}.items.${hint}.effect`) }}</span>
+            <span v-else>{{ t(`${k}.pickItems`) }}</span>
             <span class="tabular-nums">{{ bag.length }}/{{ itemLimit }}</span>
           </div>
           <div class="grid grid-cols-6 gap-1.5">
             <UiButton
               v-for="item in DUEL_ITEMS"
               :key="item.id"
-              v-tooltip="t(`${k}.items.${item.id}.name`)"
+              v-tooltip.bottom="t(`${k}.items.${item.id}.name`)"
               native-type="button"
               :variant="bag.includes(item.id) ? 'plain' : 'outline'"
               :tone="bag.includes(item.id) ? 'brand' : 'neutral'"
@@ -356,9 +358,6 @@ onUnmounted(() => {
               <span class="text-2xl" :class="item.icon" aria-hidden="true" />
             </UiButton>
           </div>
-          <p v-if="hint" class="m-0 text-center text-xs">
-            <b>{{ t(`${k}.items.${hint}.name`) }}</b> : {{ t(`${k}.items.${hint}.effect`) }}
-          </p>
         </div>
       </div>
       <UiButton variant="plain" native-type="button" block size="lg" :disabled="!ready" @click="fight">
@@ -471,6 +470,23 @@ onUnmounted(() => {
 @media (max-height: 700px) {
   .slot {
     aspect-ratio: 5 / 6;
+  }
+}
+/* Grand écran : les cartes suivent la hauteur disponible, pour tout montrer sans défiler. */
+.boss {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+@media (min-width: 768px) {
+  .prep {
+    max-width: clamp(22rem, 110dvh - 26rem, 32rem);
+  }
+  .boss {
+    width: clamp(5rem, 30dvh - 9rem, 9rem);
+    height: clamp(5rem, 30dvh - 9rem, 9rem);
+  }
+  .foe {
+    width: clamp(4rem, 20dvh - 5.5rem, 6rem);
   }
 }
 .picked {

@@ -2,7 +2,7 @@
 import type { DialogNode } from '~/type/dialog'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { glandhi } from '~/data/characters/glandhi'
-import { dojoDurationMs, dojoTrainingWins } from '~/utils/dojo'
+import { DOJO_SPARRING_WINS, dojoDurationMs, dojoTrainingWins } from '~/utils/dojo'
 
 const audio = useAudioStore()
 const panel = useMainPanelStore()
@@ -13,8 +13,16 @@ const MAX_RARITY = computed(() => useAnomalyStore().maxRarity)
 const busyIds = useBusyShlagemonIds()
 const { t, tm, locale } = useI18n()
 
-/** Shlagémons déjà à la rareté maximale : le dojo ne peut plus rien pour eux. */
-const maxedIds = computed(() => dex.shlagemons.filter(m => m.rarity >= MAX_RARITY.value).map(m => m.id))
+/**
+ * Les Shlagémons à la rareté maximale ne sont cachés que s'il en reste un à
+ * faire progresser ; sinon ils restent proposés pour une séance pour la forme.
+ */
+const hiddenIds = computed(() => {
+  const canProgress = dex.shlagemons.some(m => m.rarity < MAX_RARITY.value && !busyIds.value.includes(m.id))
+  return canProgress
+    ? dex.shlagemons.filter(m => m.rarity >= MAX_RARITY.value).map(m => m.id)
+    : []
+})
 
 const selected = ref<DexShlagemon | null>(null)
 const selectorOpen = ref(false)
@@ -29,10 +37,14 @@ const points = computed(() => maxed.value
   ? 0
   : Math.min(safeMax.value, Math.max(1, target.value - current.value)))
 const cost = computed(() => dojo.costFor(current.value, points.value))
-const wins = computed(() => dojoTrainingWins(current.value, points.value, MAX_RARITY.value))
-const durationMin = computed(() => Math.round(dojoDurationMs(points.value) / 60_000))
-const endsAt = computed(() => new Date(dojo.now + dojoDurationMs(points.value)))
-const canStart = computed(() => Boolean(selected.value) && points.value >= 1 && cost.value <= game.shlagidolar)
+const wins = computed(() => maxed.value
+  ? DOJO_SPARRING_WINS
+  : dojoTrainingWins(current.value, points.value, MAX_RARITY.value))
+/** Une séance pour la forme (rareté maximale) dure aussi longtemps qu'un point. */
+const durationMs = computed(() => dojoDurationMs(Math.max(1, points.value)))
+const durationMin = computed(() => Math.round(durationMs.value / 60_000))
+const endsAt = computed(() => new Date(dojo.now + durationMs.value))
+const canStart = computed(() => Boolean(selected.value) && cost.value <= game.shlagidolar)
 
 /** Plus grand nombre de points que le portefeuille permet de payer d'un coup. */
 const affordablePoints = computed(() => {
@@ -68,7 +80,7 @@ const quipState = computed(() => {
   if (readyJobs.value.length)
     return 'completed'
   if (selected.value)
-    return 'selected'
+    return maxed.value ? 'maxed' : 'selected'
   if (jobs.value.length)
     return 'running'
   return 'unselected'
@@ -210,7 +222,7 @@ defineExpose({ selected })
               </button>
 
               <p v-if="selected && maxed" class="rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-900/30 dark:text-amber-200" role="status">
-                {{ t('components.panel.Dojo.rarity.limitReached') }}
+                {{ t('components.panel.Dojo.sparring.explain', { n: current }) }}
               </p>
               <DojoRarityGauge
                 v-else-if="selected"
@@ -231,19 +243,19 @@ defineExpose({ selected })
           <div class="dojo__col">
             <!-- Réglage, prix, lancement -->
             <section
-              v-if="selected && !maxed"
+              v-if="selected"
               class="flex flex-col gap-3 border border-gray-200 rounded-2xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800"
               style="order: 2"
               aria-labelledby="dojo-plan"
             >
               <header class="flex items-baseline justify-between gap-2">
                 <h3 id="dojo-plan" class="text-sm font-bold">
-                  {{ t('components.panel.Dojo.plan') }}
+                  {{ maxed ? t('components.panel.Dojo.sparring.title') : t('components.panel.Dojo.plan') }}
                 </h3>
-                <span class="text-lg font-bold tabular-nums">+{{ points }}</span>
+                <span v-if="!maxed" class="text-lg font-bold tabular-nums">+{{ points }}</span>
               </header>
 
-              <div class="flex flex-wrap gap-1.5" role="group" :aria-label="t('components.panel.Dojo.quick')">
+              <div v-if="!maxed" class="flex flex-wrap gap-1.5" role="group" :aria-label="t('components.panel.Dojo.quick')">
                 <UiButton
                   v-for="n in QUICK"
                   :key="n"
@@ -296,7 +308,7 @@ defineExpose({ selected })
             </section>
 
             <section
-              v-else-if="!selected"
+              v-else
               class="border border-gray-200 rounded-2xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800"
               style="order: 2"
             >
@@ -353,8 +365,7 @@ defineExpose({ selected })
           v-model="selectorOpen"
           :title="t('components.panel.Dojo.selectMon')"
           :disabled-ids="busyIds"
-          :hidden-ids="maxedIds"
-          :all-hidden-message="t('components.panel.Dojo.allMaxed')"
+          :hidden-ids="hiddenIds"
           @select="selectMon"
         />
         <UiModal v-model="howOpen" :title="t('components.panel.Dojo.how')" size="md">
