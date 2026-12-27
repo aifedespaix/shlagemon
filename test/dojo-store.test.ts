@@ -88,6 +88,28 @@ describe('dojo store', () => {
     expect(useAchievementsStore().counters.tallies.dojo).toBe(1)
   })
 
+  it('tweaks one stat roll of a finished Shlagémon, up to the natural maximum', () => {
+    const game = useGameStore()
+    game.addShlagidolar(200000000)
+    const dex = useShlagedexStore()
+    const mon = dex.createShlagemon(pikachiant)
+    mon.genes = { hp: 4, attack: -5, defense: 5 }
+    const dojo = useDojoStore()
+    mon.rarity = 200
+    mon.lvl = 199
+    expect(dojo.startRetouch(mon.id, 'hp').ok).toBe(false)
+    mon.lvl = 200
+    expect(dojo.startRetouch(mon.id, 'defense').ok).toBe(false)
+    expect(dojo.startRetouch(mon.id, 'hp').ok).toBe(true)
+    const job = dojo.getJob(mon.id)!
+    expect(job.endsAt - job.startedAt).toBe(10 * 60_000)
+    dojo.now = job.endsAt = Date.now()
+    dojo.completeIfDue(mon.id)
+    expect(dojo.collect(mon.id)).toBe(true)
+    expect(mon.genes).toEqual({ hp: 5, attack: -5, defense: 5 })
+    expect(mon.rarity).toBe(200)
+  })
+
   it('updates remaining time as time elapses', () => {
     vi.useFakeTimers()
     const game = useGameStore()

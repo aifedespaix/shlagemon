@@ -42,6 +42,7 @@ declare global {
   const MOTION_INVITE_KILLS: typeof import('./stores/motionOnboarding').MOTION_INVITE_KILLS
   const MOTION_REVIEW_USES: typeof import('./stores/motionOnboarding').MOTION_REVIEW_USES
   const MULTI_EXP_BASE_POOL: typeof import('./stores/multiExp').MULTI_EXP_BASE_POOL
+  const MULTI_EXP_GAIN_MS: typeof import('./stores/multiExp').MULTI_EXP_GAIN_MS
   const MULTI_EXP_MAX_ACTIVE_COST: typeof import('./stores/multiExp').MULTI_EXP_MAX_ACTIVE_COST
   const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
   const MULTI_EXP_POOL_PER_SLOT: typeof import('./stores/multiExp').MULTI_EXP_POOL_PER_SLOT
@@ -804,7 +805,7 @@ declare global {
   export type { MotionPrompt } from './stores/motionOnboarding'
   import('./stores/motionOnboarding')
   // @ts-ignore
-  export type { MultiExpObjectiveKind, MultiExpObjective } from './stores/multiExp'
+  export type { MultiExpGain, MultiExpObjectiveKind, MultiExpObjective } from './stores/multiExp'
   import('./stores/multiExp')
   // @ts-ignore
   export type { MusicPlaylist } from './stores/musicLibrary'
@@ -893,6 +894,7 @@ declare module 'vue' {
     readonly MOTION_INVITE_KILLS: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_INVITE_KILLS']>
     readonly MOTION_REVIEW_USES: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_REVIEW_USES']>
     readonly MULTI_EXP_BASE_POOL: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_BASE_POOL']>
+    readonly MULTI_EXP_GAIN_MS: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_GAIN_MS']>
     readonly MULTI_EXP_MAX_ACTIVE_COST: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_ACTIVE_COST']>
     readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
     readonly MULTI_EXP_POOL_PER_SLOT: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_POOL_PER_SLOT']>

@@ -26,6 +26,7 @@ const dex = reactive({
   shlagemons: [] as FakeMon[],
   activeShlagemon: null as FakeMon | null,
   gainXp,
+  effectiveXpGain: (_mon: unknown, amount: number) => amount,
 })
 vi.mock('~/stores/shlagedex', () => ({
   useShlagedexStore: () => dex,

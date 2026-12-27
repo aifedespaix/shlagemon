@@ -16,6 +16,15 @@ export const MULTI_EXP_BASE_POOL = 50
 /** Extra pool granted by each slot beyond the first, in percent. */
 export const MULTI_EXP_POOL_PER_SLOT = 10
 
+/** Temps d'affichage du gain d'XP sur la carte d'un membre, en millisecondes. */
+export const MULTI_EXP_GAIN_MS = 1500
+
+/** Dernier gain d'un membre ; `seq` change à chaque victoire pour rejouer l'animation. */
+export interface MultiExpGain {
+  amount: number
+  seq: number
+}
+
 /** Plus grosse part (en %) de son gain que le principal cède à la liste. */
 export const MULTI_EXP_MAX_ACTIVE_COST = 50
 
@@ -85,6 +94,22 @@ export const useMultiExpStore = defineStore('multiExp', () => {
 
   /** Coupé par le joueur : équipe et réglages gardés, toute l'XP au principal. */
   const paused = ref(false)
+
+  /** Gains à montrer sur les cartes, par id : éphémères, jamais sauvegardés. */
+  const gains = ref<Record<string, MultiExpGain>>({})
+  const gainTimers = new Map<string, ReturnType<typeof setTimeout>>()
+  let gainSeq = 0
+
+  function showGain(id: string, amount: number) {
+    if (amount <= 0)
+      return
+    gains.value[id] = { amount, seq: ++gainSeq }
+    clearTimeout(gainTimers.get(id))
+    gainTimers.set(id, setTimeout(() => {
+      delete gains.value[id]
+      gainTimers.delete(id)
+    }, MULTI_EXP_GAIN_MS))
+  }
 
   const unlocked = computed(() => legacyUnlocked.value || player.hasBadge(MULTI_EXP_UNLOCK_ARENA))
 
@@ -343,6 +368,9 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     const amount = Math.round(xp * percent / 100)
     if (amount <= 0)
       return
+    // Avant le gain : la pénalité de sur-niveau dépend du niveau actuel.
+    for (const mon of receivers.value)
+      showGain(mon.id, dex.effectiveXpGain(mon, amount, enemyLevel))
     // En parallèle : tous les niveaux sont gagnés d'un coup et les évolutions
     // arrivent ensemble dans la file de `useEvolutionStore` (présentées une à une).
     await Promise.all([...receivers.value].map(mon => partialHeal
@@ -469,6 +497,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     announcedSlots,
     autoRemoved,
     paused,
+    gains,
     setPaused,
     wasted,
     setTeam,

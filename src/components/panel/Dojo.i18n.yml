@@ -6,6 +6,10 @@ fr:
     running: Ton Shlagémon s'entraîne. Reviens plus tard pour voir les résultats.
     idle: Aucun entraînement en cours. Reviens quand tu veux renforcer tes Shlagémons.
   selectMon: Entraîner un Shlagémon
+  retouch:
+    title: Retouche du tirage
+    perfect: 'Tirage parfait : +5 % partout. Il ne reste que la frime.'
+    needsLevel: Au niveau 200, tu pourras retoucher son tirage.
   sparring:
     title: Séance pour la forme
     explain: Déjà à {n} de rareté, rien à gagner. La séance compte quand même pour les missions.
@@ -39,6 +43,7 @@ fr:
     started: Entraînement lancé !
     finished: Entraînement terminé ! Récupère ton Shlagémon.
     collected: Shlagémon récupéré ! Rareté améliorée.
+    retouched: Shlagémon récupéré ! Tirage amélioré.
     sparred: Shlagémon récupéré ! Il a transpiré pour rien, mais ça compte.
   during:
     unselected:
@@ -47,6 +52,9 @@ fr:
     selected:
       - '{shlagemon_name} a du potentiel. Règle ses points, et que la sueur coule.'
       - "Chaque point de rareté, c'est une minute de souffrance pour {shlagemon_name}."
+    retouch:
+      - '{shlagemon_name} est fini. Pas parfait. On peut encore arranger ça, dans la paix.'
+      - 'Choisis ce qui cloche chez {shlagemon_name}. Moi, je dirais tout.'
     maxed:
       - "{shlagemon_name} n'a plus rien à apprendre. Il va quand même transpirer, en paix."
       - "La perfection est atteinte. Recommence, ou je t'en colle une. Avec amour."
@@ -77,6 +85,10 @@ en:
     running: Your Shlagémon is training. Come back later to see the results.
     idle: No training in progress. Come back whenever you want to strengthen your Shlagémons.
   selectMon: Train a Shlagémon
+  retouch:
+    title: Stat tweak
+    perfect: 'Perfect roll: +5 % everywhere. Only showing off is left.'
+    needsLevel: At level 200 you will be able to tweak its roll.
   sparring:
     title: Just-for-show session
     explain: Already at {n} rarity, nothing to gain. The session still counts for missions.
@@ -110,6 +122,7 @@ en:
     started: Training started!
     finished: Training finished! Retrieve your Shlagémon.
     collected: Shlagémon retrieved! Rarity improved.
+    retouched: Shlagémon retrieved! Roll improved.
     sparred: Shlagémon retrieved! All that sweat for nothing, but it counts.
   during:
     unselected:
@@ -118,6 +131,9 @@ en:
     selected:
       - '{shlagemon_name} has potential. Set its points and let the sweat flow.'
       - 'Each rarity point is one minute of suffering for {shlagemon_name}.'
+    retouch:
+      - '{shlagemon_name} is finished. Not perfect. We can still fix that, peacefully.'
+      - 'Pick what is wrong with {shlagemon_name}. I would say everything.'
     maxed:
       - '{shlagemon_name} has nothing left to learn. It will sweat anyway, in peace.'
       - Perfection is reached. Do it again or I slap you. With love.

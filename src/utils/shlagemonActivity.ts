@@ -15,7 +15,7 @@ export interface ShlagemonActivity {
   progress: number
   /** Expédition : mission choisie. */
   mission?: ExpeditionMissionId
-  /** Dojo : points de rareté visés. */
+  /** Dojo : rareté visée (absente si l'entraînement ne la fait pas monter). */
   targetRarity?: number
 }
 
@@ -23,7 +23,7 @@ interface TimedJob { endsAt: number, startedAt?: number, status?: 'running' | 'c
 
 export interface ActivitySources {
   expeditions: readonly (TimedJob & { monIds: string[], mission: ExpeditionMissionId })[]
-  dojoJobs: Readonly<Record<string, (TimedJob & { targetRarity: number }) | undefined>>
+  dojoJobs: Readonly<Record<string, (TimedJob & { targetRarity: number, points?: number }) | undefined>>
   breedingJobs: Readonly<Record<string, (TimedJob & { monId: string }) | undefined>>
   couchSeats: readonly CouchSeat[]
   now: number
@@ -66,7 +66,9 @@ export function resolveShlagemonActivity(monId: string, busy: boolean | undefine
   if (dojo) {
     return {
       kind: 'dojo',
-      targetRarity: dojo.targetRarity,
+      targetRarity: dojo.points === 0
+        ? undefined
+        : dojo.targetRarity,
       ...timing(dojo, src.now),
     }
   }
