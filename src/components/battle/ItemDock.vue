@@ -12,7 +12,7 @@ import { HAPTIC, vibrate } from '~/utils/haptics'
  */
 const props = defineProps<{
   /** Ce que le combat autorise. */
-  mode: 'wild' | 'trainer' | 'king' | 'boss' | 'forbidden'
+  mode: 'wild' | 'trainer' | 'king' | 'boss'
   enemy: DexShlagemon
   /** Combat arrêté : on ne lance pas. */
   busy: boolean
@@ -79,14 +79,14 @@ const stopped = computed(() => item.value?.kind === 'net'
   ? props.netBusy
   : props.busy || props.capturing)
 const off = computed(() => {
-  if (waiting.value || props.mode === 'forbidden')
+  if (waiting.value)
     return true
   if (isKing.value)
     return king.used
   return throws.cooldown > 0 || redundant.value
 })
 const value = computed(() => {
-  if (props.mode === 'forbidden' || (isKing.value && king.used))
+  if (isKing.value && king.used)
     return ''
   if (!isKing.value && throws.cooldown > 0)
     return t('components.battle.ItemDock.seconds', { n: throws.cooldown })
@@ -95,12 +95,6 @@ const value = computed(() => {
     : ''
 })
 const line = computed(() => {
-  if (props.mode === 'forbidden') {
-    return {
-      text: t('components.battle.ItemDock.forbidden'),
-      tone: '',
-    }
-  }
   if (waiting.value) {
     return {
       text: t('components.battle.ItemDock.waitCapture'),
@@ -315,10 +309,6 @@ function placeTray() {
   }
 }
 function togglePick() {
-  if (props.mode === 'forbidden') {
-    pulse('nope')
-    return
-  }
   placeTray()
   picking.value = !picking.value
 }
@@ -412,7 +402,7 @@ useEventListener('keyup', (e: KeyboardEvent) => {
   <div
     ref="dockEl"
     class="dock"
-    :class="[flash, { off, king: isKing && !king.used && mode !== 'forbidden', ready: readyAgain }]"
+    :class="[flash, { off, king: isKing && !king.used, ready: readyAgain }]"
     data-test="item-dock"
     @contextmenu.prevent="togglePick"
   >

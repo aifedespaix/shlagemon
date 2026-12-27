@@ -451,7 +451,6 @@ components:
       kingHint: 'Maintiens : soin ou dégâts'
       kingUsed: Déjà bue
       drunk: bue
-      forbidden: Interdit ici
       cooling: Ton bras recharge
       active: Déjà en place
       recipe: 'À l’Établi : 3 potions hyper'
