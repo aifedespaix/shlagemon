@@ -1,18 +1,11 @@
 <script setup lang="ts">
-import type { Item } from '~/type/item'
 import { keepBestTiers } from '~/composables/useWornItems'
+import { wearableEffect } from '~/utils/itemEffect'
 
 /** Choix de l'objet à faire porter : libres et déjà portés (avec la bouille du porteur). */
 const store = useWearableEquipModalStore()
 const filter = useInventoryFilterStore()
 const { t } = useI18n()
-
-/** Ce que fait l'objet, chiffres compris (comme sur la fiche « Objet tenu »). */
-function effect(item: Item) {
-  return item.details
-    ? t(item.details, item.detailsParams ?? {})
-    : t(item.description, item.descriptionParams ?? {})
-}
 
 const bestOptions = computed(() => keepBestTiers(store.options))
 const hiddenCount = computed(() => store.options.length - bestOptions.value.length)
@@ -41,7 +34,7 @@ const visible = computed(() => filter.bestOnly ? bestOptions.value : store.optio
           </template>
           <div class="min-w-0 flex flex-1 flex-col leading-tight">
             <span class="font-semibold">{{ t(o.item.name) }}</span>
-            <span class="text-xs text-gray-600 leading-snug dark:text-gray-300">{{ effect(o.item) }}</span>
+            <span class="text-xs text-gray-600 leading-snug dark:text-gray-300">{{ wearableEffect(o.item, t) }}</span>
             <span v-if="o.holder" class="truncate text-xs text-brand-ink font-semibold">
               {{ t('components.inventory.ItemCard.wornBy', { name: t(o.holder.base.name) }) }}
             </span>
