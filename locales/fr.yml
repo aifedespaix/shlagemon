@@ -5617,6 +5617,9 @@ components:
       custom: Autre mise
       max: Max
       tooSmall: 'Mise minimum : {n} jetons.'
+    Thinking:
+      who: '{who} réfléchit'
+      skip: Passer
   emmosuce:
     DonationModal:
       title: Choisir mes dons

@@ -1,0 +1,6 @@
+fr:
+  who: '{who} réfléchit'
+  skip: Passer
+en:
+  who: '{who} is thinking'
+  skip: Skip

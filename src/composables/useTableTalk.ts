@@ -37,16 +37,21 @@ export function useTableTalk() {
     return Math.min(4200, Math.max(1300, 700 + text.length * 45))
   }
 
+  /** Temps de lecture qu'il reste à la dernière parole. */
+  function remaining(): number {
+    const c = current.value
+    return c
+      ? Math.max(0, c.at + readMs(c.text) - Date.now())
+      : 0
+  }
+
   /** Attend que la dernière parole ait pu être lue. */
   function settle(): Promise<void> {
-    const c = current.value
-    if (!c)
-      return Promise.resolve()
-    const remaining = c.at + readMs(c.text) - Date.now()
-    if (remaining <= 0)
+    const ms = remaining()
+    if (ms <= 0)
       return Promise.resolve()
     return new Promise<void>((resolve) => {
-      const timer = setTimeout(done, remaining)
+      const timer = setTimeout(done, ms)
       function done() {
         clearTimeout(timer)
         release = null
@@ -70,6 +75,7 @@ export function useTableTalk() {
     current,
     log,
     say,
+    remaining,
     settle,
     skip,
     clear,

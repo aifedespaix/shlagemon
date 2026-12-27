@@ -38,6 +38,9 @@ const raising = ref(false)
 const raiseTo = ref(0)
 const confirmAllIn = ref(false)
 const talk = useTableTalk()
+/** Personnage en train de réfléchir, et le temps avant son coup. */
+const thinking = ref<{ seat: number, ms: number, turn: number } | null>(null)
+let turns = 0
 const menuOpen = ref(false)
 const logOpen = ref(false)
 const adviceOn = ref(false)
@@ -217,8 +220,11 @@ async function drive() {
   driving = true
   try {
     while (life.alive && casino.poker && !casino.poker.between && casino.poker.turn !== 0 && !casino.poker.over) {
+      const seat = casino.poker.turn
+      thinking.value = { seat, ms: talk.remaining() + 450, turn: ++turns }
       await talk.settle()
       await wait(450)
+      thinking.value = null
       const st = casino.poker
       if (!life.alive || !st || st.between)
         return
@@ -231,6 +237,7 @@ async function drive() {
     }
   }
   finally {
+    thinking.value = null
     driving = false
   }
 }
@@ -422,6 +429,7 @@ const quickRaises = computed(() => {
           :dealer="s.dealer === p"
           :winner="winners.includes(p)"
           :win="winners.includes(p) && s.result && s.result.net[p] > 0 ? `+${short(s.result.net[p])}` : undefined"
+          :thinking="thinking?.seat === p"
         />
       </div>
 
@@ -504,9 +512,14 @@ const quickRaises = computed(() => {
           </div>
         </div>
       </component>
-      <p v-else-if="!s.between && !over" class="mt-auto text-center text-xs text-amber-100">
-        {{ t('components.casino.Poker.waiting', { who: seatName(s.turn) }) }}
-      </p>
+      <CasinoThinking
+        v-else-if="thinking && !s.between && !over"
+        :key="thinking.turn"
+        class="mt-auto"
+        :who="seatName(thinking.seat)"
+        :ms="thinking.ms"
+        @skip="talk.skip()"
+      />
 
       <!-- Fin de main -->
       <div v-if="s.between && s.result && !over" class="result mt-auto flex flex-col gap-2">
