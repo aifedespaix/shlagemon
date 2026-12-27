@@ -7564,6 +7564,11 @@ data:
     appeauCase:
       name: Étui à appeaux
       description: Choisis le sifflet qui fixe le niveau des sauvages.
+    wearableStat:
+      attack: Attaque +{percent} %
+      defense: Défense +{percent} %
+      vitality: PV max +{percent} %
+      xp: XP gagnée +{percent} %
   kings:
     plaine-kekette:
       dialogBefore: On est en direct ! Alors toi, t'es qui, tu viens d'où ? Non, laisse, j'ai déjà mon avis. Je l'avais avant que t'arrives.

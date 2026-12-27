@@ -7557,6 +7557,11 @@ data:
     appeauCase:
       name: Decoy call case
       description: Pick the whistle that sets the level of wild Shlagémons.
+    wearableStat:
+      attack: Attack +{percent}%
+      defense: Defense +{percent}%
+      vitality: Max HP +{percent}%
+      xp: XP earned +{percent}%
   kings:
     plaine-kekette:
       dialogBefore: We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here.
