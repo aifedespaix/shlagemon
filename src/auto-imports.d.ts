@@ -492,6 +492,7 @@ declare global {
   const useReducedMotion: typeof import('./composables/useReducedMotion').useReducedMotion
   const useReducedMotionClass: typeof import('./composables/useReducedMotion').useReducedMotionClass
   const useRefHistory: typeof import('@vueuse/core').useRefHistory
+  const useReleaseLostShlagemons: typeof import('./composables/useReleaseLostShlagemons').useReleaseLostShlagemons
   const useResistanceStore: typeof import('./stores/resistance').useResistanceStore
   const useResizeObserver: typeof import('@vueuse/core').useResizeObserver
   const useRoomStore: typeof import('./stores/room').useRoomStore
@@ -1342,6 +1343,7 @@ declare module 'vue' {
     readonly useReducedMotion: UnwrapRef<typeof import('./composables/useReducedMotion')['useReducedMotion']>
     readonly useReducedMotionClass: UnwrapRef<typeof import('./composables/useReducedMotion')['useReducedMotionClass']>
     readonly useRefHistory: UnwrapRef<typeof import('@vueuse/core')['useRefHistory']>
+    readonly useReleaseLostShlagemons: UnwrapRef<typeof import('./composables/useReleaseLostShlagemons')['useReleaseLostShlagemons']>
     readonly useResistanceStore: UnwrapRef<typeof import('./stores/resistance')['useResistanceStore']>
     readonly useResizeObserver: UnwrapRef<typeof import('@vueuse/core')['useResizeObserver']>
     readonly useRoomStore: UnwrapRef<typeof import('./stores/room')['useRoomStore']>

@@ -9,6 +9,8 @@ import { useI18n } from 'vue-i18n'
 const croa = useSpaceCroaStore()
 croa.releaseHolders()
 useResistanceStore().releaseBelt()
+if (!import.meta.env.SSR)
+  useReleaseLostShlagemons()
 
 const layout = useLayoutStore()
 const anomaly = useAnomalyStore()

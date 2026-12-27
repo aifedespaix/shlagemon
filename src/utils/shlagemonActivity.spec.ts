@@ -5,10 +5,26 @@ const base = {
   expeditions: [],
   dojoJobs: {},
   breedingJobs: {},
+  couchSeats: [],
   now: 1000,
 }
 
 describe('resolveShlagemonActivity', () => {
+  it('retrouve un Shlagémon assis sur le canapé de Caillou', () => {
+    const r = resolveShlagemonActivity('a', true, {
+      ...base,
+      couchSeats: [
+        {
+          monId: 'a',
+          startedAt: 1000,
+          from: 12,
+          target: 10,
+        },
+      ],
+    })
+    expect(r).toMatchObject({ kind: 'couch', ready: false, remainingMs: 120_000 })
+  })
+
   it('renvoie null pour un Shlagémon libre', () => {
     expect(resolveShlagemonActivity('a', false, base)).toBeNull()
     expect(resolveShlagemonActivity('a', undefined, base)).toBeNull()

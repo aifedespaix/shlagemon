@@ -2925,6 +2925,7 @@ components:
         exhausted: Épuisé
         remaining: Reste {time}
         ready: Terminé, à récupérer
+        couch: Chez Caillou
       favorite: Favori
     Stats:
       view: Voir la statistique
@@ -6987,6 +6988,7 @@ composables:
       medium: moyenne
       long: longue
     busyShort: Occupé
+    couch: Devant la télé chez Caillou, au village Sux-Mais-Bouls
   usePcFileActions:
     create: Créer
     new: Nouveau

@@ -72,7 +72,12 @@ const away = computed<{ kind: AwayKind, icon: string, title: string, sub: string
   }
   if (activity.value) {
     const a = activity.value
-    const kind = ['expedition', 'dojo', 'breeding'].includes(a.kind)
+    const kind = [
+      'expedition',
+      'dojo',
+      'breeding',
+      'couch',
+    ].includes(a.kind)
       ? a.kind
       : 'unknown'
     return {
@@ -102,7 +107,8 @@ const away = computed<{ kind: AwayKind, icon: string, title: string, sub: string
 
 /**
  * Voyage vers le village où récupérer le Shlagémon : activité terminée (labo, dojo,
- * élevage) ou repos à l'auberge. Absent tant qu'il travaille.
+ * élevage), repos à l'auberge ou canapé (on peut l'en lever à tout moment).
+ * Absent tant qu'il travaille.
  */
 const POI_BY_ACTIVITY = { expedition: 'laboratory', dojo: 'dojo', breeding: 'breeding' } as const
 const travel = computed(() => {
@@ -110,6 +116,8 @@ const travel = computed(() => {
   if (mon.resting || fatigueStore.exhausted(mon))
     return travelAction('restHome') ?? null
   const a = activity.value
+  if (a?.kind === 'couch')
+    return travelAction('couch') ?? null
   if (!a?.ready || !(a.kind in POI_BY_ACTIVITY))
     return null
   return travelAction(POI_BY_ACTIVITY[a.kind as keyof typeof POI_BY_ACTIVITY]) ?? null

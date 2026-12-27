@@ -10,6 +10,7 @@ fr:
     expedition: En expédition
     dojo: Au dojo
     breeding: Au poulailler
+    couch: Chez Caillou
     unknown: Occupé
     rest: À l'auberge
     exhausted: Épuisé
@@ -46,6 +47,7 @@ en:
     expedition: On expedition
     dojo: At the dojo
     breeding: At the coop
+    couch: At Caillou's
     unknown: Busy
     rest: At the inn
     exhausted: Exhausted

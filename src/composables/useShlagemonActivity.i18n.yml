@@ -2,6 +2,7 @@ fr:
   expedition: 'En expédition « {mission} » au Laboratoire'
   dojo: "À l'entraînement au Dojo (rareté visée : {rarity})"
   breeding: En élevage au Poulailler
+  couch: Devant la télé chez Caillou, au village Sux-Mais-Bouls
   unknown: Occupé
   remaining: 'Reste {time}'
   ready: 'Terminé : à récupérer'
@@ -10,6 +11,7 @@ en:
   expedition: 'On the “{mission}” expedition at the Laboratory'
   dojo: 'Training at the Dojo (target rarity: {rarity})'
   breeding: Breeding at the Chicken Coop
+  couch: Watching TV at Caillou's, in Sux-Mais-Bouls village
   unknown: Busy
   remaining: '{time} left'
   ready: 'Done: ready to collect'

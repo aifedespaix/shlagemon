@@ -1,7 +1,9 @@
+import type { CouchSeat } from './couch'
 import type { ExpeditionMissionId } from './laboratoryExpedition'
+import { couchProgress, couchRemainingMs } from './couch'
 
 /** Ce qu'un Shlagémon occupé est en train de faire. */
-export type ShlagemonActivityKind = 'expedition' | 'dojo' | 'breeding' | 'unknown'
+export type ShlagemonActivityKind = 'expedition' | 'dojo' | 'breeding' | 'couch' | 'unknown'
 
 export interface ShlagemonActivity {
   kind: ShlagemonActivityKind
@@ -23,6 +25,7 @@ export interface ActivitySources {
   expeditions: readonly (TimedJob & { monIds: string[], mission: ExpeditionMissionId })[]
   dojoJobs: Readonly<Record<string, (TimedJob & { targetRarity: number }) | undefined>>
   breedingJobs: Readonly<Record<string, (TimedJob & { monId: string }) | undefined>>
+  couchSeats: readonly CouchSeat[]
   now: number
 }
 
@@ -42,7 +45,7 @@ function timing(job: TimedJob, now: number) {
 
 /**
  * Détermine l'occupation d'un Shlagémon à partir des activités en cours
- * (expédition du labo, dojo, élevage). Renvoie `null` s'il est libre.
+ * (expédition du labo, dojo, élevage, canapé de Caillou). Renvoie `null` s'il est libre.
  *
  * @param monId Identifiant du Shlagémon.
  * @param busy Drapeau `busy` du Shlagémon : sans lui, il est libre.
@@ -72,6 +75,16 @@ export function resolveShlagemonActivity(monId: string, busy: boolean | undefine
     return {
       kind: 'breeding',
       ...timing(breeding, src.now),
+    }
+  }
+  const seat = src.couchSeats.find(s => s.monId === monId)
+  if (seat) {
+    const remainingMs = couchRemainingMs(seat, src.now)
+    return {
+      kind: 'couch',
+      ready: remainingMs === 0,
+      remainingMs,
+      progress: couchProgress(seat, src.now),
     }
   }
   return {

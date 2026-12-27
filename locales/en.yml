@@ -2918,6 +2918,7 @@ components:
         exhausted: Exhausted
         remaining: '{time} left'
         ready: Done, ready to collect
+        couch: At Caillou's
       favorite: Favorite
     Stats:
       view: View statistic
@@ -6980,6 +6981,7 @@ composables:
       medium: medium
       long: long
     busyShort: Busy
+    couch: Watching TV at Caillou's, in Sux-Mais-Bouls village
   usePcFileActions:
     create: Create
     new: New

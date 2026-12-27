@@ -11,12 +11,14 @@ export function useShlagemonActivity() {
   const expeditions = useLaboratoryExpeditionStore()
   const dojo = useDojoStore()
   const breeding = useBreedingStore()
+  const couch = useCouchStore()
 
   function describe(mon: Pick<DexShlagemon, 'id' | 'busy'>): { kind: string, title: string, detail: string, text: string, ready: boolean, remainingMs: number, progress: number } | null {
     const a = resolveShlagemonActivity(mon.id, mon.busy, {
       expeditions: expeditions.expeditions,
       dojoJobs: dojo.byMonId,
       breedingJobs: breeding.byType,
+      couchSeats: couch.seats,
       now: Date.now(),
     })
     if (!a)
@@ -33,6 +35,9 @@ export function useShlagemonActivity() {
     }
     else if (a.kind === 'breeding') {
       title = t(`${k}.breeding`)
+    }
+    else if (a.kind === 'couch') {
+      title = t(`${k}.couch`)
     }
     let detail = ''
     if (a.kind !== 'unknown') {
