@@ -8,6 +8,7 @@ import UiListItem from '~/components/ui/ListItem.vue'
 import UiModal from '~/components/ui/Modal.vue'
 import { badgeBox, eggBox, fabulousPotion, mysteriousPotion, specialPotion } from '~/data/items'
 import { isThrowable } from '~/data/items/throwables'
+import { wearableEffect } from '~/utils/itemEffect'
 
 const props = withDefaults(defineProps<{
   /** Item to display. */
@@ -57,7 +58,9 @@ const blurb = computed(() => props.holder
   ? t('components.inventory.ItemCard.wornBy', {
       name: t(props.holder.base.name),
     })
-  : t(props.item.description, props.item.descriptionParams),
+  : props.item.wearable
+    ? wearableEffect(props.item, t)
+    : t(props.item.description, props.item.descriptionParams),
 )
 
 // Infos pour la modale détaillée
@@ -67,6 +70,11 @@ const details = computed(() =>
     props.item.details ? props.item.detailsParams : props.item.descriptionParams,
   ),
 )
+
+/** Bonus chiffré du matos porté, quand l'explication ne le donne pas. */
+const stat = computed(() => props.item.wearable && !details.value.includes('%') && 'effectType' in props.item
+  ? wearableEffect(props.item, t)
+  : '')
 
 // Libellé du bouton d'action selon le type d'item
 const actionLabel = computed(() => {
@@ -236,6 +244,9 @@ watch(showInfo, (val) => {
       </h3>
       <p class="text-center text-sm">
         {{ details }}
+      </p>
+      <p v-if="stat" class="text-center text-sm font-semibold">
+        {{ stat }}
       </p>
       <p v-if="props.holder" class="text-center text-xs font-semibold">
         {{ blurb }}

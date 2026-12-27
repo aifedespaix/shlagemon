@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import type { DialogNode } from '~/type/dialog'
 import type { DexShlagemon } from '~/type/shlagemon'
+import type { GeneStat } from '~/utils/genes'
+import { ANOMALY_MAX_RARITY } from '~/constants/progression'
 import { glandhi } from '~/data/characters/glandhi'
-import { DOJO_SPARRING_WINS, dojoDurationMs, dojoTrainingWins } from '~/utils/dojo'
+import { DOJO_GENE_DURATION_MS, DOJO_GENE_WINS, DOJO_SPARRING_WINS, dojoDurationMs, dojoTrainingWins, isRetouchReady } from '~/utils/dojo'
+import { GENE_SPREAD, GENE_STATS } from '~/utils/genes'
 
 const audio = useAudioStore()
 const panel = useMainPanelStore()
@@ -13,14 +16,22 @@ const MAX_RARITY = computed(() => useAnomalyStore().maxRarity)
 const busyIds = useBusyShlagemonIds()
 const { t, tm, locale } = useI18n()
 
+/** Stats de tirage encore à retoucher, la plus faible d'abord (vide si pas prêt ou parfait). */
+function retouchable(mon: DexShlagemon): GeneStat[] {
+  if (!isRetouchReady(mon))
+    return []
+  const value = (s: GeneStat) => mon.genes?.[s] ?? 0
+  return GENE_STATS.filter(s => value(s) < GENE_SPREAD).sort((a, b) => value(a) - value(b))
+}
+
 /**
- * Les Shlagémons à la rareté maximale ne sont cachés que s'il en reste un à
- * faire progresser ; sinon ils restent proposés pour une séance pour la forme.
+ * Les Shlagémons à la rareté maximale et sans rien à retoucher ne sont cachés
+ * que s'il en reste un à faire progresser ; sinon ils restent proposés pour une séance pour la forme.
  */
 const hiddenIds = computed(() => {
-  const canProgress = dex.shlagemons.some(m => m.rarity < MAX_RARITY.value && !busyIds.value.includes(m.id))
+  const canProgress = dex.shlagemons.some(m => (m.rarity < MAX_RARITY.value || retouchable(m).length > 0) && !busyIds.value.includes(m.id))
   return canProgress
-    ? dex.shlagemons.filter(m => m.rarity >= MAX_RARITY.value).map(m => m.id)
+    ? dex.shlagemons.filter(m => m.rarity >= MAX_RARITY.value && !retouchable(m).length).map(m => m.id)
     : []
 })
 
@@ -36,12 +47,28 @@ const safeMax = computed(() => Math.max(0, MAX_RARITY.value - current.value))
 const points = computed(() => maxed.value
   ? 0
   : Math.min(safeMax.value, Math.max(1, target.value - current.value)))
-const cost = computed(() => dojo.costFor(current.value, points.value))
-const wins = computed(() => maxed.value
-  ? DOJO_SPARRING_WINS
-  : dojoTrainingWins(current.value, points.value, MAX_RARITY.value))
+/** Stat choisie pour la retouche ; `null` : séance pour la forme. */
+const gene = ref<GeneStat | null>(null)
+const canRetouch = computed(() => Boolean(selected.value && retouchable(selected.value).length))
+const retouching = computed(() => canRetouch.value && gene.value !== null)
+const perfect = computed(() => Boolean(selected.value && isRetouchReady(selected.value)) && !canRetouch.value)
+/** Au plafond absolu de rareté mais pas encore de niveau : on dit ce qui manque. */
+const needsLevel = computed(() => Boolean(selected.value && current.value >= ANOMALY_MAX_RARITY && !isRetouchReady(selected.value)))
+
+const cost = computed(() => retouching.value
+  ? dojo.geneCost()
+  : dojo.costFor(current.value, points.value))
+const wins = computed(() => {
+  if (retouching.value)
+    return DOJO_GENE_WINS
+  return maxed.value
+    ? DOJO_SPARRING_WINS
+    : dojoTrainingWins(current.value, points.value, MAX_RARITY.value)
+})
 /** Une séance pour la forme (rareté maximale) dure aussi longtemps qu'un point. */
-const durationMs = computed(() => dojoDurationMs(Math.max(1, points.value)))
+const durationMs = computed(() => retouching.value
+  ? DOJO_GENE_DURATION_MS
+  : dojoDurationMs(Math.max(1, points.value)))
 const durationMin = computed(() => Math.round(durationMs.value / 60_000))
 const endsAt = computed(() => new Date(dojo.now + durationMs.value))
 const canStart = computed(() => Boolean(selected.value) && cost.value <= game.shlagidolar)
@@ -79,8 +106,11 @@ function monOf(id: string): DexShlagemon | null {
 const quipState = computed(() => {
   if (readyJobs.value.length)
     return 'completed'
-  if (selected.value)
+  if (selected.value) {
+    if (canRetouch.value)
+      return 'retouch'
     return maxed.value ? 'maxed' : 'selected'
+  }
   if (jobs.value.length)
     return 'running'
   return 'unselected'
@@ -125,6 +155,7 @@ function createIntro(next: () => void): DialogNode[] {
 function selectMon(mon: DexShlagemon) {
   selected.value = mon
   target.value = Math.min(MAX_RARITY.value, mon.rarity + 1)
+  gene.value = retouchable(mon)[0] ?? null
   selectorOpen.value = false
 }
 
@@ -136,7 +167,9 @@ function start() {
   const mon = selected.value
   if (!mon || !canStart.value)
     return
-  const res = dojo.startTraining(mon.id, mon.rarity, points.value)
+  const res = retouching.value
+    ? dojo.startRetouch(mon.id, gene.value!)
+    : dojo.startTraining(mon.id, mon.rarity, points.value)
   if (res.ok) {
     audio.playSynthSfx('djStart')
     selected.value = null
@@ -221,11 +254,12 @@ defineExpose({ selected })
                 </template>
               </button>
 
-              <p v-if="selected && maxed" class="rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-900/30 dark:text-amber-200" role="status">
-                {{ t('components.panel.Dojo.sparring.explain', { n: current }) }}
+              <p v-if="selected && maxed && !canRetouch" class="rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-900/30 dark:text-amber-200" role="status">
+                {{ perfect ? t('components.panel.Dojo.retouch.perfect') : t('components.panel.Dojo.sparring.explain', { n: current }) }}
+                <span v-if="needsLevel" class="mt-1 block font-semibold">{{ t('components.panel.Dojo.retouch.needsLevel') }}</span>
               </p>
               <DojoRarityGauge
-                v-else-if="selected"
+                v-else-if="selected && !maxed"
                 :current="current"
                 :target="Math.max(target, current + 1)"
                 @update:target="target = $event"
@@ -250,11 +284,12 @@ defineExpose({ selected })
             >
               <header class="flex items-baseline justify-between gap-2">
                 <h3 id="dojo-plan" class="text-sm font-bold">
-                  {{ maxed ? t('components.panel.Dojo.sparring.title') : t('components.panel.Dojo.plan') }}
+                  {{ canRetouch ? t('components.panel.Dojo.retouch.title') : maxed ? t('components.panel.Dojo.sparring.title') : t('components.panel.Dojo.plan') }}
                 </h3>
                 <span v-if="!maxed" class="text-lg font-bold tabular-nums">+{{ points }}</span>
               </header>
 
+              <DojoGenePicker v-if="canRetouch && selected" v-model="gene" :mon="selected" />
               <div v-if="!maxed" class="flex flex-wrap gap-1.5" role="group" :aria-label="t('components.panel.Dojo.quick')">
                 <UiButton
                   v-for="n in QUICK"

@@ -447,7 +447,6 @@ components:
       kingHint: 'Hold: heal or damage'
       kingUsed: Already drunk
       drunk: gone
-      forbidden: Not allowed here
       cooling: Your arm is resting
       active: Already in place
       recipe: 'At the Workbench: 3 hyper potions'
@@ -1632,6 +1631,7 @@ components:
         finished: Training finished! Retrieve your Shlagémon.
         collected: Shlagémon retrieved! Rarity improved.
         sparred: Shlagémon retrieved! All that sweat for nothing, but it counts.
+        retouched: Shlagémon retrieved! Roll improved.
       progress: Progress
       controls: Controls
       status:
@@ -1657,6 +1657,9 @@ components:
         maxed:
           - '{shlagemon_name} has nothing left to learn. It will sweat anyway, in peace.'
           - Perfection is reached. Do it again or I slap you. With love.
+        retouch:
+          - '{shlagemon_name} is finished. Not perfect. We can still fix that, peacefully.'
+          - Pick what is wrong with {shlagemon_name}. I would say everything.
       how: How does it work?
       newTraining: New training
       change: Change {name}
@@ -1673,6 +1676,10 @@ components:
       sparring:
         title: Just-for-show session
         explain: Already at {n} rarity, nothing to gain. The session still counts for missions.
+      retouch:
+        title: Stat tweak
+        perfect: 'Perfect roll: +5 % everywhere. Only showing off is left.'
+        needsLevel: At level 200 you will be able to tweak its roll.
     Breeding:
       name: Breeding
       introDialog: Welcome to the breeding center. Pick the parent to breed.
@@ -4879,6 +4886,10 @@ components:
     StatsCompare:
       title: What you gain
       hint: Base stats, before level. The bar goes up to the rarity 100 value.
+    GenePicker:
+      label: Stat to tweak
+      full: maxed
+      show: Just for show
   laboratory:
     Expeditions:
       title: Lab missions
@@ -7003,6 +7014,7 @@ composables:
       long: long
     busyShort: Busy
     couch: Watching TV at Caillou's, in Sux-Mais-Bouls village
+    dojoForm: Training at the Dojo
   usePcFileActions:
     create: Create
     new: New
@@ -7560,6 +7572,11 @@ data:
     appeauCase:
       name: Decoy call case
       description: Pick the whistle that sets the level of wild Shlagémons.
+    wearableStat:
+      attack: Attack +{percent}%
+      defense: Defense +{percent}%
+      vitality: Max HP +{percent}%
+      xp: XP earned +{percent}%
   kings:
     plaine-kekette:
       dialogBefore: We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here.

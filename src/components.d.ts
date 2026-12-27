@@ -152,6 +152,7 @@ declare module 'vue' {
     DialogStarter: typeof import('./components/dialog/Starter.vue')['default']
     DialogWearableItemDialog: typeof import('./components/dialog/WearableItemDialog.vue')['default']
     DialogWemHintDialog: typeof import('./components/dialog/WemHintDialog.vue')['default']
+    DojoGenePicker: typeof import('./components/dojo/GenePicker.vue')['default']
     DojoHowItWorks: typeof import('./components/dojo/HowItWorks.vue')['default']
     DojoJobRow: typeof import('./components/dojo/JobRow.vue')['default']
     DojoRarityGauge: typeof import('./components/dojo/RarityGauge.vue')['default']

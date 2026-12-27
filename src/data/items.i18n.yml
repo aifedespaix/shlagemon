@@ -1,4 +1,9 @@
 en:
+  wearableStat:
+    attack: 'Attack +{percent}%'
+    defense: 'Defense +{percent}%'
+    vitality: 'Max HP +{percent}%'
+    xp: 'XP earned +{percent}%'
   appeauCase:
     name: Decoy call case
     description: Pick the whistle that sets the level of wild Shlagémons.
@@ -186,6 +191,11 @@ en:
     details: 'Experience x2 for life. Start-up delay: 24 hours. Real value: no experience gained for 24 hours.'
 
 fr:
+  wearableStat:
+    attack: 'Attaque +{percent} %'
+    defense: 'Défense +{percent} %'
+    vitality: 'PV max +{percent} %'
+    xp: 'XP gagnée +{percent} %'
   appeauCase:
     name: Étui à appeaux
     description: Choisis le sifflet qui fixe le niveau des sauvages.
