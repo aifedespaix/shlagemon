@@ -24,9 +24,6 @@ watch(() => bar.drunkLevel, (level) => {
     drunkPeak = Math.max(drunkPeak, level)
 })
 
-// Nouveau disque, nouvelle piste : les danseurs changent avec lui.
-watch(() => club.trackId, reshuffle)
-
 function dance() {
   reshuffle()
   drunkPeak = bar.drunkLevel

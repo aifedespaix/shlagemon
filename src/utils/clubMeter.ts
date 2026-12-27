@@ -15,6 +15,8 @@ export interface ClubMeterReading {
   energy: number
   /** Instant du morceau entendu, en ms. */
   position: number
+  /** Numéro de la lecture entendue : il change à chaque morceau lancé. */
+  take: number
 }
 
 export const BAND_COUNT = 9
@@ -55,6 +57,7 @@ let spectrum = new Uint8Array(0)
 let wave = new Float32Array(0)
 let peak = LOUD_RMS
 let smooth = 0
+let take = 0
 
 /** Branche une source du morceau sur l'analyse, en parallèle de sa sortie. */
 export function tapClubAudio(ctx: AudioContext, source: AudioNode, position: () => number): void {
@@ -73,6 +76,9 @@ export function tapClubAudio(ctx: AudioContext, source: AudioNode, position: () 
   source.connect(analyser)
   clock = position
   peak = LOUD_RMS
+  // Un nouveau morceau part en « ça groove », pas sur le niveau du précédent.
+  smooth = LOUD_RMS * 0.8
+  take += 1
 }
 
 /** Plus rien ne joue. */
@@ -100,5 +106,6 @@ export function readClubMeter(): ClubMeterReading | null {
     bass: Math.min(1, Math.max(0, ((bands[0] + bands[1]) / 2 - 0.55) * 3)),
     energy: Math.min(1, smooth / peak),
     position: clock(),
+    take,
   }
 }

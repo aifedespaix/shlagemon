@@ -61,7 +61,7 @@ function choose(id: string) {
 
 <template>
   <div ref="root" class="club-lobby" :class="{ 'is-wide': wide }">
-    <NightclubScene class="stage" :bpm="track.bpm" :hue="track.hue" :hype="0.6" />
+    <NightclubScene class="stage" :record="track.id" :bpm="track.bpm" :hue="track.hue" :hype="0.6" />
 
     <div class="sheet">
       <ul class="tracks" role="radiogroup" :aria-label="t('components.nightclub.Lobby.tracks')">

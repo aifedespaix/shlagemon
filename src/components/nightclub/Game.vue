@@ -325,7 +325,7 @@ onBeforeUnmount(() => keyboard.stop())
 
 <template>
   <div ref="root" class="club-game" :class="wide ? 'is-wide' : ''">
-    <NightclubScene class="stage" :bpm="track.bpm" :hue="track.hue" :hype="sceneHype" :paused="state !== 'playing'" :split="wide" :cheer="cheer" />
+    <NightclubScene :record="props.track.id" class="stage" :bpm="track.bpm" :hue="track.hue" :hype="sceneHype" :paused="state !== 'playing'" :split="wide" :cheer="cheer" />
 
     <div class="hud">
       <button type="button" class="hud-btn" :aria-label="t('components.nightclub.Game.pause')" @click="pause">

@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import type { ClubMood } from '~/utils/clubMeter'
 import { clubMood, readClubMeter } from '~/utils/clubMeter'
+import { changeRecord, startFlow, stepEnvelope, stepFlow } from '~/utils/clubTransition'
 
 /** La piste : néons, boule à facettes, faisceaux, dalles et danseurs calés sur le tempo. */
 const props = withDefaults(defineProps<{
   bpm: number
   hue: number
+  /** Morceau sur la platine : quand il change, la salle se calme et se renouvelle. */
+  record?: string
   /** Ambiance de la salle, 0 à 1 : plus de lumières et de gens quand ça monte. */
   hype?: number
   /** Fige la piste (jeu en pause). */
@@ -19,6 +22,7 @@ const props = withDefaults(defineProps<{
   paused: false,
   split: false,
   cheer: 0,
+  record: '',
 })
 
 const { t } = useI18n()
@@ -51,43 +55,118 @@ const MOVES: Record<ClubMood, readonly string[]> = {
 /** Phrase musicale en cours : tout le monde change de pas toutes les deux mesures. */
 const phrase = ref(0)
 const mood = ref<ClubMood>('groove')
+/** Ambiance des pas en cours : elle ne change qu'avec la phrase, à l'arrêt. */
+const stepMood = ref<ClubMood>('groove')
 /** Un morceau est analysé : la salle suit le son au lieu de tourner à vide. */
 const live = ref(false)
+/** Demi-tours et vrilles : seulement à plein élan. */
+const full = ref(false)
+/** La relève : les danseurs s'effacent le temps de céder la place. */
+const swapping = ref(false)
+/** Le disque que la salle suit : en retard sur `props` le temps de se calmer. */
+const shown = ref({ bpm: props.bpm, hue: props.hue })
 
 const root = ref<HTMLElement | null>(null)
+let flow = startFlow()
 let idleAt = 0
+let spin = 0
+let take = 0
+/** Lecture qui tournait au changement de disque : on attend la suivante. */
+let oldTake = -1
+
+/** Le nouveau disque est posé : tempo, couleur et danseurs changent d'un coup. */
+function apply() {
+  shown.value = { bpm: props.bpm, hue: props.hue }
+}
+
+watch(() => props.record, () => {
+  oldTake = take
+  flow = changeRecord(flow)
+})
 
 /**
  * Suit le son image par image. Les valeurs qui changent sans arrêt sont posées
  * directement sur les éléments, pour ne pas redessiner toute la piste.
  */
-useRafFn(({ timestamp }) => {
+useRafFn(({ delta, timestamp }) => {
   const el = root.value
   if (!el || props.paused)
     return
-  const reading = document.documentElement.classList.contains('reduce-motion')
-    ? null
-    : readClubMeter()
-  const beatMs = 60000 / props.bpm
-  live.value = !!reading
-  if (!reading) {
-    mood.value = 'groove'
-    if (timestamp - idleAt > beatMs * 8) {
-      idleAt = timestamp
-      phrase.value++
+  if (document.documentElement.classList.contains('reduce-motion')) {
+    if (shown.value.bpm !== props.bpm || shown.value.hue !== props.hue) {
+      apply()
+      reshuffle()
     }
+    live.value = false
     return
   }
-  mood.value = clubMood(reading.energy, mood.value)
-  // Calé sur le morceau : un changement de pas tombe sur un premier temps.
-  phrase.value = Math.max(0, Math.floor(reading.position / (beatMs * 8)))
-  el.style.setProperty('--bass', reading.bass.toFixed(2))
-  el.style.setProperty('--energy', reading.energy.toFixed(2))
-  // Un tour par mesure, au tempo exact du disque.
-  el.style.setProperty('--spin', `${((reading.position / (beatMs * 4)) % 1 * 360).toFixed(1)}deg`)
+  const dt = Math.min(100, delta)
+  const reading = readClubMeter()
+  take = reading?.take ?? take
+  const fresh = !!reading && reading.take > oldTake
+  const changing = flow.phase === 'settle' || flow.phase === 'swap' || flow.phase === 'wait'
+
+  if (fresh)
+    mood.value = clubMood(reading.energy, mood.value)
+  else if (!reading)
+    mood.value = 'groove'
+
+  const before = flow.phase
+  flow = stepFlow(flow, dt, fresh && reading.position >= 0 && reading.bands.some(b => b > 0.1), mood.value === 'calm')
+  if (before !== 'swap' && flow.phase === 'swap') {
+    swapping.value = true
+    full.value = false
+  }
+  if (before === 'swap' && flow.phase !== 'swap') {
+    apply()
+    reshuffle()
+    swapping.value = false
+  }
+
+  const beatMs = 60000 / shown.value.bpm
+  const phraseMs = beatMs * 8
+  // Pendant la relève, la platine reste branchée : ses barres retombent sans repartir à vide.
+  live.value = !!reading || changing
+  let next = phrase.value
+  let into = 0
+  if (fresh) {
+    // Calé sur le morceau : un changement de pas tombe sur un premier temps.
+    const at = Math.max(0, reading.position)
+    next = Math.floor(at / phraseMs)
+    into = at % phraseMs
+  }
+  else {
+    if (timestamp - idleAt > phraseMs) {
+      idleAt = timestamp
+      next++
+    }
+    into = timestamp - idleAt
+  }
+  if (next !== phrase.value || flow.phase === 'wait') {
+    phrase.value = next
+    stepMood.value = mood.value
+    full.value = flow.phase === 'play' && flow.amp > 0.95
+  }
+
+  const amp = flow.amp * stepEnvelope(into, phraseMs, beatMs)
+  const bass = fresh
+    ? reading.bass * flow.amp
+    : 0
+  // Un tour par mesure au tempo du disque, qui freine et relance avec la salle.
+  spin = (spin + dt / (beatMs * 4) * 360 * flow.amp) % 360
+  el.style.setProperty('--amp', amp.toFixed(3))
+  el.style.setProperty('--room', flow.amp.toFixed(3))
+  el.style.setProperty('--bass', bass.toFixed(2))
+  el.style.setProperty('--energy', (fresh ? reading.energy : 1).toFixed(2))
+  el.style.setProperty('--spin', `${spin.toFixed(1)}deg`)
+  if (!live.value)
+    return
   el.querySelectorAll<HTMLElement>('.eq').forEach((bar, i) => {
     // Les aigus portent moins d’énergie : on les remonte pour que toute la platine vive.
-    bar.style.transform = `scaleY(${Math.min(1, Math.max(0.12, reading.bands[i] * (1.2 + i * 0.2))).toFixed(2)})`
+    const level = fresh
+      ? Math.min(1, reading.bands[i] * (1.2 + i * 0.2))
+      : 0
+    bar.style.transform = `scaleY(${Math.max(0.12, level).toFixed(2)})`
   })
 })
 
@@ -99,7 +178,7 @@ watch(live, (value) => {
 })
 
 function move(slot: number): string {
-  const moves = MOVES[mood.value]
+  const moves = MOVES[stepMood.value]
   return `move-${moves[(crowd.value.seed + slot * 3 + phrase.value) % moves.length]}`
 }
 
@@ -127,7 +206,7 @@ watch(() => props.cheer, (value, old) => {
   partyStop.start()
 })
 
-const beat = computed(() => `${60 / props.bpm}s`)
+const beat = computed(() => `${60 / shown.value.bpm}s`)
 const tiles = Array.from({ length: 40 }, (_, i) => i)
 const sparks = Array.from({ length: 14 }, (_, i) => i)
 const confetti = Array.from({ length: 24 }, (_, i) => i)
@@ -139,8 +218,8 @@ const beams = [0, 1, 2, 3]
   <div
     ref="root"
     class="club-scene"
-    :class="{ 'is-paused': props.paused, 'is-hot': props.hype > 0.75, 'is-warm': props.hype > 0.5, 'is-split': props.split, 'is-party': party, 'is-live': live, 'is-calm': mood === 'calm', 'is-wild': mood === 'wild' }"
-    :style="{ '--tempo': beat, '--hue': props.hue }"
+    :class="{ 'is-paused': props.paused, 'is-hot': props.hype > 0.75, 'is-warm': props.hype > 0.5, 'is-split': props.split, 'is-party': party, 'is-live': live, 'is-calm': mood === 'calm', 'is-wild': mood === 'wild', 'is-full': full, 'is-swapping': swapping }"
+    :style="{ '--tempo': beat, '--hue': shown.hue }"
     aria-hidden="true"
   >
     <div class="beams">
@@ -209,12 +288,22 @@ const beams = [0, 1, 2, 3]
   --beat: var(--tempo);
   --bass: 0;
   --energy: 1;
+  /* Élan des danseurs et de la salle, de 0 (au repos) à 1. */
+  --amp: 1;
+  --room: 1;
+  --turn: 0;
+  --flip: 1;
+  --spin: 0deg;
   background:
     radial-gradient(120% 70% at 50% 0%, hsl(var(--hue) 70% 22%) 0%, transparent 70%),
     linear-gradient(#0b0616, #150a26 60%, #07040f);
 }
 .club-scene i {
   display: block;
+}
+.club-scene.is-full {
+  --turn: 1;
+  --flip: -1;
 }
 .is-paused * {
   animation-play-state: paused !important;
@@ -260,10 +349,10 @@ const beams = [0, 1, 2, 3]
 }
 @keyframes sweep {
   from {
-    transform: rotate(-28deg);
+    transform: rotate(calc(-28deg * var(--room)));
   }
   to {
-    transform: rotate(28deg);
+    transform: rotate(calc(28deg * var(--room)));
   }
 }
 .neon {
@@ -407,10 +496,10 @@ const beams = [0, 1, 2, 3]
 @keyframes nod {
   0%,
   100% {
-    transform: translateY(0) rotate(-3deg);
+    transform: translateY(0) rotate(calc(-3deg * var(--room)));
   }
   50% {
-    transform: translateY(6%) rotate(4deg) scaleY(0.95);
+    transform: translateY(calc(6% * var(--room))) rotate(calc(4deg * var(--room))) scaleY(calc(1 + -0.05 * var(--room)));
   }
 }
 .desk {
@@ -435,12 +524,7 @@ const beams = [0, 1, 2, 3]
   background:
     linear-gradient(#fff9 0 0) 50% 12% / 0.6cqmin 2cqmin no-repeat,
     radial-gradient(circle, hsl(var(--hue) 100% 65%) 0 18%, #000 22% 60%, #444 64%);
-  animation: turn calc(var(--beat) * 4) linear infinite;
-}
-@keyframes turn {
-  to {
-    transform: rotate(360deg);
-  }
+  transform: rotate(var(--spin));
 }
 .plate {
   display: flex;
@@ -540,10 +624,10 @@ const beams = [0, 1, 2, 3]
 }
 @keyframes laser {
   from {
-    transform: rotate(-22deg);
+    transform: rotate(calc(-22deg * var(--room)));
   }
   to {
-    transform: rotate(18deg);
+    transform: rotate(calc(18deg * var(--room)));
   }
 }
 .floor {
@@ -706,10 +790,6 @@ const beams = [0, 1, 2, 3]
 }
 
 /* Quand le son est analysé, les disques, les barres et les enceintes le suivent. */
-.is-live .deck {
-  animation: none;
-  transform: rotate(var(--spin, 0deg));
-}
 .is-live .eq,
 .is-live .woofer {
   animation: none;
@@ -730,13 +810,20 @@ const beams = [0, 1, 2, 3]
   translate: 0 calc(var(--bass) * var(--energy) * -9%);
   scale: calc(1 - var(--bass) * 0.04) calc(1 + var(--bass) * var(--energy) * 0.09);
 }
-/* Sur un break, tout le monde ralentit de moitié. */
-.is-calm .dancer,
-.is-calm .guest {
-  --beat: calc(var(--tempo) * 2);
+/* Sur un break, les pas rapetissent (voir `--amp`) et les lasers s'éteignent. */
+.laser {
+  transition: opacity 0.6s;
 }
 .is-calm .laser,
 .is-calm .confetti {
+  opacity: 0;
+}
+.dancer,
+.guest > * {
+  transition: opacity 0.22s;
+}
+.is-swapping .dancer,
+.is-swapping .guest > * {
   opacity: 0;
 }
 .is-wild .laser {
@@ -774,32 +861,33 @@ const beams = [0, 1, 2, 3]
 @keyframes hop {
   0%,
   100% {
-    transform: translateY(0) scale(1.09, 0.88);
+    transform: translateY(0) scale(calc(1 + 0.09 * var(--amp)), calc(1 + -0.12 * var(--amp)));
   }
   45% {
-    transform: translateY(-20%) scale(0.94, 1.08);
+    transform: translateY(calc(-20% * var(--amp))) scale(calc(1 + -0.06 * var(--amp)), calc(1 + 0.08 * var(--amp)));
   }
 }
 @keyframes jump {
   0%,
   100% {
-    transform: translateY(0) scale(1.14, 0.84);
+    transform: translateY(0) scale(calc(1 + 0.14 * var(--amp)), calc(1 + -0.16 * var(--amp)));
   }
   50% {
-    transform: translateY(-42%) scale(0.92, 1.1) rotate(6deg);
+    transform: translateY(calc(-42% * var(--amp))) scale(calc(1 + -0.08 * var(--amp)), calc(1 + 0.1 * var(--amp)))
+      rotate(calc(6deg * var(--amp)));
   }
 }
 @keyframes sway {
   0%,
   100% {
-    transform: translateX(-12%) rotate(-14deg);
+    transform: translateX(calc(-12% * var(--amp))) rotate(calc(-14deg * var(--amp)));
   }
   25%,
   75% {
-    transform: rotate(0deg) scaleY(0.9);
+    transform: rotate(0deg) scaleY(calc(1 + -0.1 * var(--amp)));
   }
   50% {
-    transform: translateX(12%) rotate(14deg);
+    transform: translateX(calc(12% * var(--amp))) rotate(calc(14deg * var(--amp)));
   }
 }
 @keyframes twist {
@@ -808,21 +896,21 @@ const beams = [0, 1, 2, 3]
     transform: scaleX(1);
   }
   12% {
-    transform: translateY(-14%) scaleX(1);
+    transform: translateY(calc(-14% * var(--amp))) scaleX(1);
   }
   25% {
-    transform: scaleX(1) scaleY(0.86);
+    transform: scaleX(1) scaleY(calc(1 + -0.14 * var(--amp)));
   }
   37% {
-    transform: translateY(-16%) scaleX(-1);
+    transform: translateY(calc(-16% * var(--amp))) scaleX(var(--flip));
   }
   50%,
   75% {
-    transform: scaleX(-1) scaleY(0.88);
+    transform: scaleX(var(--flip)) scaleY(calc(1 + -0.12 * var(--amp)));
   }
   62%,
   87% {
-    transform: translateY(-14%) scaleX(-1);
+    transform: translateY(calc(-14% * var(--amp))) scaleX(var(--flip));
   }
 }
 @keyframes bang {
@@ -830,7 +918,8 @@ const beams = [0, 1, 2, 3]
     transform: rotate(0deg);
   }
   35% {
-    transform: translateY(5%) skewX(-12deg) scale(1.1, 0.82);
+    transform: translateY(calc(5% * var(--amp))) skewX(calc(-12deg * var(--amp)))
+      scale(calc(1 + 0.1 * var(--amp)), calc(1 + -0.18 * var(--amp)));
   }
   100% {
     transform: rotate(0deg);
@@ -839,58 +928,60 @@ const beams = [0, 1, 2, 3]
 @keyframes walk {
   0%,
   100% {
-    transform: translateX(-30%) skewX(8deg);
+    transform: translateX(calc(-30% * var(--amp))) skewX(calc(8deg * var(--amp)));
   }
   12%,
   37% {
-    transform: translate(-10%, -8%) skewX(-6deg);
+    transform: translate(calc(-10% * var(--amp)), calc(-8% * var(--amp))) skewX(calc(-6deg * var(--amp)));
   }
   25% {
-    transform: translateX(8%) skewX(8deg);
+    transform: translateX(calc(8% * var(--amp))) skewX(calc(8deg * var(--amp)));
   }
   50% {
-    transform: translateX(30%) skewX(-8deg) scaleX(-1);
+    transform: translateX(calc(30% * var(--amp))) skewX(calc(-8deg * var(--amp))) scaleX(var(--flip));
   }
   62%,
   87% {
-    transform: translate(8%, -8%) scaleX(-1);
+    transform: translate(calc(8% * var(--amp)), calc(-8% * var(--amp))) scaleX(var(--flip));
   }
   75% {
-    transform: translateX(-10%) scaleX(-1);
+    transform: translateX(calc(-10% * var(--amp))) scaleX(var(--flip));
   }
 }
 @keyframes whirl {
   0%,
   100% {
-    transform: scale(1.06, 0.92);
+    transform: scale(calc(1 + 0.06 * var(--amp)), calc(1 + -0.08 * var(--amp)));
   }
   25% {
-    transform: translateY(-12%);
+    transform: translateY(calc(-12% * var(--amp)));
   }
   50% {
-    transform: scale(1.06, 0.92);
+    transform: scale(calc(1 + 0.06 * var(--amp)), calc(1 + -0.08 * var(--amp)));
   }
   68% {
-    transform: translateY(-36%) rotate(180deg);
+    transform: translateY(calc(-36% * var(--amp))) rotate(calc(180deg * var(--amp) * var(--turn)));
   }
   86% {
-    transform: translateY(-6%) rotate(360deg);
+    transform: translateY(calc(-6% * var(--amp))) rotate(calc(360deg * var(--amp) * var(--turn)));
   }
   87% {
-    transform: translateY(-4%) rotate(0deg);
+    transform: translateY(calc(-4% * var(--amp))) rotate(0deg);
   }
 }
 @keyframes pump {
   0%,
   50%,
   100% {
-    transform: scale(1.12, 0.84);
+    transform: scale(calc(1 + 0.12 * var(--amp)), calc(1 + -0.16 * var(--amp)));
   }
   25% {
-    transform: translate(-8%, -18%) rotate(-9deg) scale(0.92, 1.14);
+    transform: translate(calc(-8% * var(--amp)), calc(-18% * var(--amp))) rotate(calc(-9deg * var(--amp)))
+      scale(calc(1 + -0.08 * var(--amp)), calc(1 + 0.14 * var(--amp)));
   }
   75% {
-    transform: translate(8%, -18%) rotate(9deg) scale(0.92, 1.14);
+    transform: translate(calc(8% * var(--amp)), calc(-18% * var(--amp))) rotate(calc(9deg * var(--amp)))
+      scale(calc(1 + -0.08 * var(--amp)), calc(1 + 0.14 * var(--amp)));
   }
 }
 @keyframes wiggle {
@@ -900,16 +991,16 @@ const beams = [0, 1, 2, 3]
     transform: rotate(0deg);
   }
   12% {
-    transform: rotate(9deg) skewX(-9deg);
+    transform: rotate(calc(9deg * var(--amp))) skewX(calc(-9deg * var(--amp)));
   }
   37% {
-    transform: rotate(-9deg) skewX(9deg);
+    transform: rotate(calc(-9deg * var(--amp))) skewX(calc(9deg * var(--amp)));
   }
   62% {
-    transform: translateY(-12%) rotate(9deg);
+    transform: translateY(calc(-12% * var(--amp))) rotate(calc(9deg * var(--amp)));
   }
   87% {
-    transform: translateY(-12%) rotate(-9deg);
+    transform: translateY(calc(-12% * var(--amp))) rotate(calc(-9deg * var(--amp)));
   }
 }
 
@@ -928,10 +1019,10 @@ const beams = [0, 1, 2, 3]
 }
 @keyframes drift {
   from {
-    transform: translateX(-10%);
+    transform: translateX(calc(-10% * var(--room)));
   }
   to {
-    transform: translateX(10%);
+    transform: translateX(calc(10% * var(--room)));
   }
 }
 /* Le public au premier plan : des silhouettes, bras levés quand ça chauffe. */
@@ -985,7 +1076,7 @@ const beams = [0, 1, 2, 3]
 }
 @keyframes bob {
   50% {
-    transform: translateY(-22%);
+    transform: translateY(calc(-22% * var(--room)));
   }
 }
 .confetti {
