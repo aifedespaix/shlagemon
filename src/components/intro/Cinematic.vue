@@ -1,18 +1,14 @@
 <script setup lang="ts">
-import cacanus from '~/data/shlagemons/20-25/cacanus'
-import rhinofaringite from '~/data/shlagemons/80-85/rhinofaringite'
-import coloscopie from '~/data/shlagemons/evolutions/coloscopie'
-import raichiotte from '~/data/shlagemons/evolutions/raichiotte'
 import { FAST_BEAT, playFairytale, playPortrait, playStampede, playSuspense, playTitle } from '~/utils/introScore'
 import '../anomaly/stage.css'
 import '../finale/finale.css'
 
 /**
  * Cinématique d'ouverture d'une nouvelle partie, environ vingt-cinq secondes :
- * un conte mielleux sur des « créatures ultra mignonnes » que leurs noms et
- * leurs têtes démentent (le texte, lui, ne le dit jamais franchement), la
- * débandade, la Shlagéball qui désigne le joueur, puis le titre. Elle ne dit
- * rien de l'histoire. Aucun geste à faire
+ * un conte mielleux sur des « créatures ultra mignonnes » que la légende
+ * dément à demi-mot, la débandade, la Shlagéball qui désigne le joueur, puis
+ * le titre. Les Shlagémons ne sont que des ombres sans nom : elle ne dit rien
+ * de l'histoire et garde la surprise. Aucun geste à faire
  * pendant qu'elle joue, et un seul toucher la passe.
  *
  * Le navigateur bloque le son tant que le joueur n'a rien touché : en arrivant
@@ -25,12 +21,12 @@ const reduced = useReducedMotion()
 const score = useAnomalyScore({ precompute: false })
 const mounted = useMounted()
 
-/** Les « mignonnes » présentées une à une, puis toutes celles de la mêlée. */
+/** Les « mignonnes » en ombres, une à une, puis toute la mêlée. Jamais leur nom. */
 const CUTIES = [
-  raichiotte,
-  cacanus,
-  rhinofaringite,
-  coloscopie,
+  'raichiotte',
+  'cacanus',
+  'rhinofaringite',
+  'coloscopie',
 ]
 const PORTRAIT_SECONDS = 2.3
 const CROWD = [
@@ -135,7 +131,7 @@ onMounted(() => {
   window.addEventListener('keydown', onKey, true)
   // Images chargées d'avance : une image en retard rate son temps.
   for (const id of [
-    ...CUTIES.map(c => c.id),
+    ...CUTIES,
     ...CROWD,
   ])
     new Image().src = `/shlagemons/${id}/${id}.webp`
@@ -178,21 +174,18 @@ onBeforeUnmount(() => {
 
       <div v-else-if="act === 'cuties'" class="anomaly-scene cuties">
         <i v-for="n in 10" :key="n" class="heart i-carbon-favorite-filled" :style="{ left: `${(n * 41) % 96}%`, animationDelay: `${n * 0.23}s` }" data-motion-only aria-hidden="true" />
-        <div :key="cutie.id" class="cutie anomaly-pop">
-          <ShlagemonImage :id="cutie.id" :alt="t(cutie.name)" />
+        <div :key="cutie" class="cutie anomaly-pop">
+          <ShlagemonImage :id="cutie" />
         </div>
-        <p :key="`n-${cutie.id}`" class="name anomaly-pop">
-          {{ t(cutie.name) }}
-        </p>
         <p class="story line">
-          <AnomalyWords :text="t(`components.intro.Cinematic.cuties.${cutie.id}`)" :gap="0.1" />
+          <AnomalyWords :text="t(`components.intro.Cinematic.cuties.${cutie}`)" :gap="0.1" />
         </p>
       </div>
 
       <div v-else-if="act === 'crowd'" class="anomaly-scene crowd">
         <div class="pile">
           <div v-for="(id, i) in CROWD.slice(0, crowdCount)" :key="id" class="one anomaly-pop" :style="{ '--tilt': `${(i % 5 - 2) * 7}deg` }">
-            <ShlagemonImage :id="id" :alt="id" />
+            <ShlagemonImage :id="id" />
           </div>
         </div>
         <p class="anomaly-heavy word anomaly-slam">
@@ -324,20 +317,19 @@ onBeforeUnmount(() => {
   width: 70cqmin;
   height: 52cqmin;
 }
+/* L'image est plafonnée en largeur : sans marges, elle se colle à gauche. */
+.cutie :deep(picture),
+.one :deep(picture) {
+  margin-inline: auto;
+}
 .cutie :deep(img),
 .one :deep(img) {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-.name {
-  z-index: 2;
-  padding: 1cqmin 4cqmin;
-  border-radius: 999px;
-  background: #fff;
-  color: #c2185b;
-  font-family: var(--poster);
-  font-size: 6.5cqmin;
+  /* Une ombre : on devine la bête, pas plus. */
+  filter: brightness(0);
+  opacity: 0.82;
 }
 .line {
   font-size: 7cqmin;
