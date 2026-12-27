@@ -886,6 +886,8 @@ async function intermission(fallen: 'enemy' | 'player' | null) {
 async function sendOut() {
   const token = ++holdToken
   holding.value = true
+  // Une relève entre debout : sans cela, elle héritait du K.O. de celui qu'elle remplace.
+  prepareBattle(displayedEnemy.value)
   if (await throwBall(token))
     release()
 }
@@ -948,7 +950,18 @@ watch(
       return
     }
     if (playerFainted.value) {
-      nextPlayer.value = val
+      // Verdict pas encore rendu : la relève attend la fin de la chute.
+      if (!settled) {
+        nextPlayer.value = val
+        return
+      }
+      // Relève désignée après le verdict (duel de cartes, duo, boss final) :
+      // elle entre face au même adversaire, qui ne bouge pas.
+      displayedPlayer.value = val
+      if (canPace())
+        sendOut()
+      else
+        startBattle()
     }
     // Adversaire tombé : le changement se fera avec le suivant (voir `intermission`).
     else if (!enemyFainted.value || !canPace()) {

@@ -394,8 +394,9 @@ async function showLastFall() {
 async function settle(type: 'capture' | 'win' | 'lose' | 'draw') {
   announced.value = true
   const defeated = enemy.value
-  // Victoire : la scène (et notre Shlagémon) reste montée jusqu'à l'adversaire suivant.
-  if (type !== 'win')
+  // Victoire ou défaite : la scène reste montée, avec l'adversaire suivant ou celui
+  // qui attend la relève.
+  if (type !== 'win' && type !== 'lose')
     enemy.value = null
   if (!defeated) {
     enemy.value = createEnemy()

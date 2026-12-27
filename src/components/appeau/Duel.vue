@@ -367,9 +367,8 @@ onUnmounted(() => {
     </div>
 
     <div v-else-if="stage === 'fight' && player && enemy" class="h-full min-h-0 w-full flex flex-col gap-2 p-1">
-      <div v-if="between" class="min-h-0 flex-1" />
+      <!-- La scène reste montée d'une carte à l'autre : seul le camp tombé change. -->
       <BattleRound
-        v-else
         :player="player"
         :enemy="enemy"
         :tick-delay="800"
