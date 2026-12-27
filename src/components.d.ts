@@ -113,6 +113,7 @@ declare module 'vue' {
     CasinoTarot: typeof import('./components/casino/Tarot.vue')['default']
     CasinoTarotCard: typeof import('./components/casino/TarotCard.vue')['default']
     CasinoTarotTeams: typeof import('./components/casino/TarotTeams.vue')['default']
+    CasinoThinking: typeof import('./components/casino/Thinking.vue')['default']
     CharacterImage: typeof import('./components/character/Image.vue')['default']
     ComboBadge: typeof import('./components/combo/Badge.vue')['default']
     ComboBookModal: typeof import('./components/combo/BookModal.vue')['default']

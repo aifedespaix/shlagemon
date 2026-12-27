@@ -13,6 +13,8 @@ defineProps<{
   sub?: string
   active?: boolean
   dim?: boolean
+  /** Bulle à trois points : ce joueur réfléchit. */
+  thinking?: boolean
   /** Pastille « D » du donneur. */
   dealer?: boolean
   /** Vainqueur du pli ou de la main : halo doré animé. */
@@ -27,6 +29,7 @@ defineProps<{
     <div class="ring">
       <CharacterImage v-if="id" :id="id" :alt="name" class="object-cover object-top" />
       <span v-else class="i-mdi:account h-7 w-7 text-amber-200" aria-hidden="true" />
+      <span v-if="thinking" class="thought" aria-hidden="true"><i /><i /><i /></span>
       <span v-if="dealer" class="dealer" aria-hidden="true">D</span>
       <span v-if="win" class="win-pop">{{ win }}</span>
     </div>
@@ -79,6 +82,35 @@ defineProps<{
     box-shadow:
       0 0 0 5px #ffe27a33,
       0 0 22px 4px #ffd34dcc;
+  }
+}
+.thought {
+  position: absolute;
+  top: -0.45rem;
+  right: -0.8rem;
+  z-index: 2;
+  display: flex;
+  gap: 2px;
+  border-radius: 9999px;
+  background: #fff;
+  padding: 0.3rem 0.35rem;
+}
+.thought i {
+  height: 4px;
+  width: 4px;
+  border-radius: 9999px;
+  background: #0b4a31;
+  animation: thought 0.9s ease-in-out infinite;
+}
+.thought i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.thought i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes thought {
+  40% {
+    transform: translateY(-3px);
   }
 }
 .dealer {

@@ -59,7 +59,6 @@ fr:
   allInConfirm: 'Sûr ? ({n})'
   back: Retour
   raiseTo: 'Relancer à {n}'
-  waiting: 'Au tour de {who}…'
   handWon: 'Main gagnée : +{n}'
   handLost: 'Main perdue : −{n}'
   handEven: Main nulle
@@ -143,7 +142,6 @@ en:
   allInConfirm: 'Sure? ({n})'
   back: Back
   raiseTo: 'Raise to {n}'
-  waiting: '{who} to act…'
   handWon: 'Hand won: +{n}'
   handLost: 'Hand lost: −{n}'
   handEven: Split pot

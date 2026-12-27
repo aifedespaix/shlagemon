@@ -5610,6 +5610,9 @@ components:
       custom: Custom
       max: Max
       tooSmall: 'Minimum stake: {n} chips.'
+    Thinking:
+      who: '{who} is thinking'
+      skip: Skip
   emmosuce:
     DonationModal:
       title: Choose my donations

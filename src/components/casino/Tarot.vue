@@ -60,6 +60,9 @@ const menuOpen = ref(false)
 const logOpen = ref(false)
 const helpOpen = ref(false)
 const adviceOn = ref(false)
+/** Personnage en train de réfléchir, et le temps avant son coup. */
+const thinking = ref<{ seat: number, ms: number, turn: number } | null>(null)
+let turns = 0
 const sweeping = ref(false)
 const trickRow = ref<HTMLElement | null>(null)
 const showLast = ref(false)
@@ -433,8 +436,10 @@ async function drive() {
   driving = true
   try {
     while (life.alive && casino.tarot && casino.tarot.turn !== 0 && casino.tarot.phase !== 'done') {
+      thinking.value = { seat: casino.tarot.turn, ms: talk.remaining() + 350, turn: ++turns }
       await talk.settle()
       await wait(350)
+      thinking.value = null
       if (!life.alive || !casino.tarot)
         return
       const before = snap(casino.tarot)
@@ -453,6 +458,7 @@ async function drive() {
     }
   }
   finally {
+    thinking.value = null
     driving = false
   }
 }
@@ -698,6 +704,7 @@ const phaseHint = computed(() => {
           :dealer="s.dealer === p"
           :winner="winnerSeat === p"
           :win="winnerSeat === p ? `+${winnerPoints}` : undefined"
+          :thinking="thinking?.seat === p"
         />
       </div>
 
@@ -730,7 +737,16 @@ const phaseHint = computed(() => {
 
       <!-- Ma main -->
       <div v-if="s.phase !== 'done'" class="flex items-center justify-between gap-2 text-xs">
-        <span v-if="!(tight && s.phase === 'play' && picked !== null)" class="min-w-0 font-bold" :class="myTurn ? 'text-amber-200' : ''">{{ phaseHint }}</span>
+        <CasinoThinking
+          v-if="thinking"
+          :key="thinking.turn"
+          compact
+          class="min-w-0 flex-1"
+          :who="seatName(thinking.seat)"
+          :ms="thinking.ms"
+          @skip="talk.skip()"
+        />
+        <span v-else-if="!(tight && s.phase === 'play' && picked !== null)" class="min-w-0 font-bold" :class="myTurn ? 'text-amber-200' : ''">{{ phaseHint }}</span>
         <UiButton v-else variant="plain" size="sm" class="flex-1" :disabled="!myTurn" @click="play">
           {{ t('components.casino.Tarot.playIt') }}
         </UiButton>
