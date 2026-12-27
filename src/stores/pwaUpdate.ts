@@ -158,6 +158,39 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
     return typeof navigator !== 'undefined' && navigator.onLine === false
   }
 
+  /** Appli Android : la recherche passe par le module natif au lieu du service worker. */
+  let nativeCheck: ((onProgress: (p: UpdateProgress) => void) => Promise<boolean>) | null = null
+
+  function registerNative(check: NonNullable<typeof nativeCheck>, apply: () => Promise<void>) {
+    nativeCheck = check
+    updateFn = apply
+    supported.value = true
+  }
+
+  async function checkNative() {
+    if (!nativeCheck)
+      return
+    checkStatus.value = 'checking'
+    try {
+      const ready = await nativeCheck((p) => {
+        checkStatus.value = 'downloading'
+        progress.value = p
+      })
+      if (ready)
+        showUpdate()
+      else
+        checkStatus.value = 'upToDate'
+    }
+    catch {
+      checkStatus.value = isOffline()
+        ? 'offline'
+        : 'error'
+    }
+    finally {
+      progress.value = null
+    }
+  }
+
   /** Cherche une nouvelle version (le service worker est comparé octet par octet au serveur). */
   async function checkForUpdate() {
     if (checkStatus.value === 'checking' || checkStatus.value === 'downloading')
@@ -168,6 +201,10 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
     }
     if (isOffline()) {
       checkStatus.value = 'offline'
+      return
+    }
+    if (nativeCheck) {
+      await checkNative()
       return
     }
     if (!registration) {
@@ -205,7 +242,7 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
 
   /** Vérification silencieuse : télécharge et installe en arrière-plan, sans rien proposer avant la fin. */
   function autoCheck(force = false) {
-    if (needRefresh.value || !registration || isOffline())
+    if (needRefresh.value || (!registration && !nativeCheck) || isOffline())
       return
     if (!force && Date.now() - lastAutoCheck < AUTO_CHECK_MIN_GAP_MS)
       return
@@ -243,6 +280,7 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
     supported,
     registerUpdate,
     registerRegistration,
+    registerNative,
     showUpdate,
     reload,
     checkForUpdate,

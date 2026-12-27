@@ -1,3 +1,4 @@
+import { isNativeApp } from '~/utils/nativeApp'
 /**
  * Reactive helpers to detect PWA or Trusted Web Activity contexts.
  *
@@ -31,7 +32,7 @@ export function usePwaEnvironment(): PwaEnvironment {
     && (navigator as unknown as { standalone?: boolean }).standalone === true,
   )
   const isStandalone = computed(() =>
-    __NATIVE_APP__ || matchesStandalone.value || matchesFullscreen.value || isIosStandalone.value,
+    isNativeApp || matchesStandalone.value || matchesFullscreen.value || isIosStandalone.value,
   )
 
   // 2) Installable / Installed

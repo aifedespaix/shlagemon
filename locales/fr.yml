@@ -2679,6 +2679,7 @@ components:
       error: Impossible de vérifier pour le moment.
       download: Télécharger
       check: Vérifier
+      required: Pour continuer à recevoir les mises à jour, installe la nouvelle appli par-dessus celle-ci. Ta partie est conservée.
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet

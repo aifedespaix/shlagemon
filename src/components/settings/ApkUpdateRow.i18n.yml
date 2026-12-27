@@ -1,18 +1,6 @@
 fr:
-  label: 'Appli Android, version {version}'
-  idle: Vérifie si une nouvelle version est disponible.
-  checking: Vérification…
-  upToDate: Tu es à jour.
-  available: 'La version {version} est disponible.'
-  error: Impossible de vérifier pour le moment.
+  required: Pour continuer à recevoir les mises à jour, installe la nouvelle appli par-dessus celle-ci. Ta partie est conservée.
   download: Télécharger
-  check: Vérifier
 en:
-  label: 'Android app, version {version}'
-  idle: Check whether a new version is available.
-  checking: Checking…
-  upToDate: You are up to date.
-  available: 'Version {version} is available.'
-  error: Could not check right now.
+  required: To keep receiving updates, install the new app over this one. Your game is kept.
   download: Download
-  check: Check

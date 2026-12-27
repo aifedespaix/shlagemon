@@ -2672,6 +2672,7 @@ components:
       error: Could not check right now.
       download: Download
       check: Check
+      required: To keep receiving updates, install the new app over this one. Your game is kept.
   shlagemon:
     Detail:
       equipItemTitle: Equip an item

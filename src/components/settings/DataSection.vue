@@ -2,12 +2,12 @@
 import { toast } from '~/modules/toast'
 import { downloadSaveFile } from '~/utils/downloadSaveFile'
 import { shareSaveFile } from '~/utils/native-share'
+import { isNativeApp } from '~/utils/nativeApp'
 import { applySave, collectSave, exportSave, importSave } from '~/utils/save-code'
 import SettingsGroup from './SettingsGroup.vue'
 
 const { t } = useI18n()
 /** Android ne connaît pas l'extension `.shlag` : un filtre griserait le fichier. */
-const isNativeApp = __NATIVE_APP__
 const save = useSaveStore()
 const playtime = usePlaytimeStore()
 const { formatDuration } = useFormatDuration()
@@ -45,7 +45,7 @@ async function downloadExport() {
   if (!exportCode.value)
     await generateExport()
   // Le WebView Android ne sait pas télécharger un blob : on passe par la feuille de partage.
-  if (__NATIVE_APP__) {
+  if (isNativeApp) {
     await shareSaveFile(exportCode.value).catch(() => {})
     return
   }

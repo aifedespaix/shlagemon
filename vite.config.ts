@@ -14,6 +14,7 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import VueDevTools from 'vite-plugin-vue-devtools'
 import Layouts from 'vite-plugin-vue-layouts'
+import { writeOtaManifest } from './scripts/apk/bundle.mjs'
 import generateSitemap from './scripts/generate-sitemap/generate-sitemap.ts'
 import { SITE_URL } from './src/constants/site.ts'
 import { manifest } from './src/pwa/manifest.ts'
@@ -28,14 +29,12 @@ function getAllLocalizedPaths(): string[] {
   ]
 }
 
-/** Build destiné à l'APK Android (`pnpm build:apk`) : sans service worker. */
-const isNativeApp = process.env.NATIVE_APP === '1'
+/** Identifie ce build : l'appli Android compare le sien à celui du site pour se mettre à jour. */
+const BUILD_TIME = new Date().toISOString()
 
 export default defineConfig({
   define: {
-    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
-    __NATIVE_APP__: JSON.stringify(isNativeApp),
-    __APK_VERSION__: JSON.stringify(Number(process.env.APK_VERSION) || 0),
+    __BUILD_TIME__: JSON.stringify(BUILD_TIME),
   },
   resolve: {
     alias: {
@@ -116,8 +115,6 @@ export default defineConfig({
     }),
 
     VitePWA({
-      // Dans l'appli, les fichiers sont déjà sur le téléphone et les mises à jour passent par une nouvelle APK.
-      disable: isNativeApp,
       registerType: 'prompt',
       includeAssets: ['favicon.png'],
 
@@ -258,6 +255,7 @@ export default defineConfig({
         outDir: 'dist',
         hostname: SITE_URL,
       })
+      writeOtaManifest('dist', Date.parse(BUILD_TIME))
     },
   },
 

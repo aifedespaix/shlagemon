@@ -1,8 +1,10 @@
 import type { UserModule } from '~/types'
+import { isNativeApp } from '~/utils/nativeApp'
 
 // https://github.com/antfu/vite-plugin-pwa#automatic-reload-when-new-content-available
 export const install: UserModule = ({ isClient, router }) => {
-  if (!isClient)
+  // Dans l'appli, les fichiers sont sur le téléphone : voir `modules/ota.ts`.
+  if (!isClient || isNativeApp)
     return
 
   router.isReady()

@@ -1,11 +1,12 @@
 import type { UserModule } from '~/types'
+import { isNativeApp } from '~/utils/nativeApp'
 
 /**
  * Appli Android : le bouton (ou geste) retour ferme la fenêtre ouverte, remonte
  * l'historique comme dans le navigateur, et quitte l'appli depuis le menu principal.
  */
 export const install: UserModule = ({ isClient, router }) => {
-  if (!__NATIVE_APP__ || !isClient)
+  if (!isNativeApp || !isClient)
     return
 
   void import('@capacitor/app').then(({ App }) => {

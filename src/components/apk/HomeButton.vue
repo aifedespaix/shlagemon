@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { downloadSaveFile } from '~/utils/downloadSaveFile'
+import { isNativeApp } from '~/utils/nativeApp'
 import { collectSave, exportSaveWithProgress } from '~/utils/save-code'
 
 /**
  * Menu principal : dans le navigateur, propose de télécharger l'APK Android ;
- * dans l'appli, signale qu'une APK plus récente existe.
+ * dans l'appli, signale qu'une nouvelle APK est devenue nécessaire.
  * Reste invisible tant qu'aucune APK n'est publiée, et sur iPhone / iPad.
  */
 const { t } = useI18n()
 const { release, updateAvailable, check } = useApkRelease()
 
-const isNativeApp = __NATIVE_APP__
 const open = ref(false)
 const hasSave = ref(false)
 
@@ -20,7 +20,8 @@ onMounted(() => {
   if (ios)
     return
   hasSave.value = 'shlagedex' in collectSave()
-  void check()
+  if (!isNativeApp)
+    void check()
 })
 
 const visible = computed(() => !!release.value && (!isNativeApp || updateAvailable.value))

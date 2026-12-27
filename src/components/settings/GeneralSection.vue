@@ -10,7 +10,7 @@ import SettingsToggle from './SettingsToggle.vue'
 import UpdateRow from './UpdateRow.vue'
 
 const { t, locale } = useI18n()
-const isNativeApp = __NATIVE_APP__
+const { apkRequired } = useApkRelease()
 const router = useRouter()
 const { switchLang } = useLangSwitch()
 const { showVillagesOnMap } = storeToRefs(useInterfaceStore())
@@ -65,8 +65,8 @@ async function changeLanguage(value: string) {
     </SettingsGroup>
     <MotionSettings />
     <SettingsGroup :title="t('components.settings.UpdateRow.label')">
-      <ApkUpdateRow v-if="isNativeApp" />
-      <UpdateRow v-else />
+      <UpdateRow />
+      <ApkUpdateRow v-if="apkRequired" />
     </SettingsGroup>
   </div>
 </template>
