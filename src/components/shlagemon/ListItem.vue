@@ -137,6 +137,8 @@ const AWAY_BORDERS: Record<AwayKind, string> = {
 }
 
 const isMultiExp = computed(() => multiExpStore.unlocked && !multiExpStore.paused && multiExpStore.isMember(_props.mon.id))
+/** XP que le Multi-EXP vient de donner, affichée un instant au milieu de la carte. */
+const xpGain = computed(() => multiExpStore.gains?.[_props.mon.id])
 // Highlight newly captured Shlagémon until acknowledged
 const shouldHighlight = computed(() => Boolean(_props.mon.isNew))
 /** Implant levels bought at the Giga-Usine, shown as a small cog badge. */
@@ -409,6 +411,7 @@ function onActivate() {
     </div>
     <!-- Emplacements fixes : chaque état garde sa place, quel que soit le nom -->
     <ShlagemonStateChips :chips="chips" class="mt-1 w-full justify-end" />
+    <ShlagemonXpGainPop v-if="xpGain" :key="xpGain.seq" :amount="xpGain.amount" />
   </UiListItem>
 
   <!-- GRILLE : une tuile par Shlagémon -->
@@ -496,6 +499,7 @@ function onActivate() {
       <div class="h-full rounded-full bg-violet-500 dark:bg-violet-400" :style="{ width: `${xpPercent}%` }" />
     </div>
     <ShlagemonAwayOverlay v-if="away" v-bind="away" grid :travel-label="travel?.label" @travel="onTravel" />
+    <ShlagemonXpGainPop v-if="xpGain" :key="xpGain.seq" :amount="xpGain.amount" />
   </button>
 </template>
 

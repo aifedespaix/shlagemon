@@ -3144,6 +3144,8 @@ components:
       description: Description
       flip: Retourner la carte
       front: Revenir au recto
+    XpGainPop:
+      gain: +{xp} XP
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant

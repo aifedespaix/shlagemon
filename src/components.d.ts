@@ -494,6 +494,7 @@ declare module 'vue' {
     ShlagemonUseItemModal: typeof import('./components/shlagemon/UseItemModal.vue')['default']
     ShlagemonWearableEquipModal: typeof import('./components/shlagemon/WearableEquipModal.vue')['default']
     ShlagemonXpBar: typeof import('./components/shlagemon/XpBar.vue')['default']
+    ShlagemonXpGainPop: typeof import('./components/shlagemon/XpGainPop.vue')['default']
     ShlagemonXpLockToggle: typeof import('./components/shlagemon/XpLockToggle.vue')['default']
     ShopFilters: typeof import('./components/shop/Filters.vue')['default']
     ShopItemCard: typeof import('./components/shop/ItemCard.vue')['default']
