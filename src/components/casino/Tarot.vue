@@ -701,7 +701,13 @@ const phaseHint = computed(() => {
         />
       </div>
 
-      <CasinoSpeech :talk="talk.current.value" @skip="talk.skip()" />
+      <!-- Le conseil se pose sur la bulle : rien ne bouge quand on le demande. -->
+      <div class="relative">
+        <CasinoSpeech :talk="talk.current.value" @skip="talk.skip()" />
+        <button v-if="advice && myTurn && s.phase !== 'done'" type="button" class="advice-text" @click="toggleAdvice">
+          <span role="status">{{ advice.text }}</span>
+        </button>
+      </div>
 
       <!-- Pli en cours (ou chien montré) -->
       <div v-if="s.phase === 'play' || s.phase === 'done' || dogShown" ref="trickRow" class="trick flex items-center justify-around">
@@ -757,10 +763,6 @@ const phaseHint = computed(() => {
           </button>
         </div>
       </div>
-
-      <p v-if="advice && myTurn && s.phase !== 'done'" class="advice-text" role="status">
-        {{ advice.text }}
-      </p>
 
       <!-- Une seule zone d'action par phase, ancrée en bas de la table -->
       <div v-if="s.phase === 'bid'" class="bids mt-auto flex flex-col gap-1.5">
@@ -1053,7 +1055,15 @@ html.reduce-motion .sweep {
   background: #7dffb022;
 }
 .advice-text {
-  border-radius: 0.6rem;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  min-height: 100%;
+  align-items: center;
+  text-align: left;
+  border: 1px solid #ffe27a88;
+  border-radius: 0.9rem;
   background: #0b3a27;
   padding: 0.35rem 0.6rem;
   font-size: 0.8rem;
