@@ -3,6 +3,7 @@ import type { DexShlagemon } from '~/type/shlagemon'
 import WearableItemIcon from '~/components/inventory/WearableItemIcon.vue'
 import { combos } from '~/data/combos'
 import { allItems } from '~/data/items'
+import { wearableEffect } from '~/utils/itemEffect'
 
 /** Objet tenu. Avec `editable` : boutons équiper / déséquiper ; sinon lecture seule (rien si aucun objet). */
 const props = defineProps<{ mon: DexShlagemon, editable?: boolean }>()
@@ -15,15 +16,9 @@ const heldItem = computed(() => props.mon.heldItemId
   ? allItems.find(i => i.id === props.mon.heldItemId) || null
   : null)
 
-/** Effet lisible : `details` (valeurs chiffrées) sinon `description`. */
-const effect = computed(() => {
-  const i = heldItem.value
-  if (!i)
-    return ''
-  return i.details
-    ? t(i.details, i.detailsParams ?? {})
-    : t(i.description, i.descriptionParams ?? {})
-})
+const effect = computed(() => heldItem.value
+  ? wearableEffect(heldItem.value, t)
+  : '')
 </script>
 
 <template>
