@@ -1631,6 +1631,7 @@ components:
         started: Training started!
         finished: Training finished! Retrieve your Shlagémon.
         collected: Shlagémon retrieved! Rarity improved.
+        sparred: Shlagémon retrieved! All that sweat for nothing, but it counts.
       progress: Progress
       controls: Controls
       status:
@@ -1653,6 +1654,9 @@ components:
         completed:
           - One of your disciples is done. Come and get it, it has changed.
           - Training is over. The smell of victory is in the air.
+        maxed:
+          - '{shlagemon_name} has nothing left to learn. It will sweat anyway, in peace.'
+          - Perfection is reached. Do it again or I slap you. With love.
       how: How does it work?
       newTraining: New training
       change: Change {name}
@@ -1666,6 +1670,9 @@ components:
       emptyJobs: No training in progress
       emptyJobsHint: One rarity point takes one minute. You can train several Shlagémons at once.
       allMaxed: All your Shlagémons are maxed out.
+      sparring:
+        title: Just-for-show session
+        explain: Already at {n} rarity, nothing to gain. The session still counts for missions.
     Breeding:
       name: Breeding
       introDialog: Welcome to the breeding center. Pick the parent to breed.

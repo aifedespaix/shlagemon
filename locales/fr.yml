@@ -1638,6 +1638,7 @@ components:
         started: Entraînement lancé !
         finished: Entraînement terminé ! Récupère ton Shlagémon.
         collected: Shlagémon récupéré ! Rareté améliorée.
+        sparred: Shlagémon récupéré ! Il a transpiré pour rien, mais ça compte.
       progress: Progression
       controls: Contrôles
       status:
@@ -1660,6 +1661,9 @@ components:
         completed:
           - Un de tes disciples a fini. Viens le récupérer, il a changé.
           - L'entraînement est terminé. L'odeur de la victoire flotte dans l'air.
+        maxed:
+          - "{shlagemon_name} n'a plus rien à apprendre. Il va quand même transpirer, en paix."
+          - La perfection est atteinte. Recommence, ou je t'en colle une. Avec amour.
       how: Comment ça marche ?
       newTraining: Nouvel entraînement
       change: Changer {name}
@@ -1673,6 +1677,9 @@ components:
       emptyJobs: Aucun entraînement en cours
       emptyJobsHint: Un point de rareté prend une minute. Tu peux entraîner plusieurs Shlagémons en même temps.
       allMaxed: Tous tes Shlagémons sont au maximum.
+      sparring:
+        title: Séance pour la forme
+        explain: Déjà à {n} de rareté, rien à gagner. La séance compte quand même pour les missions.
     Breeding:
       name: Élevage
       introDialog: Bienvenue au centre d'élevage. Choisis le Shlagémon à reproduire.

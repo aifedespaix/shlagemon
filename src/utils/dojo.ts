@@ -80,6 +80,18 @@ export function dojoCost(
   return Math.ceil(dojoTrainingWins(rarity, points, maxRarity) * winValue(highestWildLevel))
 }
 
+/**
+ * Victoires que coûte une séance « pour la forme » : un Shlagémon déjà au
+ * maximum de rareté peut encore s'entraîner, sans rien gagner, pour que les
+ * missions du dojo restent faisables quand toute la collection est finie.
+ */
+export const DOJO_SPARRING_WINS = DOJO_MIN_WINS_PER_POINT
+
+/** Prix d'une séance pour la forme, en Shlagidolars. */
+export function dojoSparringCost(highestWildLevel: number = DOJO_REFERENCE_WILD_LEVEL): number {
+  return Math.ceil(DOJO_SPARRING_WINS * winValue(highestWildLevel))
+}
+
 /** Durée d'un entraînement de `points` points, en millisecondes. */
 export function dojoDurationMs(points: number): number {
   return Math.max(0, Math.round(points)) * DOJO_POINT_DURATION_MS

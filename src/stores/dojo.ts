@@ -3,7 +3,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
 import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
-import { DOJO_POINT_DURATION_MS, dojoCost } from '~/utils/dojo'
+import { DOJO_POINT_DURATION_MS, dojoCost, dojoSparringCost } from '~/utils/dojo'
 import { travelAction } from '~/utils/notificationActions'
 import { useWildLevelStore } from './wildLevel'
 
@@ -48,6 +48,8 @@ export const useDojoStore = defineStore('dojo', () => {
 
   /** Prix d'un entraînement, selon la meilleure zone débloquée. */
   function costFor(rarity: number, points: number): number {
+    if (rarity >= anomaly.maxRarity)
+      return dojoSparringCost(wildLevel.highestWildLevel)
     return dojoCost(rarity, points, wildLevel.highestWildLevel, anomaly.maxRarity)
   }
   /** Current timestamp used to compute progress for running jobs. */
@@ -95,14 +97,19 @@ export const useDojoStore = defineStore('dojo', () => {
       : 1
   }
 
+  /**
+   * Lance un entraînement. À la rareté maximale, c'est une séance pour la forme :
+   * zéro point, une minute, mais elle compte pour les missions.
+   */
   function startTraining(monId: string, fromRarity: number, points: number) {
-    if (points < 1 || fromRarity >= anomaly.maxRarity)
+    const sparring = fromRarity >= anomaly.maxRarity
+    if (points < 1 && !sparring)
       return { ok: false as const, reason: 'invalid_points' as const }
     if (isTraining(monId))
       return { ok: false as const, reason: 'already_training' as const }
-    const capped = Math.min(points, anomaly.maxRarity - fromRarity)
-    if (capped < 1)
-      return { ok: false as const, reason: 'invalid_points' as const }
+    const capped = sparring
+      ? 0
+      : Math.min(points, anomaly.maxRarity - fromRarity)
     const cost = costFor(fromRarity, capped)
     if (game.shlagidolar < cost)
       return { ok: false as const, reason: 'insufficient_funds' as const }
@@ -112,10 +119,12 @@ export const useDojoStore = defineStore('dojo', () => {
     byMonId.value[monId] = {
       monId,
       startedAt,
-      endsAt: startedAt + capped * DOJO_POINT_DURATION_MS,
+      endsAt: startedAt + Math.max(1, capped) * DOJO_POINT_DURATION_MS,
       fromRarity,
       points: capped,
-      targetRarity: Math.min(anomaly.maxRarity, fromRarity + capped),
+      targetRarity: sparring
+        ? fromRarity
+        : Math.min(anomaly.maxRarity, fromRarity + capped),
       paid: cost,
       status: 'running',
     }
@@ -140,7 +149,9 @@ export const useDojoStore = defineStore('dojo', () => {
     if (!job || job.status !== 'completed')
       return false
     const mon = dex.shlagemons.find(m => m.id === monId)
-    if (mon) {
+    // Une séance pour la forme ne touche à rien : la rareté peut dépasser le
+    // plafond du moment (gagnée pendant l'anomalie).
+    if (mon && job.points > 0) {
       mon.rarity = Math.min(anomaly.maxRarity, job.targetRarity)
       applyStats(mon)
       applyCurrentStats(mon)
@@ -149,7 +160,9 @@ export const useDojoStore = defineStore('dojo', () => {
     delete byMonId.value[monId]
     dex.setBusy(monId, false)
     notifyAchievement({ type: 'tally', key: 'dojo' })
-    toast.success(i18n.global.t('components.panel.Dojo.toast.collected'), { category: 'breeding', level: 0, pop: true })
+    toast.success(i18n.global.t(`components.panel.Dojo.toast.${job.points > 0
+      ? 'collected'
+      : 'sparred'}`), { category: 'breeding', level: 0, pop: true })
     return true
   }
 

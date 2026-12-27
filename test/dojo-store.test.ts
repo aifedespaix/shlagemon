@@ -1,6 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { pikachiant } from '../src/data/shlagemons/15-20/pikachiant'
+import { useAchievementsStore } from '../src/stores/achievements'
 import { dojoTrainingCost, useDojoStore } from '../src/stores/dojo'
 import { useGameStore } from '../src/stores/game'
 import { useShlagedexStore } from '../src/stores/shlagedex'
@@ -67,6 +68,24 @@ describe('dojo store', () => {
     expect(mon.baseStats.hp).toBeGreaterThan(initialBaseHp)
     expect(mon.hp).toBeGreaterThan(initialHp)
     expect(mon.hpCurrent).toBe(dex.maxHp(mon))
+  })
+
+  it('lets a maxed Shlagémon train for show, counting without changing its rarity', () => {
+    const game = useGameStore()
+    game.addShlagidolar(200000000)
+    const dex = useShlagedexStore()
+    const mon = dex.createShlagemon(pikachiant)
+    mon.rarity = 100
+    const dojo = useDojoStore()
+    expect(dojo.startTraining(mon.id, mon.rarity, 0).ok).toBe(true)
+    const job = dojo.getJob(mon.id)!
+    expect(job.points).toBe(0)
+    expect(job.endsAt - job.startedAt).toBe(60_000)
+    dojo.now = job.endsAt = Date.now()
+    dojo.completeIfDue(mon.id)
+    expect(dojo.collect(mon.id)).toBe(true)
+    expect(mon.rarity).toBe(100)
+    expect(useAchievementsStore().counters.tallies.dojo).toBe(1)
   })
 
   it('updates remaining time as time elapses', () => {
