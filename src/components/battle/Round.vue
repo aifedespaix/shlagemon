@@ -86,9 +86,14 @@ const game = useGameStore()
 const kingPotion = useKingPotionStore()
 const throws = useThrowStore()
 const inventory = useInventoryStore()
-/** Rien à lancer : pas de pied sous la carte du joueur. */
-const hasItems = computed(() => (props.items === 'king' && kingPotion.power > 0)
-  || throwables.some(item => (inventory.items[item.id] ?? 0) > 0))
+/** Ce que le pied autorise, ou rien là où les objets sont interdits. */
+const dockMode = computed(() => props.items === 'forbidden'
+  ? null
+  : props.items)
+/** Objets interdits ou rien à lancer : pas de pied sous la carte du joueur. */
+const hasItems = computed(() => !!dockMode.value
+  && ((dockMode.value === 'king' && kingPotion.power > 0)
+    || throwables.some(item => (inventory.items[item.id] ?? 0) > 0)))
 // Rien ne suit le joueur là où les objets sont interdits.
 if (props.items === 'forbidden')
   throws.clearEffects()
@@ -1302,9 +1307,9 @@ function onClick(e: MouseEvent) {
           :reaction="playerReaction"
           :reaction-key="playerReactionKey"
         >
-          <template v-if="hasItems" #extension>
+          <template v-if="hasItems && dockMode" #extension>
             <BattleItemDock
-              :mode="props.items"
+              :mode="dockMode"
               :enemy="displayedEnemy"
               :busy="!battleActive || enemyHp <= 0 || playerHp <= 0"
               :capturing="captureBusy"
