@@ -34,10 +34,15 @@ const password = computed(() => goal.value?.counter === 'password')
 const goBlocked = computed(() => quests.goBlockedReason(target.value))
 
 /** Crochet choisi au râtelier : l'appeau qui sonne, sinon l'épreuve en cours. */
-const selected = ref(appeau.active ?? Math.min(appeau.tier, SPACE_APPEAU))
-watch(() => appeau.tier, tier => selected.value = Math.min(tier, SPACE_APPEAU))
+/** Avant l'anomalie, le râtelier s'arrête aux appeaux des niveaux 1 à 100. */
+const hookCount = computed(() => appeau.total < appeaux.length
+  ? appeau.total
+  : SPACE_APPEAU + 1)
+const lastHook = (tier: number) => Math.min(tier, hookCount.value - 1)
+const selected = ref(appeau.active ?? lastHook(appeau.tier))
+watch(() => appeau.tier, tier => selected.value = lastHook(tier))
 
-const hooks = computed(() => Array.from({ length: SPACE_APPEAU + 1 }, (_, i) => {
+const hooks = computed(() => Array.from({ length: hookCount.value }, (_, i) => {
   const owned = i < appeau.tier || (i === SPACE_APPEAU && appeau.hasGrand)
   return {
     index: i,
@@ -138,7 +143,7 @@ function createIntro(next: () => void): DialogNode[] {
         <AppeauHide :flight="flight" :birds="birds" :message="note" />
 
         <!-- Le râtelier : les sifflets gagnés, celui qu'on convoite, les autres à venir. -->
-        <ul class="grid grid-cols-6 m-0 w-full list-none gap-1 border-y-4 border-#8a5a32 rounded bg-#8a5a32/15 p-1" :aria-label="t(`${k}.rack`)">
+        <ul class="grid m-0 w-full list-none gap-1 border-y-4 border-#8a5a32 rounded bg-#8a5a32/15 p-1" :class="hookCount > 6 ? 'grid-cols-6' : 'grid-cols-5'" :aria-label="t(`${k}.rack`)">
           <li v-for="h in hooks" :key="h.index">
             <button
               v-tooltip="h.name"

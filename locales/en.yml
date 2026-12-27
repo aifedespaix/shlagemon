@@ -11860,9 +11860,9 @@ data:
           line: "'Fifty! You're not looking for anything and you're still commenting? Welcome to the team.'"
           hint: 'Internet café PC: the desktop Bin.'
     appeaux:
-      title: The Space Call
-      reward: Zemmerde hands you the Space Call, stating that he refuses to be of any use to you.
-      outro: 'Éric Zemmerde: “You now choose what comes out of the woods. I never said otherwise. I was misread.”'
+      title: Zemmerde's calls
+      reward: Zemmerde admits you whistle in tune, while refusing to be of any use.
+      outro: 'Eric Zemmerde: "Your calls are complete. I never said otherwise. I have been misread."'
       steps:
         '1':
           title: Snotty Brat Call 1/6
@@ -11894,16 +11894,16 @@ data:
           hint: Win one game of battleship.
         '8':
           title: Pimply Call 2/6
-          line: '"The arena. Rome fell for lack of arenas. That is false, but I say it with authority."'
-          hint: Win one arena fight.
+          line: '"Sell ÉTRC at a profit. I fight rootless finance; mine I invest."'
+          hint: Sell ÉTRC at a profit once.
         '9':
           title: Pimply Call 3/6
           line: '"Catch fifty so I can file them. For purely historical reasons."'
           hint: Catch 50 Shlagémons.
         '10':
           title: Pimply Call 4/6
-          line: '"Three births. I will choose the first names, obviously."'
-          hint: Hatch 3 eggs in the henhouse.
+          line: '"Poker: lying with confidence in front of people. Just watch me."'
+          hint: Win one game of poker.
         '11':
           title: Pimply Call 5/6
           line: '"Five blackjack hands. Twenty-one, the age people start contradicting me."'
@@ -11918,16 +11918,16 @@ data:
           hint: Solve one sliding puzzle.
         '14':
           title: Cheapskate Call 2/6
-          line: '"Ten hands. My fines do not pay themselves."'
-          hint: Win 10 blackjack hands.
+          line: '"Three births. I will choose the first names, obviously."'
+          hint: Hatch 3 eggs in the henhouse.
         '15':
           title: Cheapskate Call 3/6
-          line: '"Poker: lying with confidence in front of people. Just watch me."'
-          hint: Win one game of poker.
+          line: '"Fill the squares. Like my history, except there I whitewash."'
+          hint: Solve a picross on the Caca Boudin computer.
         '16':
           title: Cheapskate Call 4/6
-          line: '"Give ten items to the poor. Our poor. Check their papers first."'
-          hint: Donate 10 items to Émmosüce.
+          line: '"Merge. No, not peoples. Items. Do not confuse them."'
+          hint: Craft 5 times at the Caca Boudin workbench.
         '17':
           title: Cheapskate Call 5/6
           line: '"Three arenas. The third counts as a diploma, I already hold judicial ones."'
@@ -11946,16 +11946,16 @@ data:
           hint: Start one breeding.
         '21':
           title: Loser Call 3/6
-          line: '"The password hides in a manual. Like my ideas in my books: nobody reads it."'
-          hint: Read the forgotten file on the computer, then give the word at the hide.
+          line: '"Push crates out. See, you can do it."'
+          hint: Solve a sokoban level on the Cassos Land computer.
         '22':
           title: Loser Call 4/6
-          line: '"Fill the squares. Like my history, except there I whitewash."'
-          hint: Solve a picross on the Caca Boudin computer.
+          line: '"The password hides in a manual. Like my ideas in my books: nobody reads it."'
+          hint: Read the forgotten file on the computer, then give the word at the hide.
         '23':
           title: Loser Call 5/6
-          line: '"Sell ÉTRC at a profit. I fight rootless finance; mine I invest."'
-          hint: Sell ÉTRC at a profit once.
+          line: '"Train twice. Youth has been soft since about 1789."'
+          hint: Finish 2 dojo sessions.
         '24':
           title: Loser Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -11966,16 +11966,16 @@ data:
           hint: Crack one ShlagMind in Clito Land.
         '26':
           title: Redneck Call 2/6
-          line: '"Train twice. Youth has been soft since about 1789."'
-          hint: Finish 2 dojo sessions.
+          line: '"Sudoku: everyone in his box, no mixing. At last a healthy game."'
+          hint: Solve a sudoku on the Clito Land computer.
         '27':
           title: Redneck Call 3/6
           line: '"Implants. Against replacement I stand. For spare parts I am in favour."'
           hint: Install 10 implants at the factory.
         '28':
           title: Redneck Call 4/6
-          line: "\"Three nights at the inn. Note who sleeps there. A historian's curiosity.\""
-          hint: Stay 3 times at the Au Veau Couché inn, Veaux du Gland.
+          line: '"Make pairs. Like with like, that is my whole plan for society."'
+          hint: Win one game of pairs in Giga Schlag village.
         '29':
           title: Redneck Call 5/6
           line: '"Repeat my calls without error. Do not think, repeat. That is my whole show."'
@@ -11994,8 +11994,8 @@ data:
           hint: Run 3 lab expeditions.
         '33':
           title: Clumsy Oaf Call 3/6
-          line: '"Sudoku: everyone in his box, no mixing. At last a healthy game."'
-          hint: Solve a sudoku on the Clito Land computer.
+          line: "\"Three nights at the inn. Note who sleeps there. A historian's curiosity.\""
+          hint: Stay 3 times at the Au Veau Couché inn, Veaux du Gland.
         '34':
           title: Clumsy Oaf Call 4/6
           line: '"Tarot. Our national game, invented by Italians, do not repeat that."'
@@ -12046,8 +12046,8 @@ data:
           hint: Finish 5 dojo sessions.
         '46':
           title: Trailer Park Call 4/6
-          line: '"Push crates out. See, you can do it."'
-          hint: Solve a sokoban level on the Cassos Land computer.
+          line: '"Give ten items to the poor. Our poor. Check their papers first."'
+          hint: Donate 10 items to Émmosüce.
         '47':
           title: Trailer Park Call 5/6
           line: '"Open twenty boxes. One may contain a reader of my book."'
@@ -12070,12 +12070,12 @@ data:
           hint: Clear 3 arena challenges.
         '52':
           title: Goon Call 4/6
-          line: '"Merge. No, not peoples. Items. Do not confuse them."'
-          hint: Craft 5 times at the Caca Boudin workbench.
+          line: '"Ten hands. My fines do not pay themselves."'
+          hint: Win 10 blackjack hands.
         '53':
           title: Goon Call 5/6
-          line: '"Make pairs. Like with like, that is my whole plan for society."'
-          hint: Win one game of pairs in Giga Schlag village.
+          line: '"The arena. Rome fell for lack of arenas. That is false, but I say it with authority."'
+          hint: Win one arena fight.
         '54':
           title: Goon Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -13026,9 +13026,9 @@ data:
       name: Pimply Call
       steps:
         '1': Win one game of battleship.
-        '2': Win one arena fight.
+        '2': Sell ÉTRC at a profit once.
         '3': Catch 50 Shlagémons.
-        '4': Hatch 3 eggs in the henhouse.
+        '4': Win one game of poker.
         '5': Win 5 blackjack hands.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: A cracked note that breaks halfway. For wildlife in full puberty.
@@ -13036,9 +13036,9 @@ data:
       name: Cheapskate Call
       steps:
         '1': Solve one sliding puzzle.
-        '2': Win 10 blackjack hands.
-        '3': Win one game of poker.
-        '4': Donate 10 items to Émmosüce.
+        '2': Hatch 3 eggs in the henhouse.
+        '3': Solve a picross on the Caca Boudin computer.
+        '4': Craft 5 times at the Caca Boudin workbench.
         '5': Win 3 arena fights.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Carved from a bone picked twice. Never pays its round.
@@ -13047,18 +13047,18 @@ data:
       steps:
         '1': Win one game of connect four.
         '2': Start one breeding.
-        '3': Read the forgotten file on the computer, then give the word at the hide.
-        '4': Solve a picross on the Caca Boudin computer.
-        '5': Sell ÉTRC at a profit once.
+        '3': Solve a sokoban level on the Cassos Land computer.
+        '4': Read the forgotten file on the computer, then give the word at the hide.
+        '5': Finish 2 dojo sessions.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Zemmerde swears Joan of Arc blew it. She had better things to do.
     beaufs:
       name: Redneck Call
       steps:
         '1': Crack one ShlagMind in Clito Land.
-        '2': Finish 2 dojo sessions.
+        '2': Solve a sudoku on the Clito Land computer.
         '3': Install 10 implants at the factory.
-        '4': Stay 3 times at the Au Veau Couché inn, Veaux du Gland.
+        '4': Win one game of pairs in Giga Schlag village.
         '5': Win the call contest at the hide.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Plays a car horn tune. Smells of pastis.
@@ -13067,7 +13067,7 @@ data:
       steps:
         '1': Destroy 150 asteroids at the lab.
         '2': Run 3 lab expeditions.
-        '3': Solve a sudoku on the Clito Land computer.
+        '3': Stay 3 times at the Au Veau Couché inn, Veaux du Gland.
         '4': Win one deal of tarot.
         '5': 3 TV sessions at Caillou's, Village Boule.
         '6': Beat Zemmerde in a card duel at the hide.
@@ -13088,7 +13088,7 @@ data:
         '1': Beat kings or queens 10 times, rematches included.
         '2': Clear one arena challenge.
         '3': Finish 5 dojo sessions.
-        '4': Solve a sokoban level on the Cassos Land computer.
+        '4': Donate 10 items to Émmosüce.
         '5': Open 20 loot boxes.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Held together with tape. Zemmerde calls it national heritage.
@@ -13098,8 +13098,8 @@ data:
         '1': Make 3 trades on Slip Road.
         '2': Drink 10 rounds at the bar.
         '3': Clear 3 arena challenges.
-        '4': Craft 5 times at the Caca Boudin workbench.
-        '5': Win one game of pairs in Giga Schlag village.
+        '4': Win 10 blackjack hands.
+        '5': Win one arena fight.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: One blow and they come running, sticks in hand.
     apocalypse:

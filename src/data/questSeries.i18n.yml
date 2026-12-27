@@ -1,8 +1,8 @@
 fr:
   appeaux:
-    title: L’Appeau de l’espace
-    reward: Zemmerde te cède l’Appeau de l’espace en précisant qu’il refuse de t’être utile.
-    outro: 'Éric Zemmerde : « Tu choisis désormais ce qui sort du bois. Je n’ai jamais dit autre chose. On m’a mal lu. »'
+    title: Les appeaux de Zemmerde
+    reward: Zemmerde reconnaît que tu siffles juste, en précisant qu’il refuse de t’être utile.
+    outro: 'Éric Zemmerde : « Tes appeaux sont au complet. Je n’ai jamais dit autre chose. On m’a mal lu. »'
     steps:
       '1':
         title: Appeau à Morveux 1/6
@@ -34,16 +34,16 @@ fr:
         hint: Une bataille navale gagnée.
       '8':
         title: Appeau à Boutonneux 2/6
-        line: '« L''arène. Rome est tombée faute d''arènes. C''est faux, mais je le dis avec autorité. »'
-        hint: 'Un combat d''arène gagné.'
+        line: '« Vends de l''ÉTRC à profit. La finance apatride, je la combats ; la mienne, je la place. »'
+        hint: 'Une vente d''ÉTRC gagnante.'
       '9':
         title: Appeau à Boutonneux 3/6
         line: '« Attrape-en cinquante, que je les fiche. Pour des raisons purement historiques. »'
         hint: 50 Shlagémons capturés.
       '10':
         title: Appeau à Boutonneux 4/6
-        line: '« Trois naissances. Je choisirai les prénoms, évidemment. »'
-        hint: 3 œufs éclos au poulailler.
+        line: '« Le poker : mentir avec aplomb devant des gens. Je n''ai rien à t''apprendre, regarde-moi. »'
+        hint: Une partie de poker gagnée.
       '11':
         title: Appeau à Boutonneux 5/6
         line: '« Cinq mains au blackjack. Vingt et un, l''âge où l''on commence à me contredire. »'
@@ -58,16 +58,16 @@ fr:
         hint: Un taquin résolu.
       '14':
         title: Appeau à Crevards 2/6
-        line: « Dix mains. Mes amendes ne se paient pas toutes seules. »
-        hint: 10 mains gagnées au blackjack.
+        line: '« Trois naissances. Je choisirai les prénoms, évidemment. »'
+        hint: 3 œufs éclos au poulailler.
       '15':
         title: Appeau à Crevards 3/6
-        line: '« Le poker : mentir avec aplomb devant des gens. Je n''ai rien à t''apprendre, regarde-moi. »'
-        hint: Une partie de poker gagnée.
+        line: '« Noircis les cases. Comme mes relectures de l''Histoire, mais à l''envers : je blanchis. »'
+        hint: Un picross résolu sur le PC de Caca Boudin.
       '16':
         title: Appeau à Crevards 4/6
-        line: « Donne dix objets aux pauvres. Aux nôtres. Vérifie leurs papiers avant. »
-        hint: 10 objets donnés chez Émmosüce.
+        line: '« Fusionne. Non, pas les peuples. Les objets. Ne confonds pas. »'
+        hint: 5 fusions à l’établi de Caca Boudin.
       '17':
         title: Appeau à Crevards 5/6
         line: '« Trois arènes. La troisième compte comme un diplôme, j''en ai déjà de judiciaires. »'
@@ -86,16 +86,16 @@ fr:
         hint: Un élevage lancé à la pension.
       '21':
         title: Appeau à Tocards 3/6
-        line: '« Le mot de passe est caché dans un mode d''emploi. Comme ma pensée dans mes livres : personne ne le lit. »'
-        hint: 'Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.'
+        line: '« Pousse des caisses dehors. Tu vois, tu sais le faire. »'
+        hint: Un niveau de sokoban sur le PC de Cassos Land.
       '22':
         title: Appeau à Tocards 4/6
-        line: '« Noircis les cases. Comme mes relectures de l''Histoire, mais à l''envers : je blanchis. »'
-        hint: Un picross résolu sur le PC de Caca Boudin.
+        line: '« Le mot de passe est caché dans un mode d''emploi. Comme ma pensée dans mes livres : personne ne le lit. »'
+        hint: 'Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.'
       '23':
         title: Appeau à Tocards 5/6
-        line: '« Vends de l''ÉTRC à profit. La finance apatride, je la combats ; la mienne, je la place. »'
-        hint: 'Une vente d''ÉTRC gagnante.'
+        line: « Entraîne-toi deux fois. La jeunesse est molle depuis environ 1789. »
+        hint: 2 entraînements finis au dojo.
       '24':
         title: Appeau à Tocards 6/6
         line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -106,16 +106,16 @@ fr:
         hint: Un ShlagMind trouvé à Clito Land.
       '26':
         title: Appeau à Beaufs 2/6
-        line: « Entraîne-toi deux fois. La jeunesse est molle depuis environ 1789. »
-        hint: 2 entraînements finis au dojo.
+        line: '« Le sudoku : chacun dans sa case, sans doublon. Enfin un jeu sain. »'
+        hint: Un sudoku résolu sur le PC de Clito Land.
       '27':
         title: Appeau à Beaufs 3/6
         line: '« Des implants. Contre le remplacement, je suis. Pour les pièces de rechange, je suis pour. »'
         hint: '10 implants posés à l''usine.'
       '28':
         title: Appeau à Beaufs 4/6
-        line: '« Trois nuits à l''auberge. Note qui y dort. Simple curiosité d''historien. »'
-        hint: '3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.'
+        line: '« Reforme des paires. Un même avec un même, c''est tout mon projet de société. »'
+        hint: Une partie de paires gagnée au Village Giga Schlag.
       '29':
         title: Appeau à Beaufs 5/6
         line: '« Répète mes cris sans te tromper. Ne pense pas, répète. C''est tout le principe de mon émission. »'
@@ -134,8 +134,8 @@ fr:
         hint: 3 expéditions menées au labo.
       '33':
         title: Appeau à Lourdauds 3/6
-        line: '« Le sudoku : chacun dans sa case, sans doublon. Enfin un jeu sain. »'
-        hint: Un sudoku résolu sur le PC de Clito Land.
+        line: '« Trois nuits à l''auberge. Note qui y dort. Simple curiosité d''historien. »'
+        hint: '3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.'
       '34':
         title: Appeau à Lourdauds 4/6
         line: '« Le tarot. Jeu national, inventé par des Italiens, ne le répète pas. »'
@@ -186,8 +186,8 @@ fr:
         hint: 5 entraînements au dojo.
       '46':
         title: Appeau à Cassos 4/6
-        line: '« Pousse des caisses dehors. Tu vois, tu sais le faire. »'
-        hint: Un niveau de sokoban sur le PC de Cassos Land.
+        line: « Donne dix objets aux pauvres. Aux nôtres. Vérifie leurs papiers avant. »
+        hint: 10 objets donnés chez Émmosüce.
       '47':
         title: Appeau à Cassos 5/6
         line: '« Ouvre vingt boîtes. L''une d''elles contient peut-être un lecteur de mon livre. »'
@@ -210,12 +210,12 @@ fr:
         hint: '3 défis d''arène réussis.'
       '52':
         title: Appeau à Nervis 4/6
-        line: '« Fusionne. Non, pas les peuples. Les objets. Ne confonds pas. »'
-        hint: 5 fusions à l’établi de Caca Boudin.
+        line: « Dix mains. Mes amendes ne se paient pas toutes seules. »
+        hint: 10 mains gagnées au blackjack.
       '53':
         title: Appeau à Nervis 5/6
-        line: '« Reforme des paires. Un même avec un même, c''est tout mon projet de société. »'
-        hint: Une partie de paires gagnée au Village Giga Schlag.
+        line: '« L''arène. Rome est tombée faute d''arènes. C''est faux, mais je le dis avec autorité. »'
+        hint: 'Un combat d''arène gagné.'
       '54':
         title: Appeau à Nervis 6/6
         line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -731,9 +731,9 @@ fr:
 
 en:
   appeaux:
-    title: The Space Call
-    reward: 'Zemmerde hands you the Space Call, stating that he refuses to be of any use to you.'
-    outro: 'Éric Zemmerde: “You now choose what comes out of the woods. I never said otherwise. I was misread.”'
+    title: Zemmerde's calls
+    reward: Zemmerde admits you whistle in tune, while refusing to be of any use.
+    outro: 'Eric Zemmerde: "Your calls are complete. I never said otherwise. I have been misread."'
     steps:
       '1':
         title: Snotty Brat Call 1/6
@@ -765,16 +765,16 @@ en:
         hint: Win one game of battleship.
       '8':
         title: Pimply Call 2/6
-        line: '"The arena. Rome fell for lack of arenas. That is false, but I say it with authority."'
-        hint: Win one arena fight.
+        line: '"Sell ÉTRC at a profit. I fight rootless finance; mine I invest."'
+        hint: Sell ÉTRC at a profit once.
       '9':
         title: Pimply Call 3/6
         line: '"Catch fifty so I can file them. For purely historical reasons."'
         hint: Catch 50 Shlagémons.
       '10':
         title: Pimply Call 4/6
-        line: '"Three births. I will choose the first names, obviously."'
-        hint: Hatch 3 eggs in the henhouse.
+        line: '"Poker: lying with confidence in front of people. Just watch me."'
+        hint: Win one game of poker.
       '11':
         title: Pimply Call 5/6
         line: '"Five blackjack hands. Twenty-one, the age people start contradicting me."'
@@ -789,16 +789,16 @@ en:
         hint: Solve one sliding puzzle.
       '14':
         title: Cheapskate Call 2/6
-        line: '"Ten hands. My fines do not pay themselves."'
-        hint: Win 10 blackjack hands.
+        line: '"Three births. I will choose the first names, obviously."'
+        hint: Hatch 3 eggs in the henhouse.
       '15':
         title: Cheapskate Call 3/6
-        line: '"Poker: lying with confidence in front of people. Just watch me."'
-        hint: Win one game of poker.
+        line: '"Fill the squares. Like my history, except there I whitewash."'
+        hint: Solve a picross on the Caca Boudin computer.
       '16':
         title: Cheapskate Call 4/6
-        line: '"Give ten items to the poor. Our poor. Check their papers first."'
-        hint: Donate 10 items to Émmosüce.
+        line: '"Merge. No, not peoples. Items. Do not confuse them."'
+        hint: Craft 5 times at the Caca Boudin workbench.
       '17':
         title: Cheapskate Call 5/6
         line: '"Three arenas. The third counts as a diploma, I already hold judicial ones."'
@@ -817,16 +817,16 @@ en:
         hint: Start one breeding.
       '21':
         title: Loser Call 3/6
-        line: '"The password hides in a manual. Like my ideas in my books: nobody reads it."'
-        hint: 'Read the forgotten file on the computer, then give the word at the hide.'
+        line: '"Push crates out. See, you can do it."'
+        hint: Solve a sokoban level on the Cassos Land computer.
       '22':
         title: Loser Call 4/6
-        line: '"Fill the squares. Like my history, except there I whitewash."'
-        hint: Solve a picross on the Caca Boudin computer.
+        line: '"The password hides in a manual. Like my ideas in my books: nobody reads it."'
+        hint: 'Read the forgotten file on the computer, then give the word at the hide.'
       '23':
         title: Loser Call 5/6
-        line: '"Sell ÉTRC at a profit. I fight rootless finance; mine I invest."'
-        hint: Sell ÉTRC at a profit once.
+        line: '"Train twice. Youth has been soft since about 1789."'
+        hint: Finish 2 dojo sessions.
       '24':
         title: Loser Call 6/6
         line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -837,16 +837,16 @@ en:
         hint: Crack one ShlagMind in Clito Land.
       '26':
         title: Redneck Call 2/6
-        line: '"Train twice. Youth has been soft since about 1789."'
-        hint: Finish 2 dojo sessions.
+        line: '"Sudoku: everyone in his box, no mixing. At last a healthy game."'
+        hint: Solve a sudoku on the Clito Land computer.
       '27':
         title: Redneck Call 3/6
         line: '"Implants. Against replacement I stand. For spare parts I am in favour."'
         hint: Install 10 implants at the factory.
       '28':
         title: Redneck Call 4/6
-        line: '"Three nights at the inn. Note who sleeps there. A historian''s curiosity."'
-        hint: 'Stay 3 times at the Au Veau Couché inn, Veaux du Gland.'
+        line: '"Make pairs. Like with like, that is my whole plan for society."'
+        hint: Win one game of pairs in Giga Schlag village.
       '29':
         title: Redneck Call 5/6
         line: '"Repeat my calls without error. Do not think, repeat. That is my whole show."'
@@ -865,8 +865,8 @@ en:
         hint: Run 3 lab expeditions.
       '33':
         title: Clumsy Oaf Call 3/6
-        line: '"Sudoku: everyone in his box, no mixing. At last a healthy game."'
-        hint: Solve a sudoku on the Clito Land computer.
+        line: '"Three nights at the inn. Note who sleeps there. A historian''s curiosity."'
+        hint: 'Stay 3 times at the Au Veau Couché inn, Veaux du Gland.'
       '34':
         title: Clumsy Oaf Call 4/6
         line: '"Tarot. Our national game, invented by Italians, do not repeat that."'
@@ -917,8 +917,8 @@ en:
         hint: Finish 5 dojo sessions.
       '46':
         title: Trailer Park Call 4/6
-        line: '"Push crates out. See, you can do it."'
-        hint: Solve a sokoban level on the Cassos Land computer.
+        line: '"Give ten items to the poor. Our poor. Check their papers first."'
+        hint: Donate 10 items to Émmosüce.
       '47':
         title: Trailer Park Call 5/6
         line: '"Open twenty boxes. One may contain a reader of my book."'
@@ -941,12 +941,12 @@ en:
         hint: Clear 3 arena challenges.
       '52':
         title: Goon Call 4/6
-        line: '"Merge. No, not peoples. Items. Do not confuse them."'
-        hint: Craft 5 times at the Caca Boudin workbench.
+        line: '"Ten hands. My fines do not pay themselves."'
+        hint: Win 10 blackjack hands.
       '53':
         title: Goon Call 5/6
-        line: '"Make pairs. Like with like, that is my whole plan for society."'
-        hint: Win one game of pairs in Giga Schlag village.
+        line: '"The arena. Rome fell for lack of arenas. That is false, but I say it with authority."'
+        hint: Win one arena fight.
       '54':
         title: Goon Call 6/6
         line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'

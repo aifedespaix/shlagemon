@@ -1,6 +1,6 @@
 import type { AppeauCounter } from '~/data/appeaux'
 import { defineStore } from 'pinia'
-import { APPEAU_PASSWORDS, appeaux, maxCharges, SPACE_APPEAU, WINS_PER_CHARGE } from '~/data/appeaux'
+import { APPEAU_PASSWORDS, appeaux, APPEAUX_BEFORE_ANOMALY, maxCharges, SPACE_APPEAU, WINS_PER_CHARGE } from '~/data/appeaux'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { appeauRange } from '~/utils/appeaux'
@@ -8,6 +8,24 @@ import { openAction } from '~/utils/notificationActions'
 
 /** Objet du sac qui ouvre l'étui. */
 export const APPEAU_CASE_ID = 'appeau-case'
+
+/** Places (appeau.épreuve, dès 0) dont l'épreuve a changé quand elles ont été rangées par village. */
+const MOVED_STEPS = new Set([
+  '1.1',
+  '1.3',
+  '2.1',
+  '2.2',
+  '2.3',
+  '3.2',
+  '3.3',
+  '3.4',
+  '4.1',
+  '4.3',
+  '5.2',
+  '7.3',
+  '8.3',
+  '8.4',
+])
 
 export const useAppeauStore = defineStore('appeau', () => {
   const anomaly = useAnomalyStore()
@@ -35,7 +53,13 @@ export const useAppeauStore = defineStore('appeau', () => {
   const ambushStreak = ref(0)
   const duelsWon = ref(0)
 
-  const current = computed(() => appeaux[tier.value] ?? null)
+  /** Combien d'appeaux le joueur connaît : cinq avant l'anomalie. */
+  const total = computed(() => anomaly.active || tier.value > APPEAUX_BEFORE_ANOMALY
+    ? appeaux.length
+    : APPEAUX_BEFORE_ANOMALY)
+  const current = computed(() => tier.value < total.value
+    ? appeaux[tier.value] ?? null
+    : null)
   const currentStep = computed(() => current.value?.steps[step.value] ?? null)
   const hasGrand = computed(() => tier.value >= appeaux.length)
 
@@ -102,10 +126,17 @@ export const useAppeauStore = defineStore('appeau', () => {
     if (!currentStep.value || !available.value)
       return
     const key = currentStep.value.counter
-    // Une épreuve en cours qui a changé de compteur (les vagues devenues des
-    // astéroïdes) repart de zéro au lieu de traîner l'ancien relevé.
-    if (baseline.value !== null && (key !== 'asteroids' || baselineFor.value === key))
-      return
+    // Une épreuve en cours qui a changé de compteur (épreuves déplacées, vagues
+    // devenues des astéroïdes) repart de zéro au lieu de traîner l'ancien relevé.
+    if (baseline.value !== null) {
+      if (baselineFor.value === key)
+        return
+      // Vieille sauvegarde : le relevé vaut toujours si l'épreuve n'a pas bougé.
+      if (baselineFor.value === null && key !== 'asteroids' && !MOVED_STEPS.has(`${tier.value}.${step.value}`)) {
+        baselineFor.value = key
+        return
+      }
+    }
     ambushStreak.value = 0
     baseline.value = counter(key)
     baselineFor.value = key
@@ -262,6 +293,7 @@ export const useAppeauStore = defineStore('appeau', () => {
     charges,
     winsSinceCharge,
     calls,
+    total,
     passwordsFound,
     contestsWon,
     ambushStreak,

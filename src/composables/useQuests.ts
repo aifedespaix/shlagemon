@@ -8,7 +8,7 @@ import type { QuestFacts } from '~/utils/quests'
 import { createSharedComposable } from '@vueuse/core'
 import { getActivePinia } from 'pinia'
 import { eggTypeMap } from '~/constants/egg'
-import { appeaux } from '~/data/appeaux'
+import { APPEAU_STEPS, appeaux } from '~/data/appeaux'
 import { getArenaByZoneId } from '~/data/arenas'
 import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
@@ -910,7 +910,14 @@ export const useQuests = createSharedComposable(() => {
 
   /** Avancement d'une série : étapes faites, étape en cours, proposée ou non. */
   function seriesState(id: string) {
-    const series = questSeries.find(s => s.id === id)!
+    const full = questSeries.find(s => s.id === id)!
+    // La suite des appeaux s'arrête au niveau 100 tant que l'anomalie est secrète.
+    const series = id === 'appeaux'
+      ? {
+          ...full,
+          steps: full.steps.slice(0, appeau.total * APPEAU_STEPS),
+        }
+      : full
     const count = series.steps.filter(s => store.done[s.id]).length
     return {
       series,

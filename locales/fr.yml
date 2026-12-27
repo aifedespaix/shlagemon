@@ -11862,9 +11862,9 @@ data:
           line: « Cinquante ! Vous ne cherchez plus rien et vous commentez quand même ? Bienvenue dans l'équipe. »
           hint: 'PC du cyber : la Corbeille du bureau.'
     appeaux:
-      title: L’Appeau de l’espace
-      reward: Zemmerde te cède l’Appeau de l’espace en précisant qu’il refuse de t’être utile.
-      outro: 'Éric Zemmerde : « Tu choisis désormais ce qui sort du bois. Je n’ai jamais dit autre chose. On m’a mal lu. »'
+      title: Les appeaux de Zemmerde
+      reward: Zemmerde reconnaît que tu siffles juste, en précisant qu’il refuse de t’être utile.
+      outro: 'Éric Zemmerde : « Tes appeaux sont au complet. Je n’ai jamais dit autre chose. On m’a mal lu. »'
       steps:
         '1':
           title: Appeau à Morveux 1/6
@@ -11896,16 +11896,16 @@ data:
           hint: Une bataille navale gagnée.
         '8':
           title: Appeau à Boutonneux 2/6
-          line: « L'arène. Rome est tombée faute d'arènes. C'est faux, mais je le dis avec autorité. »
-          hint: Un combat d'arène gagné.
+          line: « Vends de l'ÉTRC à profit. La finance apatride, je la combats ; la mienne, je la place. »
+          hint: Une vente d'ÉTRC gagnante.
         '9':
           title: Appeau à Boutonneux 3/6
           line: « Attrape-en cinquante, que je les fiche. Pour des raisons purement historiques. »
           hint: 50 Shlagémons capturés.
         '10':
           title: Appeau à Boutonneux 4/6
-          line: « Trois naissances. Je choisirai les prénoms, évidemment. »
-          hint: 3 œufs éclos au poulailler.
+          line: "« Le poker : mentir avec aplomb devant des gens. Je n'ai rien à t'apprendre, regarde-moi. »"
+          hint: Une partie de poker gagnée.
         '11':
           title: Appeau à Boutonneux 5/6
           line: « Cinq mains au blackjack. Vingt et un, l'âge où l'on commence à me contredire. »
@@ -11920,16 +11920,16 @@ data:
           hint: Un taquin résolu.
         '14':
           title: Appeau à Crevards 2/6
-          line: « Dix mains. Mes amendes ne se paient pas toutes seules. »
-          hint: 10 mains gagnées au blackjack.
+          line: « Trois naissances. Je choisirai les prénoms, évidemment. »
+          hint: 3 œufs éclos au poulailler.
         '15':
           title: Appeau à Crevards 3/6
-          line: "« Le poker : mentir avec aplomb devant des gens. Je n'ai rien à t'apprendre, regarde-moi. »"
-          hint: Une partie de poker gagnée.
+          line: "« Noircis les cases. Comme mes relectures de l'Histoire, mais à l'envers : je blanchis. »"
+          hint: Un picross résolu sur le PC de Caca Boudin.
         '16':
           title: Appeau à Crevards 4/6
-          line: « Donne dix objets aux pauvres. Aux nôtres. Vérifie leurs papiers avant. »
-          hint: 10 objets donnés chez Émmosüce.
+          line: « Fusionne. Non, pas les peuples. Les objets. Ne confonds pas. »
+          hint: 5 fusions à l’établi de Caca Boudin.
         '17':
           title: Appeau à Crevards 5/6
           line: « Trois arènes. La troisième compte comme un diplôme, j'en ai déjà de judiciaires. »
@@ -11948,16 +11948,16 @@ data:
           hint: Un élevage lancé à la pension.
         '21':
           title: Appeau à Tocards 3/6
-          line: "« Le mot de passe est caché dans un mode d'emploi. Comme ma pensée dans mes livres : personne ne le lit. »"
-          hint: Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.
+          line: « Pousse des caisses dehors. Tu vois, tu sais le faire. »
+          hint: Un niveau de sokoban sur le PC de Cassos Land.
         '22':
           title: Appeau à Tocards 4/6
-          line: "« Noircis les cases. Comme mes relectures de l'Histoire, mais à l'envers : je blanchis. »"
-          hint: Un picross résolu sur le PC de Caca Boudin.
+          line: "« Le mot de passe est caché dans un mode d'emploi. Comme ma pensée dans mes livres : personne ne le lit. »"
+          hint: Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.
         '23':
           title: Appeau à Tocards 5/6
-          line: « Vends de l'ÉTRC à profit. La finance apatride, je la combats ; la mienne, je la place. »
-          hint: Une vente d'ÉTRC gagnante.
+          line: « Entraîne-toi deux fois. La jeunesse est molle depuis environ 1789. »
+          hint: 2 entraînements finis au dojo.
         '24':
           title: Appeau à Tocards 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -11968,16 +11968,16 @@ data:
           hint: Un ShlagMind trouvé à Clito Land.
         '26':
           title: Appeau à Beaufs 2/6
-          line: « Entraîne-toi deux fois. La jeunesse est molle depuis environ 1789. »
-          hint: 2 entraînements finis au dojo.
+          line: '« Le sudoku : chacun dans sa case, sans doublon. Enfin un jeu sain. »'
+          hint: Un sudoku résolu sur le PC de Clito Land.
         '27':
           title: Appeau à Beaufs 3/6
           line: « Des implants. Contre le remplacement, je suis. Pour les pièces de rechange, je suis pour. »
           hint: 10 implants posés à l'usine.
         '28':
           title: Appeau à Beaufs 4/6
-          line: « Trois nuits à l'auberge. Note qui y dort. Simple curiosité d'historien. »
-          hint: 3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.
+          line: « Reforme des paires. Un même avec un même, c'est tout mon projet de société. »
+          hint: Une partie de paires gagnée au Village Giga Schlag.
         '29':
           title: Appeau à Beaufs 5/6
           line: « Répète mes cris sans te tromper. Ne pense pas, répète. C'est tout le principe de mon émission. »
@@ -11996,8 +11996,8 @@ data:
           hint: 3 expéditions menées au labo.
         '33':
           title: Appeau à Lourdauds 3/6
-          line: '« Le sudoku : chacun dans sa case, sans doublon. Enfin un jeu sain. »'
-          hint: Un sudoku résolu sur le PC de Clito Land.
+          line: « Trois nuits à l'auberge. Note qui y dort. Simple curiosité d'historien. »
+          hint: 3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.
         '34':
           title: Appeau à Lourdauds 4/6
           line: « Le tarot. Jeu national, inventé par des Italiens, ne le répète pas. »
@@ -12048,8 +12048,8 @@ data:
           hint: 5 entraînements au dojo.
         '46':
           title: Appeau à Cassos 4/6
-          line: « Pousse des caisses dehors. Tu vois, tu sais le faire. »
-          hint: Un niveau de sokoban sur le PC de Cassos Land.
+          line: « Donne dix objets aux pauvres. Aux nôtres. Vérifie leurs papiers avant. »
+          hint: 10 objets donnés chez Émmosüce.
         '47':
           title: Appeau à Cassos 5/6
           line: « Ouvre vingt boîtes. L'une d'elles contient peut-être un lecteur de mon livre. »
@@ -12072,12 +12072,12 @@ data:
           hint: 3 défis d'arène réussis.
         '52':
           title: Appeau à Nervis 4/6
-          line: « Fusionne. Non, pas les peuples. Les objets. Ne confonds pas. »
-          hint: 5 fusions à l’établi de Caca Boudin.
+          line: « Dix mains. Mes amendes ne se paient pas toutes seules. »
+          hint: 10 mains gagnées au blackjack.
         '53':
           title: Appeau à Nervis 5/6
-          line: « Reforme des paires. Un même avec un même, c'est tout mon projet de société. »
-          hint: Une partie de paires gagnée au Village Giga Schlag.
+          line: « L'arène. Rome est tombée faute d'arènes. C'est faux, mais je le dis avec autorité. »
+          hint: Un combat d'arène gagné.
         '54':
           title: Appeau à Nervis 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -13028,9 +13028,9 @@ data:
       name: Appeau à Boutonneux
       steps:
         '1': Une bataille navale gagnée.
-        '2': Un combat d'arène gagné.
+        '2': Une vente d'ÉTRC gagnante.
         '3': 50 Shlagémons capturés.
-        '4': 3 œufs éclos au poulailler.
+        '4': Une partie de poker gagnée.
         '5': 5 mains gagnées au blackjack.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Une note qui mue en plein milieu. Pour la faune en pleine puberté.
@@ -13038,9 +13038,9 @@ data:
       name: Appeau à Crevards
       steps:
         '1': Un taquin résolu.
-        '2': 10 mains gagnées au blackjack.
-        '3': Une partie de poker gagnée.
-        '4': 10 objets donnés chez Émmosüce.
+        '2': 3 œufs éclos au poulailler.
+        '3': Un picross résolu sur le PC de Caca Boudin.
+        '4': 5 fusions à l’établi de Caca Boudin.
         '5': 3 combats d'arène gagnés.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Taillé dans un os rongé deux fois. Ne paie jamais sa tournée.
@@ -13049,18 +13049,18 @@ data:
       steps:
         '1': Un puissance 4 gagné.
         '2': Un élevage lancé à la pension.
-        '3': Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.
-        '4': Un picross résolu sur le PC de Caca Boudin.
-        '5': Une vente d'ÉTRC gagnante.
+        '3': Un niveau de sokoban sur le PC de Cassos Land.
+        '4': Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.
+        '5': 2 entraînements finis au dojo.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Zemmerde jure que Jeanne d'Arc a soufflé dedans. Elle avait mieux à faire.
     beaufs:
       name: Appeau à Beaufs
       steps:
         '1': Un ShlagMind trouvé à Clito Land.
-        '2': 2 entraînements finis au dojo.
+        '2': Un sudoku résolu sur le PC de Clito Land.
         '3': 10 implants posés à l'usine.
-        '4': 3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.
+        '4': Une partie de paires gagnée au Village Giga Schlag.
         '5': Gagner le concours de cris à la Palombière.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Il joue un klaxon de supporter. Il sent le pastis.
@@ -13069,7 +13069,7 @@ data:
       steps:
         '1': 150 astéroïdes détruits au labo.
         '2': 3 expéditions menées au labo.
-        '3': Un sudoku résolu sur le PC de Clito Land.
+        '3': 3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.
         '4': Une donne de tarot gagnée.
         '5': 3 séances télé chez Caillou, au Village Boule.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
@@ -13090,7 +13090,7 @@ data:
         '1': 10 victoires contre des rois ou des reines, revanches comprises.
         '2': Un défi d'arène réussi.
         '3': 5 entraînements au dojo.
-        '4': Un niveau de sokoban sur le PC de Cassos Land.
+        '4': 10 objets donnés chez Émmosüce.
         '5': 20 loot boxes ouvertes.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Tenu par du scotch. Zemmerde appelle ça le patrimoine.
@@ -13100,8 +13100,8 @@ data:
         '1': 3 trocs sur Slip Road.
         '2': 10 tournées au bar.
         '3': 3 défis d'arène réussis.
-        '4': 5 fusions à l’établi de Caca Boudin.
-        '5': Une partie de paires gagnée au Village Giga Schlag.
+        '4': 10 mains gagnées au blackjack.
+        '5': Un combat d'arène gagné.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Un coup de sifflet et ils accourent, matraque à la main.
     apocalypse:

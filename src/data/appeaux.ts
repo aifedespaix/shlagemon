@@ -99,36 +99,36 @@ export const appeaux: Appeau[] = [
   ]),
   appeau(1, 'boutonneux', '#16a34a', [
     ['navale', 1],
-    ['arenawin', 1],
+    ['etrcwin', 1],
     ['captures', 50],
-    ['hatch', 3],
+    ['poker', 1],
     ['bjwin', 5],
   ]),
   appeau(2, 'crevards', '#0d9488', [
     ['taquin', 1],
-    ['bjwin', 10],
-    ['poker', 1],
-    ['donate', 10],
+    ['hatch', 3],
+    ['picross', 1],
+    ['craft', 5],
     ['arenawin', 3],
   ]),
   appeau(3, 'tocards', '#0284c7', [
     ['connect4', 1],
     ['breed', 1],
+    ['sokoban', 1],
     ['password', 1],
-    ['picross', 1],
-    ['etrcwin', 1],
+    ['dojo', 2],
   ]),
   appeau(4, 'beaufs', '#4f46e5', [
     ['mind', 1],
-    ['dojo', 2],
+    ['sudoku', 1],
     ['implant', 10],
-    ['rest', 3],
+    ['pairs', 1],
     ['contest', 1],
   ]),
   appeau(5, 'lourdauds', '#7c3aed', [
     ['asteroids', 150],
     ['expedition', 3],
-    ['sudoku', 1],
+    ['rest', 3],
     ['tarot', 1],
     ['couch', 3],
   ]),
@@ -143,15 +143,15 @@ export const appeaux: Appeau[] = [
     ['kings', 10],
     ['challenge', 1],
     ['dojo', 5],
-    ['sokoban', 1],
+    ['donate', 10],
     ['box', 20],
   ]),
   appeau(8, 'nervis', '#e11d48', [
     ['troc', 3],
     ['barRounds', 10],
     ['challenge', 3],
-    ['craft', 5],
-    ['pairs', 1],
+    ['bjwin', 10],
+    ['arenawin', 1],
   ]),
   appeau(9, 'apocalypse', '#b91c1c', [
     ['ambush', 3],
@@ -161,6 +161,14 @@ export const appeaux: Appeau[] = [
     ['kings', 20],
   ]),
 ]
+
+/**
+ * Les appeaux des niveaux 1 à 100. Les suivants sont le secret de l'anomalie :
+ * avant elle, rien ne doit laisser deviner qu'ils existent.
+ */
+export const APPEAUX_BEFORE_ANOMALY = 5
+/** Épreuves par appeau, duel compris. */
+export const APPEAU_STEPS = 6
 
 /** Index actif de l'Appeau de l'espace (juste après les dix tranches). */
 export const SPACE_APPEAU = appeaux.length

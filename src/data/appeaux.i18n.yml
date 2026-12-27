@@ -14,9 +14,9 @@ en:
     lore: A cracked note that breaks halfway. For wildlife in full puberty.
     steps:
       '1': Win one game of battleship.
-      '2': Win one arena fight.
+      '2': Sell ÉTRC at a profit once.
       '3': Catch 50 Shlagémons.
-      '4': Hatch 3 eggs in the henhouse.
+      '4': Win one game of poker.
       '5': Win 5 blackjack hands.
       '6': Beat Zemmerde in a card duel at the hide.
   crevards:
@@ -24,9 +24,9 @@ en:
     lore: Carved from a bone picked twice. Never pays its round.
     steps:
       '1': Solve one sliding puzzle.
-      '2': Win 10 blackjack hands.
-      '3': Win one game of poker.
-      '4': Donate 10 items to Émmosüce.
+      '2': Hatch 3 eggs in the henhouse.
+      '3': Solve a picross on the Caca Boudin computer.
+      '4': Craft 5 times at the Caca Boudin workbench.
       '5': Win 3 arena fights.
       '6': Beat Zemmerde in a card duel at the hide.
   tocards:
@@ -35,18 +35,18 @@ en:
     steps:
       '1': Win one game of connect four.
       '2': Start one breeding.
-      '3': 'Read the forgotten file on the computer, then give the word at the hide.'
-      '4': Solve a picross on the Caca Boudin computer.
-      '5': Sell ÉTRC at a profit once.
+      '3': Solve a sokoban level on the Cassos Land computer.
+      '4': 'Read the forgotten file on the computer, then give the word at the hide.'
+      '5': Finish 2 dojo sessions.
       '6': Beat Zemmerde in a card duel at the hide.
   beaufs:
     name: Redneck Call
     lore: Plays a car horn tune. Smells of pastis.
     steps:
       '1': Crack one ShlagMind in Clito Land.
-      '2': Finish 2 dojo sessions.
+      '2': Solve a sudoku on the Clito Land computer.
       '3': Install 10 implants at the factory.
-      '4': 'Stay 3 times at the Au Veau Couché inn, Veaux du Gland.'
+      '4': Win one game of pairs in Giga Schlag village.
       '5': Win the call contest at the hide.
       '6': Beat Zemmerde in a card duel at the hide.
   lourdauds:
@@ -55,7 +55,7 @@ en:
     steps:
       '1': Destroy 150 asteroids at the lab.
       '2': Run 3 lab expeditions.
-      '3': Solve a sudoku on the Clito Land computer.
+      '3': 'Stay 3 times at the Au Veau Couché inn, Veaux du Gland.'
       '4': Win one deal of tarot.
       '5': '3 TV sessions at Caillou''s, Village Boule.'
       '6': Beat Zemmerde in a card duel at the hide.
@@ -76,7 +76,7 @@ en:
       '1': 'Beat kings or queens 10 times, rematches included.'
       '2': Clear one arena challenge.
       '3': Finish 5 dojo sessions.
-      '4': Solve a sokoban level on the Cassos Land computer.
+      '4': Donate 10 items to Émmosüce.
       '5': Open 20 loot boxes.
       '6': Beat Zemmerde in a card duel at the hide.
   nervis:
@@ -86,8 +86,8 @@ en:
       '1': Make 3 trades on Slip Road.
       '2': Drink 10 rounds at the bar.
       '3': Clear 3 arena challenges.
-      '4': Craft 5 times at the Caca Boudin workbench.
-      '5': Win one game of pairs in Giga Schlag village.
+      '4': Win 10 blackjack hands.
+      '5': Win one arena fight.
       '6': Beat Zemmerde in a card duel at the hide.
   apocalypse:
     name: End of the World Call
@@ -115,9 +115,9 @@ fr:
     lore: Une note qui mue en plein milieu. Pour la faune en pleine puberté.
     steps:
       '1': Une bataille navale gagnée.
-      '2': 'Un combat d''arène gagné.'
+      '2': 'Une vente d''ÉTRC gagnante.'
       '3': 50 Shlagémons capturés.
-      '4': 3 œufs éclos au poulailler.
+      '4': Une partie de poker gagnée.
       '5': 5 mains gagnées au blackjack.
       '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   crevards:
@@ -125,9 +125,9 @@ fr:
     lore: Taillé dans un os rongé deux fois. Ne paie jamais sa tournée.
     steps:
       '1': Un taquin résolu.
-      '2': 10 mains gagnées au blackjack.
-      '3': Une partie de poker gagnée.
-      '4': 10 objets donnés chez Émmosüce.
+      '2': 3 œufs éclos au poulailler.
+      '3': Un picross résolu sur le PC de Caca Boudin.
+      '4': 5 fusions à l’établi de Caca Boudin.
       '5': '3 combats d''arène gagnés.'
       '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   tocards:
@@ -136,18 +136,18 @@ fr:
     steps:
       '1': Un puissance 4 gagné.
       '2': Un élevage lancé à la pension.
-      '3': 'Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.'
-      '4': Un picross résolu sur le PC de Caca Boudin.
-      '5': 'Une vente d''ÉTRC gagnante.'
+      '3': Un niveau de sokoban sur le PC de Cassos Land.
+      '4': 'Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.'
+      '5': 2 entraînements finis au dojo.
       '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   beaufs:
     name: Appeau à Beaufs
     lore: Il joue un klaxon de supporter. Il sent le pastis.
     steps:
       '1': Un ShlagMind trouvé à Clito Land.
-      '2': 2 entraînements finis au dojo.
+      '2': Un sudoku résolu sur le PC de Clito Land.
       '3': '10 implants posés à l''usine.'
-      '4': '3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.'
+      '4': Une partie de paires gagnée au Village Giga Schlag.
       '5': Gagner le concours de cris à la Palombière.
       '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   lourdauds:
@@ -156,7 +156,7 @@ fr:
     steps:
       '1': 150 astéroïdes détruits au labo.
       '2': 3 expéditions menées au labo.
-      '3': Un sudoku résolu sur le PC de Clito Land.
+      '3': '3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.'
       '4': Une donne de tarot gagnée.
       '5': '3 séances télé chez Caillou, au Village Boule.'
       '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
@@ -177,7 +177,7 @@ fr:
       '1': '10 victoires contre des rois ou des reines, revanches comprises.'
       '2': 'Un défi d''arène réussi.'
       '3': 5 entraînements au dojo.
-      '4': Un niveau de sokoban sur le PC de Cassos Land.
+      '4': 10 objets donnés chez Émmosüce.
       '5': 20 loot boxes ouvertes.
       '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   nervis:
@@ -187,8 +187,8 @@ fr:
       '1': 3 trocs sur Slip Road.
       '2': 10 tournées au bar.
       '3': '3 défis d''arène réussis.'
-      '4': 5 fusions à l’établi de Caca Boudin.
-      '5': Une partie de paires gagnée au Village Giga Schlag.
+      '4': 10 mains gagnées au blackjack.
+      '5': 'Un combat d''arène gagné.'
       '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   apocalypse:
     name: Appeau à Fin du Monde
