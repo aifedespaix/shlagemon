@@ -32,6 +32,10 @@ Séries `rois`, `bureau`, `these` ; Cartable de Merdant à l'Établi. La nuit, m
 
 « Les bons à gauche, les autres à droite. Ce n'est que de la méthode… non ? »
 
+## Contaminé (épreuve finale)
+
+Dialogue d'annonce et intro du labo : il tutoie, parle de colonnes (« les bons à gauche, les autres à droite »), sent mauvais et l'admet à moitié (« Ce n'est pas une odeur, c'est une conviction. Enfin… c'est aussi une odeur. »). Ce qui reste du professeur aide en douce (soins tous les 25, « ne le dis pas à l'autre moi »). Aura violette (`anomaly/Aura.vue`), air « La Méthode » (`anomaly/merdant.ogg`). Quête « La dernière colonne ».
+
 ## 8. Lignes rouges
 
 Ce qui est moqué est le classement des êtres, jamais ceux qu'on classe.

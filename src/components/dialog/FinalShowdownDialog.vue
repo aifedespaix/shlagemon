@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { DialogNode } from '~/type/dialog'
-import { profMerdant } from '~/data/characters/prof-merdant'
+import { CONTAMINATED_MERDANT_TRACK, contaminatedMerdant } from '~/data/characters/prof-merdant'
+import { toast } from '~/modules/toast'
+import { openAction } from '~/utils/notificationActions'
 
 /** Merdant, pris tout entier par la maladie : l'annonce du combat final. */
 const emit = defineEmits<{
@@ -8,9 +10,23 @@ const emit = defineEmits<{
 }>()
 
 const anomaly = useAnomalyStore()
+const quests = useQuestsStore()
 const { t } = useI18n()
 
-const STEPS = 4
+const STEPS = 5
+
+/** L'annonce ouvre la quête « La dernière colonne » et la met en avant. */
+function accept() {
+  anomaly.revealFinal()
+  quests.selected = 'main'
+  quests.tab = 'quests'
+  toast(t('components.dialog.FinalShowdownDialog.newQuest'), {
+    category: 'achievement',
+    level: 1,
+    action: openAction('achievements'),
+  })
+  emit('done', 'finalShowdown')
+}
 
 const dialogTree = computed<DialogNode[]>(() => Array.from({ length: STEPS }, (_, i) => {
   const key = `components.dialog.FinalShowdownDialog.step${i + 1}`
@@ -24,10 +40,7 @@ const dialogTree = computed<DialogNode[]>(() => Array.from({ length: STEPS }, (_
         ...(last
           ? {
               type: 'valid' as const,
-              action: () => {
-                anomaly.revealFinal()
-                emit('done', 'finalShowdown')
-              },
+              action: accept,
             }
           : {
               type: 'primary' as const,
@@ -41,7 +54,8 @@ const dialogTree = computed<DialogNode[]>(() => Array.from({ length: STEPS }, (_
 
 <template>
   <DialogBox
-    :character="profMerdant"
+    :character="contaminatedMerdant"
+    :track="CONTAMINATED_MERDANT_TRACK"
     :dialog-tree="dialogTree"
   />
 </template>

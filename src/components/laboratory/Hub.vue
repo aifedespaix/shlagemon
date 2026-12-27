@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Expedition, ExpeditionReturn } from '~/stores/laboratoryExpedition'
 import { storeToRefs } from 'pinia'
+import { profMerdant } from '~/data/characters/prof-merdant'
 import { allShlagemons } from '~/data/shlagemons'
 import { shlagemonTypes } from '~/data/shlagemons-type'
 import { toast } from '~/modules/toast'
@@ -26,6 +27,11 @@ const ek = 'components.laboratory.Expeditions'
 
 const sheet = ref(false)
 const anomaly = useAnomalyStore()
+const boss = useFinalBossStore()
+/** Qui attend, ou où en est le combat entamé. */
+const finaleHint = computed(() => boss.index
+  ? t(`${k}.finaleProgress`, { n: boss.index, total: boss.total })
+  : t(`${k}.finaleHint`))
 const storeOpen = ref(false)
 // Demande venue du bouton « racheter des balls » : ouvre la Boutique à l'arrivée.
 const ballShop = useBallShopStore()
@@ -111,14 +117,28 @@ async function collect(id: string) {
           </span>
           <span class="i-carbon-chevron-right ml-auto text-xl opacity-80" />
         </button>
+        <!-- Tant que Merdant tient, l'épreuve passe devant, à ses couleurs. -->
         <button
           v-if="props.finaleUnlocked"
           type="button"
-          class="min-h-20 flex items-center gap-3 border rounded-xl bg-white p-4 text-left transition hover:border-brand dark:bg-slate-900"
+          class="min-h-20 flex items-center gap-3 rounded-xl p-3 text-left transition"
+          :class="anomaly.bossDefeated
+            ? 'border bg-white hover:border-brand dark:bg-slate-900'
+            : 'order-first flex-1 bg-slate-950 text-white ring-2 ring-violet-500 hover:brightness-125'"
+          data-test="lab-finale"
           @click="emit('finale')"
         >
-          <span class="i-carbon-trophy text-2xl" />
-          <b>{{ t(`${k}.finale`) }}</b>
+          <span v-if="anomaly.bossDefeated" class="i-carbon-trophy text-2xl" />
+          <span v-else class="h-16 w-14 flex-none">
+            <AnomalyAura active>
+              <CharacterImage id="prof-merdant" :alt="profMerdant.name" class="h-full w-full object-contain" />
+            </AnomalyAura>
+          </span>
+          <span class="flex flex-col">
+            <b :class="anomaly.bossDefeated ? '' : 'text-lg'">{{ t(`${k}.finale`) }}</b>
+            <span v-if="!anomaly.bossDefeated" class="text-sm opacity-90">{{ finaleHint }}</span>
+          </span>
+          <span v-if="!anomaly.bossDefeated" class="i-carbon-chevron-right ml-auto text-xl opacity-80" />
         </button>
       </div>
 

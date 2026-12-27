@@ -24,7 +24,9 @@ const { t } = useI18n()
     </div>
     <span class="vs" aria-hidden="true">VS</span>
     <div class="side foe">
-      <CharacterImage :id="props.trainer.id" :alt="props.trainer.name" :icon="props.trainer.icon" class="art object-contain" />
+      <AnomalyAura :active="props.trainer.aura" class="art">
+        <CharacterImage :id="props.trainer.id" :alt="props.trainer.name" :icon="props.trainer.icon" class="object-contain" />
+      </AnomalyAura>
       <b>{{ props.trainer.name }}</b>
     </div>
   </div>

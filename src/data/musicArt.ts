@@ -48,6 +48,7 @@ const SPECIAL: Record<string, MusicArt> = {
   'laboratory/battle': monster('psykonaute', 290),
   'anomaly/tragedie': monster('fantomanus', 280),
   'anomaly/fanfare': monster('pikachiant', 50),
+  'anomaly/merdant': portrait('prof-merdant', 285),
   'villages/village-f': zoneIcon('village-hyper', 0),
   'home/techno-kekette': zoneIcon('plaine-kekette', 285),
   'home/street-slip': zoneIcon('chemin-du-slip', 200),

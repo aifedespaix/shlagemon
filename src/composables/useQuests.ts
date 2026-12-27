@@ -105,6 +105,7 @@ export const useQuests = createSharedComposable(() => {
   const etron = useEtronStore()
   const multiExp = useMultiExpStore()
   const appeau = useAppeauStore()
+  const finalBoss = useFinalBossStore()
   const club = useNightclubStore()
 
   const owned = computed(() => {
@@ -156,6 +157,8 @@ export const useQuests = createSharedComposable(() => {
     lab: () => [dex.shlagemons.filter(m => m.base.speciality !== 'legendary').length, LAB_UNLOCK_SPECIES],
     legends: () => [legendaries.filter(m => m.id in owned.value).length, legendaries.length],
     fulldex: () => [Object.keys(owned.value).length, allShlagemons.length],
+    // Adversaires battus (le total n'est connu qu'une fois le combat entamé).
+    finalboss: () => [finalBoss.index, finalBoss.total],
   }
 
   /** Épreuve d'appeau en cours : son compte est tenu par le store des appeaux. */
@@ -180,6 +183,8 @@ export const useQuests = createSharedComposable(() => {
     const main = mainCounts[id]
     if (main) {
       const [value, min] = main()
+      if (!min)
+        return null
       return {
         value: Math.min(min, value),
         min,
@@ -280,6 +285,7 @@ export const useQuests = createSharedComposable(() => {
       owned: owned.value,
       labUnlocked: laboratory.isUnlocked,
       anomaly: anomaly.active,
+      bossDefeated: anomaly.bossDefeated,
       croa: resistance.croaUnlocked,
       belt: resistance.beltUnlocked,
       resistance: resistance.reached.length > 0,
@@ -300,11 +306,11 @@ export const useQuests = createSharedComposable(() => {
 
   const satisfied = computed(() => satisfiedQuests(facts(), store.done))
 
-  const chapters = computed(() => visibleChapters(anomaly.active))
+  const chapters = computed(() => visibleChapters(anomaly.active, anomaly.finalAvailable))
   const current = computed(() => currentStep(store.done, anomaly.active, {
     level: dex.highestLevel,
     limit: player.captureLevelCap,
-  }))
+  }, anomaly.finalAvailable))
 
   const booksDone = computed(() => zoneBooks.filter(b => bookStamps.every(s => store.done[bookStampId(b.zone, s)])))
   const arcVisible = computed(() => isZoneReachable({ id: ARC_VILLAGE }) || !!store.done[arcSteps[0]])

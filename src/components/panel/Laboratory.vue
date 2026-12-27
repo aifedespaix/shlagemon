@@ -7,7 +7,7 @@ import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
 import type { LabMood } from '~/utils/laboratoryScore'
 import { storeToRefs } from 'pinia'
 import { useLaboratoryCombo, useLaboratoryWave } from '~/composables/useLaboratoryRun'
-import { profMerdant } from '~/data/characters/prof-merdant'
+import { CONTAMINATED_MERDANT_TRACK, contaminatedMerdant, profMerdant } from '~/data/characters/prof-merdant'
 import { masterShlageball } from '~/data/items/shlageball'
 import { allShlagemons } from '~/data/shlagemons'
 import artichaud from '~/data/shlagemons/artichaud'
@@ -597,9 +597,17 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
         text: t('components.panel.LaboratoryBoss.dialog.intro.step1'),
         responses: [
           {
-            label: t('components.panel.LaboratoryBoss.dialog.intro.next'),
+            label: t('components.panel.LaboratoryBoss.dialog.intro.reply1'),
             nextId: 'finale-intro-2',
             type: 'primary',
+          },
+          {
+            label: t('components.panel.LaboratoryBoss.dialog.intro.later'),
+            type: 'ghost',
+            action: () => {
+              finishFinaleEncounter()
+              backToHub()
+            },
           },
           // Sortie de secours si les survivants ne suffisent plus.
           ...(boss.index > 0 || boss.knockedOut.length
@@ -637,7 +645,7 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
         text: t('components.panel.LaboratoryBoss.dialog.intro.step2'),
         responses: [
           {
-            label: t('components.panel.LaboratoryBoss.dialog.intro.next'),
+            label: t('components.panel.LaboratoryBoss.dialog.intro.reply2'),
             nextId: 'finale-intro-3',
             type: 'primary',
           },
@@ -646,6 +654,17 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
       {
         id: 'finale-intro-3',
         text: t('components.panel.LaboratoryBoss.dialog.intro.step3'),
+        responses: [
+          {
+            label: t('components.panel.LaboratoryBoss.dialog.intro.reply3'),
+            nextId: 'finale-intro-4',
+            type: 'primary',
+          },
+        ],
+      },
+      {
+        id: 'finale-intro-4',
+        text: t('components.panel.LaboratoryBoss.dialog.intro.step4'),
         responses: [
           {
             label: t('components.panel.LaboratoryBoss.dialog.intro.start'),
@@ -1719,12 +1738,13 @@ const ui = useUIStore()
         <template v-if="isUnlocked">
           <div
             v-if="finaleDialogTree"
-            class="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4"
+            class="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4 text-slate-100"
           >
             <DialogBox
-              :character="profMerdant"
+              :character="contaminatedMerdant"
               :dialog-tree="finaleDialogTree"
-              :play-character-track="false"
+              orientation="col"
+              :track="CONTAMINATED_MERDANT_TRACK"
               :keep-music-on-exit="true"
             />
           </div>
@@ -1737,8 +1757,8 @@ const ui = useUIStore()
               <BattleRound
                 :player="activePlayer"
                 :enemy="finaleEnemy"
-                :versus-title="t(boss.isFinal ? 'components.panel.LaboratoryBoss.battle.titleFinal' : 'components.panel.LaboratoryBoss.battle.title')"
-                :versus-foe="profMerdant"
+                :versus-title="t('components.panel.LaboratoryBoss.battle.versus')"
+                :versus-foe="contaminatedMerdant"
                 items="forbidden"
                 :capture-enabled="false"
                 :force-show-owned-ball="true"

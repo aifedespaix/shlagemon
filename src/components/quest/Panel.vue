@@ -8,6 +8,7 @@ import type { QuestStep } from '~/type/quest'
 import { ARC_VILLAGE, arcSteps, discoveries, zoneBooks } from '~/data/quests'
 import { dailyClaimable, dailyDone } from '~/utils/dailyQuests'
 import { dayKey } from '~/utils/dayKey'
+import { chapterComplete } from '~/utils/quests'
 
 interface Entry {
   key: string
@@ -408,7 +409,7 @@ const detailId = computed(() => entry.value.kind === 'main'
           <li v-for="(c, i) in quests.chapters.value" :key="c.id" class="flex items-center gap-2 py-0.5 text-sm">
             <span class="w-5 text-right text-xs text-slate-500">{{ i + 1 }}.</span>
             <span class="min-w-0 flex-1">{{ i + 1 > chapterNumber + 1 ? '???' : t(`data.quests.chapter.${c.id}.title`) }}</span>
-            <span v-if="i + 1 < chapterNumber" class="i-carbon-checkmark-filled text-emerald-600" :aria-label="t(`${k}.done`)" />
+            <span v-if="chapterComplete(c, store.done)" class="i-carbon-checkmark-filled text-emerald-600" :aria-label="t(`${k}.done`)" />
           </li>
         </ol>
 

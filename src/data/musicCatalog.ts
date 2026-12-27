@@ -370,6 +370,7 @@ const DEFS: readonly ArtistDef[] = [
         'Bande originale du film',
         [
           ['anomaly/tragedie', 'La Tragédie', 'anomaly'],
+          ['anomaly/merdant', 'La Méthode', 'anomaly'],
           ['anomaly/fanfare', 'La Fête', 'anomaly'],
         ],
       ],

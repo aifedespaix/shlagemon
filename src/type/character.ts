@@ -7,6 +7,8 @@ export interface Character {
    * without an illustration in `public/characters/<id>/`.
    */
   icon?: string
+  /** Violet aura of the anomaly around the portrait. */
+  aura?: boolean
 }
 
 type Gender = 'male' | 'female' | 'unknown'
