@@ -109,3 +109,16 @@ describe('quests', () => {
     expect(window.localStorage.getItem('quests')).toBeNull()
   })
 })
+
+describe('épreuve finale', () => {
+  it('reste invisible avant son annonce', () => {
+    expect(visibleChapters(true).some(c => c.final)).toBe(false)
+    expect(visibleChapters(true, true).at(-1)?.id).toBe('epreuve')
+  })
+
+  it('passe devant les quêtes en retard, puis s’efface une fois gagnée', () => {
+    const cap = { level: 200, limit: 200 }
+    expect(currentStep({}, true, cap, true)?.step.id).toBe('finalboss')
+    expect(currentStep({ finalboss: true }, true, cap, true)?.step.id).not.toBe('finalboss')
+  })
+})

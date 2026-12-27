@@ -7,7 +7,7 @@ import { getCharacterTrack, getZoneTrack } from '~/data/music'
 /**
  * Props for {@link DialogBox}. Handles dialog tree and music behavior.
  */
-const { dialogTree, character, orientation, exitTrack, keepMusicOnExit, playCharacterTrack }
+const { dialogTree, character, orientation, exitTrack, keepMusicOnExit, playCharacterTrack, track }
   = withDefaults(defineProps<{
     dialogTree: DialogNode[]
     character: Character
@@ -24,6 +24,8 @@ const { dialogTree, character, orientation, exitTrack, keepMusicOnExit, playChar
      * Defaults to true to preserve existing behavior.
      */
     playCharacterTrack?: boolean
+    /** Music of this scene, instead of the character's own theme. */
+    track?: string
   }>(), {
     orientation: 'row',
     keepMusicOnExit: false,
@@ -83,10 +85,13 @@ const finishResponse = computed<DialogResponse | undefined>(() => {
 
 onMounted(() => {
   currentNode.value = dialogTree[0]
-  if (playCharacterTrack) {
-    const track = getCharacterTrack(character.id)
-    if (track)
-      audio.fadeToMusic(track)
+  if (track) {
+    audio.fadeToMusic(track)
+  }
+  else if (playCharacterTrack) {
+    const theme = getCharacterTrack(character.id)
+    if (theme)
+      audio.fadeToMusic(theme)
     else
       console.warn(`Missing music for character ${character.id}`)
   }
@@ -101,9 +106,9 @@ watch(currentNode, (node) => {
 onUnmounted(() => {
   if (keepMusicOnExit)
     return
-  const track = exitTrack || getZoneTrack(zone.current.id, zone.current.type)
-  if (track)
-    audio.fadeToMusic(track)
+  const next = exitTrack || getZoneTrack(zone.current.id, zone.current.type)
+  if (next)
+    audio.fadeToMusic(next)
 })
 
 function choose(r: DialogResponse) {
@@ -143,7 +148,9 @@ function skipDialog() {
     <div class="grid grid-cols-3 max-h-80 flex-1 justify-center gap-2 rounded" md=" ">
       <div class="flex flex-1 flex-col justify-center gap-1">
         <div class="flex-1 basis-0 overflow-hidden">
-          <CharacterImage :id="speaker.id" :alt="speaker.name" :icon="speaker.icon" class="object-contain" />
+          <AnomalyAura :active="speaker.aura">
+            <CharacterImage :id="speaker.id" :alt="speaker.name" :icon="speaker.icon" class="object-contain" />
+          </AnomalyAura>
         </div>
         <div class="p-1 text-center font-bold" aria-live="polite">
           {{ speaker.name }}

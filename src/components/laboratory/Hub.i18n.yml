@@ -2,6 +2,8 @@ fr:
   ship: Partir chasser
   shipHint: Vaisseau · astéroïdes, vagues, signaux légendaires
   finale: Épreuve finale
+  finaleHint: Le professeur Merdant attend
+  finaleProgress: '{n} adversaires sur {total} à terre'
   expeditions: 'Expéditions · {count}/{max}'
   legendaries: '{count} légendaire(s) · {slots} emplacements'
   ready: Prête
@@ -26,6 +28,8 @@ en:
   ship: Go hunting
   shipHint: Ship · asteroids, waves, legendary signals
   finale: Final trial
+  finaleHint: Professor Merdant is waiting
+  finaleProgress: '{n} of {total} opponents down'
   expeditions: 'Expeditions · {count}/{max}'
   legendaries: '{count} legendary · {slots} slots'
   ready: Ready

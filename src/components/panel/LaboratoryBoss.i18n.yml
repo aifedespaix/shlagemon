@@ -3,6 +3,7 @@ fr:
   knockedOut: Ce Shlagémon est K.O. pour ce combat.
   noFighter: 'Aucun survivant disponible : tes Shlagémons encore debout sont occupés.'
   battle:
+    versus: Épreuve finale
     title: Boss final – Shlagédex chromatique
     titleFinal: Boss final – Professeur Merdant
     progress: 'Adversaire {current}/{total} · sauvegarde à {saved}'
@@ -17,14 +18,18 @@ fr:
       no: 'Non, je continue'
       yes: 'Oui, depuis le début'
     intro:
-      step1: "Te voilà. Tu croyais que la maladie m'avait juste donné des couleurs ? Elle pense à ma place, maintenant. Et elle veut ce monde éteint."
-      step2: "J'ai tout recopié dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Ils vont tout raser, et moi je finirai le travail."
-      step3: "Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, un reste de moi soignera tes survivants et tu auras de nouveau trois potions de soin. Tiens bon."
+      step1: "Te voilà. Je t'ai gardé une place, en haut de la colonne de gauche. Tu viens la prendre ?"
+      reply1: Jamais
+      later: Pas encore
+      step2: "Dommage. Je te raye. J'ai recopié chaque espèce dans mes cuves : chromatique, niveau 200, rareté 200. Des copies qui obéissent, elles."
+      reply2: On verra ça
+      step3: "Elles viendront une par une. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout."
+      reply3: Compris
+      step4: "Tous les vingt-cinq, ce qui reste du professeur soignera tes survivants et te rendra trois potions. Ne le dis pas à l'autre moi."
       start: Lancer le combat
-      next: Suivant
     defeat:
-      step1: "Ils t'ont terrassé. Je te remets au dernier point de sauvegarde, avec les Shlagémons qui tenaient encore debout à ce moment-là."
-      step2: 'Monte tes raretés, ramène du renfort, et reviens. Si ça ne passe plus, je peux aussi tout reprendre depuis le premier.'
+      step1: 'Rayé. Ce qui reste du professeur te remet au dernier point de sauvegarde, avec les Shlagémons qui tenaient encore debout.'
+      step2: 'Monte tes raretés, ramène du renfort, et reviens. Si ça ne passe plus, je peux reprendre la liste depuis le premier.'
       next: Continuer
       retry: Je reviendrai
 en:
@@ -32,6 +37,7 @@ en:
   knockedOut: This Shlagemon is knocked out for this fight.
   noFighter: 'No survivor available: your standing Shlagemon are busy.'
   battle:
+    versus: Final trial
     title: Final boss – Shiny Shlagedex
     titleFinal: Final boss – Professor Merdant
     progress: 'Opponent {current}/{total} · saved at {saved}'
@@ -46,13 +52,17 @@ en:
       no: 'No, keep going'
       yes: 'Yes, from the start'
     intro:
-      step1: There you are. Did you think the disease only gave me some colour? It thinks for me now. And it wants this world switched off.
-      step2: 'I copied everything into my vats: every species, shiny, level 200, rarity 200. They will flatten it all, and I will finish the job.'
-      step3: 'They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, what is left of me will heal your survivors and you get three healing potions again. Hold on.'
+      step1: There you are. I saved you a spot at the top of the left column. Coming to take it?
+      reply1: Never
+      later: Not yet
+      step2: 'Pity. I am crossing you out. I copied every species into my vats: shiny, level 200, rarity 200. Copies that obey.'
+      reply2: We'll see
+      step3: 'They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end.'
+      reply3: Got it
+      step4: 'Every twenty-five, what is left of the professor will heal your survivors and give you three potions again. Do not tell the other me.'
       start: Start the fight
-      next: Next
     defeat:
-      step1: 'They floored you. I am sending you back to the last checkpoint, with the Shlagemon that were still standing back then.'
-      step2: 'Raise your rarities, bring reinforcements, and come back. If it is hopeless, I can also start over from the first one.'
+      step1: 'Crossed out. What is left of the professor sends you back to the last checkpoint, with the Shlagemon still standing back then.'
+      step2: 'Raise your rarities, bring reinforcements, and come back. If it is hopeless, I can start the list over from the first one.'
       next: Continue
       retry: I'll be back

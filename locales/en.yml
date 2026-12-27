@@ -1063,17 +1063,21 @@ components:
             valid: Got it
     FinalShowdownDialog:
       step1:
-        text: All of them. You raised every single one to 200. I told you to do it so you could hold on… you did better than expected.
-        reply: Professor? Are you all right?
+        text: 'Ah, there you are. I counted three times: your whole Shlagedex is at 200. Not a single straggler.'
+        reply: You asked for it.
       step2:
-        text: The professor is gone. I kept his voice, it comes in handy. The disease from space is me now.
-        reply: What do you want?
+        text: 'To hold off the disease, yes. Good science. Then I caught it, and I had a much better idea: a ranking.'
+        reply: What ranking?
       step3:
-        text: This world. All of it. The meadows, the villages, Boule's bar. I will make it march in step until nothing is left.
-        reply: Not while I'm here
+        text: "Two columns. The good ones on the left, the others on the right. The meadows, the villages, Boule's bar: right column. The right column gets flattened."
+        reply: Professor, you stink.
       step4:
-        text: Exactly. You are all that stands between it and me. Come to the laboratory, if you dare. I'm waiting at the end of the line.
-        reply: I'm coming
+        text: That is not a smell, it is a conviction. Well… it is also a smell. It is all merely method.
+        reply: Which column am I in?
+      newQuest: 'New quest: The last column'
+      step5:
+        text: 'You? Top of the good one. You did all the sorting for me: nothing but 200s. Come to the laboratory and take your place. Or come and tell me no.'
+        reply: I'm coming to say no
     LightSwitch:
       label: Lab lights
       on: Bright
@@ -2164,6 +2168,7 @@ components:
         speedOn: Speed ×2
         standing: '{n} standing'
         heals: 'Heals: {n}'
+        versus: Final trial
       dialog:
         restart:
           ask: Start over
@@ -2171,11 +2176,16 @@ components:
           no: No, keep going
           yes: Yes, from the start
         intro:
-          step1: There you are. Did you think the disease only gave me some colour? It thinks for me now. And it wants this world switched off.
-          step2: 'I copied everything into my vats: every species, shiny, level 200, rarity 200. They will flatten it all, and I will finish the job.'
-          step3: They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, what is left of me will heal your survivors and you get three healing potions again. Hold on.
+          step1: There you are. I saved you a spot at the top of the left column. Coming to take it?
+          step2: 'Pity. I am crossing you out. I copied every species into my vats: shiny, level 200, rarity 200. Copies that obey.'
+          step3: They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end.
           start: Start the fight
           next: Next
+          reply1: Never
+          later: Not yet
+          reply2: We'll see
+          reply3: Got it
+          step4: Every twenty-five, what is left of the professor will heal your survivors and give you three potions again. Do not tell the other me.
         victory:
           step1: I… I'm not glowing anymore. It let go. The disease is flowing back to space.
           step2: 'But the world keeps the mark: levels from 1 to 200, rarities up to 200. The anomaly will not leave.'
@@ -2183,8 +2193,8 @@ components:
           next: Continue
           end: Leave the arena
         defeat:
-          step1: They floored you. I am sending you back to the last checkpoint, with the Shlagemon that were still standing back then.
-          step2: Raise your rarities, bring reinforcements, and come back. If it is hopeless, I can also start over from the first one.
+          step1: Crossed out. What is left of the professor sends you back to the last checkpoint, with the Shlagemon still standing back then.
+          step2: Raise your rarities, bring reinforcements, and come back. If it is hopeless, I can start the list over from the first one.
           next: Continue
           retry: I'll be back
     RestHome:
@@ -3145,6 +3155,8 @@ components:
       description: Description
       flip: Flip the card
       front: Back to the front
+    XpGainPop:
+      gain: +{xp} XP
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -5038,6 +5050,8 @@ components:
       croaLocked: Catch a rarity 200 Shlagemon.
       collecting: Collecting…
       collectDone: Collected
+      finaleHint: Professor Merdant is waiting
+      finaleProgress: '{n} of {total} opponents down'
     Resistance:
       title: The Shlag Resistance
       count: '{n}/{total} Shlagemons maxed (level 200, rarity 200)'
@@ -11312,6 +11326,7 @@ data:
       croa: Capture a rarity 200 Shlagémon for the Space Croa
       belt: 'Raise a first 200 / 200: the belt'
       resistance: Reach the first Resistance milestone
+      finalboss: Face Professor Merdant at the laboratory
     chapter:
       gland:
         title: The acorn never falls far
@@ -11340,6 +11355,9 @@ data:
       fache:
         title: It stinks of fascists in space
         note: I'm not a fascist. I AM NOT A FASCIST. Right. Bring me something solid.
+      epreuve:
+        title: The last column
+        note: At the lab, purple “Final trial” button. The professor is waiting with his vats, and you can smell him from here.
     discovery:
       rest:
         title: Let a Shlagémon sleep at the inn

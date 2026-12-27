@@ -15,6 +15,7 @@ fr:
     croa: Capturer un Shlagémon de rareté 200 pour le Croa de l'espace
     belt: 'Monter un premier 200 / 200 : la ceinture'
     resistance: Atteindre le premier palier de la Résistance
+    finalboss: Affronter le professeur Merdant au laboratoire
   chapter:
     gland:
       title: Le gland ne tombe jamais loin
@@ -40,6 +41,9 @@ fr:
     six-cases:
       title: Six cases vides et un prof qui a faim
       note: Il manque des Shlagémons. Il manque aussi mon déjeuner. L'un des deux est ton problème.
+    epreuve:
+      title: La dernière colonne
+      note: 'Au labo, bouton violet « Épreuve finale ». Le professeur t''attend avec ses cuves, et ça sent jusqu''ici.'
     fache:
       title: Ça pue le facho dans l'espace
       note: Je ne suis pas facho. JE NE SUIS PAS FACHO. Bon. Ramène-moi du solide.
@@ -146,6 +150,7 @@ en:
     croa: Capture a rarity 200 Shlagémon for the Space Croa
     belt: 'Raise a first 200 / 200: the belt'
     resistance: Reach the first Resistance milestone
+    finalboss: Face Professor Merdant at the laboratory
   chapter:
     gland:
       title: The acorn never falls far
@@ -171,6 +176,9 @@ en:
     six-cases:
       title: Six empty slots and a hungry professor
       note: Shlagémons are missing. So is my lunch. One of the two is your problem.
+    epreuve:
+      title: The last column
+      note: 'At the lab, purple “Final trial” button. The professor is waiting with his vats, and you can smell him from here.'
     fache:
       title: It stinks of fascists in space
       note: I'm not a fascist. I AM NOT A FASCIST. Right. Bring me something solid.

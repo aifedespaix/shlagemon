@@ -167,6 +167,21 @@ export const questChapters: QuestChapter[] = [
       },
     ],
   },
+  {
+    // Secret jusqu'à l'annonce de Merdant : visible seulement ensuite, et passe devant tout le reste.
+    id: 'epreuve',
+    box: 'epic',
+    anomaly: true,
+    final: true,
+    steps: [
+      {
+        id: 'finalboss',
+        label: 'data.quests.step.finalboss',
+        target: { kind: 'poi', poi: 'laboratory' },
+        level: 100,
+      },
+    ],
+  },
 ]
 
 export const zoneBooks: ZoneBook[] = savageQuestZones.map(z => ({

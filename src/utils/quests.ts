@@ -12,6 +12,7 @@ export interface QuestFacts {
   owned: Record<string, number>
   labUnlocked: boolean
   anomaly: boolean
+  bossDefeated?: boolean
   croa: boolean
   belt: boolean
   resistance: boolean
@@ -97,6 +98,7 @@ export function satisfiedQuests(facts: QuestFacts, kept: Record<string, unknown>
   add('croa', facts.anomaly && facts.croa)
   add('belt', facts.anomaly && facts.belt)
   add('resistance', facts.anomaly && facts.resistance)
+  add('finalboss', !!facts.bossDefeated)
 
   for (const book of zoneBooks) {
     add(bookStampId(book.zone, 'species'), book.species.length > 0 && book.species.every(id => ownsSpecies(facts.owned, id)))
@@ -132,8 +134,8 @@ export function satisfiedQuests(facts: QuestFacts, kept: Record<string, unknown>
   return out
 }
 
-export function visibleChapters(anomaly: boolean): QuestChapter[] {
-  return questChapters.filter(c => !c.anomaly || anomaly)
+export function visibleChapters(anomaly: boolean, final = false): QuestChapter[] {
+  return questChapters.filter(c => (!c.anomaly || anomaly) && (!c.final || final))
 }
 
 export function chapterComplete(chapter: QuestChapter, done: Record<string, unknown>): boolean {
@@ -148,8 +150,13 @@ export function currentStep(
   done: Record<string, unknown>,
   anomaly: boolean,
   cap: { level: number, limit: number },
+  final = false,
 ) {
-  const chapters = visibleChapters(anomaly)
+  const chapters = visibleChapters(anomaly, final)
+  const last = chapters.find(c => c.final)
+  const boss = last?.steps.find(s => !done[s.id])
+  if (last && boss)
+    return { chapter: last, step: boss }
   if (cap.level >= cap.limit) {
     for (const chapter of chapters) {
       const step = chapter.steps.find(s => s.id.startsWith('badge:') && !done[s.id])

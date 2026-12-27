@@ -27,6 +27,8 @@ export interface QuestChapter {
   steps: QuestStep[]
   /** Invisible (et non compté) tant que l'anomalie n'a pas frappé. */
   anomaly?: boolean
+  /** L'épreuve finale : invisible avant son annonce, puis prioritaire. */
+  final?: boolean
 }
 
 export interface ZoneBook {

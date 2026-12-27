@@ -1070,17 +1070,21 @@ components:
             valid: Compris
     FinalShowdownDialog:
       step1:
-        text: Tous. Tu les as tous montés à 200. Je t'avais dit de le faire pour tenir… tu l'as fait mieux que prévu.
-        reply: Professeur ? Ça ne va pas ?
+        text: "Ah, te voilà. J'ai recompté trois fois : tout ton Shlagédex est à 200. Pas un seul retardataire."
+        reply: C'est vous qui l'avez demandé.
       step2:
-        text: Le professeur est parti. J'ai gardé sa voix, c'est pratique. La maladie de l'espace, c'est moi, maintenant.
-        reply: Qu'est-ce que vous voulez ?
+        text: "Pour tenir contre la maladie, oui. De la bonne science. Puis je l'ai attrapée, et j'ai eu une bien meilleure idée : un classement."
+        reply: Quel classement ?
       step3:
-        text: Ce monde. Tout ce monde. Les prés, les villages, le bar de Boule. Je vais tout faire marcher au pas jusqu'à ce qu'il n'en reste rien.
-        reply: Pas tant que je suis là
+        text: 'Deux colonnes. Les bons à gauche, les autres à droite. Les prés, les villages, le bar de Boule : à droite. La droite, on la rase.'
+        reply: Professeur, vous puez.
       step4:
-        text: Justement. Il n'y a plus que toi entre lui et moi. Viens au laboratoire, si tu l'oses. Je t'attends au bout de la file.
-        reply: J'arrive
+        text: Ce n'est pas une odeur, c'est une conviction. Enfin… c'est aussi une odeur. Tout cela n'est que de la méthode.
+        reply: Et moi, dans quelle colonne ?
+      newQuest: 'Nouvelle quête : La dernière colonne'
+      step5:
+        text: 'Toi ? En haut de la bonne. Tu as tout trié pour moi : rien que des 200. Viens prendre ta place au laboratoire. Ou viens me dire non.'
+        reply: Je viens vous dire non
     LightSwitch:
       label: Lumière du labo
       on: Allumée
@@ -2171,6 +2175,7 @@ components:
         speedOn: Vitesse ×2
         standing: '{n} debout'
         heals: 'Soins : {n}'
+        versus: Épreuve finale
       dialog:
         restart:
           ask: Tout recommencer
@@ -2178,11 +2183,16 @@ components:
           no: Non, je continue
           yes: Oui, depuis le début
         intro:
-          step1: Te voilà. Tu croyais que la maladie m'avait juste donné des couleurs ? Elle pense à ma place, maintenant. Et elle veut ce monde éteint.
-          step2: "J'ai tout recopié dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Ils vont tout raser, et moi je finirai le travail."
-          step3: Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, un reste de moi soignera tes survivants et tu auras de nouveau trois potions de soin. Tiens bon.
+          step1: Te voilà. Je t'ai gardé une place, en haut de la colonne de gauche. Tu viens la prendre ?
+          step2: "Dommage. Je te raye. J'ai recopié chaque espèce dans mes cuves : chromatique, niveau 200, rareté 200. Des copies qui obéissent, elles."
+          step3: Elles viendront une par une. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout.
           start: Lancer le combat
           next: Suivant
+          reply1: Jamais
+          later: Pas encore
+          reply2: On verra ça
+          reply3: Compris
+          step4: Tous les vingt-cinq, ce qui reste du professeur soignera tes survivants et te rendra trois potions. Ne le dis pas à l'autre moi.
         victory:
           step1: Je… je ne brille plus. Ça a lâché. La maladie reflue vers l'espace.
           step2: "Mais le monde garde la marque : niveaux de 1 à 200, raretés jusqu'à 200. L'anomalie ne s'en ira pas."
@@ -2190,8 +2200,8 @@ components:
           next: Continuer
           end: Quitter l'arène
         defeat:
-          step1: Ils t'ont terrassé. Je te remets au dernier point de sauvegarde, avec les Shlagémons qui tenaient encore debout à ce moment-là.
-          step2: Monte tes raretés, ramène du renfort, et reviens. Si ça ne passe plus, je peux aussi tout reprendre depuis le premier.
+          step1: Rayé. Ce qui reste du professeur te remet au dernier point de sauvegarde, avec les Shlagémons qui tenaient encore debout.
+          step2: Monte tes raretés, ramène du renfort, et reviens. Si ça ne passe plus, je peux reprendre la liste depuis le premier.
           next: Continuer
           retry: Je reviendrai
     RestHome:
@@ -3152,6 +3162,8 @@ components:
       description: Description
       flip: Retourner la carte
       front: Revenir au recto
+    XpGainPop:
+      gain: +{xp} XP
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
@@ -5045,6 +5057,8 @@ components:
       croaLocked: Capture un Shlagémon à 200 de rareté.
       collecting: Récupération…
       collectDone: Récupéré
+      finaleHint: Le professeur Merdant attend
+      finaleProgress: '{n} adversaires sur {total} à terre'
     Resistance:
       title: La Résistance Shlag
       count: '{n}/{total} Shlagémons maxés (niveau 200, rareté 200)'
@@ -11314,6 +11328,7 @@ data:
       croa: Capturer un Shlagémon de rareté 200 pour le Croa de l'espace
       belt: 'Monter un premier 200 / 200 : la ceinture'
       resistance: Atteindre le premier palier de la Résistance
+      finalboss: Affronter le professeur Merdant au laboratoire
     chapter:
       gland:
         title: Le gland ne tombe jamais loin
@@ -11342,6 +11357,9 @@ data:
       fache:
         title: Ça pue le facho dans l'espace
         note: Je ne suis pas facho. JE NE SUIS PAS FACHO. Bon. Ramène-moi du solide.
+      epreuve:
+        title: La dernière colonne
+        note: Au labo, bouton violet « Épreuve finale ». Le professeur t'attend avec ses cuves, et ça sent jusqu'ici.
     discovery:
       rest:
         title: Faire dormir un Shlagémon à l'auberge
