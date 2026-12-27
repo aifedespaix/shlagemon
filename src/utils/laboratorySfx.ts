@@ -155,9 +155,11 @@ function route(e: Engine, node: AudioNode, o: RouteOptions = {}) {
   // Un son centré et fixe n'a pas besoin de panoramique.
   if (pan !== 0 || panEnd !== null) {
     const panner = e.ctx.createStereoPanner()
-    panner.pan.setValueAtTime(pan, t)
+    // Les décalages aléatoires autour d'un point d'impact peuvent sortir de [-1, 1].
+    const clamp = (value: number) => Math.max(-1, Math.min(1, value))
+    panner.pan.setValueAtTime(clamp(pan), t)
     if (panEnd !== null)
-      panner.pan.linearRampToValueAtTime(panEnd, t + dur)
+      panner.pan.linearRampToValueAtTime(clamp(panEnd), t + dur)
     node.connect(panner)
     last = panner
   }

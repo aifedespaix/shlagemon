@@ -73,11 +73,21 @@ function armGuard() {
 }
 watch(() => [props.modelValue, props.guardKey], armGuard, { immediate: true })
 
+/**
+ * `autofocus` donne le focus au dialogue lui-même à l'ouverture. Posé ici et non
+ * dans le template : présent dès l'insertion, le navigateur le refuse et le
+ * signale dans la console quand un élément a déjà le focus.
+ */
+function showDialog(dialog: HTMLDialogElement) {
+  dialog.setAttribute('autofocus', '')
+  dialog.showModal()
+}
+
 /** Affiche la modale au premier rendu quand `modelValue` démarre à `true`. */
 onMounted(() => {
   const dialog = dialogRef.value
   if (props.modelValue && dialog && typeof dialog.showModal === 'function')
-    dialog.showModal()
+    showDialog(dialog)
 })
 
 onUnmounted(() => {
@@ -104,7 +114,7 @@ watch(() => props.modelValue, (v) => {
     // refuserait, pour une modale de choix) le nouveau contenu.
     cancelClosing?.()
     if (!dialog.open && typeof dialog.showModal === 'function')
-      dialog.showModal()
+      showDialog(dialog)
   }
   else if (dialog.open) {
     close()
@@ -197,7 +207,6 @@ function resetDrag() {
       :class="props.fill ? 'modal--fill' : ''"
       :data-size="props.size"
       :aria-labelledby="(attrs['aria-labelledby'] as string | undefined) ?? labelledBy"
-      :autofocus="true"
       :tabindex="-1"
       @pointerdown.capture="guard.pointerdown"
       @pointerup.capture="guard.pointerup"

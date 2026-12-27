@@ -41,6 +41,10 @@ const sheet = ref<SheetState | null>(null)
 const showProfile = ref(false)
 const query = ref('')
 const nameInput = ref('')
+// L'attribut `autofocus` est ignoré (avec un avertissement) quand un élément a déjà le focus.
+const vFocus = {
+  mounted: (input: HTMLInputElement) => input.focus(),
+}
 /** Playlist whose picture is being chosen, `new` for the one being created. */
 const picking = ref<string | null>(null)
 const newCover = ref<string | null>(null)
@@ -1024,7 +1028,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
           {{ t('components.pc.Player.chooseCover') }}
         </button>
         <label class="text-xs text-[#9aa39d]" for="sp-name">{{ t('components.pc.Player.playlistName') }}</label>
-        <input id="sp-name" v-model="nameInput" maxlength="40" autofocus class="rounded-md bg-[#0e100f] px-3 py-2 text-base text-[#f3f6f4] outline-none focus:ring-2 focus:ring-[#2be06a]" @focus="($event.target as HTMLInputElement).select()">
+        <input id="sp-name" v-model="nameInput" v-focus maxlength="40" class="rounded-md bg-[#0e100f] px-3 py-2 text-base text-[#f3f6f4] outline-none focus:ring-2 focus:ring-[#2be06a]" @focus="($event.target as HTMLInputElement).select()">
         <button type="submit" class="rounded-full bg-[#2be06a] px-4 py-2 text-sm text-[#06140b] font-bold hover:bg-[#53eb86] disabled:opacity-40" :disabled="!nameInput.trim()">
           {{ sheet.kind === 'new' ? t('components.pc.Player.create') : t('components.pc.Player.save') }}
         </button>

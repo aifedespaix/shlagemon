@@ -53,14 +53,16 @@ html[data-layout-change='resize']::view-transition-new(layout-scene) {
 ::view-transition-new(layout-map):only-child,
 ::view-transition-new(layout-inventory):only-child,
 ::view-transition-new(layout-dex):only-child,
-::view-transition-new(layout-achievements):only-child {
+::view-transition-new(layout-achievements):only-child,
+::view-transition-new(layout-notifications):only-child {
   animation: layout-slide-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 ::view-transition-old(layout-map):only-child,
 ::view-transition-old(layout-inventory):only-child,
 ::view-transition-old(layout-dex):only-child,
-::view-transition-old(layout-achievements):only-child {
+::view-transition-old(layout-achievements):only-child,
+::view-transition-old(layout-notifications):only-child {
   animation: layout-slide-out 240ms ease-in both;
 }
 
@@ -69,7 +71,8 @@ html[data-layout-change='resize']::view-transition-new(layout-scene) {
 ::view-transition-group(layout-map),
 ::view-transition-group(layout-inventory),
 ::view-transition-group(layout-dex),
-::view-transition-group(layout-achievements) {
+::view-transition-group(layout-achievements),
+::view-transition-group(layout-notifications) {
   z-index: 1;
 }
 

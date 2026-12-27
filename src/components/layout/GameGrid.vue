@@ -152,6 +152,15 @@ function panelStyle(id: LayoutPanelId): CSSProperties {
   }
 }
 
+/** A splitter sits in the cell of a panel: it must not take its view transition name, which has to be unique. */
+function splitStyle(id: LayoutPanelId): CSSProperties {
+  return {
+    ...panelStyle(id),
+    viewTransitionName: 'none',
+    zIndex: 5,
+  }
+}
+
 function isCovered(id: LayoutPanelId): boolean {
   return placementOf(id)?.covered ?? false
 }
@@ -774,7 +783,7 @@ onMounted(quests.start)
       :badge="notifications.unreadCount"
       class="layout-panel"
       :class="{ 'layout-covered': isCovered('dex'), ...sideClasses('notifications') }"
-      :style="{ ...panelStyle('dex'), ...boxStyle(rightBoxes.notifications) }"
+      :style="{ ...panelStyle('dex'), ...boxStyle(rightBoxes.notifications), viewTransitionName: 'layout-notifications' }"
       :inert="isCovered('dex') || undefined"
       role="region"
       :aria-label="t('components.notification.Panel.title')"
@@ -824,7 +833,7 @@ onMounted(quests.start)
     <div
       v-if="showRightSplitter"
       class="layout-split pointer-events-none relative"
-      :style="{ ...panelStyle('dex'), zIndex: 5 }"
+      :style="splitStyle('dex')"
     >
       <div
         class="layout-split-handle pointer-events-auto absolute left-0 right-0 h-3 cursor-row-resize touch-none"
@@ -846,7 +855,7 @@ onMounted(quests.start)
     <div
       v-if="showSplitter"
       class="layout-split pointer-events-none relative"
-      :style="{ ...panelStyle('inventory'), zIndex: 5 }"
+      :style="splitStyle('inventory')"
     >
       <div
         class="layout-split-handle pointer-events-auto absolute left-0 right-0 h-3 cursor-row-resize touch-none"

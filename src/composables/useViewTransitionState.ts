@@ -60,11 +60,14 @@ export function useViewTransitionState<T>(
       if (kind)
         root.dataset.layoutChange = kind(previous, committed.value)
       await nextTick()
-    }) as { finished?: Promise<unknown> }
+    }) as { ready?: Promise<unknown>, finished?: Promise<unknown> }
     const clear = () => {
       delete root.dataset.layoutChange
     }
     transition.finished?.then(clear, clear)
+    // The browser may give up on the animation (hidden tab, resize, a newer
+    // transition): the new state is applied anyway, so there is nothing to report.
+    transition.ready?.catch(() => {})
   })
 
   return committed

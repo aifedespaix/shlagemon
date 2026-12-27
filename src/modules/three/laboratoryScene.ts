@@ -1944,7 +1944,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   resize()
 
   let animationFrame = 0
-  const clock = new THREE.Clock()
+  const timer = new THREE.Timer()
 
   function spawnLaser(target: THREE.Vector3) {
     const cannon = cannons[nextCannon++ % 2]
@@ -2111,9 +2111,10 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   }
 
   function animate() {
-    const frameDelta = clock.getDelta()
+    timer.update()
+    const frameDelta = timer.getDelta()
     const delta = Math.min(MAX_FRAME_DELTA, frameDelta)
-    const elapsed = clock.elapsedTime
+    const elapsed = timer.getElapsed()
     adaptQuality(delta)
 
     // Pilotage : le vaisseau glisse et s'incline vers la visée (très atténué si les animations sont réduites).
@@ -2608,13 +2609,18 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
   /** Côté (gauche/droite) où la voie lactée est la plus lumineuse dans le champ de vision. */
   function galacticSide(): -1 | 1 {
-    const canvas = skyTexture.image as HTMLCanvasElement
-    const g = canvas.getContext('2d')
+    // Copie réduite du ciel, lue en une seule fois : relire la grande texture pixel par pixel coûtait cher.
+    const canvas = document.createElement('canvas')
+    canvas.width = 256
+    canvas.height = 128
+    const g = canvas.getContext('2d', { willReadFrequently: true })
     if (!g) {
       return Math.random() < 0.5
         ? -1
         : 1
     }
+    g.drawImage(skyTexture.image as HTMLCanvasElement, 0, 0, canvas.width, canvas.height)
+    const pixels = g.getImageData(0, 0, canvas.width, canvas.height).data
     const inverse = new THREE.Quaternion().setFromEuler(skyMesh.rotation).invert()
     const direction = new THREE.Vector3()
     const score = { '-1': 0, '1': 0 }
@@ -2625,8 +2631,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
           direction.set(side * Math.sin(angle), j * 0.25, -Math.cos(angle)).normalize().applyQuaternion(inverse)
           const u = ((Math.atan2(direction.z, -direction.x) / (Math.PI * 2)) + 1) % 1
           const v = Math.acos(THREE.MathUtils.clamp(direction.y, -1, 1)) / Math.PI
-          const [r, gr, b] = g.getImageData(Math.floor(u * (canvas.width - 1)), Math.floor(v * (canvas.height - 1)), 1, 1).data
-          score[side] += r + gr + b
+          const at = (Math.floor(v * (canvas.height - 1)) * canvas.width + Math.floor(u * (canvas.width - 1))) * 4
+          score[side] += pixels[at] + pixels[at + 1] + pixels[at + 2]
         }
       }
     }
