@@ -1,7 +1,9 @@
 import type { UserModule } from '~/types'
 import type { OtaNative } from '~/utils/ota'
 import { isNativeApp } from '~/utils/nativeApp'
-import { fetchOtaUpdate } from '~/utils/ota'
+import { fetchOtaUpdate, wasJustUpdated } from '~/utils/ota'
+
+const BUILD_KEY = 'shlagemon:build'
 
 /** Appli Android : mises à jour du contenu, avec les mêmes écrans que celles du site. */
 export const install: UserModule = ({ isClient, router }) => {
@@ -21,7 +23,11 @@ export const install: UserModule = ({ isClient, router }) => {
         apkRequired.value = result === 'apkRequired'
         return result === 'ready'
       }, () => Ota.apply())
-      store.startAutoCheck()
+      const { apk } = await Ota.info()
+      store.justUpdated = wasJustUpdated(localStorage.getItem(BUILD_KEY), __BUILD_TIME__, apk)
+      localStorage.setItem(BUILD_KEY, __BUILD_TIME__)
+      // Juste après le signal « l'appli a démarré » : la mise à jour arrive sans attendre.
+      store.startAutoCheck(5000)
     })
     .catch(() => {})
 }

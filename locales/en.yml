@@ -19,6 +19,9 @@ components:
     error: The update failed. Please try again.
     retry: Retry
     later: Later
+    done: Update installed
+    doneExplain: You have the latest version.
+    ok: OK
   arena:
     Panel:
       debug:

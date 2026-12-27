@@ -19,6 +19,9 @@ components:
     error: La mise à jour a échoué. Réessaie.
     retry: Réessayer
     later: Plus tard
+    done: Mise à jour installée
+    doneExplain: Tu as la dernière version.
+    ok: OK
   arena:
     Panel:
       debug:

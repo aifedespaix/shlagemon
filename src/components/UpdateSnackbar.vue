@@ -5,10 +5,14 @@ import { safeFocus } from '~/utils/focus'
 
 interface PwaUpdateStore {
   needRefresh: boolean
+  justUpdated: boolean
   snoozedUntil: number
   snooze: () => void
   reload: () => Promise<void>
 }
+
+/** Sur l'accueil aucune partie n'est à l'écran : rien à ne pas interrompre. */
+const props = defineProps<{ onHome?: boolean }>()
 
 const store = usePwaUpdateStore() as unknown as PwaUpdateStore
 const { t } = useI18n()
@@ -31,16 +35,19 @@ onBeforeUnmount(() => clearInterval(timer))
  * Moment sûr pour proposer le redémarrage : jamais pendant un combat de dresseur, une arène,
  * une activité plein écran (minijeu, boutique…), un dialogue ou un voyage.
  */
-const safeMoment = computed(() =>
+const safeMoment = computed(() => props.onHome || (
   !arena.inBattle
   && panel.current !== 'trainerBattle'
   && !isActivityPanel(panel.current)
   && !dialog.isDialogVisible
-  && !travel.active,
-)
+  && !travel.active
+))
 
 /** La proposition est visible quand une version est prête, que le moment est sûr et qu'elle n'est pas reportée. */
 const visible = computed(() => store.needRefresh && (isUpdating.value || (safeMoment.value && now.value >= store.snoozedUntil)))
+
+/** Une fois relancé : on confirme que la mise à jour est passée. */
+const done = computed(() => store.justUpdated && !store.needRefresh && safeMoment.value)
 
 /** === UI State ========================================================= */
 const hasError = ref<Error | null>(null)
@@ -110,7 +117,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 <template>
   <Transition name="snack-slide">
     <div
-      v-if="visible"
+      v-if="visible || done"
       class="pointer-events-none fixed inset-x-0 bottom-0 z-20000 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom,0)+4.75rem)]"
       md="pb-[calc(env(safe-area-inset-bottom,0)+1.25rem)]"
     >
@@ -120,8 +127,23 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         :aria-busy="isUpdating"
         aria-live="polite"
       >
+        <div v-if="done" class="flex items-center gap-x-3 px-4 py-3">
+          <span class="i-carbon:checkmark-filled shrink-0 text-2xl text-green-600 dark:text-green-400" aria-hidden="true" />
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-medium leading-snug">
+              {{ t('components.UpdateSnackbar.done') }}
+            </p>
+            <p class="mt-0.5 text-xs text-gray-600 dark:text-gray-300">
+              {{ t('components.UpdateSnackbar.doneExplain') }}
+            </p>
+          </div>
+          <UiButton variant="tonal" tone="brand" class="min-h-10 min-w-16" @click="store.justUpdated = false">
+            {{ t('components.UpdateSnackbar.ok') }}
+          </UiButton>
+        </div>
+
         <!-- Contenu -->
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3">
+        <div v-else class="flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3">
           <!-- Icône / Loader -->
           <div class="h-7 w-7 flex items-center justify-center">
             <UiLoader v-if="isUpdating" minimal aria-hidden="true" />

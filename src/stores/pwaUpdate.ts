@@ -13,6 +13,8 @@ export interface UpdateProgress {
 export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
   const needRefresh = ref(false)
   const checkStatus = ref<UpdateCheckStatus>('idle')
+  /** Vrai au premier lancement qui suit une mise à jour, jusqu'à ce que le message soit fermé. */
+  const justUpdated = ref(false)
   let updateFn: ((reloadPage?: boolean) => Promise<void>) | null = null
   let registration: ServiceWorkerRegistration | null = null
 
@@ -251,11 +253,11 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
   }
 
   /** Lance les vérifications automatiques : au démarrage, périodiquement, au retour sur l'onglet. */
-  function startAutoCheck() {
+  function startAutoCheck(firstDelay = AUTO_CHECK_FIRST_DELAY_MS) {
     if (autoStarted || typeof window === 'undefined')
       return
     autoStarted = true
-    setTimeout(autoCheck, AUTO_CHECK_FIRST_DELAY_MS, true)
+    setTimeout(autoCheck, firstDelay, true)
     setInterval(autoCheck, AUTO_CHECK_INTERVAL_MS, true)
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible')
@@ -275,6 +277,7 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
     snoozedUntil,
     snooze,
     needRefresh,
+    justUpdated,
     checkStatus,
     progress,
     supported,

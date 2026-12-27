@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { appBundle, writeOtaManifest } from '../scripts/apk/bundle.mjs'
-import { decideOta } from '../src/utils/ota'
+import { decideOta, wasJustUpdated } from '../src/utils/ota'
 
 function fakeDist(files: Record<string, string>) {
   const dist = mkdtempSync(join(tmpdir(), 'ota-'))
@@ -51,5 +51,14 @@ describe('mise à jour de l\'appli', () => {
       expect(createHash('sha256').update(readFileSync(join(dist, local))).digest('hex'), path).toBe(sha256)
     }
     rmSync(dist, { recursive: true })
+  })
+})
+
+describe('wasJustUpdated', () => {
+  it('annonce une mise à jour quand le build change, et la première reçue par l\'APK 5', () => {
+    expect(wasJustUpdated('a', 'b', 6)).toBe(true)
+    expect(wasJustUpdated('a', 'a', 6)).toBe(false)
+    expect(wasJustUpdated(null, 'b', 5)).toBe(true)
+    expect(wasJustUpdated(null, 'b', 6)).toBe(false)
   })
 })

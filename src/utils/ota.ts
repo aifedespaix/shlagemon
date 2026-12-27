@@ -21,6 +21,16 @@ export interface OtaVersion {
   minApk: number
 }
 
+/** Première APK à se mettre à jour toute seule : elle n'enregistrait pas encore son build. */
+const FIRST_OTA_APK = 5
+
+/** Faut-il annoncer qu'une mise à jour vient d'être installée ? */
+export function wasJustUpdated(previousBuild: string | null, currentBuild: string, apk: number): boolean {
+  return previousBuild
+    ? previousBuild !== currentBuild
+    : apk === FIRST_OTA_APK
+}
+
 export type OtaDecision = 'upToDate' | 'download' | 'apkRequired'
 
 export function decideOta(remote: OtaVersion, currentBuild: number, apk: number): OtaDecision {

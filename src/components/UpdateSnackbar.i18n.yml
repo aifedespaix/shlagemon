@@ -1,4 +1,7 @@
 fr:
+  done: Mise à jour installée
+  doneExplain: Tu as la dernière version.
+  ok: OK
   updateAvailable: Mise à jour prête
   explain: La nouvelle version est prête. Redémarre pour en profiter.
   later: Plus tard
@@ -9,6 +12,9 @@ fr:
   error: La mise à jour a échoué. Réessaie.
   retry: Réessayer
 en:
+  done: Update installed
+  doneExplain: You have the latest version.
+  ok: OK
   updateAvailable: Update ready
   explain: The new version is ready. Restart to enjoy it.
   later: Later

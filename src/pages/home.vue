@@ -191,6 +191,7 @@ async function toggleLanguage() {
       <a href="https://github.com/aifedespaix/shlagemon" target="_blank" rel="noopener" class="underline">GitHub</a>
     </footer>
 
+    <UpdateSnackbar on-home />
     <HomeMusicPrompt @enabled="playHomeMusic" />
     <SettingsSettingsModal v-model="showSettings" />
     <HomeNewsModal v-model="showNews" />
