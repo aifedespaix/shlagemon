@@ -31,7 +31,9 @@ export function useShlagemonActivity() {
       })
     }
     else if (a.kind === 'dojo') {
-      title = t(`${k}.dojo`, { rarity: a.targetRarity })
+      title = a.targetRarity === undefined
+        ? t(`${k}.dojoForm`)
+        : t(`${k}.dojo`, { rarity: a.targetRarity })
     }
     else if (a.kind === 'breeding') {
       title = t(`${k}.breeding`)

@@ -1639,6 +1639,7 @@ components:
         finished: Entraînement terminé ! Récupère ton Shlagémon.
         collected: Shlagémon récupéré ! Rareté améliorée.
         sparred: Shlagémon récupéré ! Il a transpiré pour rien, mais ça compte.
+        retouched: Shlagémon récupéré ! Tirage amélioré.
       progress: Progression
       controls: Contrôles
       status:
@@ -1664,6 +1665,9 @@ components:
         maxed:
           - "{shlagemon_name} n'a plus rien à apprendre. Il va quand même transpirer, en paix."
           - La perfection est atteinte. Recommence, ou je t'en colle une. Avec amour.
+        retouch:
+          - '{shlagemon_name} est fini. Pas parfait. On peut encore arranger ça, dans la paix.'
+          - Choisis ce qui cloche chez {shlagemon_name}. Moi, je dirais tout.
       how: Comment ça marche ?
       newTraining: Nouvel entraînement
       change: Changer {name}
@@ -1680,6 +1684,10 @@ components:
       sparring:
         title: Séance pour la forme
         explain: Déjà à {n} de rareté, rien à gagner. La séance compte quand même pour les missions.
+      retouch:
+        title: Retouche du tirage
+        perfect: 'Tirage parfait : +5 % partout. Il ne reste que la frime.'
+        needsLevel: Au niveau 200, tu pourras retoucher son tirage.
     Breeding:
       name: Élevage
       introDialog: Bienvenue au centre d'élevage. Choisis le Shlagémon à reproduire.
@@ -4884,6 +4892,10 @@ components:
     StatsCompare:
       title: Ce que tu gagnes
       hint: Statistiques de base, avant le niveau. La barre va jusqu'à la valeur de la rareté 100.
+    GenePicker:
+      label: Stat à retoucher
+      full: au max
+      show: Juste pour la forme
   laboratory:
     Expeditions:
       title: Missions du labo
@@ -7008,6 +7020,7 @@ composables:
       long: longue
     busyShort: Occupé
     couch: Devant la télé chez Caillou, au village Sux-Mais-Bouls
+    dojoForm: À l'entraînement au Dojo
   usePcFileActions:
     create: Créer
     new: Nouveau

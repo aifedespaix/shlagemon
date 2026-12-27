@@ -60,6 +60,7 @@ const name = computed(() => props.mon
           <span>{{ t('components.dojo.JobRow.endsAt', { time: clock }) }}</span>
         </template>
         <span v-if="job.points">{{ t('components.dojo.JobRow.points', { n: job.points }, job.points) }}</span>
+        <span v-else-if="job.gene" class="text-brand-ink font-semibold">{{ t(`components.shlagemon.Detail.${job.gene}`) }} +1 %</span>
         <span v-else>{{ t('components.panel.Dojo.sparring.title') }}</span>
       </div>
     </div>

@@ -35,6 +35,7 @@ d'un coup. La bascule paix-colère est son gag.
 ## 5. Dans le jeu
 
 - Avant le combat : prêche la paix.
+- Au dojo : maître zen qui menace ; il « arrange » les Shlagémons finis.
 - Après sa défaite : la haine sort d'un coup.
 
 ## 7. Répliques de référence

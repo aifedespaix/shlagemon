@@ -7,7 +7,7 @@
  * débloquée : monter un Shlagémon de 1 à 100 représente toujours le même
  * effort, quel que soit le moment où on le fait.
  */
-import { ANOMALY_MAX_RARITY, BASE_MAX_RARITY } from '~/constants/progression'
+import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY, BASE_MAX_RARITY } from '~/constants/progression'
 import { winValue } from './breeding'
 import { baseStats, rarityBoost, statWithRarity } from './dexFactory'
 
@@ -90,6 +90,23 @@ export const DOJO_SPARRING_WINS = DOJO_MIN_WINS_PER_POINT
 /** Prix d'une séance pour la forme, en Shlagidolars. */
 export function dojoSparringCost(highestWildLevel: number = DOJO_REFERENCE_WILD_LEVEL): number {
   return Math.ceil(DOJO_SPARRING_WINS * winValue(highestWildLevel))
+}
+
+/**
+ * Retouche du tirage : un Shlagémon fini (niveau et rareté au maximum absolu)
+ * gagne 1 % sur la stat choisie, sans dépasser le meilleur tirage naturel.
+ */
+export const DOJO_GENE_WINS = 100
+export const DOJO_GENE_DURATION_MS = 10 * 60_000
+
+/** Vrai quand le Shlagémon a fini sa progression et peut retoucher son tirage. */
+export function isRetouchReady(mon: { lvl: number, rarity: number }): boolean {
+  return mon.lvl >= ANOMALY_MAX_LEVEL && mon.rarity >= ANOMALY_MAX_RARITY
+}
+
+/** Prix d'un point de tirage, en Shlagidolars. */
+export function dojoGeneCost(highestWildLevel: number = DOJO_REFERENCE_WILD_LEVEL): number {
+  return Math.ceil(DOJO_GENE_WINS * winValue(highestWildLevel))
 }
 
 /** Durée d'un entraînement de `points` points, en millisecondes. */

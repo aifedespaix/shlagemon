@@ -1,9 +1,11 @@
+import type { GeneStat } from '~/utils/genes'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
 import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
-import { DOJO_POINT_DURATION_MS, dojoCost, dojoSparringCost } from '~/utils/dojo'
+import { DOJO_GENE_DURATION_MS, DOJO_POINT_DURATION_MS, dojoCost, dojoGeneCost, dojoSparringCost, isRetouchReady } from '~/utils/dojo'
+import { GENE_SPREAD } from '~/utils/genes'
 import { travelAction } from '~/utils/notificationActions'
 import { useWildLevelStore } from './wildLevel'
 
@@ -18,6 +20,8 @@ export interface DojoTrainingJob {
   readonly points: number
   readonly targetRarity: number
   readonly paid: number
+  /** Retouche du tirage : la stat qui gagne 1 %. */
+  readonly gene?: GeneStat
   /** Current status of the training job. */
   status: 'running' | 'completed'
 }
@@ -113,25 +117,58 @@ export const useDojoStore = defineStore('dojo', () => {
     const cost = costFor(fromRarity, capped)
     if (game.shlagidolar < cost)
       return { ok: false as const, reason: 'insufficient_funds' as const }
-    game.addShlagidolar(-cost, { source: 'care' })
-    const startedAt = Date.now()
-    now.value = startedAt
-    byMonId.value[monId] = {
+    begin({
       monId,
-      startedAt,
-      endsAt: startedAt + Math.max(1, capped) * DOJO_POINT_DURATION_MS,
       fromRarity,
       points: capped,
       targetRarity: sparring
         ? fromRarity
         : Math.min(anomaly.maxRarity, fromRarity + capped),
       paid: cost,
+    }, Math.max(1, capped) * DOJO_POINT_DURATION_MS)
+    return { ok: true as const }
+  }
+
+  /** Prix d'un point de tirage. */
+  function geneCost(): number {
+    return dojoGeneCost(wildLevel.highestWildLevel)
+  }
+
+  /** Lance une retouche du tirage sur un Shlagémon fini. */
+  function startRetouch(monId: string, gene: GeneStat) {
+    const mon = dex.shlagemons.find(m => m.id === monId)
+    if (!mon || !isRetouchReady(mon) || (mon.genes?.[gene] ?? 0) >= GENE_SPREAD)
+      return { ok: false as const, reason: 'invalid_points' as const }
+    if (isTraining(monId))
+      return { ok: false as const, reason: 'already_training' as const }
+    const cost = geneCost()
+    if (game.shlagidolar < cost)
+      return { ok: false as const, reason: 'insufficient_funds' as const }
+    begin({
+      monId,
+      fromRarity: mon.rarity,
+      points: 0,
+      targetRarity: mon.rarity,
+      paid: cost,
+      gene,
+    }, DOJO_GENE_DURATION_MS)
+    return { ok: true as const }
+  }
+
+  /** Paie, occupe le Shlagémon et inscrit l'entraînement. */
+  function begin(job: Omit<DojoTrainingJob, 'startedAt' | 'endsAt' | 'status'>, durationMs: number) {
+    game.addShlagidolar(-job.paid, { source: 'care' })
+    const startedAt = Date.now()
+    now.value = startedAt
+    byMonId.value[job.monId] = {
+      ...job,
+      startedAt,
+      endsAt: startedAt + durationMs,
       status: 'running',
     }
-    dex.setBusy(monId, true)
+    dex.setBusy(job.monId, true)
     useQuestsStore().note('dojo')
     toast.success(i18n.global.t('components.panel.Dojo.toast.started'), { category: 'breeding', level: 0, pop: true })
-    return { ok: true as const }
   }
 
   function completeIfDue(monId: string): boolean {
@@ -151,7 +188,17 @@ export const useDojoStore = defineStore('dojo', () => {
     const mon = dex.shlagemons.find(m => m.id === monId)
     // Une séance pour la forme ne touche à rien : la rareté peut dépasser le
     // plafond du moment (gagnée pendant l'anomalie).
-    if (mon && job.points > 0) {
+    if (mon && job.gene) {
+      const genes = mon.genes ?? { hp: 0, attack: 0, defense: 0 }
+      mon.genes = {
+        ...genes,
+        [job.gene]: Math.min(GENE_SPREAD, genes[job.gene] + 1),
+      }
+      applyStats(mon)
+      applyCurrentStats(mon)
+      mon.hpCurrent = dex.maxHp(mon)
+    }
+    else if (mon && job.points > 0) {
       mon.rarity = Math.min(anomaly.maxRarity, job.targetRarity)
       applyStats(mon)
       applyCurrentStats(mon)
@@ -160,9 +207,12 @@ export const useDojoStore = defineStore('dojo', () => {
     delete byMonId.value[monId]
     dex.setBusy(monId, false)
     notifyAchievement({ type: 'tally', key: 'dojo' })
-    toast.success(i18n.global.t(`components.panel.Dojo.toast.${job.points > 0
-      ? 'collected'
-      : 'sparred'}`), { category: 'breeding', level: 0, pop: true })
+    let outcome = 'sparred'
+    if (job.gene)
+      outcome = 'retouched'
+    else if (job.points > 0)
+      outcome = 'collected'
+    toast.success(i18n.global.t(`components.panel.Dojo.toast.${outcome}`), { category: 'breeding', level: 0, pop: true })
     return true
   }
 
@@ -183,6 +233,8 @@ export const useDojoStore = defineStore('dojo', () => {
     remainingMs,
     progressRatio,
     startTraining,
+    geneCost,
+    startRetouch,
     completeIfDue,
     collect,
     clearFinished,
