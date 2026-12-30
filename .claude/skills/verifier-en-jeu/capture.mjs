@@ -44,10 +44,11 @@ for (const [name, viewport] of Object.entries(viewports)) {
     // L'écran d'accueil : « Continuer » entre dans la partie.
     const resume = page.getByRole('button', { name: /^(Continuer|Continue)/ })
     await resume.click()
+    // La récompense du jour s'ouvre avant d'entrer dans le jeu : Échap la ferme.
+    await page.waitForTimeout(1000)
+    await page.keyboard.press('Escape')
     await resume.waitFor({ state: 'hidden', timeout: 60_000 })
     await page.waitForTimeout(3000)
-    // La récompense du jour s'ouvre par-dessus le jeu.
-    await page.keyboard.press('Escape')
     await page.addStyleTag({ content: '.Toastify, .n-toasts { display: none !important }' })
     await page.waitForTimeout(1000)
     if (scenario) {

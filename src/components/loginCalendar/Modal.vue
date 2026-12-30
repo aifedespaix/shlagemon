@@ -4,8 +4,9 @@ import { LOGIN_CYCLE_DAYS, loginRewardTier } from '~/data/loginCalendar/rewards'
 import { tierRank } from '~/data/lootbox/tiers'
 
 /**
- * Récompense quotidienne : s'ouvre seule à la première ouverture du jeu de la
- * journée (une fois l'aventure commencée) et depuis Paramètres > Général.
+ * Récompense quotidienne : ouverte par le bouton « Jouer » de l'accueil, avant
+ * d'entrer dans le jeu, la première fois de la journée (une fois l'aventure
+ * commencée), et depuis Paramètres > Général.
  *
  * Les 30 jours sont posés sur un chemin en serpentin (5 par rangée, la
  * dernière case de chaque rangée est un palier). La boîte du jour est dans le
@@ -14,7 +15,6 @@ import { tierRank } from '~/data/lootbox/tiers'
  * (compte à rebours).
  */
 const calendar = useLoginCalendarStore()
-const gameState = useGameStateStore()
 const lootModal = useLootBoxModalStore()
 const audio = useAudioStore()
 const reduced = useReducedMotion()
@@ -213,10 +213,6 @@ watch(() => calendar.panelOpen, (v) => {
 onMounted(() => {
   if (calendar.panelOpen)
     show.value = true
-  later(() => {
-    if (gameState.hasPokemon && calendar.canClaim())
-      show.value = true
-  }, 1500)
 })
 onBeforeUnmount(() => timers.splice(0).forEach(clearTimeout))
 </script>

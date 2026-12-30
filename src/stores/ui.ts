@@ -10,7 +10,7 @@ export const useUIStore = defineStore('ui', () => {
   const arena = useArenaStore()
   const audio = useAudioStore()
   const travel = useZoneTravelStore()
-  const router = useRouter()
+  const app = useAppStore()
   const dialogStore = useDialogStore()
   const gameState = useGameStateStore()
   const inventory = useInventoryStore()
@@ -46,11 +46,6 @@ export const useUIStore = defineStore('ui', () => {
     laboratory: '/audio/musics/laboratory/space.ogg',
     palombiere: PALOMBIERE_MUSIC,
   }
-  /** The home / main menu is showing: the saved zone's music must not play there. */
-  const onMenu = () => {
-    const name = router?.currentRoute.value.name
-    return typeof name === 'string' && name.endsWith('-home')
-  }
   // Explicit tuple typing keeps arguments in sync when adding new sources
   watch<[MainPanel, ZoneId, string | undefined, ZoneType, boolean, boolean, boolean], true>(
     () => [
@@ -60,7 +55,7 @@ export const useUIStore = defineStore('ui', () => {
       zone.current.type,
       arena.inBattle,
       travel.active,
-      onMenu(),
+      app.outOfGame,
     ],
     ([panel, zoneId, trainerCharId, zoneType, inArenaBattle, travelling, menu]) => {
       // Menu or trip in progress: the zone is not "entered" yet, so its music waits.

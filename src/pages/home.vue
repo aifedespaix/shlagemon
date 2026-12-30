@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useDark, useMounted, useToggle } from '@vueuse/core'
 import { getFestivalTrack, getRandomHomeTrack, isHomeTrack } from '~/data/music'
+import { allowDirectGameEntry } from '~/utils/gameEntry'
 import { localizedPath } from '~/utils/localized-path'
 
 const { t, locale } = useI18n()
@@ -62,9 +63,41 @@ onBeforeUnmount(() => {
     audio.fadeOutMusic()
 })
 
-function play() {
+const loginCalendar = useLoginCalendarStore()
+const lootModal = useLootBoxModalStore()
+/** « Jouer » a été touché : on entre dans la partie une fois le cadeau du jour refermé. */
+const entering = ref(false)
+
+function enterGame() {
   router.push(playPath.value)
 }
+
+// Le cadeau du jour passe avant le jeu : aucun combat (ni shiny) ne démarre derrière lui.
+function play() {
+  if (gameState.hasPokemon && loginCalendar.canClaim()) {
+    entering.value = true
+    loginCalendar.panelOpen = true
+    return
+  }
+  enterGame()
+}
+
+watch(() => loginCalendar.panelOpen || lootModal.isVisible, (busy) => {
+  if (busy || !entering.value)
+    return
+  // « Ouvrir la boîte » ferme le calendrier puis ouvre la boîte juste après : on laisse ce tour passer.
+  setTimeout(() => {
+    if (!entering.value || loginCalendar.panelOpen || lootModal.isVisible)
+      return
+    entering.value = false
+    enterGame()
+  })
+})
+
+// Parti ailleurs sans passer par là : le cadeau ne reste pas « ouvert » derrière.
+onBeforeUnmount(() => {
+  loginCalendar.panelOpen = false
+})
 
 function openExport() {
   showNewGame.value = false
@@ -74,6 +107,7 @@ function openExport() {
 function startOver() {
   save.clearPersisted()
   save.reset()
+  allowDirectGameEntry()
   window.location.assign(playPath.value)
 }
 
@@ -194,6 +228,8 @@ async function toggleLanguage() {
     <UpdateSnackbar on-home />
     <HomeMusicPrompt @enabled="playHomeMusic" />
     <SettingsSettingsModal v-model="showSettings" />
+    <LoginCalendarModal />
+    <LootboxOpenModal />
     <HomeNewsModal v-model="showNews" />
     <HomeNewGameModal v-model="showNewGame" @confirm="startOver" @export="openExport" />
   </div>
