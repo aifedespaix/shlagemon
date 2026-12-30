@@ -3895,6 +3895,7 @@ components:
         quitText: La partie en cours sera perdue.
         quitConfirm: Quitter
         quitStay: Continuer
+        shortcuts: Raccourcis clavier
       ModeToggle:
         touch:
           primary: Toucher
@@ -3932,7 +3933,8 @@ components:
       help:
         '1': Les robots glissent tout droit, jusqu'à un mur ou un autre robot.
         '2': Touche un robot (ou son numéro en bas) pour le choisir. Tu peux en changer quand tu veux.
-        '3': Envoie-le avec les flèches ou en glissant le doigt sur le plateau. Amène l'étoile sur la cible, en un minimum de coups.
+        '3': "Les points montrent où il peut s’arrêter : touche-en un, glisse le doigt ou utilise les flèches. Amène l'étoile sur la cible, en un minimum de coups."
+      keyMove: Envoyer le robot
     Picross:
       levels:
         '1': 5×5
@@ -3956,8 +3958,13 @@ components:
       toggleLabel: Mode {mode}, appuyer pour changer
       help:
         '1': Les nombres au bord donnent la longueur des blocs de cases pleines de la ligne ou de la colonne, dans l'ordre.
-        '2': Touche ou glisse le doigt pour remplir. Avec « Barrer », note les cases que tu sais vides.
+        '2': 'Le bouton du bas choisit ce que fait un toucher ou un clic : remplir ou barrer (case vide). L’appui long ou le clic droit fait l’autre.'
         '3': Un nombre grisé = ligne ou colonne terminée. Remplis la bonne image pour gagner.
+      undo: Annuler
+      keyMove: Changer de case
+      keyPaint: Marquer la case
+      keyTool: Changer d’outil
+      keyOther: Faire l’autre action
     LightsOut:
       levels:
         '1': 4×4
@@ -3977,6 +3984,9 @@ components:
         '1': Toucher une lampe la bascule, ainsi que ses quatre voisines (haut, bas, gauche, droite).
         '2': 'Le but : éteindre toutes les lampes du tableau.'
         '3': 'Pas de piège : tu peux toujours recommencer ce tableau, ou en tirer un autre.'
+      undo: Annuler
+      keyMove: Choisir une lampe
+      keyPress: Basculer la lampe
     etron:
       Chart:
         now: maintenant
@@ -4081,7 +4091,8 @@ components:
       help:
         '1': Pousse chaque caisse sur un rond vert.
         '2': 'Tu ne peux que pousser, jamais tirer : évite de coincer une caisse contre un mur.'
-        '3': Avance avec les flèches ou en glissant le doigt. « Annuler » est gratuit, utilise-le sans limite.
+        '3': Touche une case libre pour y aller, ou utilise les flèches. « Annuler » est gratuit et sans limite.
+      keyMove: Avancer
     Sudoku:
       levels:
         '1': Facile
@@ -4101,7 +4112,11 @@ components:
       help:
         '1': Chaque ligne, chaque colonne et chaque carré de 3×3 doit contenir les chiffres de 1 à 9, une seule fois.
         '2': Touche une case, puis un chiffre. Un chiffre en double devient rouge.
-        '3': « Notes » écrit de petits chiffres de brouillon. La gomme efface la case.
+        '3': 'Appui long sur un chiffre (clic droit sur ordinateur) : il est noté en petit. « Notes » inverse les deux.'
+      undo: Annuler
+      keyDigit: Écrire un chiffre
+      keyNote: Noter en petit
+      keyMove: Changer de case
     Chess:
       levels:
         '1': Mat en 1
@@ -4130,6 +4145,7 @@ components:
         '1': Tu joues les blancs. Fais échec et mat aux noirs dans le nombre de coups indiqué, quoi que les noirs répondent.
         '2': Touche une de tes pièces, puis une case en surbrillance. Les noirs jouent ensuite leur meilleure défense.
         '3': Raté ? « Recommencer » remet la position de départ, autant de fois que tu veux. Pas de roque ni de prise en passant.
+      undo: Annuler
     Player:
       name: Splotireichy
       tagline: On joue. Tu paies.

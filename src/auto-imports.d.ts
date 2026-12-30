@@ -570,6 +570,7 @@ declare global {
   const useTypeInfoModalStore: typeof import('./stores/typeInfoModal').useTypeInfoModalStore
   const useUIStore: typeof import('./stores/ui').useUIStore
   const useUltraSceneStore: typeof import('./stores/ultraScene').useUltraSceneStore
+  const useUndoKeys: typeof import('./composables/useUndoKeys').useUndoKeys
   const useUrlSearchParams: typeof import('@vueuse/core').useUrlSearchParams
   const useUseItemModalStore: typeof import('./stores/useItemModal').useUseItemModalStore
   const useUselessItems: typeof import('./composables/useUselessItems').useUselessItems
@@ -1422,6 +1423,7 @@ declare module 'vue' {
     readonly useTypeInfoModalStore: UnwrapRef<typeof import('./stores/typeInfoModal')['useTypeInfoModalStore']>
     readonly useUIStore: UnwrapRef<typeof import('./stores/ui')['useUIStore']>
     readonly useUltraSceneStore: UnwrapRef<typeof import('./stores/ultraScene')['useUltraSceneStore']>
+    readonly useUndoKeys: UnwrapRef<typeof import('./composables/useUndoKeys')['useUndoKeys']>
     readonly useUrlSearchParams: UnwrapRef<typeof import('@vueuse/core')['useUrlSearchParams']>
     readonly useUseItemModalStore: UnwrapRef<typeof import('./stores/useItemModal')['useUseItemModalStore']>
     readonly useUselessItems: UnwrapRef<typeof import('./composables/useUselessItems')['useUselessItems']>

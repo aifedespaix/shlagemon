@@ -20,8 +20,9 @@ fr:
   help:
     '1': Pousse chaque caisse sur un rond vert.
     '2': 'Tu ne peux que pousser, jamais tirer : évite de coincer une caisse contre un mur.'
-    '3': 'Avance avec les flèches ou en glissant le doigt. « Annuler » est gratuit, utilise-le sans limite.'
+    '3': 'Touche une case libre pour y aller, ou utilise les flèches. « Annuler » est gratuit et sans limite.'
   won: 'Entrepôt rangé en {n} pas.'
+  keyMove: Avancer
 en:
   levels:
     '1': 6×6 · 2 crates
@@ -44,5 +45,6 @@ en:
   help:
     '1': Push every crate onto a green ring.
     '2': "You can only push, never pull: don't jam a crate against a wall."
-    '3': 'Walk with the arrows or by swiping. Undo is free, use it as much as you like.'
+    '3': 'Tap a free cell to walk there, or use the arrows. Undo is free and unlimited.'
   won: 'Warehouse tidied in {n} steps.'
+  keyMove: Walk

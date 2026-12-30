@@ -20,6 +20,8 @@ const grid = ref<number[]>([...puzzle.value.puzzle])
 const notes = ref<number[]>(Array.from({ length: 81 }).fill(0))
 const selected = ref(-1)
 const pencil = ref(false)
+/** Grids before each entry, to undo (kept in memory only). */
+const history = ref<{ grid: number[], notes: number[] }[]>([])
 const boxes = ref<string[] | null>(null)
 const helpOpen = ref(false)
 const help = computed(() => [1, 2, 3].map(n => t(`components.pc.Sudoku.help.${n}`)))
@@ -43,22 +45,37 @@ function start(next: PcGameLevel = level.value) {
   grid.value = [...puzzle.value.puzzle]
   notes.value = Array.from({ length: 81 }).fill(0)
   selected.value = -1
+  history.value = []
   boxes.value = null
 }
 
 const given = (i: number) => puzzle.value.puzzle[i] !== 0
 
-function enter(digit: number) {
+/** Enters a digit in the selected cell; `asNote` writes it small instead. */
+function enter(digit: number, asNote = pencil.value) {
   const cell = selected.value
   if (won.value || cell < 0 || given(cell))
     return
+  // Nothing to change: nothing to undo later.
+  if (digit === 0 && !grid.value[cell] && !notes.value[cell])
+    return
+  if (asNote && digit && grid.value[cell])
+    return
+  history.value = [
+    ...history.value.slice(-199),
+    {
+      grid: [...grid.value],
+      notes: [...notes.value],
+    },
+  ]
   if (digit === 0) {
     grid.value[cell] = 0
     notes.value[cell] = 0
     return
   }
-  if (pencil.value && !grid.value[cell]) {
+  if (asNote) {
     notes.value[cell] ^= 1 << digit
+    sfx.play('gMark')
     return
   }
   grid.value[cell] = grid.value[cell] === digit
@@ -79,6 +96,53 @@ function enter(digit: number) {
   }
 }
 
+function undo() {
+  const previous = won.value
+    ? undefined
+    : history.value.at(-1)
+  if (!previous)
+    return
+  history.value = history.value.slice(0, -1)
+  grid.value = previous.grid
+  notes.value = previous.notes
+  sfx.play('gMark')
+}
+
+/* Digit keys: a tap follows the pencil, a long press or a right click does the other. */
+let pressTimer: ReturnType<typeof setTimeout> | undefined
+/** The long press already entered the digit: ignore the click that follows. */
+let held = false
+let touching = false
+function onDigitDown(event: PointerEvent, digit: number) {
+  touching = event.pointerType !== 'mouse'
+  held = false
+  clearTimeout(pressTimer)
+  if (event.button > 0)
+    return
+  pressTimer = setTimeout(() => {
+    held = true
+    enter(digit, !pencil.value)
+    navigator.vibrate?.(30)
+  }, 450)
+}
+function onDigitUp() {
+  clearTimeout(pressTimer)
+}
+function onDigitClick(event: MouseEvent, digit: number) {
+  // A keyboard activation (detail 0) never follows a long press.
+  if (held && event.detail) {
+    held = false
+    return
+  }
+  enter(digit)
+}
+function onDigitMenu(digit: number) {
+  // Touch screens also fire it on a long press, already handled.
+  if (!touching)
+    enter(digit, !pencil.value)
+}
+onBeforeUnmount(() => clearTimeout(pressTimer))
+
 /** Footer button: back to the given digits, or a new grid after a win. */
 function onRestart() {
   if (won.value) {
@@ -88,14 +152,46 @@ function onRestart() {
   grid.value = [...puzzle.value.puzzle]
   notes.value = Array.from({ length: 81 }).fill(0) as number[]
   selected.value = -1
+  history.value = []
 }
+
+useUndoKeys(undo, () => !won.value && !helpOpen.value)
+const shortcuts = computed(() => [
+  {
+    keys: '1-9',
+    label: t('components.pc.Sudoku.keyDigit'),
+  },
+  {
+    keys: 'Shift + 1-9',
+    label: t('components.pc.Sudoku.keyNote'),
+  },
+  {
+    keys: 'P',
+    label: t('components.pc.Sudoku.pencil'),
+  },
+  {
+    keys: '← ↑ → ↓',
+    label: t('components.pc.Sudoku.keyMove'),
+  },
+  {
+    keys: 'Del',
+    label: t('components.pc.Sudoku.erase'),
+  },
+  {
+    keys: 'U · Ctrl+Z',
+    label: t('components.pc.Sudoku.undo'),
+  },
+])
 
 useEventListener('keydown', onKeydown)
 function onKeydown(event: KeyboardEvent) {
   if (helpOpen.value || event.ctrlKey || event.metaKey || event.altKey)
     return
-  if (/^[1-9]$/.test(event.key)) {
-    enter(Number(event.key))
+  // The physical key, so that Shift (and the AZERTY top row) still gives the digit.
+  const digit = /^(?:Digit|Numpad)([1-9])$/.exec(event.code)?.[1] ?? /^[1-9]$/.exec(event.key)?.[0]
+  if (digit) {
+    event.preventDefault()
+    enter(Number(digit), event.shiftKey !== pencil.value)
     return
   }
   if (event.key === 'Backspace' || event.key === 'Delete' || event.key === '0') {
@@ -169,6 +265,7 @@ function label(i: number): string {
     :outcome="won ? 'won' : null"
     :outcome-text="t('components.pc.Sudoku.won')"
     :boxes="boxes"
+    :shortcuts="shortcuts"
     @update:level="start"
     @restart="onRestart"
   >
@@ -209,16 +306,22 @@ function label(i: number): string {
           v-for="d in 9"
           :key="d"
           type="button"
-          class="h-12 flex items-center justify-center border-2 rounded-lg text-lg font-bold transition-colors disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-blue-500"
+          class="h-12 flex flex-col select-none items-center justify-center border-2 rounded-lg p-0 text-lg font-bold leading-tight transition-colors disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-blue-500"
           :class="pencil
             ? 'border-gray-400 bg-gray-100 text-gray-800 dark:border-gray-500 dark:bg-gray-700 dark:text-gray-100'
             : 'border-blue-700 bg-blue-700 text-white active:bg-blue-800'"
           :disabled="won || remaining[d - 1] <= 0"
           :aria-label="t('components.pc.Sudoku.digit', { n: d })"
           :style="{ touchAction: 'manipulation' }"
-          @click="enter(d)"
+          @pointerdown="onDigitDown($event, d)"
+          @pointerup="onDigitUp"
+          @pointerleave="onDigitUp"
+          @pointercancel="onDigitUp"
+          @contextmenu.prevent="onDigitMenu(d)"
+          @click="onDigitClick($event, d)"
         >
-          {{ d }}
+          <span>{{ d }}</span>
+          <span class="text-[10px] font-medium leading-none opacity-80" aria-hidden="true">{{ remaining[d - 1] }}</span>
         </button>
       </div>
     </template>
@@ -233,11 +336,14 @@ function label(i: number): string {
         :aria-pressed="pencil"
         @click="pencil = !pencil"
       >
-        <span class="i-mdi:pencil mr-1 h-5 w-5" aria-hidden="true" />
-        {{ t('components.pc.Sudoku.pencil') }}
+        <span class="i-mdi:pencil h-5 w-5 min-[400px]:mr-1" aria-hidden="true" />
+        <span class="sr-only min-[400px]:not-sr-only">{{ t('components.pc.Sudoku.pencil') }}</span>
       </UiButton>
       <UiButton variant="outline" tone="neutral" size="md" native-type="button" class="h-11" :disabled="won" :aria-label="t('components.pc.Sudoku.erase')" @click="enter(0)">
         <span class="i-carbon:erase h-5 w-5" aria-hidden="true" />
+      </UiButton>
+      <UiButton variant="outline" tone="neutral" size="md" native-type="button" class="h-11" :disabled="won || !history.length" :aria-label="t('components.pc.Sudoku.undo')" @click="undo">
+        <span class="i-carbon:undo h-5 w-5 shrink-0" aria-hidden="true" />
       </UiButton>
     </template>
   </PcGameShell>

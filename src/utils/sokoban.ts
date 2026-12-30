@@ -68,6 +68,32 @@ export function move(room: SokobanRoom, state: SokobanState, dir: Dir): SokobanS
   return { player: to, crates }
 }
 
+/**
+ * Shortest walk to a cell without pushing any crate, or `null` when the cell is
+ * a wall, holds a crate or cannot be reached.
+ */
+export function pathTo(room: SokobanRoom, state: SokobanState, target: number): Dir[] | null {
+  const paths = new Map<number, Dir[]>([
+    [state.player, []],
+  ])
+  const queue = [state.player]
+  for (const cell of queue) {
+    if (cell === target)
+      return paths.get(cell)!
+    for (const dir of [0, 1, 2, 3] as const) {
+      const next = step(room, cell, dir)
+      if (next === -1 || room.walls[next] || state.crates.includes(next) || paths.has(next))
+        continue
+      paths.set(next, [
+        ...paths.get(cell)!,
+        dir,
+      ])
+      queue.push(next)
+    }
+  }
+  return null
+}
+
 /** Whether every crate is on a goal. */
 export function isSolved(room: SokobanRoom, state: SokobanState): boolean {
   return state.crates.every(c => room.goals.includes(c))

@@ -20,6 +20,10 @@ const start = shallowRef<ChessPosition>(pickChessPuzzle(1))
 const position = shallowRef<ChessPosition>(start.value)
 const selected = ref(-1)
 const used = ref(0)
+/** Positions before each of White's moves, to take one back. */
+const history = ref<{ position: ChessPosition, last: ChessMove | null }[]>([])
+/** Black's last reply, highlighted so it is not missed. */
+const last = ref<ChessMove | null>(null)
 const thinking = ref(false)
 const status = ref<'play' | 'won' | 'failed'>('play')
 const failReason = ref<'noMate' | 'stalemate'>('noMate')
@@ -52,6 +56,8 @@ function reset(next: ChessPosition = start.value) {
   position.value = next
   selected.value = -1
   used.value = 0
+  history.value = []
+  last.value = null
   thinking.value = false
   status.value = 'play'
   boxes.value = null
@@ -88,6 +94,7 @@ function finishWhiteMove(after: ChessPosition) {
     if (reply) {
       sfx.play(position.value.board[reply.to] ? 'gChessTake' : 'gChessMove')
       position.value = play(after, reply)
+      last.value = reply
     }
     thinking.value = false
   }, reducedMotion.value ? 0 : 450)
@@ -106,6 +113,8 @@ function onSquare(square: number) {
   }
   if (selected.value >= 0 && targets.value.includes(square)) {
     sfx.play(position.value.board[square] ? 'gChessTake' : 'gChessMove')
+    history.value.push({ position: position.value, last: last.value })
+    last.value = null
     const after = play(position.value, { from: selected.value, to: square })
     position.value = after
     selected.value = -1
@@ -113,6 +122,26 @@ function onSquare(square: number) {
     finishWhiteMove(after)
   }
 }
+
+const canUndo = computed(() => history.value.length > 0 && !thinking.value && status.value !== 'won')
+function undo() {
+  if (!canUndo.value)
+    return
+  const previous = history.value.pop()!
+  position.value = previous.position
+  last.value = previous.last
+  used.value--
+  selected.value = -1
+  status.value = 'play'
+  sfx.play('gChessMove')
+}
+useUndoKeys(undo, () => !helpOpen.value)
+const shortcuts = computed(() => [
+  {
+    keys: 'U · Ctrl+Z',
+    label: t('components.pc.Chess.undo'),
+  },
+])
 
 const glyphs: Record<string, string> = {
   k: '♚',
@@ -178,6 +207,7 @@ onBeforeUnmount(() => clearTimeout(replyTimer))
     :outcome="outcome"
     :outcome-text="outcomeText"
     :boxes="boxes"
+    :shortcuts="shortcuts"
     @update:level="nextPuzzle"
     @restart="onRestart"
   >
@@ -214,8 +244,14 @@ onBeforeUnmount(() => clearTimeout(replyTimer))
           @click="onSquare(i)"
         >
           <span
+            v-if="last && (last.from === i || last.to === i)"
+            data-last
+            class="pointer-events-none absolute inset-0 bg-yellow-400/55"
+            aria-hidden="true"
+          />
+          <span
             v-if="piece"
-            class="size-[84%] flex items-center justify-center border-2 rounded-full"
+            class="relative size-[84%] flex items-center justify-center border-2 rounded-full"
             :class="colorOf(piece) === 'w'
               ? 'border-gray-900 bg-white text-gray-900'
               : 'border-white bg-gray-900 text-white'"
@@ -229,6 +265,13 @@ onBeforeUnmount(() => clearTimeout(replyTimer))
           />
         </button>
       </div>
+    </template>
+
+    <template #actions>
+      <UiButton variant="outline" tone="neutral" size="md" native-type="button" class="h-11" :disabled="!canUndo" @click="undo">
+        <span class="i-carbon:undo mr-1 h-5 w-5 shrink-0" aria-hidden="true" />
+        {{ t('components.pc.Chess.undo') }}
+      </UiButton>
     </template>
   </PcGameShell>
 </template>

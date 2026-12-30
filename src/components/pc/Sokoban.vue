@@ -3,7 +3,7 @@ import type { PcGameLevel } from '~/data/pc/games'
 import type { Dir, SokobanPuzzle, SokobanState } from '~/utils/sokoban'
 import { DIRECTIONS, useDirectionKeys } from '~/composables/useDirectionKeys'
 import { freshSeed } from '~/utils/seededRandom'
-import { generateSokoban, isSolved, move } from '~/utils/sokoban'
+import { generateSokoban, isSolved, move, pathTo } from '~/utils/sokoban'
 
 /**
  * "Pousse-bouse" (Sokoban): push every crate onto a goal. You can only push,
@@ -18,7 +18,9 @@ const sfx = usePcSfx()
 const level = ref<PcGameLevel>(1)
 const puzzle = shallowRef<SokobanPuzzle>(generateSokoban(1, freshSeed('sokoban')))
 const state = ref<SokobanState>(puzzle.value.start)
-const history = ref<SokobanState[]>([])
+/** One entry per action: a walk across the room is undone in one go. */
+const history = ref<{ state: SokobanState, steps: number }[]>([])
+const steps = computed(() => history.value.reduce((sum, h) => sum + h.steps, 0))
 const boxes = ref<string[] | null>(null)
 const helpOpen = ref(false)
 
@@ -44,9 +46,11 @@ function restart() {
 }
 
 function undo() {
+  if (won.value)
+    return
   const previous = history.value.pop()
-  if (previous && !won.value)
-    state.value = previous
+  if (previous)
+    state.value = previous.state
 }
 
 function walk(dir: Dir) {
@@ -58,7 +62,7 @@ function walk(dir: Dir) {
     return
   }
   const pushed = next.crates.some((c, i) => c !== state.value.crates[i])
-  history.value.push(state.value)
+  history.value.push({ state: state.value, steps: 1 })
   state.value = next
   if (isSolved(room.value, next)) {
     sfx.play('gWin')
@@ -76,6 +80,16 @@ function onCell(cell: number) {
   const dy = Math.floor(cell / w) - Math.floor(from / w)
   if (!dx && !dy)
     return
+  // A free cell further away: walk there, without pushing anything.
+  const path = won.value
+    ? null
+    : pathTo(room.value, state.value, cell)
+  if (path && path.length > 1) {
+    history.value.push({ state: state.value, steps: path.length })
+    state.value = { player: cell, crates: state.value.crates }
+    sfx.play('gSlide')
+    return
+  }
   walk(Math.abs(dx) >= Math.abs(dy)
     ? (dx > 0
         ? 1
@@ -102,15 +116,17 @@ useSwipe(roomEl, {
   },
 })
 
-useEventListener('keydown', (event: KeyboardEvent) => {
-  if (event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey)) {
-    event.preventDefault()
-    undo()
-  }
-  else if (event.key.toLowerCase() === 'u' && active.value && !event.ctrlKey && !event.metaKey) {
-    undo()
-  }
-})
+useUndoKeys(undo, active)
+const shortcuts = computed(() => [
+  {
+    keys: '← ↑ → ↓ · ZQSD',
+    label: t('components.pc.Sokoban.keyMove'),
+  },
+  {
+    keys: 'U · Ctrl+Z',
+    label: t('components.pc.Sokoban.undo'),
+  },
+])
 
 /** Square cells filling the play area. */
 function cell(width: number, height: number) {
@@ -128,8 +144,9 @@ function cell(width: number, height: number) {
     :help="help"
     :dirty="history.length > 0 && !won"
     :outcome="won ? 'won' : null"
-    :outcome-text="t('components.pc.Sokoban.won', { n: history.length })"
+    :outcome-text="t('components.pc.Sokoban.won', { n: steps })"
     :boxes="boxes"
+    :shortcuts="shortcuts"
     @update:level="start"
     @restart="won ? start() : restart()"
   >
@@ -176,12 +193,12 @@ function cell(width: number, height: number) {
 
     <template #actions>
       <UiButton variant="outline" tone="neutral" size="md" native-type="button" class="h-11" :disabled="!history.length || won" @click="undo">
-        <span class="i-carbon:undo mr-1 h-5 w-5" aria-hidden="true" />
+        <span class="i-carbon:undo mr-1 h-5 w-5 shrink-0" aria-hidden="true" />
         {{ t('components.pc.Sokoban.undo') }}
       </UiButton>
       <span class="min-w-0 flex flex-col text-xs font-bold leading-tight tabular-nums">
         <span>{{ t('components.pc.Sokoban.placed', { n: placed, total: room.goals.length }) }}</span>
-        <span class="text-gray-700 font-normal dark:text-gray-300">{{ t('components.pc.Sokoban.moves', { n: history.length }) }}</span>
+        <span class="text-gray-700 font-normal dark:text-gray-300">{{ t('components.pc.Sokoban.moves', { n: steps }, steps) }}</span>
       </span>
     </template>
   </PcGameShell>

@@ -14,9 +14,13 @@ fr:
   help:
     '1': 'Chaque ligne, chaque colonne et chaque carré de 3×3 doit contenir les chiffres de 1 à 9, une seule fois.'
     '2': 'Touche une case, puis un chiffre. Un chiffre en double devient rouge.'
-    '3': « Notes » écrit de petits chiffres de brouillon. La gomme efface la case.
+    '3': 'Appui long sur un chiffre (clic droit sur ordinateur) : il est noté en petit. « Notes » inverse les deux.'
   clash: Un chiffre est en double dans une ligne, une colonne ou un carré.
   won: Grille complète !
+  undo: Annuler
+  keyDigit: Écrire un chiffre
+  keyNote: Noter en petit
+  keyMove: Changer de case
 en:
   levels:
     '1': Easy
@@ -33,6 +37,10 @@ en:
   help:
     '1': 'Every row, column and 3×3 box must hold the digits 1 to 9, once each.'
     '2': 'Tap a cell, then a digit. A duplicated digit turns red.'
-    '3': '"Notes" writes small scratch digits. The eraser clears the cell.'
+    '3': 'Long press a digit (right-click on a computer) to note it small. "Notes" swaps the two.'
   clash: A digit appears twice in a row, column or box.
   won: Grid complete!
+  undo: Undo
+  keyDigit: Write a digit
+  keyNote: Write a note
+  keyMove: Move between cells
