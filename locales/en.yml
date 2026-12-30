@@ -2752,6 +2752,8 @@ components:
       genesTip: Unique to this Shlagémon, from −5 to +5%. A duplicate keeps the best of each stat.
       changeItem: Swap
       comboBook: Mix notebook ({found}/{total})
+      originGo: Go there
+      originHere: You're here
     DexInfo:
       hp: HP
       attack: Attack
