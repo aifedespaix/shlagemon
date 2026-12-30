@@ -58,6 +58,8 @@ fr:
   equip: Équiper
   history: Historique
   firstCatchLabel: Première capture
+  originGo: Y aller
+  originHere: Tu y es
   originLabel: Capturé à
   originZone: '{zone}'
   originEvolved: 'Capturé sous forme de {form} à {zone}'
@@ -132,6 +134,8 @@ en:
   equip: Equip
   history: History
   firstCatchLabel: First capture
+  originGo: Go there
+  originHere: You're here
   originLabel: Caught at
   originZone: '{zone}'
   originEvolved: 'Caught as {form} at {zone}'

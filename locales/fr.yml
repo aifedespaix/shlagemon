@@ -1492,7 +1492,7 @@ components:
         battle: Combat
       equip: Vous avez équipé la {item}
       noResults: Aucun résultat
-      potionsPaused: 'Pas de potions dans l''arène'
+      potionsPaused: Pas de potions dans l'arène
       clearSearch: Effacer la recherche
       dimOn: Objets inutilisables grisés (cliquer pour ne plus les griser)
       dimOff: Objets inutilisables non grisés (cliquer pour les griser)
@@ -2759,6 +2759,8 @@ components:
       genesTip: Propre à ce Shlagémon, de −5 à +5 %. Un doublon garde le meilleur de chaque stat.
       changeItem: Changer
       comboBook: Carnet des mélanges ({found}/{total})
+      originGo: Y aller
+      originHere: Tu y es
     DexInfo:
       hp: PV
       attack: Attaque
