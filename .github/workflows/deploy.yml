@@ -1,0 +1,39 @@
+# Mise en ligne de secours, quand Cloudflare ne construit plus tout seul (quota de minutes,
+# dépôt déconnecté). Se lance à la main depuis l'onglet Actions, sur main.
+# Demande le secret CLOUDFLARE_API_TOKEN (modèle « Edit Cloudflare Workers »).
+name: Mise en ligne
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CYPRESS_INSTALL_BINARY: '0'
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 752f268e9ac2961d73d088ca95172aee
+    steps:
+      - name: Vérifier la clé Cloudflare
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: |
+          echo "::error::Secret CLOUDFLARE_API_TOKEN absent (Settings > Secrets and variables > Actions)."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm dlx wrangler@4.177.0 deploy
