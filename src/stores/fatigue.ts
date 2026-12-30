@@ -9,9 +9,8 @@ import {
   FATIGUE_FIGHT_MAX_STEP_MS,
   FATIGUE_FIGHT_PER_MIN,
   FATIGUE_PASSIVE_PER_MIN,
-  FATIGUE_PER_TRAINER_WIN,
-  FATIGUE_PER_WILD_WIN,
   FATIGUE_RECEIVER_RATIO,
+  fatigueForWin,
   fatigueOf,
   isExhausted,
   isRested,
@@ -92,11 +91,12 @@ export const useFatigueStore = defineStore('fatigue', () => {
    *
    * @param principal - Shlagémon principal.
    * @param receivers - Shlagémons qui touchent de l'XP via le multi-EXP.
-   * @param trainer - Dresseur, roi ou arène (plus fatigant qu'un sauvage).
+   * @param trainerTeamSize - Taille de l'équipe adverse face à un dresseur, un roi ou à l'arène
+   * (bien plus fatigant qu'un sauvage).
    */
-  function recordWin(principal: DexShlagemon | null | undefined, receivers: readonly DexShlagemon[], trainer: boolean) {
+  function recordWin(principal: DexShlagemon | null | undefined, receivers: readonly DexShlagemon[], trainerTeamSize?: number) {
     const t = Date.now()
-    const gain = trainer ? FATIGUE_PER_TRAINER_WIN : FATIGUE_PER_WILD_WIN
+    const gain = fatigueForWin(trainerTeamSize)
     if (principal && !principal.resting && addFatigue(principal, gain * (1 - itemPerk(principal.heldItemId, 'fatigue') / 100), t))
       warnExhausted(principal)
     for (const mon of receivers) {

@@ -357,11 +357,12 @@ export const useMultiExpStore = defineStore('multiExp', () => {
    *
    * @param xp - Raw XP earned by the active Shlagémon.
    * @param enemyLevel - Level of the defeated opponent, for the out-levelled penalty of each receiver.
-   * @param partialHeal - Dresseur / arène : soin partiel au niveau gagné au lieu du soin complet.
+   * @param trainerTeamSize - Dresseur / arène : taille de l'équipe adverse (fatigue), et soin
+   * partiel au niveau gagné au lieu du soin complet.
    */
-  async function distribute(xp: number, enemyLevel?: number, partialHeal = false) {
+  async function distribute(xp: number, enemyLevel?: number, trainerTeamSize?: number) {
     // Chaque victoire fatigue le principal et ceux qui profitent de l'XP.
-    fatigue.recordWin(dex.activeShlagemon, receivers.value, partialHeal)
+    fatigue.recordWin(dex.activeShlagemon, receivers.value, trainerTeamSize)
     const percent = sharePercent.value
     if (!percent)
       return
@@ -373,7 +374,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
       showGain(mon.id, dex.effectiveXpGain(mon, amount, enemyLevel))
     // En parallèle : tous les niveaux sont gagnés d'un coup et les évolutions
     // arrivent ensemble dans la file de `useEvolutionStore` (présentées une à une).
-    await Promise.all([...receivers.value].map(mon => partialHeal
+    await Promise.all([...receivers.value].map(mon => trainerTeamSize
       ? dex.gainXpPartialHeal(mon, amount, { usedPercent: 0 }, enemyLevel)
       : dex.gainXp(mon, amount, undefined, undefined, enemyLevel)))
   }
