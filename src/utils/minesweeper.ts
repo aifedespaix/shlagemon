@@ -181,6 +181,32 @@ export function chord(board: MinesBoard, index: number): boolean {
   return changed
 }
 
+/** What a gesture asks of a cell: dig it up, or flag it. */
+export type MinesAction = 'open' | 'flag'
+
+/**
+ * Apply a gesture to a cell. An open number opens its neighbours whatever the
+ * gesture, and the first gesture of a game always digs, since there is nothing
+ * to flag yet.
+ *
+ * @returns What was done, or `null` if nothing changed.
+ */
+export function play(board: MinesBoard, index: number, action: MinesAction, random?: () => number): MinesAction | null {
+  if (board.cells[index]?.open) {
+    return chord(board, index)
+      ? 'open'
+      : null
+  }
+  if (action === 'flag' && board.status !== 'ready') {
+    return toggleFlag(board, index)
+      ? 'flag'
+      : null
+  }
+  return reveal(board, index, random)
+    ? 'open'
+    : null
+}
+
 /** Pats left to find, according to the flags placed. */
 export function minesLeft(board: MinesBoard): number {
   return board.mines - board.cells.filter(c => c.flag).length

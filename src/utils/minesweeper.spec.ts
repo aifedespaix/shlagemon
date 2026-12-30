@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chord, createBoard, minesLeft, neighbours, reveal, toggleFlag } from './minesweeper'
+import { chord, createBoard, minesLeft, neighbours, play, reveal, toggleFlag } from './minesweeper'
 
 /** Deterministic randomness. */
 function seeded(seed = 1) {
@@ -68,5 +68,21 @@ describe('minesweeper', () => {
     chord(board, number)
     expect(board.status).not.toBe('lost')
     expect(board.cells.filter(c => !c.open).length).toBeLessThanOrEqual(closedBefore)
+  })
+
+  it('digs on the first gesture, even in flag mode', () => {
+    const board = createBoard('easy')
+    expect(play(board, 40, 'flag', seeded(2))).toBe('open')
+    expect(board.cells[40].open).toBe(true)
+  })
+
+  it('flags or digs a closed cell as asked, and a flag protects it', () => {
+    const board = createBoard('easy')
+    reveal(board, 40, seeded(2))
+    const closed = board.cells.findIndex(c => !c.open && !c.mine)
+    expect(play(board, closed, 'flag')).toBe('flag')
+    expect(play(board, closed, 'open')).toBeNull()
+    expect(play(board, closed, 'flag')).toBe('flag')
+    expect(play(board, closed, 'open')).toBe('open')
   })
 })

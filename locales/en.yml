@@ -3821,12 +3821,21 @@ components:
       lost: Splat! You stepped in a cow pat.
       hint: Open a cell. Right-click, long press or flag mode to plant a flag.
       mode: What does a tap do?
-      mode_open: Open
+      mode_open: Dig
       mode_flag: Flag
       help:
         '1': Open cells without hitting a cow pat. A number is how many pats touch that cell.
-        '2': Plant a flag where you think a pat hides. Tap "Flag" below, or long-press. Right-click or F on PC.
+        '2': 'The button below sets what a tap or click does: dig or flag. A long press or right-click does the other. Keyboard: F switches mode, Shift + Enter does the other action.'
         '3': Tap an opened number to open its neighbours once its flags are all placed. Open the whole meadow to win.
+      switch_open: Dig mode. Switch to flag mode
+      switch_flag: Flag mode. Switch to dig mode
+      gesture:
+        touch:
+          primary: Tap
+          secondary: Long press
+        mouse:
+          primary: Click
+          secondary: Right-click
     Wiki:
       name: Shlagipedia
       tagline: The free encyclopedia anyone can edit. Especially Étron Muscle. The game's hidden rules, checked, then disputed.
@@ -3879,6 +3888,13 @@ components:
         quitText: The current game will be lost.
         quitConfirm: Leave
         quitStay: Keep playing
+      ModeToggle:
+        touch:
+          primary: Tap
+          secondary: Long press
+        mouse:
+          primary: Click
+          secondary: Right-click
     Ricochet:
       levels:
         '1': 8×8

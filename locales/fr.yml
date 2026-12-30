@@ -3828,12 +3828,21 @@ components:
       lost: Splotch ! Tu as marché dans une bouse.
       hint: Ouvre une case. Clic droit, appui long ou mode drapeau pour planter un drapeau.
       mode: Que fait un toucher ?
-      mode_open: Ouvrir
+      mode_open: Creuser
       mode_flag: Drapeau
       help:
         '1': Ouvre les cases sans tomber sur une bouse. Un chiffre = le nombre de bouses autour de la case.
-        '2': Pose un drapeau sur les cases que tu penses piégées. Touche « Drapeau » en bas, ou fais un appui long. Clic droit ou F sur PC.
+        '2': 'Le bouton du bas choisit ce que fait un toucher ou un clic : creuser ou drapeau. L’appui long ou le clic droit fait l’autre. Clavier : F change de mode, Maj + Entrée fait l’autre action.'
         '3': Touche un chiffre déjà ouvert pour ouvrir ses voisines quand tous ses drapeaux sont posés. Ouvre tout le pré pour gagner.
+      switch_open: Mode creuser. Passer en mode drapeau
+      switch_flag: Mode drapeau. Passer en mode creuser
+      gesture:
+        touch:
+          primary: Toucher
+          secondary: Appui long
+        mouse:
+          primary: Clic
+          secondary: Clic droit
     Wiki:
       name: Shlagipédia
       tagline: L'encyclopédie libre que tout le monde peut modifier. Surtout Étron Muscle. Les règles cachées du jeu, vérifiées, puis contestées.
@@ -3886,6 +3895,13 @@ components:
         quitText: La partie en cours sera perdue.
         quitConfirm: Quitter
         quitStay: Continuer
+      ModeToggle:
+        touch:
+          primary: Toucher
+          secondary: Appui long
+        mouse:
+          primary: Clic
+          secondary: Clic droit
     Ricochet:
       levels:
         '1': 8×8
