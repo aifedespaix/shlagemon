@@ -39,7 +39,7 @@ fr:
   fightKing: 'Défier la {label} de la zone'
   fightKingHint: Un combat décisif t'attend
   rematch: 'Revanche contre {label}'
-  rematchHint: Une équipe plus forte à chaque fois
+  rematchHint: Une équipe à ton niveau et à ta rareté
 en:
   palombiere: Hunting hide
   palombiereHint: Éric Zemmerde's sorting post
@@ -81,4 +81,4 @@ en:
   fightKing: 'Challenge the {label} of the zone'
   fightKingHint: A decisive fight awaits
   rematch: 'Rematch against {label}'
-  rematchHint: A stronger team every time
+  rematchHint: A team at your level and rarity

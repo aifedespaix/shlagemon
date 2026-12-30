@@ -293,6 +293,7 @@ components:
       versusAmbush: Attaque surprise !
       versusKing: '{label} de la zone'
       versusTrainer: Combat de dresseur
+      rematchMirror: 'Son équipe copie ton niveau et ta rareté : joue les types.'
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
     RewardPops:
@@ -3257,7 +3258,7 @@ components:
       palombiere: La Palombière
       palombiereHint: Le poste de tri d’Éric Zemmerde
       rematch: Revanche contre {label}
-      rematchHint: Une équipe plus forte à chaque fois
+      rematchHint: Une équipe à ton niveau et à ta rareté
     Map:
       ariaLabel: Carte du village
     Progress:

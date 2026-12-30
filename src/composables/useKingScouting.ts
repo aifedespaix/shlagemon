@@ -20,8 +20,12 @@ export interface KingScoutReport extends GauntletEstimate {
  * fighter among the idle Shlagémons.
  *
  * @param team - Opposing team, in fighting order.
+ * @param teamFor - Opposing team as it would face another fighter (king rematches copy it).
  */
-export function useKingScouting(team: MaybeRefOrGetter<readonly DexShlagemon[]>) {
+export function useKingScouting(
+  team: MaybeRefOrGetter<readonly DexShlagemon[]>,
+  teamFor: (mon: DexShlagemon) => readonly DexShlagemon[] = () => toValue(team),
+) {
   const dex = useShlagedexStore()
   const audio = useAudioStore()
   const trainerBattle = useTrainerBattleStore()
@@ -38,7 +42,7 @@ export function useKingScouting(team: MaybeRefOrGetter<readonly DexShlagemon[]>)
     const globalBonus = 1 + dex.bonusPercent / 100
     const musicBonus = audio.isMusicEnabled ? 1.1 : 1
     return estimateGauntlet({
-      stages: toValue(team).map((enemy) => {
+      stages: teamFor(mon).map((enemy) => {
         const hits = duelHits({
           player,
           enemy: {
