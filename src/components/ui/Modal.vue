@@ -18,6 +18,10 @@ import { useTapGuard } from '~/composables/useTapGuard'
  *   animations ».
  *
  * Les attributs non déclarés (`class`, `aria-*`) sont transmis au `<dialog>`.
+ *
+ * Le contenu (slots) n'existe que modale ouverte : sinon chaque modale fermée
+ * gardait ses listes à jour en arrière-plan (tout le Shlagédex, en plusieurs
+ * exemplaires) et le jeu ramait au fil des écrans visités.
  */
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<{
@@ -66,6 +70,9 @@ const labelledBy = computed(() => hasHeader.value
   ? `${uid}-title`
   : undefined)
 
+/** Le contenu reste monté jusqu'à la fin de l'animation de sortie. */
+const rendered = ref(props.modelValue)
+
 const guard = useTapGuard()
 function armGuard() {
   if (props.guardTaps && props.modelValue)
@@ -104,6 +111,8 @@ const backdrop = useBackdropClick(() => {
 let cancelClosing: (() => void) | null = null
 
 watch(() => props.modelValue, (v) => {
+  if (v)
+    rendered.value = true
   const dialog = dialogRef.value
   if (!dialog)
     return
@@ -119,7 +128,19 @@ watch(() => props.modelValue, (v) => {
   else if (dialog.open) {
     close()
   }
+  else {
+    rendered.value = false
+  }
 })
+
+/** Fermeture native : la modale est invisible, on peut démonter son contenu. */
+function onClose() {
+  if (!dialogRef.value?.open)
+    rendered.value = false
+  resetDrag()
+  emit('update:modelValue', false)
+  emit('close')
+}
 
 function close() {
   const dialog = dialogRef.value
@@ -216,9 +237,10 @@ function resetDrag() {
       @pointerup="backdrop.pointerup"
       @click="backdrop.click"
       @cancel="onCancel"
-      @close="resetDrag(); emit('update:modelValue', false); emit('close')"
+      @close="onClose"
     >
       <div
+        v-if="rendered"
         class="modal-content relative min-h-0 flex flex-1 flex-col overflow-hidden"
         :class="[
           props.goldenBorder ? 'border-2 border-yellow-500 dark:border-yellow-400' : '',

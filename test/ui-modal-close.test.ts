@@ -27,4 +27,24 @@ describe('ui modal close', () => {
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([false])
     expect(wrapper.find('dialog').attributes('open')).toBeUndefined()
   })
+
+  it('ne monte le contenu que modale ouverte', async () => {
+    // Sans bouchon de teleport : celui-ci recrée le <dialog> à chaque rendu.
+    const wrapper = mount(Modal, {
+      props: { modelValue: false },
+      slots: { default: '<p class="corps">liste</p>' },
+      attachTo: document.body,
+    })
+    const corps = () => document.body.querySelector('.corps')
+    expect(corps()).toBeNull()
+    await wrapper.setProps({ modelValue: true })
+    expect(corps()).not.toBeNull()
+    await wrapper.setProps({ modelValue: false })
+    // Encore là pendant l'animation de sortie.
+    expect(corps()).not.toBeNull()
+    vi.advanceTimersByTime(400)
+    await wrapper.vm.$nextTick()
+    expect(corps()).toBeNull()
+    wrapper.unmount()
+  })
 })
