@@ -18,7 +18,7 @@ const reviews = computed(() => Array.from({ length: listing.value.reviews }, (_,
     <button type="button" class="mb-3 text-xs text-[#c9a0a4] underline" @click="emit('back')">
       ← {{ t('components.pc.Oignon.backToMarket') }}
     </button>
-    <div class="grid gap-4 md:grid-cols-[1.25fr_1fr]">
+    <div class="grid gap-4 [@container(min-width:700px)]:grid-cols-[1.25fr_1fr]">
       <div class="min-w-0">
         <div class="flex items-center gap-3">
           <span class="h-16 w-16 flex shrink-0 items-center justify-center border border-[#2b2530] rounded-lg bg-[#141116]"><span :class="listing.icon" class="text-4xl" aria-hidden="true" /></span>

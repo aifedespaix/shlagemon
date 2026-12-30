@@ -25,6 +25,10 @@ export const usePrincipalChangeStore = defineStore('principalChange', () => {
     if (dex.activeShlagemon?.id !== mon.id)
       useMultiExpAutoStore().applied = false
     dex.setActiveShlagemon(mon)
+    // Choisi à la main pendant une arène : c'est lui qu'on garde en sortant.
+    const arena = useArenaStore()
+    if (arena.mainBeforeArena)
+      arena.mainBeforeArena = mon.id
     done?.()
   }
 

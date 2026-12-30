@@ -45,13 +45,15 @@ export function useMonItems(mon: () => DexShlagemon | null, bestOnly: () => bool
     const base = { item, qty, blocked: null }
     const isActive = dex.activeShlagemon?.id === target.id
     if (item.category === 'battle' && item.type === 'heal') {
-      const blocked = finalBoss.isFighting && finalBoss.isKnockedOut(target.id)
-        ? 'knockedOut'
-        : finalBoss.isFighting && finalBoss.healsLeft <= 0
-          ? 'noHeal'
-          : target.hpCurrent >= dex.maxHp(target)
-            ? 'fullHp'
-            : cooldown.isActive ? 'cooldown' : null
+      const blocked = dex.effectsSuspended
+        ? 'arena'
+        : finalBoss.isFighting && finalBoss.isKnockedOut(target.id)
+          ? 'knockedOut'
+          : finalBoss.isFighting && finalBoss.healsLeft <= 0
+            ? 'noHeal'
+            : target.hpCurrent >= dex.maxHp(target)
+              ? 'fullHp'
+              : cooldown.isActive ? 'cooldown' : null
       return {
         ...base,
         group: 'heal',

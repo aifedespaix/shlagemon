@@ -91,7 +91,7 @@ function done() {
       <p class="mb-3 mt-1 text-xs text-[#8d8696]">
         {{ t(`components.pc.Oignon.rule.${listing.rule}`) }}. {{ t('components.pc.Oignon.pick.careful') }}
       </p>
-      <ul class="grid grid-cols-2 gap-2.5 lg:grid-cols-4 md:grid-cols-3">
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2.5">
         <li v-for="m in mons" :key="m.id" class="min-w-0">
           <button
             type="button"

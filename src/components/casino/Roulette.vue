@@ -203,10 +203,10 @@ function numCls(n: string) {
 </script>
 
 <template>
-  <div class="roulette grid grid-cols-[minmax(0,1fr)] gap-3" lg="grid-cols-[18rem_1fr]">
+  <div class="roulette grid grid-cols-[minmax(0,1fr)] gap-3 [@container(min-width:860px)]:grid-cols-[18rem_1fr]">
     <!-- La roue -->
-    <div class="head grid grid-cols-[5.5rem_1fr] min-w-0 items-center gap-x-3 gap-y-1 rounded-2xl bg-emerald-900 p-2 text-amber-100" lg="flex flex-col p-3 gap-2">
-      <svg viewBox="-100 -100 200 200" class="wheel row-span-2 w-22 lg:max-w-72 lg:w-full" role="img" :aria-label="t('components.casino.Roulette.wheelAria')">
+    <div class="head grid grid-cols-[5.5rem_1fr] min-w-0 items-center gap-x-3 gap-y-1 rounded-2xl bg-emerald-900 p-2 text-amber-100 [@container(min-width:860px)]:flex [@container(min-width:860px)]:flex-col [@container(min-width:860px)]:gap-2 [@container(min-width:860px)]:p-3">
+      <svg viewBox="-100 -100 200 200" class="wheel row-span-2 w-22 [@container(min-width:860px)]:max-w-72 [@container(min-width:860px)]:w-full" role="img" :aria-label="t('components.casino.Roulette.wheelAria')">
         <circle r="98" fill="#3a2a1a" />
         <circle r="94" fill="#7f1d1d" />
         <g ref="wheel" style="transform-origin: 0 0">
@@ -239,14 +239,14 @@ function numCls(n: string) {
           <circle ref="ballDot" cx="0" cy="-84" r="3" fill="#f8fafc" stroke="#9ca3af" stroke-width="0.5" />
         </g>
       </svg>
-      <div class="min-h-10 w-full text-left lg:min-h-14 lg:text-center" role="status" aria-live="polite">
+      <div class="min-h-10 w-full text-left [@container(min-width:860px)]:min-h-14 [@container(min-width:860px)]:text-center" role="status" aria-live="polite">
         <template v-if="spinning">
           <p class="text-sm">
             {{ t('components.casino.Roulette.spinning') }}
           </p>
         </template>
         <template v-else-if="lastPocket && lastPayout">
-          <p class="text-base font-bold lg:text-lg">
+          <p class="text-base font-bold [@container(min-width:860px)]:text-lg">
             {{ t('components.casino.Roulette.landed', { n: lastPocket }) }}
             <span class="ml-1 inline-block rounded px-2 text-white" :style="{ background: COLORS[pocketColor(lastPocket)] }">{{ lastPocket }}</span>
           </p>
@@ -260,7 +260,7 @@ function numCls(n: string) {
           {{ t('components.casino.Roulette.place') }}
         </p>
       </div>
-      <p class="self-start text-xs opacity-80 lg:self-auto">
+      <p class="self-start text-xs opacity-80 [@container(min-width:860px)]:self-auto">
         {{ t('components.casino.Roulette.balance', { n: fmt(shown) }) }}
       </p>
     </div>
@@ -268,12 +268,12 @@ function numCls(n: string) {
     <!-- Le tapis -->
     <div class="min-w-0 flex flex-col gap-2">
       <div class="overflow-x-auto rounded-2xl bg-emerald-800 p-2">
-        <div class="flex flex-col gap-1 text-white" lg="min-w-[34rem]">
+        <div class="flex flex-col gap-1 text-white [@container(min-width:860px)]:min-w-[34rem]">
           <div class="numbers flex gap-1">
             <div class="zeros flex flex-col gap-1">
               <button
                 type="button"
-                class="cell flex-1 bg-emerald-700 lg:w-11 lg:flex-none"
+                class="cell flex-1 bg-emerald-700 [@container(min-width:860px)]:w-11 [@container(min-width:860px)]:flex-none"
                 :class="{ 'cell-on': stakeOn('n0') }"
                 :aria-label="t('components.casino.Roulette.betOn', { v: '0' })"
                 @click="place('n0')"
@@ -283,7 +283,7 @@ function numCls(n: string) {
               </button>
               <button
                 type="button"
-                class="cell flex-1 bg-emerald-700 lg:w-11 lg:flex-none"
+                class="cell flex-1 bg-emerald-700 [@container(min-width:860px)]:w-11 [@container(min-width:860px)]:flex-none"
                 :class="{ 'cell-on': stakeOn('n00') }"
                 :aria-label="t('components.casino.Roulette.betOn', { v: '00' })"
                 @click="place('n00')"
@@ -339,15 +339,15 @@ function numCls(n: string) {
         </div>
       </div>
 
-      <div class="dock-r sticky bottom-0 z-10 flex flex-col gap-1.5 pb-1 pt-1.5" lg="static p-0 bg-transparent">
+      <div class="dock-r sticky bottom-0 z-10 flex flex-col gap-1.5 pb-1 pt-1.5 [@container(min-width:860px)]:static [@container(min-width:860px)]:bg-transparent [@container(min-width:860px)]:p-0">
         <!-- Jetons de mise -->
         <div class="flex flex-wrap items-center gap-2">
-          <span class="sr-only text-sm font-semibold lg:not-sr-only">{{ t('components.casino.Roulette.chipLabel') }}</span>
+          <span class="sr-only text-sm font-semibold [@container(min-width:860px)]:not-sr-only">{{ t('components.casino.Roulette.chipLabel') }}</span>
           <button
             v-for="c in ROULETTE_CHIPS"
             :key="c"
             type="button"
-            class="min-h-10 min-w-10 border-2 rounded-full px-2 text-sm font-bold transition lg:min-h-11 lg:min-w-11 max-sm:min-h-9 max-sm:min-w-9 focus-visible:outline-2 focus-visible:outline-amber-500"
+            class="min-h-10 min-w-10 border-2 rounded-full px-2 text-sm font-bold transition [@container(min-width:860px)]:min-h-11 [@container(min-width:860px)]:min-w-11 max-sm:min-h-9 max-sm:min-w-9 focus-visible:outline-2 focus-visible:outline-amber-500"
             :class="chip === c ? 'border-amber-500 bg-emerald-800 text-amber-100' : 'border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-800'"
             :aria-pressed="chip === c"
             @click="chip = c"
@@ -405,7 +405,7 @@ function numCls(n: string) {
 :global(.dark .dock-r) {
   background: rgb(17 24 39 / 0.97);
 }
-@media (min-width: 1024px) {
+@container (min-width: 860px) {
   .dock-r {
     background: none;
     border-top: 0;
@@ -426,14 +426,14 @@ function numCls(n: string) {
   font-size: 0.75rem;
   font-weight: 700;
 }
-@media (min-width: 1024px) {
+@container (min-width: 860px) {
   .cell {
     min-height: 2.75rem;
     font-size: 0.8rem;
   }
 }
-/* Téléphone : 0 et 00 à gauche, 1 à 36 dans l'ordre, neuf par ligne. PC : le tapis, en colonnes de trois. */
-@media (max-width: 1023px) {
+/* Téléphone : 0 et 00 à gauche, 1 à 36 dans l'ordre, neuf par ligne. Panneau large : le tapis, en colonnes de trois. */
+@container (max-width: 859.98px) {
   .zeros {
     width: 1.75rem;
     flex: none;
@@ -442,7 +442,7 @@ function numCls(n: string) {
 .nums {
   grid-template-columns: repeat(9, minmax(0, 1fr));
 }
-@media (min-width: 1024px) {
+@container (min-width: 860px) {
   .numbers {
     flex-direction: column;
   }

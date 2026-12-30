@@ -18,6 +18,7 @@ import { hyperShlageball, masterShlageball, shlageball, superShlageball } from '
 import { allShlagemons } from '~/data/shlagemons'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { isPotion } from '~/utils/arenaPotion'
 import { rollBouillie } from '~/utils/bouillie'
 import { openAction } from '~/utils/notificationActions'
 import { useAudioStore } from './audio'
@@ -151,6 +152,11 @@ export const useInventoryStore = defineStore('inventory', () => {
     const item = allItems.find(i => i.id === id)
     if (!item)
       return false
+    /** Arène ouverte : aucune potion, soin compris. */
+    if (dex.effectsSuspended && isPotion(item)) {
+      toast.info(i18n.global.t('stores.inventory.potionPausedArena'), { category: 'combat', level: 1 })
+      return false
+    }
     const panel = useMainPanelStore()
     if (panel.current === 'trainerBattle') {
       if (item.category !== 'battle' || battleCooldown.isActive)
@@ -226,11 +232,6 @@ export const useInventoryStore = defineStore('inventory', () => {
     }
 
     /** En arène, une potion de stat n'a aucun effet : on la garde dans le sac. */
-    const pausedPotion = () => {
-      toast.info(i18n.global.t('stores.inventory.potionPausedArena'), { category: 'combat', level: 1 })
-      return false
-    }
-
     const boosters = {
       attack: dex.boostAttack,
       defense: dex.boostDefense,
@@ -242,8 +243,6 @@ export const useInventoryStore = defineStore('inventory', () => {
     /** Cocktail : deux effets d'un coup. */
     for (const drink of cocktails) {
       handlers[drink.id] = () => {
-        if (dex.effectsSuspended)
-          return pausedPotion()
         for (const { stat, percent } of drink.boosts)
           boosters[stat](percent, icon, iconClass)
         remove(id)
@@ -253,8 +252,6 @@ export const useInventoryStore = defineStore('inventory', () => {
     }
 
     handlers[bouillie.id] = () => {
-      if (dex.effectsSuspended)
-        return pausedPotion()
       const effect = rollBouillie()
       if (effect.kind === 'boost')
         boosters[effect.stat](effect.percent, icon, iconClass)
@@ -282,36 +279,26 @@ export const useInventoryStore = defineStore('inventory', () => {
         return true
       },
       defense: (p: number) => {
-        if (dex.effectsSuspended)
-          return pausedPotion()
         dex.boostDefense(p, icon, iconClass)
         remove(id)
         return true
       },
       attack: (p: number) => {
-        if (dex.effectsSuspended)
-          return pausedPotion()
         dex.boostAttack(p, icon, iconClass)
         remove(id)
         return true
       },
       vitality: (p: number) => {
-        if (dex.effectsSuspended)
-          return pausedPotion()
         dex.boostVitality(p, icon, iconClass)
         remove(id)
         return true
       },
       capture: (p: number) => {
-        if (dex.effectsSuspended)
-          return pausedPotion()
         dex.boostCapture(p, icon, iconClass)
         remove(id)
         return true
       },
       xp: (p: number) => {
-        if (dex.effectsSuspended)
-          return pausedPotion()
         dex.boostXp(p, icon, iconClass)
         remove(id)
         return true

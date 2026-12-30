@@ -23,7 +23,6 @@ const progress = useZoneProgressStore()
 const developer = useDeveloperStore()
 const lootBox = useLootBoxStore()
 const lootBoxModal = useLootBoxModalStore()
-const savedActive = ref<DexShlagemon | null>(null)
 const { t } = useI18n()
 
 const enemyDexTeam = computed(() => arena.lineupDex)
@@ -252,15 +251,12 @@ function proceedNext() {
   showDuel.value = true
 }
 
-onMounted(() => {
-  savedActive.value = dex.activeShlagemon
-  featureLock.lockAll()
-})
+// Les colonnes restent comme ailleurs au village : seules les potions sont
+// bloquées (voir `isPotion`). La carte, elle, reste fermée.
+onMounted(featureLock.lockZones)
 onUnmounted(() => {
   nextTimer?.stop()
   featureLock.unlockAll()
-  if (savedActive.value)
-    dex.setActiveShlagemon(savedActive.value)
 })
 </script>
 

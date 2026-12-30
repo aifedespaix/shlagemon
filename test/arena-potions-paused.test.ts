@@ -66,4 +66,19 @@ describe('arena : potions en pause', () => {
     expect(inv.items[id]).toBe(1)
     expect(dex.effects).toHaveLength(0)
   })
+
+  it('refuse aussi les potions de soin', () => {
+    const { dex, arena, mon } = setup()
+    const inv = useInventoryStore()
+    arena.setArena(arenaData)
+    const id = allItems.find(i => i.type === 'heal' && i.category === 'battle')!.id as ItemId
+    inv.add(id)
+    mon.hpCurrent = 1
+    expect(inv.useItem(id, mon)).toBe(false)
+    expect(inv.items[id]).toBe(1)
+    expect(mon.hpCurrent).toBe(1)
+    arena.reset()
+    expect(dex.effectsSuspended).toBe(false)
+    expect(inv.useItem(id, mon)).toBe(true)
+  })
 })

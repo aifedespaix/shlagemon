@@ -104,7 +104,7 @@ defineExpose({
 
     <div ref="page" class="min-h-0 flex-1 overflow-auto bg-[#0c0a0d] text-[#d9d2c3]">
       <PcOignonBoot v-if="view === 'boot'" :quick="slip.booted" @ready="onReady" />
-      <div v-else class="min-h-full flex flex-col">
+      <div v-else class="min-h-full flex flex-col" style="container-type: inline-size">
         <header class="flex items-center gap-3 border-b border-[#2b2530] px-4 py-3">
           <div class="text-lg font-extrabold tracking-[0.14em]">
             SLIP<span class="text-[#b3262e]">·</span>ROAD
@@ -116,8 +116,8 @@ defineExpose({
         <p class="m-0 min-h-7 bg-[#7e1a20] px-4 py-1.5 text-xs text-[#f1d9d9] tracking-wide font-mono transition-opacity" aria-live="off">
           {{ t(`components.pc.Oignon.motto.${motto}`) }}
         </p>
-        <div class="min-h-0 flex flex-1 flex-col md:flex-row">
-          <nav class="flex shrink-0 gap-1 overflow-x-auto border-b border-[#2b2530] p-2 text-sm md:w-48 md:flex-col md:border-b-0 md:border-r md:p-3" :aria-label="t('components.pc.Oignon.categories')">
+        <div class="min-h-0 flex flex-1 flex-col [@container(min-width:700px)]:flex-row">
+          <nav class="flex shrink-0 gap-1 overflow-x-auto border-b border-[#2b2530] p-2 text-sm [@container(min-width:700px)]:w-48 [@container(min-width:700px)]:flex-col [@container(min-width:700px)]:border-b-0 [@container(min-width:700px)]:border-r [@container(min-width:700px)]:p-3" :aria-label="t('components.pc.Oignon.categories')">
             <button
               v-for="c in slipCategories"
               :key="c"
@@ -128,7 +128,7 @@ defineExpose({
             >
               {{ t(`components.pc.Oignon.category.${c}`) }}
             </button>
-            <span class="mt-2 hidden px-2 text-[11px] text-[#8d8696] tracking-widest md:block">{{ t('components.pc.Oignon.account') }}</span>
+            <span class="mt-2 hidden px-2 text-[11px] text-[#8d8696] tracking-widest [@container(min-width:700px)]:block">{{ t('components.pc.Oignon.account') }}</span>
             <button
               type="button"
               class="whitespace-nowrap rounded-md px-2 py-1.5 text-left"
@@ -137,7 +137,7 @@ defineExpose({
             >
               {{ t('components.pc.Oignon.deposits.nav') }}{{ slip.deposits.length ? ` (${slip.deposits.length})` : '' }}
             </button>
-            <p class="mt-3 hidden border-t border-[#2b2530] pt-2.5 text-[11.5px] text-[#8d8696] leading-relaxed font-mono md:block">
+            <p class="mt-3 hidden border-t border-[#2b2530] pt-2.5 text-[11.5px] text-[#8d8696] leading-relaxed font-mono [@container(min-width:700px)]:block">
               {{ t('components.pc.Oignon.rules1') }}<br>{{ t('components.pc.Oignon.rules2') }}<br>{{ t('components.pc.Oignon.rules3') }}
             </p>
           </nav>

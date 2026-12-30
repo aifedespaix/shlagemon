@@ -5,6 +5,7 @@ fr:
   showWornHint: Montrer le matos déjà porté
   search: Rechercher
   noResults: Aucun résultat
+  potionsPaused: Pas de potions dans l'arène
   clearSearch: Effacer la recherche
   dimOn: Objets inutilisables grisés (cliquer pour ne plus les griser)
   dimOff: Objets inutilisables non grisés (cliquer pour les griser)
@@ -26,6 +27,7 @@ en:
   showWornHint: Show the gear being worn
   search: Search
   noResults: No results
+  potionsPaused: No potions in the arena
   clearSearch: Clear search
   dimOn: Unusable items greyed out (click to stop greying them)
   dimOff: Unusable items not greyed out (click to grey them)

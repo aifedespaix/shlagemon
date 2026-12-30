@@ -159,12 +159,13 @@ onMounted(() => {
     <template #default>
       <div
         class="casino min-h-0 w-full flex flex-1 flex-col gap-2 p-1"
+        style="container-type: inline-size"
         md="p-2 gap-3"
-        :class="roomWidth ? [roomWidth, 'lg:mx-auto lg:justify-center'] : ''"
+        :class="roomWidth ? [roomWidth, '[@container(min-width:860px)]:mx-auto [@container(min-width:860px)]:justify-center'] : ''"
       >
         <!-- Le patron et le solde de jetons -->
         <!-- Le bandeau s'efface au guichet sur PC (patron en grand), et sur petit écran au guichet et à la roulette, qui affichent le solde. -->
-        <div v-if="room !== 'tarot' && room !== 'poker'" class="flex shrink-0 items-center gap-2" :class="[atCounter ? 'lg:hidden' : '', atCounter || room === 'roulette' ? '[@media(max-height:700px)]:hidden' : '']">
+        <div v-if="room !== 'tarot' && room !== 'poker'" class="flex shrink-0 items-center gap-2" :class="[atCounter ? '[@container(min-width:860px)]:hidden' : '', atCounter || room === 'roulette' ? '[@media(max-height:700px)]:hidden' : '']">
           <div class="h-12 w-12 shrink-0 overflow-hidden border-2 border-amber-400 rounded-full bg-emerald-900">
             <CharacterImage
               :id="bernardTapiVert.id"
@@ -190,13 +191,13 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto" :class="roomWidth ? 'lg:flex-initial' : ''">
+        <div class="min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto" :class="roomWidth ? '[@container(min-width:860px)]:flex-initial' : ''">
           <section
             :id="`casino-room-${room}`"
-            :class="atCounter ? 'flex flex-1 shrink-0 flex-col lg:flex-row lg:items-center lg:justify-center lg:gap-10' : 'shrink-0'"
+            :class="atCounter ? 'flex flex-1 shrink-0 flex-col [@container(min-width:860px)]:flex-row [@container(min-width:860px)]:items-center [@container(min-width:860px)]:justify-center [@container(min-width:860px)]:gap-10' : 'shrink-0'"
           >
             <!-- PC : le patron en grand à côté de son comptoir -->
-            <aside v-if="atCounter" class="hidden w-60 shrink-0 flex-col items-center gap-3 lg:flex">
+            <aside v-if="atCounter" class="hidden w-60 shrink-0 flex-col items-center gap-3 [@container(min-width:860px)]:flex">
               <div class="h-64 w-52 overflow-hidden border-2 border-amber-400 rounded-2xl bg-emerald-900">
                 <CharacterImage
                   :id="bernardTapiVert.id"

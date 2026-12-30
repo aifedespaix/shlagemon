@@ -18,6 +18,7 @@ import { isThrowable } from '~/data/items/throwables'
 import { toast } from '~/modules/toast'
 import { APPEAU_CASE_ID } from '~/stores/appeau'
 import { useKingPotionStore } from '~/stores/kingPotion'
+import { isPotion } from '~/utils/arenaPotion'
 import { filterBySearchIndex, normalize, normalizeQuery } from '~/utils/shopList'
 import InventoryItemCard from '../inventory/ItemCard.vue'
 
@@ -84,6 +85,7 @@ const categoryOptions = [
 ] as const
 
 const isTrainerBattle = computed(() => panel.current === 'trainerBattle')
+const dex = useShlagedexStore()
 
 const worn = useWornItems()
 /** Tout ce qu'on possède : le sac, et le matos porté si on veut le voir. */
@@ -317,6 +319,8 @@ function clearSearch() {
 function isUnusable(item: Item) {
   if (featureLock.isInventoryLocked)
     return true
+  if (dex.effectsSuspended && isPotion(item))
+    return true
   if (isTrainerBattle.value && item.category !== 'battle')
     return true
   if (item.category === 'battle' && battleCooldown.isActive)
@@ -425,6 +429,10 @@ function onUse(item: Item) {
         <BoostChip />
       </template>
     </UiListToolbar>
+    <p v-if="dex.effectsSuspended" class="mx-2 flex items-center gap-1 rounded bg-amber-100 px-2 py-1 text-xs text-amber-900 dark:bg-amber-900/40 dark:text-amber-200" data-test="inventory-arena-potions">
+      <span class="i-carbon:pause shrink-0" aria-hidden="true" />
+      {{ t('components.panel.Inventory.potionsPaused') }}
+    </p>
     <!-- Filtres d'affichage, sur une ligne comme les dossiers du Shlagédex -->
     <UiToggleBar v-if="toggles.length" class="mx-2" :options="toggles" @toggle="onToggle" />
     <div

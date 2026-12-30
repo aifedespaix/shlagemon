@@ -27,7 +27,7 @@ const slip = useSlipRoadStore()
       {{ t(`components.pc.Oignon.category.${category}`) }}
     </h2>
     <PcOignonEggSell v-if="category === 'oeufs'" class="mt-3" />
-    <ul class="grid grid-cols-2 mt-2 gap-3 lg:grid-cols-3">
+    <ul class="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] mt-2 gap-3">
       <li v-for="l in slipListings.filter(x => category === 'all' || x.category === category)" :key="l.id" class="min-w-0">
         <button
           type="button"

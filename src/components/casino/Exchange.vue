@@ -225,7 +225,7 @@ function exchangeSurplus() {
 </script>
 
 <template>
-  <div class="mx-auto max-w-lg w-full flex flex-1 flex-col gap-2" md="gap-3" lg="mx-0 w-[32rem] flex-none gap-2">
+  <div class="mx-auto max-w-lg w-full flex flex-1 flex-col gap-2 [@container(min-width:860px)]:mx-0 [@container(min-width:860px)]:w-[32rem] [@container(min-width:860px)]:flex-none [@container(min-width:860px)]:gap-2" md="gap-3">
     <div class="grid grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800" role="tablist">
       <button
         v-for="id in (['in', 'out'] as const)"
@@ -328,13 +328,12 @@ function exchangeSurplus() {
     </div>
 
     <!-- Téléphone : tout en bas du guichet. PC : sous le résultat, avec de l'air. -->
-    <div class="dock sticky bottom-0 mt-auto flex flex-col items-center gap-2 bg-white pt-2 dark:bg-gray-900" lg="static mt-0 bg-transparent pt-3 dark:bg-transparent">
+    <div class="dock sticky bottom-0 mt-auto flex flex-col items-center gap-2 bg-white pt-2 [@container(min-width:860px)]:static [@container(min-width:860px)]:mt-0 [@container(min-width:860px)]:bg-transparent dark:bg-gray-900 [@container(min-width:860px)]:pt-3 [@container(min-width:860px)]:dark:bg-transparent">
       <button
         v-if="!isOut && !done && surplusChips > 0"
         type="button"
-        class="px-2 py-1 text-xs font-semibold underline underline-offset-4"
+        class="px-2 py-1 text-xs font-semibold underline underline-offset-4 [@container(min-width:860px)]:order-2"
         md="text-sm"
-        lg="order-2"
         @click="exchangeSurplus"
       >
         {{ t('components.casino.Exchange.all', { n: n(surplusChips) }) }}

@@ -160,28 +160,29 @@ describe('computeLayoutGrid — desktop', () => {
     expect(grid.placements.scene?.area).toBe('2 / 1 / 3 / 2')
   })
 
-  it('keeps the inventory usable next to the shop', () => {
-    const grid = computeLayoutGrid(scene({ breakpoint: 'desktop', tools: allTools, activity: 'shop' }))
-    expect(grid.placements.activity?.area).toBe('2 / 2 / 3 / 4')
-    expect(grid.placements.inventory?.covered).toBe(false)
-    expect(grid.placements.dex?.covered).toBe(true)
-    expect(grid.placements.scene?.covered).toBe(true)
-  })
-
-  it('keeps the dex usable next to the dojo', () => {
-    const grid = computeLayoutGrid(scene({ breakpoint: 'desktop', tools: allTools, activity: 'dojo' }))
-    expect(grid.placements.activity?.area).toBe('2 / 1 / 3 / 3')
-    expect(grid.placements.dex?.covered).toBe(false)
-    expect(grid.placements.inventory?.covered).toBe(true)
+  it('keeps both side columns usable during any village activity', () => {
+    for (const activity of [
+      'shop',
+      'arena',
+      'dojo',
+      'bar',
+      'miniGame',
+    ] as const) {
+      const grid = computeLayoutGrid(scene({ breakpoint: 'desktop', tools: allTools, activity }))
+      expect(grid.placements.activity?.area).toBe('2 / 2 / 3 / 3')
+      expect(grid.placements.inventory?.covered).toBe(false)
+      expect(grid.placements.dex?.covered).toBe(false)
+      expect(grid.placements.scene?.covered).toBe(true)
+    }
   })
 
   it('narrows a span to the columns that exist', () => {
     const grid = computeLayoutGrid(scene({
       breakpoint: 'desktop',
       tools: ['map'],
-      activity: 'miniGame',
+      expanded: 'map',
     }))
-    expect(grid.placements.activity?.area).toBe('2 / 1 / 3 / 2')
+    expect(grid.placements.map?.area).toBe('2 / 1 / 3 / 2')
   })
 
   it('expands a tool over its neighbour column', () => {

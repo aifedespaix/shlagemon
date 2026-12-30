@@ -1,5 +1,4 @@
 import type {
-  ActivityContent,
   LayoutColumn,
   LayoutGrid,
   LayoutLayer,
@@ -33,26 +32,6 @@ const FULL_ROW = 'minmax(0, 1fr)'
 /** Mobile bottom sheet: a quarter of the height stays on the scene, the sheet takes the rest. */
 const SHEET_GAP_ROW = 'minmax(0, 1fr)'
 const SHEET_ROW = 'minmax(0, 3fr)'
-
-/** Columns covered by each activity on desktop, from the first to the last. */
-const DESKTOP_ACTIVITY_SPAN: Record<ActivityContent, readonly [LayoutColumn, LayoutColumn]> = {
-  shop: ['center', 'right'],
-  arena: ['left', 'center'],
-  dojo: ['left', 'center'],
-  breeding: ['left', 'center'],
-  poulailler: ['left', 'center'],
-  bar: ['center', 'right'],
-  factory: ['left', 'center'],
-  casino: ['left', 'center'],
-  emmosuce: ['left', 'center'],
-  restHome: ['left', 'center'],
-  couch: ['left', 'center'],
-  palombiere: ['left', 'center'],
-  nightclub: ['left', 'center'],
-  workbench: ['left', 'center'],
-  miniGame: ['left', 'right'],
-  dialog: ['center', 'center'],
-}
 
 /** Columns covered by each expanded tool on desktop. */
 const DESKTOP_EXPANDED_SPAN: Record<ToolPanelId, readonly [LayoutColumn, LayoutColumn]> = {
@@ -172,8 +151,7 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
 /**
  * Desktop grid: up to three columns. Inventory and achievements on the left,
  * the dex on the right and, in the center, either the scene or the map, never
- * both. Activities and expanded tools span several columns and leave the
- * others usable.
+ * both. Activities stay in the center; expanded tools span two columns.
  */
 function computeDesktop(scene: LayoutScene): LayoutGrid {
   const has = (tool: ToolPanelId) => scene.tools.includes(tool)
@@ -271,13 +249,13 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
     }
   }
 
+  // Village places and dialogs stay in the center: the side columns never move.
   if (scene.activity) {
-    const [from, to] = DESKTOP_ACTIVITY_SPAN[scene.activity]
     raw.activity = {
       rect: {
         rowStart: top,
         rowEnd: end,
-        ...span(from, to),
+        ...span('center', 'center'),
       },
       layer: 'activity',
     }

@@ -1492,6 +1492,7 @@ components:
         battle: Combat
       equip: Vous avez équipé la {item}
       noResults: Aucun résultat
+      potionsPaused: 'Pas de potions dans l''arène'
       clearSearch: Effacer la recherche
       dimOn: Objets inutilisables grisés (cliquer pour ne plus les griser)
       dimOff: Objets inutilisables non grisés (cliquer pour les griser)

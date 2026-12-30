@@ -1485,6 +1485,7 @@ components:
         battle: Battle
       equip: You equipped the {item}
       noResults: No results
+      potionsPaused: No potions in the arena
       clearSearch: Clear search
       dimOn: Unusable items greyed out (click to stop greying them)
       dimOff: Unusable items not greyed out (click to grey them)
