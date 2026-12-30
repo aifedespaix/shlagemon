@@ -87,3 +87,35 @@ describe('pc game shell', () => {
     expect(close).toHaveBeenCalledOnce()
   })
 })
+
+describe('pc game shell shortcuts', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    localStorage.clear()
+    localStorage.setItem('shlagemon-pc-help', JSON.stringify({ ricochet: true }))
+    vi.useFakeTimers()
+  })
+
+  const press = (key: string, init: KeyboardEventInit = {}, target: EventTarget = window) =>
+    target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...init }))
+
+  it('restarts with R, pressed twice when a game is in progress', () => {
+    const { wrapper } = factory()
+    press('r')
+    expect(wrapper.emitted('restart')).toBeUndefined()
+    press('r')
+    expect(wrapper.emitted('restart')).toHaveLength(1)
+    wrapper.unmount()
+  })
+
+  it('leaves text fields and Ctrl+R alone', () => {
+    const { wrapper } = factory({ dirty: false })
+    const input = document.createElement('input')
+    document.body.append(input)
+    press('r', {}, input)
+    press('r', { ctrlKey: true })
+    expect(wrapper.emitted('restart')).toBeUndefined()
+    input.remove()
+    wrapper.unmount()
+  })
+})

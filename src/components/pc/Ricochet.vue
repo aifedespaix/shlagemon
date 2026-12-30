@@ -122,6 +122,13 @@ function onCell(cell: number) {
 }
 
 const active = computed(() => !won.value && !helpOpen.value)
+
+/** Where the selected robot would stop, in each direction it can go. */
+const landings = computed(() => won.value
+  ? []
+  : ([0, 1, 2, 3] as Direction[])
+      .map(dir => moveRobot(board.value, robots.value, selected.value, dir)[selected.value])
+      .filter(cell => cell !== robots.value[selected.value]))
 useDirectionKeys(dir => move(DIRECTIONS.indexOf(dir) as Direction), { enabled: active })
 useEventListener('keydown', (event: KeyboardEvent) => {
   if (!active.value || event.altKey)
@@ -130,11 +137,26 @@ useEventListener('keydown', (event: KeyboardEvent) => {
   if (n >= 1 && n <= robots.value.length) {
     select(n - 1)
   }
-  else if (event.key.toLowerCase() === 'u' || (event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey))) {
+  else if (event.key === ' ') {
     event.preventDefault()
-    undo()
+    select((selected.value + 1) % robots.value.length)
   }
 })
+useUndoKeys(undo, active)
+const shortcuts = computed(() => [
+  {
+    keys: '← ↑ → ↓ · ZQSD',
+    label: t('components.pc.Ricochet.keyMove'),
+  },
+  {
+    keys: `1-${robots.value.length} · Space`,
+    label: t('components.pc.Ricochet.pick'),
+  },
+  {
+    keys: 'U · Ctrl+Z',
+    label: t('components.pc.Ricochet.undo'),
+  },
+])
 
 /* Swipe on the board sends the selected robot. */
 const boardEl = ref<HTMLElement | null>(null)
@@ -196,6 +218,7 @@ const help = computed(() => [1, 2, 3].map(n => t(`components.pc.Ricochet.help.${
     :outcome="outcome"
     :outcome-text="outcomeText"
     :boxes="boxes"
+    :shortcuts="shortcuts"
     :restart-label="won ? undefined : t('components.pc.Ricochet.reset')"
     @update:level="start"
     @restart="restart"
@@ -219,6 +242,16 @@ const help = computed(() => [1, 2, 3].map(n => t(`components.pc.Ricochet.help.${
         </div>
         <div class="pointer-events-none absolute flex items-center justify-center" :style="spot(board.target)" aria-hidden="true">
           <span class="i-mdi:target h-[88%] w-[88%] text-rose-600 dark:text-rose-400" />
+        </div>
+        <div
+          v-for="cell in landings"
+          :key="`to-${cell}`"
+          data-landing
+          class="pointer-events-none absolute flex items-center justify-center"
+          :style="spot(cell)"
+          aria-hidden="true"
+        >
+          <span class="h-2/5 w-2/5 rounded-full opacity-55" :class="colors[selected]" />
         </div>
         <button
           v-for="(cell, i) in robots"
@@ -271,7 +304,7 @@ const help = computed(() => [1, 2, 3].map(n => t(`components.pc.Ricochet.help.${
 
     <template #actions>
       <UiButton variant="outline" tone="neutral" size="md" native-type="button" class="h-11" :disabled="!moves || won" @click="undo">
-        <span class="i-carbon:undo mr-1 h-5 w-5" aria-hidden="true" />
+        <span class="i-carbon:undo mr-1 h-5 w-5 shrink-0" aria-hidden="true" />
         {{ t('components.pc.Ricochet.undo') }}
       </UiButton>
       <span class="flex-1 text-center text-sm font-bold tabular-nums">{{ t('components.pc.Ricochet.counter', { n: moves, par: puzzle.par }) }}</span>

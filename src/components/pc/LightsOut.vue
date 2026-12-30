@@ -15,7 +15,9 @@ const sfx = usePcSfx()
 const level = ref<PcGameLevel>(1)
 const puzzle = shallowRef<LightsPuzzle>(generateLights(1, freshSeed('lights')))
 const lights = ref<boolean[]>([...puzzle.value.lights])
-const moves = ref(0)
+/** Lamps pressed, to undo (pressing again flips the same lamps back). */
+const history = ref<number[]>([])
+const moves = computed(() => history.value.length)
 const boxes = ref<string[] | null>(null)
 const helpOpen = ref(false)
 const help = computed(() => [1, 2, 3].map(n => t(`components.pc.LightsOut.help.${n}`)))
@@ -37,7 +39,7 @@ function start(next: PcGameLevel = level.value) {
 
 function restart() {
   lights.value = [...puzzle.value.lights]
-  moves.value = 0
+  history.value = []
   boxes.value = null
 }
 
@@ -45,7 +47,10 @@ function toggle(index: number) {
   if (won.value)
     return
   lights.value = press(lights.value, size.value, index)
-  moves.value++
+  history.value = [
+    ...history.value.slice(-199),
+    index,
+  ]
   if (isDark(lights.value)) {
     sfx.play('gWin')
     boxes.value = games.winGame('lights', level.value)
@@ -54,6 +59,59 @@ function toggle(index: number) {
     sfx.play('gToggle')
   }
 }
+
+function undo() {
+  const last = history.value.at(-1)
+  if (won.value || last === undefined)
+    return
+  history.value = history.value.slice(0, -1)
+  lights.value = press(lights.value, size.value, last)
+  sfx.play('gToggle')
+}
+
+/* Keyboard: arrows move between lamps, Enter or Space presses (native button). */
+const boardEl = ref<HTMLElement | null>(null)
+const focusIndex = ref(0)
+const active = computed(() => !won.value && !helpOpen.value)
+// A new board starts again from its first lamp.
+watch(puzzle, () => (focusIndex.value = 0))
+useDirectionKeys((dir) => {
+  const lamps = boardEl.value?.querySelectorAll<HTMLElement>('button')
+  if (!lamps)
+    return
+  const focused = boardEl.value!.contains(document.activeElement)
+  if (focused) {
+    const n = size.value
+    const x = focusIndex.value % n + (dir === 'right'
+      ? 1
+      : dir === 'left'
+        ? -1
+        : 0)
+    const y = Math.floor(focusIndex.value / n) + (dir === 'down'
+      ? 1
+      : dir === 'up'
+        ? -1
+        : 0)
+    focusIndex.value = Math.min(n - 1, Math.max(0, y)) * n + Math.min(n - 1, Math.max(0, x))
+  }
+  lamps[focusIndex.value]?.focus()
+}, { enabled: active, repeat: true })
+useUndoKeys(undo, active)
+
+const shortcuts = computed(() => [
+  {
+    keys: '← ↑ → ↓',
+    label: t('components.pc.LightsOut.keyMove'),
+  },
+  {
+    keys: 'Enter',
+    label: t('components.pc.LightsOut.keyPress'),
+  },
+  {
+    keys: 'U · Ctrl+Z',
+    label: t('components.pc.LightsOut.undo'),
+  },
+])
 
 function label(index: number): string {
   return t('components.pc.LightsOut.cell', {
@@ -76,11 +134,13 @@ function label(index: number): string {
     :outcome="won ? 'won' : null"
     :outcome-text="t('components.pc.LightsOut.won', { n: moves })"
     :boxes="boxes"
+    :shortcuts="shortcuts"
     @update:level="start"
     @restart="won ? start() : restart()"
   >
     <template #default="{ width, height }">
       <div
+        ref="boardEl"
         class="grid gap-1.5 rounded-lg bg-gray-900 p-2"
         :style="{ width: `${Math.min(width, height)}px`, height: `${Math.min(width, height)}px`, gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${size}, minmax(0, 1fr))` }"
         role="group"
@@ -96,6 +156,7 @@ function label(index: number): string {
           :aria-label="label(i)"
           :aria-pressed="on"
           :disabled="won"
+          @focus="focusIndex = i"
           @click="toggle(i)"
         >
           <span :class="on ? 'i-mdi:lightbulb-on' : 'i-mdi:lightbulb-outline'" class="h-1/2 w-1/2" aria-hidden="true" />
@@ -104,8 +165,14 @@ function label(index: number): string {
     </template>
 
     <template #actions>
-      <span class="text-sm font-bold tabular-nums">{{ t('components.pc.LightsOut.moves', { n: moves }) }}</span>
-      <span class="text-sm text-gray-700 tabular-nums dark:text-gray-200">{{ t('components.pc.LightsOut.lit', { n: lit }, lit) }}</span>
+      <UiButton variant="outline" tone="neutral" size="md" native-type="button" class="h-11" :disabled="!moves || won" @click="undo">
+        <span class="i-carbon:undo mr-1 h-5 w-5 shrink-0" aria-hidden="true" />
+        {{ t('components.pc.LightsOut.undo') }}
+      </UiButton>
+      <span class="min-w-0 flex flex-col text-xs font-bold leading-tight tabular-nums">
+        <span>{{ t('components.pc.LightsOut.moves', { n: moves }) }}</span>
+        <span class="text-gray-700 font-normal dark:text-gray-300">{{ t('components.pc.LightsOut.lit', { n: lit }, lit) }}</span>
+      </span>
     </template>
   </PcGameShell>
 </template>

@@ -4,16 +4,28 @@ import type { DexShlagemon } from '~/type/shlagemon'
 /**
  * Un combattant d'arène avant le duel : la carte de combat (contour rouge ennemi,
  * bleu allié, onglet de niveau) et, dessous, ses types en pastilles rondes à toucher.
+ * `sprite` ajoute son image au-dessus, là où l'écran ne la montre pas ailleurs.
  * Les jetons --sc-* sont portés par `.scene`.
  */
 defineProps<{
   mon: DexShlagemon
   side: 'player' | 'enemy'
+  sprite?: boolean
 }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
   <div class="scene combatant">
+    <ShlagemonImage
+      v-if="sprite"
+      :id="mon.base.id"
+      :alt="t(mon.base.name)"
+      :shiny="mon.isShiny"
+      :ultra="mon.isUltra"
+      class="sprite"
+    />
     <div class="cq">
       <BattleInfoCard
         :side="side"
@@ -38,6 +50,12 @@ defineProps<{
   gap: 8px;
   min-width: 0;
   background: none;
+}
+/* Hauteur réservée : la ligne ne saute pas quand l'image arrive. */
+.combatant > .sprite {
+  flex: none;
+  height: clamp(48px, 8vh, 72px);
+  margin-inline: auto;
 }
 /* Fait lire à la carte une largeur de « scène » étroite : densité réduite. */
 .cq {

@@ -1,0 +1,14 @@
+fr:
+  touch:
+    primary: Toucher
+    secondary: Appui long
+  mouse:
+    primary: Clic
+    secondary: Clic droit
+en:
+  touch:
+    primary: Tap
+    secondary: Long press
+  mouse:
+    primary: Click
+    secondary: Right-click

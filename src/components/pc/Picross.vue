@@ -6,9 +6,9 @@ import { hashSeed } from '~/utils/seededRandom'
 
 /**
  * Picross: fill the grid so that each row and column shows the lengths of its
- * runs of filled cells. Tap or drag to fill, switch to the cross tool (or
- * right-click) to mark cells you know are empty. Three levels pay loot boxes
- * once a day each.
+ * runs of filled cells. Tap or drag with the current tool (fill, or cross the
+ * cells known empty); the switch swaps them, a long press or a right click uses
+ * the other one. Three levels pay loot boxes once a day each.
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
@@ -17,7 +17,15 @@ const sfx = usePcSfx()
 const level = ref<PcGameLevel>(1)
 const puzzle = shallowRef<PicrossPuzzle>(generatePicross(1, hashSeed('picross', Date.now())))
 const marks = ref<PicrossMark[]>(Array.from({ length: puzzle.value.size ** 2 }).fill(0))
-const tool = ref<1 | 2>(1)
+const tool = ref<'fill' | 'cross'>('fill')
+const markOf = computed<PicrossMark>(() => tool.value === 'fill'
+  ? 1
+  : 2)
+const otherMark = computed<PicrossMark>(() => tool.value === 'fill'
+  ? 2
+  : 1)
+/** Grids before each stroke, to undo (kept in memory only). */
+const history = ref<PicrossMark[][]>([])
 const boxes = ref<string[] | null>(null)
 const cursor = ref(0)
 const helpOpen = ref(false)
@@ -38,12 +46,33 @@ function start(next: PcGameLevel = level.value) {
   marks.value = Array.from({ length: puzzle.value.size ** 2 }).fill(0)
   boxes.value = null
   cursor.value = 0
+  history.value = []
 }
 
 function toggleTool() {
-  tool.value = tool.value === 1
-    ? 2
-    : 1
+  tool.value = tool.value === 'fill'
+    ? 'cross'
+    : 'fill'
+}
+
+function remember(before: PicrossMark[]) {
+  if (before.some((m, i) => m !== marks.value[i])) {
+    history.value = [
+      ...history.value.slice(-199),
+      before,
+    ]
+  }
+}
+
+function undo() {
+  const previous = won.value
+    ? undefined
+    : history.value.at(-1)
+  if (!previous)
+    return
+  history.value = history.value.slice(0, -1)
+  marks.value = previous
+  sfx.play('gTap')
 }
 
 /** Footer button: wipe the grid, or deal a new one after a win. */
@@ -53,6 +82,7 @@ function onRestart() {
     return
   }
   marks.value = marks.value.map(() => 0)
+  history.value = []
 }
 
 /* ---------- Sizes ---------- */
@@ -82,8 +112,14 @@ function fit(width: number, height: number) {
 
 /* ---------- Painting ---------- */
 
+const LONG_PRESS_MS = 450
 let paintValue: PicrossMark = 1
 let painting = false
+/** The finger is down and it is not known yet whether it taps, drags or holds. */
+let pending: number | null = null
+let pressTimer: ReturnType<typeof setTimeout> | undefined
+/** Grid before the current stroke. */
+let before: PicrossMark[] = []
 
 function cellAt(event: PointerEvent): number | null {
   const el = document.elementFromPoint(event.clientX, event.clientY) as HTMLElement | null
@@ -102,6 +138,17 @@ function paint(index: number) {
   }
 }
 
+/** Starts a stroke: the same mark on the first cell erases it. */
+function begin(index: number, wanted: PicrossMark) {
+  clearTimeout(pressTimer)
+  pending = null
+  painting = true
+  paintValue = marks.value[index] === wanted
+    ? 0
+    : wanted
+  paint(index)
+}
+
 function check() {
   if (!won.value && isSolved(puzzle.value, marks.value)) {
     sfx.play('gWin')
@@ -110,38 +157,58 @@ function check() {
 }
 
 function onPointerDown(event: PointerEvent) {
-  if (won.value)
+  if (won.value || event.button === 1 || painting || pending !== null)
     return
   const index = cellAt(event)
   if (index === null)
     return
   event.preventDefault()
-  const wanted: PicrossMark = event.button === 2
-    ? 2
-    : tool.value
-  paintValue = marks.value[index] === wanted
-    ? 0
-    : wanted
-  painting = true
   cursor.value = index
-  ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
-  paint(index)
+  before = [...marks.value]
+  ;(event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId)
+  if (event.pointerType === 'mouse') {
+    begin(index, event.button === 2
+      ? otherMark.value
+      : markOf.value)
+    return
+  }
+  pending = index
+  pressTimer = setTimeout(() => {
+    begin(index, otherMark.value)
+    navigator.vibrate?.(30)
+  }, LONG_PRESS_MS)
 }
 
 function onPointerMove(event: PointerEvent) {
-  if (!painting)
+  if (!painting && pending === null)
     return
   const index = cellAt(event)
-  if (index !== null)
+  if (index === null)
+    return
+  // Leaving the first cell: a drag with the current tool.
+  if (pending !== null && index !== pending)
+    begin(pending, markOf.value)
+  if (painting)
     paint(index)
 }
 
 function onPointerUp() {
+  if (pending !== null)
+    begin(pending, markOf.value)
   if (!painting)
     return
   painting = false
+  remember(before)
   check()
 }
+
+/** The browser took the gesture over: a tap not decided yet does nothing. */
+function onPointerCancel() {
+  clearTimeout(pressTimer)
+  pending = null
+  onPointerUp()
+}
+onBeforeUnmount(() => clearTimeout(pressTimer))
 
 function onKeydown(event: KeyboardEvent) {
   const n = size.value
@@ -159,7 +226,7 @@ function onKeydown(event: KeyboardEvent) {
     cursor.value = Math.min(n - 1, Math.max(0, y + move[1])) * n + Math.min(n - 1, Math.max(0, x + move[0]))
     return
   }
-  if (event.key.toLowerCase() === 't') {
+  if (event.key.toLowerCase() === 'f') {
     event.preventDefault()
     toggleTool()
     return
@@ -167,18 +234,65 @@ function onKeydown(event: KeyboardEvent) {
   if (won.value)
     return
   const wanted: PicrossMark | null = event.key === ' ' || event.key === 'Enter'
-    ? tool.value
+    ? (event.shiftKey ? otherMark.value : markOf.value)
     : event.key.toLowerCase() === 'x'
       ? 2
       : null
   if (wanted === null)
     return
   event.preventDefault()
+  const previous = [...marks.value]
   marks.value[cursor.value] = marks.value[cursor.value] === wanted
     ? 0
     : wanted
+  remember(previous)
   check()
 }
+
+useUndoKeys(undo, () => !helpOpen.value)
+const shortcuts = computed(() => [
+  {
+    keys: '← ↑ → ↓',
+    label: t('components.pc.Picross.keyMove'),
+  },
+  {
+    keys: 'Enter · Space',
+    label: t('components.pc.Picross.keyPaint'),
+  },
+  {
+    keys: 'F',
+    label: t('components.pc.Picross.keyTool'),
+  },
+  {
+    keys: 'Shift + Enter',
+    label: t('components.pc.Picross.keyOther'),
+  },
+  {
+    keys: 'U · Ctrl+Z',
+    label: t('components.pc.Picross.undo'),
+  },
+])
+const tools = computed(() => [
+  {
+    value: 'fill' as const,
+    label: t('components.pc.Picross.fill'),
+    icon: 'i-mdi:square',
+  },
+  {
+    value: 'cross' as const,
+    label: t('components.pc.Picross.cross'),
+    icon: 'i-carbon:close',
+  },
+] as const)
+
+/** The grid takes the focus at the first arrow: no click needed to start. */
+const gridEl = ref<HTMLElement | null>(null)
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (!helpOpen.value && event.key.startsWith('Arrow') && document.activeElement === document.body) {
+    event.preventDefault()
+    gridEl.value?.focus()
+  }
+})
 
 /* ---------- Clues ---------- */
 
@@ -226,12 +340,14 @@ function cellEdge(index: number): string {
     :outcome="won ? 'won' : null"
     :outcome-text="t('components.pc.Picross.won')"
     :boxes="boxes"
+    :shortcuts="shortcuts"
     :restart-label="t('components.pc.Picross.clear')"
     @update:level="start"
     @restart="onRestart"
   >
     <template #default="{ width, height }">
       <div
+        ref="gridEl"
         class="grid touch-none select-none"
         :style="(() => { const f = fit(width, height); return { gridTemplateColumns: `${f.clueWidth}px repeat(${size}, ${f.cell}px)`, gridTemplateRows: `${f.clueHeight}px repeat(${size}, ${f.cell}px)`, fontSize: `${f.font}px` } })()"
         role="grid"
@@ -240,7 +356,7 @@ function cellEdge(index: number): string {
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
         @pointerup="onPointerUp"
-        @pointercancel="onPointerUp"
+        @pointercancel="onPointerCancel"
         @contextmenu.prevent
         @keydown="onKeydown"
       >
@@ -277,26 +393,18 @@ function cellEdge(index: number): string {
     </template>
 
     <template #controls>
-      <div class="grid grid-cols-2 gap-1.5" role="radiogroup" :aria-label="t('components.pc.Picross.tool')" aria-keyshortcuts="T">
-        <button
-          v-for="m in [1, 2]"
-          :key="m"
-          type="button"
-          role="radio"
-          :aria-checked="tool === m"
-          class="h-12 flex items-center justify-center gap-2 border-2 rounded-lg text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-blue-500"
-          :class="tool === m
-            ? 'border-blue-700 bg-blue-700 text-white'
-            : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600'"
-          @click="tool = m as 1 | 2"
-        >
-          <span :class="m === 1 ? 'i-mdi:square' : 'i-carbon:close'" class="h-5 w-5" aria-hidden="true" />
-          {{ t(m === 1 ? 'components.pc.Picross.fill' : 'components.pc.Picross.cross') }}
-        </button>
-      </div>
+      <PcGameModeToggle
+        v-model="tool"
+        :options="tools"
+        :label="t('components.pc.Picross.toggleLabel', { mode: t(`components.pc.Picross.${tool}`) })"
+      />
     </template>
 
     <template #actions>
+      <UiButton variant="outline" tone="neutral" size="md" native-type="button" class="h-11" :disabled="!history.length || won" @click="undo">
+        <span class="i-carbon:undo mr-1 h-5 w-5 shrink-0" aria-hidden="true" />
+        {{ t('components.pc.Picross.undo') }}
+      </UiButton>
       <span class="text-sm font-bold tabular-nums">{{ t('components.pc.Picross.count', { n: filledCount, total }) }}</span>
     </template>
   </PcGameShell>

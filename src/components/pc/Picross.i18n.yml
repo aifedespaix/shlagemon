@@ -8,20 +8,22 @@ fr:
   empty: vide
   filled: pleine
   crossed: barrée
-  tool: Outil
   fill: Remplir
   cross: Barrer
   count: '{n} / {total} cases'
   clear: Effacer
-  clearConfirm: Confirmer ?
-  mode: 'Mode : {mode}'
   toggleLabel: 'Mode {mode}, appuyer pour changer'
   next: Autre grille
   help:
     '1': "Les nombres au bord donnent la longueur des blocs de cases pleines de la ligne ou de la colonne, dans l'ordre."
-    '2': 'Touche ou glisse le doigt pour remplir. Avec « Barrer », note les cases que tu sais vides.'
+    '2': 'Le bouton du bas choisit ce que fait un toucher ou un clic : remplir ou barrer (case vide). L’appui long ou le clic droit fait l’autre.'
     '3': Un nombre grisé = ligne ou colonne terminée. Remplis la bonne image pour gagner.
   won: Grille résolue !
+  undo: Annuler
+  keyMove: Changer de case
+  keyPaint: Marquer la case
+  keyTool: Changer d’outil
+  keyOther: Faire l’autre action
 en:
   levels:
     '1': 5×5
@@ -32,17 +34,19 @@ en:
   empty: empty
   filled: filled
   crossed: crossed
-  tool: Tool
   fill: Fill
   cross: Cross
   count: '{n} / {total} cells'
   clear: Clear
-  clearConfirm: Confirm?
-  mode: 'Mode: {mode}'
   toggleLabel: 'Mode {mode}, press to switch'
   next: Another grid
   help:
     '1': 'The numbers on the edge give the lengths of the runs of filled cells in that row or column, in order.'
-    '2': 'Tap or drag to fill. With "Cross", mark the cells you know are empty.'
+    '2': 'The button below sets what a tap or click does: fill or cross (empty cell). A long press or right-click does the other.'
     '3': A greyed number means that line is done. Fill in the right picture to win.
   won: Grid solved!
+  undo: Undo
+  keyMove: Move between cells
+  keyPaint: Mark the cell
+  keyTool: Switch tool
+  keyOther: Do the other action

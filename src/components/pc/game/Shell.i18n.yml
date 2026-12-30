@@ -5,6 +5,7 @@ fr:
   gotIt: C'est compris
   rewardRule: Chaque niveau donne ses boîtes une fois par jour.
   restart: Recommencer
+  shortcuts: Raccourcis clavier
   confirm: Confirmer ?
   replay: Rejouer
   retry: Réessayer
@@ -20,6 +21,7 @@ en:
   gotIt: Got it
   rewardRule: Each level gives its boxes once a day.
   restart: Restart
+  shortcuts: Keyboard shortcuts
   confirm: Sure?
   replay: Play again
   retry: Try again

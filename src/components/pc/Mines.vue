@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { PcGameLevel } from '~/data/pc/games'
-import type { MinesBoard, MinesLevel } from '~/utils/minesweeper'
-import { chord, createBoard, MINES_LEVELS, minesLeft, minesLevelNumber, reveal, toggleFlag } from '~/utils/minesweeper'
+import type { MinesAction, MinesBoard, MinesLevel } from '~/utils/minesweeper'
+import { createBoard, MINES_LEVELS, minesLeft, minesLevelNumber, play } from '~/utils/minesweeper'
 
 /**
- * "Démineur de bouses": the cybercafé's minesweeper. Click to open a cell,
- * right-click, long press or the flag mode to flag a pat. Each level pays
- * loot boxes once a day.
+ * "Démineur de bouses": the cybercafé's minesweeper. A tap or click does what
+ * the mode says (dig or flag), a long press or right-click does the other one.
+ * Each level pays loot boxes once a day.
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
@@ -14,8 +14,11 @@ const sfx = usePcSfx()
 
 const level = ref<MinesLevel>('easy')
 const board = ref<MinesBoard>(createBoard(level.value))
-/** Touch screens: a tap flags instead of opening. */
-const flagMode = ref(false)
+/** What a tap does (dig or flag); the long press does the other. */
+const mode = ref<MinesAction>('open')
+const other = computed<MinesAction>(() => mode.value === 'open'
+  ? 'flag'
+  : 'open')
 const seconds = ref(0)
 const result = ref<{ boxes: string[], record: boolean } | null>(null)
 const helpOpen = ref(false)
@@ -52,49 +55,84 @@ function afterMove() {
   }
 }
 
-function open(index: number) {
-  const cell = board.value.cells[index]
-  if (flagMode.value && board.value.status === 'playing' && !cell?.open) {
-    flag(index)
-    return
-  }
-  if (cell?.open)
-    chord(board.value, index)
-  else
-    reveal(board.value, index)
-  afterMove()
+/** @returns Whether the gesture changed the board. */
+function act(index: number, action: MinesAction): boolean {
+  const done = play(board.value, index, action)
+  if (done === 'flag')
+    sfx.play('gMark')
+  else if (done)
+    afterMove()
+  return done !== null
 }
 
-function flag(index: number) {
-  sfx.play('gMark')
-  toggleFlag(board.value, index)
-}
+const modes = computed(() => [
+  {
+    value: 'open' as const,
+    label: t('components.pc.Mines.mode_open'),
+    icon: 'i-mdi:shovel',
+  },
+  {
+    value: 'flag' as const,
+    label: t('components.pc.Mines.mode_flag'),
+    icon: 'i-mdi:flag',
+    color: 'bg-red-700',
+  },
+] as const)
 
-/* Long press flags on touch screens. */
+/* Long press on touch screens: the other action. */
+const LONG_PRESS_MS = 350
+/** A finger that slides further than this is not pressing. */
+const PRESS_SLOP_PX = 12
 let pressTimer: ReturnType<typeof setTimeout> | undefined
 let pressed = false
+let byTouch = false
+let pressStart = { x: 0, y: 0 }
+function cancelPress() {
+  clearTimeout(pressTimer)
+}
 function onPointerDown(event: PointerEvent, index: number) {
-  if (event.pointerType !== 'touch')
-    return
+  cancelPress()
   pressed = false
+  byTouch = event.pointerType !== 'mouse'
+  if (!byTouch)
+    return
+  pressStart = { x: event.clientX, y: event.clientY }
   pressTimer = setTimeout(() => {
     pressed = true
-    flag(index)
-    navigator.vibrate?.(30)
-  }, 450)
+    if (act(index, other.value))
+      navigator.vibrate?.(30)
+  }, LONG_PRESS_MS)
 }
-function onPointerUp() {
-  clearTimeout(pressTimer)
+function onPointerMove(event: PointerEvent) {
+  if (Math.hypot(event.clientX - pressStart.x, event.clientY - pressStart.y) > PRESS_SLOP_PX)
+    cancelPress()
 }
 function onClick(index: number) {
   if (pressed) {
     pressed = false
     return
   }
-  open(index)
+  act(index, mode.value)
 }
+/** Right-click. Touch browsers also fire it on a long press, already handled. */
+function onContextMenu(index: number) {
+  if (!byTouch)
+    act(index, other.value)
+}
+onBeforeUnmount(cancelPress)
 
-/* Keyboard: arrows move, Enter or Space opens, F flags. */
+/** F switches between dig and flag, wherever the focus is. */
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (helpOpen.value || event.repeat || event.ctrlKey || event.metaKey || event.altKey)
+    return
+  if (event.key === 'f' || event.key === 'F') {
+    event.preventDefault()
+    sfx.play('pcClick')
+    mode.value = other.value
+  }
+})
+
+/* Keyboard: arrows move, Enter or Space acts, Shift+Enter does the other action. */
 const grid = ref<HTMLElement | null>(null)
 const focusIndex = ref(0)
 function focusCell(index: number) {
@@ -111,6 +149,8 @@ function onKeydown(event: KeyboardEvent, index: number) {
     ArrowUp: [0, -1],
     ArrowDown: [0, 1],
   }
+  byTouch = false
+  pressed = false
   const move = moves[event.key]
   if (move) {
     event.preventDefault()
@@ -118,9 +158,9 @@ function onKeydown(event: KeyboardEvent, index: number) {
     const ny = Math.min(rows - 1, Math.max(0, y + move[1]))
     focusCell(ny * cols + nx)
   }
-  else if (event.key === 'f' || event.key === 'F') {
+  else if (event.key === 'Enter' && event.shiftKey) {
     event.preventDefault()
-    flag(index)
+    act(index, other.value)
   }
 }
 
@@ -225,14 +265,15 @@ function pickLevel(n: PcGameLevel) {
           :class="cellState(i - 1).open
             ? [board.exploded === i - 1 ? 'bg-red-500' : 'bg-gray-100 dark:bg-gray-800', numberColors[cellState(i - 1).around]]
             : 'bg-gray-300 hover:bg-gray-200 active:bg-gray-100 dark:bg-gray-600 dark:hover:bg-gray-500'"
-          :style="{ height: `${cellSizeFor(width, height)}px`, fontSize: `${Math.round(cellSizeFor(width, height) * 0.55)}px`, touchAction: 'manipulation' }"
+          :style="{ height: `${cellSizeFor(width, height)}px`, fontSize: `${Math.round(cellSizeFor(width, height) * 0.55)}px`, touchAction: 'manipulation', WebkitTouchCallout: 'none' }"
           :aria-label="cellLabel(i - 1)"
           @click="onClick(i - 1)"
-          @contextmenu.prevent="flag(i - 1)"
+          @contextmenu.prevent="onContextMenu(i - 1)"
           @pointerdown="onPointerDown($event, i - 1)"
-          @pointerup="onPointerUp"
-          @pointerleave="onPointerUp"
-          @pointercancel="onPointerUp"
+          @pointermove="onPointerMove"
+          @pointerup="cancelPress"
+          @pointerleave="cancelPress"
+          @pointercancel="cancelPress"
           @keydown="onKeydown($event, i - 1)"
           @focus="focusIndex = i - 1"
         >
@@ -244,23 +285,11 @@ function pickLevel(n: PcGameLevel) {
     </template>
 
     <template #controls>
-      <div class="grid grid-cols-2 gap-1.5" role="radiogroup" :aria-label="t('components.pc.Mines.mode')">
-        <button
-          v-for="m in ['open', 'flag']"
-          :key="m"
-          type="button"
-          role="radio"
-          :aria-checked="(m === 'flag') === flagMode"
-          class="h-12 flex items-center justify-center gap-2 border-2 rounded-lg text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-blue-500"
-          :class="(m === 'flag') === flagMode
-            ? 'border-blue-700 bg-blue-700 text-white'
-            : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600'"
-          @click="flagMode = m === 'flag'"
-        >
-          <span :class="m === 'flag' ? 'i-mdi:flag' : 'i-mdi:hand-pointing-up'" class="h-5 w-5" aria-hidden="true" />
-          {{ t(`components.pc.Mines.mode_${m}`) }}
-        </button>
-      </div>
+      <PcGameModeToggle
+        v-model="mode"
+        :options="modes"
+        :label="t(`components.pc.Mines.switch_${mode}`)"
+      />
     </template>
 
     <template #actions>

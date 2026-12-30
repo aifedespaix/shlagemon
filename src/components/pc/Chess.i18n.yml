@@ -25,6 +25,7 @@ fr:
   noMate: Pas mat dans le temps imparti. Recommence la position et cherche un autre coup.
   stalemate: Pat ! Le roi noir ne peut plus bouger mais il n'est pas en échec. Ça ne compte pas.
   won: Échec et mat !
+  undo: Annuler
 en:
   levels:
     '1': Mate in 1
@@ -52,3 +53,4 @@ en:
   noMate: Not mate in time. Restart the position and look for another move.
   stalemate: Stalemate! The black king cannot move but is not in check. That does not count.
   won: Checkmate!
+  undo: Undo

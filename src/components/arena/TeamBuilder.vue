@@ -96,13 +96,13 @@ function choose(i: number) {
     <ul v-if="!wide" class="duels tiny-scrollbar">
       <li v-for="(foe, i) in foes" :key="foe.id" class="duel" :class="{ 'is-focus': focus === i }">
         <span class="rank">{{ i + 1 }}</span>
-        <ArenaCombatant :mon="foe" side="enemy" class="cell" />
+        <ArenaCombatant :mon="foe" side="enemy" sprite class="cell" />
         <div class="vs">
           <span class="vs-text">VS</span>
           <ArenaMatchupBadge v-if="kind(i)" :kind="kind(i)!" compact />
         </div>
         <div class="cell cell-ally">
-          <ArenaCombatant v-if="allies[i]" :mon="allies[i]!" side="player">
+          <ArenaCombatant v-if="allies[i]" :mon="allies[i]!" side="player" sprite>
             <template #aside>
               <UiButton class="aside" variant="ghost" tone="neutral" size="xs" @click="choose(i)">
                 {{ t('components.arena.TeamBuilder.change') }}
@@ -310,6 +310,10 @@ p {
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  align-self: stretch;
+}
+.cell-ally > .slot-empty {
+  flex: 1;
 }
 .slot-empty {
   display: flex;

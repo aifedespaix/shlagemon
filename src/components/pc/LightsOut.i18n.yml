@@ -16,6 +16,9 @@ fr:
     '2': 'Le but : éteindre toutes les lampes du tableau.'
     '3': 'Pas de piège : tu peux toujours recommencer ce tableau, ou en tirer un autre.'
   won: 'Tout est éteint en {n} coups.'
+  undo: Annuler
+  keyMove: Choisir une lampe
+  keyPress: Basculer la lampe
 en:
   levels:
     '1': 4×4
@@ -34,3 +37,6 @@ en:
     '2': 'The goal: switch every lamp off.'
     '3': 'No trap: you can always restart this board, or deal another one.'
   won: 'Everything is off in {n} moves.'
+  undo: Undo
+  keyMove: Pick a lamp
+  keyPress: Press the lamp

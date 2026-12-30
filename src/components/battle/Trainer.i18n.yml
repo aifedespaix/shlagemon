@@ -21,6 +21,7 @@ fr:
   king: roi
   zoneKingChallenge: 'Défi : {label} de la zone'
   rematchChallenge: 'Revanche {n} : {label} de la zone'
+  rematchMirror: 'Son équipe copie ton niveau et ta rareté : joue les types.'
   rematchReward: 'Revanche au plus haut : pour l’honneur, de l’XP seulement.'
   reward: '+{amount} Shlagédiamonds'
   levelHeal: 'Niveau gagné : +{n} PV'
@@ -49,6 +50,7 @@ en:
   king: king
   zoneKingChallenge: 'Challenge: zone {label}'
   rematchChallenge: 'Rematch {n}: zone {label}'
+  rematchMirror: 'Their team copies your level and rarity: play the types.'
   rematchReward: 'Top rematch: for honour, XP only.'
   reward: '+{amount} Shlagidiamonds'
   levelHeal: 'Level up: +{n} HP'

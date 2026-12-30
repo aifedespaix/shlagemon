@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PcGameId, PcGameLevel } from '~/data/pc/games'
+import { isTypingTarget } from '~/composables/useDirectionKeys'
 
 /**
  * Shell shared by every PC game: header (back, title, rules), levels, play
@@ -23,6 +24,8 @@ const props = defineProps<{
   boxes?: readonly string[] | null
   /** Label of the restart button (default: "Restart"). */
   restartLabel?: string
+  /** Keyboard shortcuts of the game, listed with the rules on computers. */
+  shortcuts?: { keys: string, label: string }[]
 }>()
 
 const emit = defineEmits<{
@@ -131,16 +134,47 @@ watch(() => props.dirty, (d) => {
     disarm()
 })
 
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === '?' || (event.key === 'h' && !event.ctrlKey && !event.metaKey)) {
-    helpOpen.value = !helpOpen.value
+/** A mouse and a keyboard: worth listing the shortcuts and focusing "Play again". */
+const hasKeyboard = useMediaQuery('(hover: hover) and (pointer: fine)')
+const allShortcuts = computed(() => [
+  ...(props.shortcuts ?? []),
+  { keys: 'R', label: props.restartLabel || t('components.pc.game.Shell.restart') },
+  {
+    keys: '?',
+    label: t('components.pc.game.Shell.rules'),
+  },
+])
+
+// On the window: the shortcuts work before anything in the game has focus.
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || isTypingTarget(event.target))
+    return
+  const key = event.key.toLowerCase()
+  if (key === '?' || key === 'h') {
     event.preventDefault()
+    if (helpOpen.value)
+      closeHelp()
+    else
+      helpOpen.value = true
   }
-}
+  else if (key === 'r' && !helpOpen.value) {
+    event.preventDefault()
+    onRestart()
+  }
+})
+
+// Enter deals the next game once one is over.
+const resultEl = ref<HTMLElement | null>(null)
+watch(() => props.outcome, async (value) => {
+  if (!value || !hasKeyboard.value)
+    return
+  await nextTick()
+  resultEl.value?.querySelector<HTMLElement>('[data-replay]')?.focus({ preventScroll: true })
+})
 </script>
 
 <template>
-  <div class="relative h-full min-h-0 flex flex-col overflow-hidden bg-gray-100 dark:bg-gray-800" @keydown="onKeydown">
+  <div class="relative h-full min-h-0 flex flex-col overflow-hidden bg-gray-100 dark:bg-gray-800">
     <header class="h-12 flex shrink-0 items-center gap-1 bg-blue-700 px-1 text-white">
       <button
         type="button"
@@ -184,6 +218,7 @@ function onKeydown(event: KeyboardEvent) {
 
       <div
         v-if="outcome && !dismissed"
+        ref="resultEl"
         class="absolute inset-x-2 bottom-2 z-10 flex flex-col items-center gap-1.5 border-2 rounded-xl bg-white p-3 text-center shadow-lg dark:bg-gray-900"
         :class="outcome === 'won' ? 'border-emerald-600' : 'border-amber-600'"
         role="status"
@@ -205,7 +240,7 @@ function onKeydown(event: KeyboardEvent) {
           <UiButton class="flex-1" variant="outline" tone="neutral" size="md" native-type="button" @click="goBack">
             {{ t('components.pc.game.Shell.back') }}
           </UiButton>
-          <UiButton class="flex-1" variant="plain" tone="brand" size="md" native-type="button" @click="onRestart">
+          <UiButton data-replay class="flex-1" variant="plain" tone="brand" size="md" native-type="button" @click="onRestart">
             {{ outcome === 'won' ? t('components.pc.game.Shell.replay') : t('components.pc.game.Shell.retry') }}
           </UiButton>
         </div>
@@ -232,6 +267,21 @@ function onKeydown(event: KeyboardEvent) {
           <span class="pt-0.5">{{ line }}</span>
         </li>
       </ol>
+      <template v-if="hasKeyboard">
+        <h4 class="m-0 mt-2 text-sm font-bold">
+          {{ t('components.pc.game.Shell.shortcuts') }}
+        </h4>
+        <dl class="grid grid-cols-[max-content_1fr] m-0 items-center gap-x-3 gap-y-1 text-sm">
+          <template v-for="s in allShortcuts" :key="s.keys">
+            <dt>
+              <kbd class="border border-gray-400 rounded bg-gray-100 px-1.5 py-0.5 text-xs font-bold font-sans dark:border-gray-500 dark:bg-gray-800">{{ s.keys }}</kbd>
+            </dt>
+            <dd class="m-0">
+              {{ s.label }}
+            </dd>
+          </template>
+        </dl>
+      </template>
       <p class="m-0 text-xs text-gray-600 dark:text-gray-300">
         {{ t('components.pc.game.Shell.rewardRule') }}
       </p>
