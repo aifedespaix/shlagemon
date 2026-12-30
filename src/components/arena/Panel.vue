@@ -209,7 +209,7 @@ async function rewardDuelXp() {
   const healed = await dex.gainXpPartialHeal(real, multiExp.keptXp(xp), budget, defeated.lvl)
   if (healed > 0)
     toast.info(t('components.arena.Panel.levelHeal', { n: healed }), { category: 'combat', level: 0 })
-  await multiExp.distribute(xp, defeated.lvl, true)
+  await multiExp.distribute(xp, defeated.lvl, arena.enemyTeam.length)
 }
 
 /** Avant l'écran de fin, le temps de voir qui est tombé. Faux si le combat a été abandonné entre-temps. */

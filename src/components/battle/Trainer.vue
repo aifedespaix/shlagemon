@@ -306,7 +306,7 @@ async function rewardXp(defeated: DexShlagemon) {
   const healed = await dex.gainXpPartialHeal(active, multiExp.keptXp(xp), levelHealBudget, defeated.lvl)
   if (healed > 0)
     toast.info(t('components.battle.Trainer.levelHeal', { n: healed }), { category: 'combat', level: 0 })
-  await multiExp.distribute(xp, defeated.lvl, true)
+  await multiExp.distribute(xp, defeated.lvl, roster.value.length)
 }
 
 function startFight() {

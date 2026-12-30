@@ -23,11 +23,11 @@ export const FATIGUE_FIGHT_PER_MIN = 1.5
 /** Plus long intervalle compté d'un coup (veille, onglet gelé) pour le temps de combat. */
 export const FATIGUE_FIGHT_MAX_STEP_MS = 120_000
 /**
- * Fatigue gagnée par le principal pour chaque Shlagémon battu d'un dresseur, d'un roi
- * ou à l'arène : un dresseur (2-3 Shlagémons) coûte 12-18 %, donc 6 à 8 dresseurs
- * d'affilée épuisent le même Shlagémon.
+ * Fatigue gagnée par le principal pour une équipe entière de dresseur, de roi ou d'arène
+ * battue, quelle que soit sa taille : deux combats d'affilée montent à un peu plus de
+ * 80 %, le troisième épuise.
  */
-export const FATIGUE_PER_TRAINER_WIN = 6
+export const FATIGUE_PER_TRAINER_FIGHT = 41
 /** Part de ce gain que reçoivent les Shlagémons du multi-EXP. */
 export const FATIGUE_RECEIVER_RATIO = 0.5
 /** Nombre de places à l'auberge. */
@@ -36,6 +36,18 @@ export const REST_SLOTS = 5
 export const EXHAUSTED_DAMAGE_DIVISOR = 10
 /** Au-delà de cet écart de niveaux sous le principal, le multi-EXP ne donne plus d'XP. */
 export const MULTI_EXP_MAX_LEVEL_GAP = 30
+
+/**
+ * Fatigue d'une victoire : sauvage, ou un Shlagémon d'une équipe adverse, qui vaut
+ * sa part du combat de dresseur.
+ *
+ * @param trainerTeamSize - Taille de l'équipe adverse ; absent pour un sauvage.
+ */
+export function fatigueForWin(trainerTeamSize?: number): number {
+  return trainerTeamSize
+    ? FATIGUE_PER_TRAINER_FIGHT / trainerTeamSize
+    : FATIGUE_PER_WILD_WIN
+}
 
 /** Épuisé : fatigue au maximum et délai de 24 h pas encore écoulé. */
 export function isExhausted(mon: FatigueFields, now: number): boolean {

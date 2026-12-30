@@ -1,19 +1,27 @@
 import { describe, expect, it } from 'vitest'
-import { addFatigue, EXHAUSTION_MS, FATIGUE_PER_TRAINER_WIN, fatigueOf, isExhausted, multiExpBlock, pickRelief, startRest, stopRest } from './fatigue'
+import { addFatigue, EXHAUSTION_MS, fatigueForWin, fatigueOf, isExhausted, multiExpBlock, pickRelief, startRest, stopRest } from './fatigue'
 
 const MIN = 60_000
 
 describe('fatigue', () => {
-  it('épuise après 6 à 8 dresseurs de 2-3 Shlagémons d\'affilée', () => {
-    const m: any = {}
-    let trainers = 0
-    for (let t = 0; !m.exhaustedUntil && t < 20; t++) {
-      for (let k = 0; k < 2 + (t % 2); k++)
-        addFatigue(m, FATIGUE_PER_TRAINER_WIN, t * 30_000 + k * 5_000)
-      trainers++
+  it('deux dresseurs d\'affilée montent à 80-85 %, le troisième épuise', () => {
+    for (let size = 2; size <= 6; size++) {
+      const m: any = {}
+      const fight = (start: number) => {
+        for (let k = 0; k < size; k++)
+          addFatigue(m, fatigueForWin(size), start + k * 5_000)
+      }
+      fight(0)
+      fight(30_000)
+      expect(fatigueOf(m, 60_000)).toBeGreaterThanOrEqual(80)
+      expect(fatigueOf(m, 60_000)).toBeLessThanOrEqual(85)
+      fight(60_000)
+      expect(m.exhaustedUntil).toBeTruthy()
     }
-    expect(trainers).toBeGreaterThanOrEqual(5)
-    expect(trainers).toBeLessThanOrEqual(8)
+  })
+
+  it('les sauvages fatiguent peu : on peut farmer', () => {
+    expect(fatigueForWin()).toBe(0.15)
   })
 
   it('récupère 1 % par minute', () => {
