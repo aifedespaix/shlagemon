@@ -13,6 +13,8 @@ import { averageRarity, difficultyRank } from '~/utils/kingScouting'
 const props = defineProps<{
   /** Opposing team, exactly as it will be fought, in order. */
   team: readonly DexShlagemon[]
+  /** Team another fighter would face, when it depends on the fighter (rematches). */
+  teamFor?: (mon: DexShlagemon) => readonly DexShlagemon[]
   /** Name of the trainer fielding the team. */
   trainerName: string
 }>()
@@ -41,7 +43,7 @@ const detailsId = useId()
 
 const player = computed(() => dex.activeShlagemon)
 const teamRarity = computed(() => averageRarity(props.team))
-const { report, candidate, estimate } = useKingScouting(() => props.team)
+const { report, candidate, estimate } = useKingScouting(() => props.team, mon => props.teamFor?.(mon) ?? props.team)
 const candidateVerdict = computed(() => candidate.value
   ? t(`components.battle.KingScouting.verdict.${estimate(candidate.value).level}`)
   : '')

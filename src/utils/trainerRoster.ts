@@ -3,7 +3,7 @@ import type { Trainer } from '~/type/trainer'
 import { allShlagemons } from '~/data/shlagemons'
 import { duoRarityRange, isDuoRequired } from '~/utils/duo'
 import { applyEnemyKit, rollEnemyKit } from '~/utils/enemyKit'
-import { applyCurrentStats, createDexShlagemon } from './dexFactory'
+import { applyCurrentStats, applyStats, createDexShlagemon } from './dexFactory'
 
 /**
  * Gap between the player's highest wild level and the lowest rarity a zone
@@ -33,10 +33,6 @@ export interface TrainerRosterContext {
   /** Rang de la revanche contre un roi (0 = premier combat). */
   rematch?: number
 }
-
-/** Niveaux et rareté gagnés par l'équipe d'un roi à chaque revanche. */
-export const REMATCH_LEVELS = 4
-export const REMATCH_RARITY = 4
 
 /** Une évolution toutes les deux revanches, tant que l'espèce en a. */
 export function rematchForm(base: BaseShlagemon, rank: number): BaseShlagemon {
@@ -142,20 +138,45 @@ export function createTrainerRoster(trainer: Trainer, context: TrainerRosterCont
       return []
     const base = rematchForm(found, rank)
     const baseLevel = trainerMonLevel(trainer, index, context.zoneMaxLevel)
-    const adapted = context.isKing && typeof spec === 'string'
+    const level = context.isKing && typeof spec === 'string'
       ? adaptiveKingLevel(baseLevel, trainer.shlagemons.length - 1 - index, context.playerLevel)
       : baseLevel
-    const level = rank
-      ? Math.max(adapted, Math.min(context.anomalyActive ? 200 : 99, adapted + rank * REMATCH_LEVELS))
-      : adapted
     const mon = index === bossIndex
       ? createDexShlagemon(base, false, level, Math.min(TRAINER_BOSS_MAX_RARITY, level), Math.min(TRAINER_BOSS_MAX_RARITY, level))
       : duo
         ? createDexShlagemon(base, false, level, ...duoRarity(duoRange))
-        : createDexShlagemon(base, false, level, max, Math.min(max, min + rank * REMATCH_RARITY))
+        : createDexShlagemon(base, false, level, max, min)
     applyEnemyKit(mon, rollEnemyKit(level, context.isKing))
     return [mon]
   })
+}
+
+/** Ce qu'une revanche copie sur le Shlagémon du joueur. */
+export type ChampionProfile = Pick<DexShlagemon, 'lvl' | 'rarity'>
+
+/**
+ * Revanche contre un roi : le Shlagémon adverse prend le niveau et la rareté de
+ * celui du joueur, qui ne gagne plus que par les types et les objets. Espèce,
+ * sexe, shiny et gènes ne changent pas.
+ *
+ *
+ * @param mon - Shlagémon du roi, à son niveau normal.
+ * @param champion - Niveau et rareté du Shlagémon du joueur.
+ * @param kitRolls - Tirages gardés d'un champion à l'autre, pour que changer de
+ * Shlagémon ne permette pas de retirer les potions du roi au sort.
+ */
+export function mirrorChampion(mon: DexShlagemon, champion: ChampionProfile, kitRolls: readonly number[]): DexShlagemon {
+  const copy: DexShlagemon = {
+    ...mon,
+    lvl: champion.lvl,
+    rarity: champion.rarity,
+    kit: undefined,
+  }
+  applyStats(copy)
+  applyCurrentStats(copy)
+  let roll = 0
+  applyEnemyKit(copy, rollEnemyKit(copy.lvl, true, () => kitRolls[roll++] ?? 0))
+  return copy
 }
 
 /**
@@ -168,6 +189,9 @@ export function cloneForBattle(mon: DexShlagemon): DexShlagemon {
   copy.isShiny = mon.isShiny
   // Même tirage que l'aperçu.
   copy.genes = mon.genes
+  // Certaines espèces (Wem) alignent leur rareté sur le niveau : l'aperçu prime.
+  copy.rarity = mon.rarity
+  applyStats(copy)
   applyCurrentStats(copy)
   applyEnemyKit(copy, mon.kit)
   return copy

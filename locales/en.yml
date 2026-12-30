@@ -289,6 +289,7 @@ components:
       versusAmbush: Surprise attack!
       versusKing: Zone {label}
       versusTrainer: Trainer battle
+      rematchMirror: 'Their team copies your level and rarity: play the types.'
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:
@@ -3250,7 +3251,7 @@ components:
       palombiere: Hunting hide
       palombiereHint: Éric Zemmerde's sorting post
       rematch: Rematch against {label}
-      rematchHint: A stronger team every time
+      rematchHint: A team at your level and rarity
     Map:
       ariaLabel: Village map
     Progress:

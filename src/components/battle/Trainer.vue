@@ -2,6 +2,7 @@
 import type { DexShlagemon } from '~/type'
 import type { DialogNode } from '~/type/dialog'
 import type { LootTierId } from '~/type/lootbox'
+import type { ChampionProfile } from '~/utils/trainerRoster'
 import { tierceTicket } from '~/data/items/wearables/tierceTicket'
 import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
@@ -14,7 +15,7 @@ import { duoMinPartnerLevel, isDuoRequired } from '~/utils/duo'
 import { isFachHour } from '~/utils/fachHour'
 import { formatCompact } from '~/utils/formatCompact'
 import { tierceFactor } from '~/utils/oddItems'
-import { cloneForBattle, createTrainerRoster } from '~/utils/trainerRoster'
+import { cloneForBattle, createTrainerRoster, mirrorChampion } from '~/utils/trainerRoster'
 import DialogBox from '../dialog/Box.vue'
 
 const dex = useShlagedexStore()
@@ -243,7 +244,22 @@ const afterDialogTree = computed<DialogNode[]>(() => {
  * Whole opposing team, rolled once per challenge so the scouting report shows
  * exactly what will be fought. Retries replay the same team.
  */
-const roster = ref<DexShlagemon[]>([])
+const baseRoster = ref<DexShlagemon[]>([])
+/** Tirages des potions du roi en revanche, un couple par Shlagémon. */
+let kitRolls: number[][] = []
+/** Niveau et rareté copiés en revanche, figés dès que le combat commence. */
+const champion = ref<ChampionProfile | null>(null)
+
+/** L'équipe telle qu'elle se battrait face à ce champion (copiée sur lui en revanche). */
+function teamFor(mon: ChampionProfile): DexShlagemon[] {
+  return rematch.value
+    ? baseRoster.value.map((foe, i) => mirrorChampion(foe, mon, kitRolls[i] ?? []))
+    : baseRoster.value
+}
+
+const roster = computed(() => champion.value
+  ? teamFor(champion.value)
+  : baseRoster.value)
 
 function rollRoster() {
   const t = trainer.value
@@ -253,7 +269,7 @@ function rollRoster() {
     ? Math.min(KING_REMATCH_MAX, won + 1)
     : 0
   rematchPays.value = rematch.value && won < KING_REMATCH_MAX
-  roster.value = t?.ambush
+  baseRoster.value = t?.ambush
     ? createAmbushRoster(t, dex.highestLevel)
     : t
       ? createTrainerRoster(t, {
@@ -267,6 +283,10 @@ function rollRoster() {
           rematch: rematchRank.value,
         })
       : []
+  kitRolls = baseRoster.value.map(() => [
+    Math.random(),
+    Math.random(),
+  ])
 }
 
 function createEnemy(): DexShlagemon | null {
@@ -344,6 +364,23 @@ watch(trainer, (t) => {
   }
 })
 watch(trainer, rollRoster, { immediate: true })
+// Le champion peut changer (ou monter) tant que le combat n'a pas commencé, pas après : le relais d'un duo ne doit pas changer l'équipe en face.
+watch(
+  [
+    () => dex.activeShlagemon?.lvl,
+    () => dex.activeShlagemon?.rarity,
+    trainer,
+  ],
+  () => {
+    const active = dex.activeShlagemon
+    if (stage.value === 'before') {
+      champion.value = active
+        ? { lvl: active.lvl, rarity: active.rarity }
+        : null
+    }
+  },
+  { immediate: true },
+)
 
 /** Duo imposé : rois des zones 60 et plus. Recalculé avec l'équipe du roi. */
 function configureDuo() {
@@ -352,10 +389,11 @@ function configureDuo() {
     : 0
   duo.configure(
     isDuoRequired(zoneMax, Boolean(isZoneKing.value)),
-    duoMinPartnerLevel(roster.value.map(m => m.lvl)),
+    // Niveaux normaux du roi : une revanche copiée sur un champion très fort ne doit pas fermer la porte au partenaire.
+    duoMinPartnerLevel(baseRoster.value.map(m => m.lvl)),
   )
 }
-watch(roster, configureDuo, { immediate: true })
+watch(baseRoster, configureDuo, { immediate: true })
 // Le champion change dans le rapport d'espionnage : le partenaire doit rester un autre Shlagémon.
 watch(() => dex.activeShlagemon?.id, () => {
   if (stage.value === 'before')
@@ -578,7 +616,10 @@ onUnmounted(() => {
         <div class="font-bold first-letter:uppercase">
           {{ t(rematch ? 'components.battle.Trainer.rematchChallenge' : 'components.battle.Trainer.zoneKingChallenge', { label: kingLabel, n: rematchRank }) }}
         </div>
-        <BattleKingScouting class="max-w-xl" :team="roster" :trainer-name="trainer.character.name" />
+        <p v-if="rematch" class="text-xs opacity-75">
+          {{ t('components.battle.Trainer.rematchMirror') }}
+        </p>
+        <BattleKingScouting class="max-w-xl" :team="roster" :team-for="teamFor" :trainer-name="trainer.character.name" />
       </template>
       <!-- Le thème du dresseur tient du défi au mot de la fin ; la musique de zone revient en quittant l'écran. -->
       <DialogBox
@@ -619,6 +660,7 @@ onUnmounted(() => {
         v-if="isZoneKing && result === 'lose'"
         class="max-w-xl"
         :team="roster"
+        :team-for="teamFor"
         :trainer-name="trainer.character.name"
       />
       <DialogBox
