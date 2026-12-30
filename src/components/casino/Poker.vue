@@ -39,8 +39,9 @@ const raiseTo = ref(0)
 const confirmAllIn = ref(false)
 const talk = useTableTalk()
 /** Personnage en train de réfléchir, et le temps avant son coup. */
-const thinking = ref<{ seat: number, ms: number, turn: number } | null>(null)
-let turns = 0
+const thinking = ref<number | null>(null)
+/** Temps avant le coup d'un personnage : un vrai délai, même avec « réduire les animations ». */
+const THINK_MS = 500
 const menuOpen = ref(false)
 const logOpen = ref(false)
 const adviceOn = ref(false)
@@ -221,9 +222,8 @@ async function drive() {
   try {
     while (life.alive && casino.poker && !casino.poker.between && casino.poker.turn !== 0 && !casino.poker.over) {
       const seat = casino.poker.turn
-      thinking.value = { seat, ms: talk.remaining() + 450, turn: ++turns }
-      await talk.settle()
-      await wait(450)
+      thinking.value = seat
+      await new Promise<void>(resolve => setTimeout(resolve, THINK_MS))
       thinking.value = null
       const st = casino.poker
       if (!life.alive || !st || st.between)
@@ -429,13 +429,13 @@ const quickRaises = computed(() => {
           :dealer="s.dealer === p"
           :winner="winners.includes(p)"
           :win="winners.includes(p) && s.result && s.result.net[p] > 0 ? `+${short(s.result.net[p])}` : undefined"
-          :thinking="thinking?.seat === p"
+          :thinking="thinking === p"
         />
       </div>
 
       <!-- Le conseil se pose sur la bulle : rien ne bouge quand on le demande. -->
       <div class="relative">
-        <CasinoSpeech :talk="talk.current.value" @skip="talk.skip()" />
+        <CasinoSpeech :talk="talk.current.value" />
         <button v-if="advice" type="button" class="advice" @click="toggleAdvice">
           <span role="status">{{ advice.text }}</span>
         </button>
@@ -514,11 +514,8 @@ const quickRaises = computed(() => {
       </component>
       <CasinoThinking
         v-else-if="thinking && !s.between && !over"
-        :key="thinking.turn"
         class="mt-auto"
-        :who="seatName(thinking.seat)"
-        :ms="thinking.ms"
-        @skip="talk.skip()"
+        :who="seatName(thinking)"
       />
 
       <!-- Fin de main -->

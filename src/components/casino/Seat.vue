@@ -21,11 +21,13 @@ defineProps<{
   winner?: boolean
   /** Texte flottant au-dessus du portrait (gain, points). */
   win?: string
+  /** Camp vu du joueur (tarot) : même couleur, même équipe. */
+  side?: 'ally' | 'foe'
 }>()
 </script>
 
 <template>
-  <div class="seat" :class="{ 'seat-active': active, 'seat-dim': dim, 'seat-winner': winner }">
+  <div class="seat" :class="[{ 'seat-active': active, 'seat-dim': dim, 'seat-winner': winner }, side && `seat-${side}`]">
     <div class="ring">
       <CharacterImage v-if="id" :id="id" :alt="name" class="object-cover object-top" />
       <span v-else class="i-mdi:account h-7 w-7 text-amber-200" aria-hidden="true" />
@@ -200,5 +202,23 @@ defineProps<{
   25% {
     opacity: 1;
   }
+}
+.seat-ally .ring,
+.seat-foe .ring {
+  border-width: 3px;
+  border-color: var(--side);
+}
+.seat-ally {
+  --side: #7ab8ff;
+}
+.seat-foe {
+  --side: #ff8a8a;
+}
+.seat-ally .name,
+.seat-foe .name {
+  border-radius: 9999px;
+  background: var(--side);
+  padding: 0 0.4rem;
+  color: #101418;
 }
 </style>
