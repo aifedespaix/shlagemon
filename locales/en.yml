@@ -5509,6 +5509,7 @@ components:
           winCheap: You can take this trick with the smallest winning card.
           excuse: 'The trick is lost: play the excuse to keep your cards.'
           dump: 'The trick is lost: discard your least useful card.'
+      yourSide: Your side
     Poker:
       you: You
       youTag: The hero

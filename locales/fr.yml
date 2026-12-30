@@ -5516,6 +5516,7 @@ components:
           winCheap: Tu peux prendre ce pli avec la plus petite carte gagnante.
           excuse: "Le pli est perdu : joue l'excuse pour garder tes cartes."
           dump: 'Le pli est perdu : défausse ta carte la moins utile.'
+      yourSide: Ton camp
     Poker:
       you: Toi
       youTag: Le héros

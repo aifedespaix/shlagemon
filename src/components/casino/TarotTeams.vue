@@ -24,6 +24,8 @@ const props = defineProps<{
   hidden: boolean
   /** Décompte final : le verdict remplace la progression. */
   done: boolean
+  /** Camp du joueur : bleu pour le sien, rouge pour l'autre, comme à la table. */
+  mySide: 'attack' | 'defense'
 }>()
 const open = defineModel<boolean>('open', { default: true })
 const { t } = useI18n()
@@ -43,7 +45,7 @@ function fmt(n: number) {
 </script>
 
 <template>
-  <section class="teams" :aria-label="t('components.casino.TarotTeams.title')">
+  <section class="teams" :class="hidden ? '' : `mine-${mySide}`" :aria-label="t('components.casino.TarotTeams.title')">
     <button type="button" class="head" :aria-expanded="open" @click="open = !open">
       <span class="font-bold" :class="done ? (made ? 'text-amber-200' : 'text-red-200') : ''">
         {{ t('components.casino.TarotTeams.sum', { a: fmt(attackPts), need: needed, d: hidden ? '?' : fmt(defensePts) }) }}
@@ -51,12 +53,12 @@ function fmt(n: number) {
       <span class="chev" :class="open ? 'i-mdi:chevron-up' : 'i-mdi:chevron-down'" aria-hidden="true" />
     </button>
     <div class="bar" role="img" :aria-label="t('components.casino.TarotTeams.barAria', { a: fmt(attackPts), need: needed })">
-      <span class="fill" :class="done && !made ? 'bad' : ''" :style="{ width: `${aW}%` }" />
+      <span class="fill" :style="{ width: `${aW}%` }" />
       <span class="fill-d" :style="{ width: `${dW}%` }" />
       <span class="mark" :style="{ left: `${mark}%` }" />
     </div>
     <div v-if="open" class="cols">
-      <div class="team">
+      <div class="team attack">
         <p class="t-title">
           {{ t('components.casino.TarotTeams.attack') }}
           <b class="t-pts">{{ fmt(attackPts) }}</b>
@@ -75,7 +77,7 @@ function fmt(n: number) {
           </li>
         </ul>
       </div>
-      <div class="team">
+      <div class="team defense">
         <p class="t-title">
           {{ t('components.casino.TarotTeams.defense') }}
           <b class="t-pts">{{ hidden ? '?' : fmt(defensePts) }}</b>
@@ -143,9 +145,6 @@ function fmt(n: number) {
   width: 2px;
   background: #fff;
 }
-.fill.bad {
-  background: #ff7a7a;
-}
 .cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -197,6 +196,22 @@ function fmt(n: number) {
   border-radius: 9999px;
   border: 1px solid #d4a017;
   background: #0f6b45;
+}
+.mine-attack .fill,
+.mine-defense .fill-d {
+  background: #7ab8ff;
+}
+.mine-attack .fill-d,
+.mine-defense .fill {
+  background: #ff8a8a;
+}
+.mine-attack .attack .t-title,
+.mine-defense .defense .t-title {
+  color: #7ab8ff;
+}
+.mine-attack .defense .t-title,
+.mine-defense .attack .t-title {
+  color: #ff8a8a;
 }
 html.reduce-motion .fill,
 html.reduce-motion .fill-d {

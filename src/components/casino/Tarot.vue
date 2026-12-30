@@ -61,15 +61,19 @@ const logOpen = ref(false)
 const helpOpen = ref(false)
 const adviceOn = ref(false)
 /** Personnage en train de réfléchir, et le temps avant son coup. */
-const thinking = ref<{ seat: number, ms: number, turn: number } | null>(null)
-let turns = 0
+const thinking = ref<number | null>(null)
 const sweeping = ref(false)
 const trickRow = ref<HTMLElement | null>(null)
 const showLast = ref(false)
 const shake = ref<TarotCard | null>(null)
 const life = { alive: true }
 let driving = false
-/** Pause réelle (pas une animation) : le vainqueur reste visible même avec « réduire les animations ». */
+/** Temps avant le coup d'un personnage, puis temps de voir une annonce de la donne ou un pli levé. */
+const THINK_MS = 400
+const NEWS_MS = 900
+const TRICK_MS = 700
+const SWEEP_MS = 300
+/** Pause réelle (pas une animation) : le jeu reste lisible même avec « réduire les animations ». */
 const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))
 onBeforeUnmount(() => {
   life.alive = false
@@ -97,12 +101,10 @@ defineExpose({
 /** Écran court : « Jouer » passe sur la ligne de consigne, le texte s'efface. */
 const tight = useMediaQuery('(max-width: 639px) and (max-height: 800px), (max-height: 700px)')
 const teamsOpen = ref(false)
-/** Replié en jeu (une ligne + barre) ; déplié quand les équipes se dévoilent et au décompte. */
-watch(() => [s.value?.allyRevealed, s.value?.phase], ([rev, ph]) => {
-  // Écran court : on ne l'ouvre pas au milieu d'un pli, il pousserait la main hors de l'écran.
-  if (ph === 'done' || (rev && !tight.value))
-    teamsOpen.value = true
-})
+/** Replié en jeu (une ligne + barre) : le déplier décalerait la table. Ouvert seul au décompte. */
+watch(() => s.value?.phase, (ph) => {
+  teamsOpen.value = ph === 'done'
+}, { immediate: true })
 
 /** Équipes et points de la donne : l'allié n'apparaît qu'une fois connu du joueur. */
 const teams = computed(() => {
@@ -144,9 +146,23 @@ const teams = computed(() => {
     needed: TAROT_NEEDED[oudlers],
     oudlers,
     hidden: !known,
+    mySide: attackIds.includes(0)
+      ? 'attack' as const
+      : 'defense' as const,
     done,
   }
 })
+
+/** Camp d'un siège vu du joueur, dès que les équipes sont connues. */
+function sideOf(p: number): 'ally' | 'foe' | undefined {
+  const tm = teams.value
+  if (!tm || tm.hidden)
+    return undefined
+  const attacks = (seat: number) => tm.attack.some(m => m.p === seat)
+  return attacks(p) === attacks(0)
+    ? 'ally'
+    : 'foe'
+}
 
 function opp(p: number) {
   return opponentById((s.value?.opponents ?? table.value)[p - 1])
@@ -368,6 +384,7 @@ async function react(before: Snap, who: number, kind: 'bid' | 'discard' | 'call'
         who: seatName(st.taker as number),
         bid: bidLabel(st.bid),
       }))
+      await sleep(NEWS_MS)
     }
   }
   else if (kind === 'discard') {
@@ -382,6 +399,10 @@ async function react(before: Snap, who: number, kind: 'bid' | 'discard' | 'call'
         who: seatName(st.taker as number),
         suit: t(`components.casino.Tarot.suit.${st.calledSuit}`),
       }))
+      // Le joueur a le roi appelé : il connaît son camp dès maintenant.
+      if (st.ally === 0 && st.taker !== 0)
+        sfx.play('trKing')
+      await sleep(NEWS_MS)
     }
   }
   else {
@@ -401,10 +422,10 @@ async function react(before: Snap, who: number, kind: 'bid' | 'discard' | 'call'
     if (st.trickNo > before.trickNo) {
       showLast.value = true
       sfx.play('czPick')
-      await sleep(1000)
+      await sleep(TRICK_MS)
       sweeping.value = true
       sfx.play('trTrick')
-      await wait(450)
+      await wait(SWEEP_MS)
       sweeping.value = false
       showLast.value = false
     }
@@ -436,9 +457,8 @@ async function drive() {
   driving = true
   try {
     while (life.alive && casino.tarot && casino.tarot.turn !== 0 && casino.tarot.phase !== 'done') {
-      thinking.value = { seat: casino.tarot.turn, ms: talk.remaining() + 350, turn: ++turns }
-      await talk.settle()
-      await wait(350)
+      thinking.value = casino.tarot.turn
+      await sleep(THINK_MS)
       thinking.value = null
       if (!life.alive || !casino.tarot)
         return
@@ -704,13 +724,14 @@ const phaseHint = computed(() => {
           :dealer="s.dealer === p"
           :winner="winnerSeat === p"
           :win="winnerSeat === p ? `+${winnerPoints}` : undefined"
-          :thinking="thinking?.seat === p"
+          :thinking="thinking === p"
+          :side="sideOf(p)"
         />
       </div>
 
       <!-- Le conseil se pose sur la bulle : rien ne bouge quand on le demande. -->
       <div class="relative">
-        <CasinoSpeech :talk="talk.current.value" @skip="talk.skip()" />
+        <CasinoSpeech :talk="talk.current.value" />
         <button v-if="advice && myTurn && s.phase !== 'done'" type="button" class="advice-text" @click="toggleAdvice">
           <span role="status">{{ advice.text }}</span>
         </button>
@@ -726,7 +747,7 @@ const phaseHint = computed(() => {
           <div v-for="p in 5" :key="p" class="slot">
             <CasinoTarotCard v-if="trickCardOf(p - 1) !== undefined" :key="`${p}-${trickCardOf(p - 1)}`" :card="trickCardOf(p - 1) as number" class="drop-in" :class="{ sweep: sweeping }" :style="{ '--tw': '2.6rem', ...sweepStyle(p - 1) }" />
             <span v-else class="slot-empty" />
-            <small class="slot-name">{{ p === 1 ? t('components.casino.Tarot.you') : seatName(p - 1).split(' ')[0] }}</small>
+            <small class="slot-name" :class="sideOf(p - 1)">{{ p === 1 ? t('components.casino.Tarot.you') : seatName(p - 1).split(' ')[0] }}</small>
           </div>
         </template>
       </div>
@@ -739,19 +760,16 @@ const phaseHint = computed(() => {
       <div v-if="s.phase !== 'done'" class="flex items-center justify-between gap-2 text-xs">
         <CasinoThinking
           v-if="thinking"
-          :key="thinking.turn"
           compact
           class="min-w-0 flex-1"
-          :who="seatName(thinking.seat)"
-          :ms="thinking.ms"
-          @skip="talk.skip()"
+          :who="seatName(thinking)"
         />
         <span v-else-if="!(tight && s.phase === 'play' && picked !== null)" class="min-w-0 font-bold" :class="myTurn ? 'text-amber-200' : ''">{{ phaseHint }}</span>
         <UiButton v-else variant="plain" size="sm" class="flex-1" :disabled="!myTurn" @click="play">
           {{ t('components.casino.Tarot.playIt') }}
         </UiButton>
         <span class="flex shrink-0 items-center gap-1.5">
-          <span v-if="seatTag(0)" class="rounded-full bg-amber-300 px-2 py-0.5 text-amber-950 font-bold">{{ seatTag(0) }}</span>
+          <span v-if="seatTag(0) || sideOf(0)" class="me-tag" :class="sideOf(0)">{{ seatTag(0) || t('components.casino.Tarot.yourSide') }}</span>
           <button v-if="myTurn" type="button" class="advice-btn" :aria-pressed="adviceOn" :aria-label="t('components.casino.Tarot.adviceBtn')" @click="toggleAdvice">
             <span class="i-mdi:lightbulb-on-outline h-5 w-5" aria-hidden="true" />
           </button>
@@ -914,6 +932,29 @@ const phaseHint = computed(() => {
 </template>
 
 <style scoped>
+.me-tag {
+  border-radius: 9999px;
+  background: #ffe27a;
+  padding: 0.125rem 0.5rem;
+  font-weight: 700;
+  color: #2b2100;
+}
+.me-tag.ally,
+.slot-name.ally {
+  background: #7ab8ff;
+  color: #06213f;
+}
+.me-tag.foe,
+.slot-name.foe {
+  background: #ff8a8a;
+  color: #3d0707;
+}
+.slot-name.ally,
+.slot-name.foe {
+  border-radius: 9999px;
+  padding-inline: 0.35rem;
+  opacity: 1;
+}
 .felt {
   background: #0f6b45;
   border: 3px solid #0a4a30;
@@ -1027,8 +1068,8 @@ html.reduce-motion .hand-card.is-shake {
   transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.45);
   opacity: 0;
   transition:
-    transform 0.45s ease-in,
-    opacity 0.45s ease-in;
+    transform 0.3s ease-in,
+    opacity 0.3s ease-in;
 }
 html.reduce-motion .sweep {
   transition: opacity 0.2s;

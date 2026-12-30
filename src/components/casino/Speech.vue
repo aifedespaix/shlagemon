@@ -3,16 +3,15 @@ import type { TableTalk } from '~/composables/useTableTalk'
 
 /**
  * Bulle de la table : le portrait de celui qui parle, son nom et sa réplique en gros.
- * Elle reste jusqu'à la parole suivante ; un tap passe la pause de lecture.
+ * Elle reste jusqu'à la parole suivante.
  * La hauteur est réservée pour que rien ne saute quand le texte change.
  */
 defineProps<{ talk: TableTalk | null }>()
-const emit = defineEmits<{ (e: 'skip'): void }>()
 const { t } = useI18n()
 </script>
 
 <template>
-  <button type="button" class="speech" :aria-label="t('components.casino.Speech.skip')" @click="emit('skip')">
+  <div class="speech">
     <template v-if="talk">
       <span v-if="talk.id" class="face"><CharacterImage :id="talk.id" :alt="talk.name" class="object-cover object-top" /></span>
       <span v-else class="face event"><span class="i-mdi:cards-playing-outline h-5 w-5" aria-hidden="true" /></span>
@@ -22,7 +21,7 @@ const { t } = useI18n()
       </span>
     </template>
     <span v-else class="w-full text-center text-xs opacity-70">{{ t('components.casino.Speech.empty') }}</span>
-  </button>
+  </div>
 </template>
 
 <style scoped>
@@ -36,10 +35,6 @@ const { t } = useI18n()
   background: #fff7d6;
   padding: 0.4rem 0.6rem;
   color: #3a2c00;
-}
-.speech:focus-visible {
-  outline: 3px solid #ffe27a;
-  outline-offset: 2px;
 }
 .face {
   display: flex;

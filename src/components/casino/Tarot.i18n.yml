@@ -1,4 +1,5 @@
 fr:
+  yourSide: Ton camp
   you: Toi
   youTag: Le héros
   hiddenCard: Carte cachée
@@ -122,6 +123,7 @@ fr:
       excuse: "Le pli est perdu : joue l'excuse pour garder tes cartes."
       dump: 'Le pli est perdu : défausse ta carte la moins utile.'
 en:
+  yourSide: Your side
   you: You
   youTag: The hero
   hiddenCard: Hidden card
