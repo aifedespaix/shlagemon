@@ -1,19 +1,10 @@
-import type { AsyncComponentLoader } from 'vue'
+export type LocalizedRouteName = 'home' | 'play' | 'shlagedex' | 'privacy-policy' | 'save-import'
 
 export interface LocalizedRoute {
   /**
    * Unique route name without locale suffix.
    */
-  name: string
-  /**
-   * Lazy-loaded component for the route.
-   *
-   * The function should return a Promise resolving to a Vue component. Using
-   * {@link AsyncComponentLoader} aligns the type with Vue Router's expectations
-   * and ensures dynamic imports such as `import('~/pages/index.vue')` compile
-   * without type errors.
-   */
-  component: AsyncComponentLoader
+  name: LocalizedRouteName
   /**
    * Path mapping per locale. Must contain an entry for each available locale.
    */
@@ -34,11 +25,13 @@ export interface LocalizedRoute {
 
 /**
  * List of localized routes used to build the Vue Router configuration.
+ *
+ * No `.vue` import here: `vite.config.ts` reads this file for the paths and cannot resolve them.
+ * The component of each route is declared in `./index.ts`.
  */
 export const localizedRoutes: LocalizedRoute[] = [
   {
     name: 'home',
-    component: () => import('~/pages/home.vue'),
     paths: {
       fr: '/fr',
       en: '/en',
@@ -48,7 +41,6 @@ export const localizedRoutes: LocalizedRoute[] = [
   },
   {
     name: 'play',
-    component: () => import('~/pages/index.vue'),
     paths: {
       fr: '/fr/jouer',
       en: '/en/play',
@@ -58,7 +50,6 @@ export const localizedRoutes: LocalizedRoute[] = [
   },
   {
     name: 'shlagedex',
-    component: () => import('~/pages/shlagedex.vue'),
     paths: {
       fr: '/fr/shlagedex',
       en: '/en/shlagedex',
@@ -68,7 +59,6 @@ export const localizedRoutes: LocalizedRoute[] = [
   },
   {
     name: 'privacy-policy',
-    component: () => import('~/pages/privacy-policy.vue'),
     paths: {
       fr: '/fr/politique-de-confidentialite',
       en: '/en/privacy-policy',
@@ -78,7 +68,6 @@ export const localizedRoutes: LocalizedRoute[] = [
   },
   {
     name: 'save-import',
-    component: () => import('~/pages/save/ImportPage.vue'),
     paths: {
       fr: '/fr/sauvegarde/importer',
       en: '/en/save/import',

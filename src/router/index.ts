@@ -1,10 +1,20 @@
-import type { RouteRecordRaw } from 'vue-router'
+import type { RouteComponent, RouteRecordRaw } from 'vue-router'
+import type { LocalizedRouteName } from './localizedRoutes'
 import { setupLayouts } from 'virtual:generated-layouts'
 import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router'
 import { availableLocales } from '~/constants/locales'
 import { localizedRoutes } from './localizedRoutes'
 
 const isSSR = import.meta.env.SSR
+
+// Lazy-loaded page of each localized route.
+const pages: Record<LocalizedRouteName, () => Promise<RouteComponent>> = {
+  'home': () => import('~/pages/home.vue'),
+  'play': () => import('~/pages/index.vue'),
+  'shlagedex': () => import('~/pages/shlagedex.vue'),
+  'privacy-policy': () => import('~/pages/privacy-policy.vue'),
+  'save-import': () => import('~/pages/save/ImportPage.vue'),
+}
 
 export function buildLocalizedRoutes(): RouteRecordRaw[] {
   const records: RouteRecordRaw[] = []
@@ -17,7 +27,7 @@ export function buildLocalizedRoutes(): RouteRecordRaw[] {
       const record: RouteRecordRaw = {
         path,
         name: `${locale}-${route.name}`,
-        component: route.component,
+        component: pages[route.name],
         meta: {
           locale,
           i18nKey: route.i18nKey,

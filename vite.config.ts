@@ -200,9 +200,14 @@ export default defineConfig({
   ],
 
   build: {
-    // Three.js est volontairement isolé dans son propre chunk (~540 kB).
-    chunkSizeWarningLimit: 600,
+    // Les gros chunks sont connus : données du jeu (~1,7 Mo) et textes fr/en (~1 Mo chacun).
+    // Au-delà, l'avertissement signale une vraie dérive.
+    chunkSizeWarningLimit: 1800,
     rollupOptions: {
+      // Simple bilan des temps passés dans les plugins, sans action à mener.
+      checks: {
+        pluginTimings: false,
+      },
       output: {
         // Bibliothèques lourdes et rarement utilisées au démarrage : chunks séparés,
         // mis en cache indépendamment du code applicatif.
