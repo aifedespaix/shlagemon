@@ -32,6 +32,17 @@ function getAllLocalizedPaths(): string[] {
 /** Identifie ce build : l'appli Android compare le sien à celui du site pour se mettre à jour. */
 const BUILD_TIME = new Date().toISOString()
 
+/**
+ * Une page HTML reçue à la place d'un fichier ne doit jamais entrer en cache.
+ * La fonction est recopiée telle quelle dans le service worker : elle ne peut rien utiliser d'extérieur.
+ */
+const rejectHtmlPlugin = {
+  cacheWillUpdate: async ({ response }: { response: Response }) =>
+    (response.status === 200 || response.status === 0) && !response.headers.get('content-type')?.includes('text/html')
+      ? response
+      : null,
+}
+
 export default defineConfig({
   define: {
     __BUILD_TIME__: JSON.stringify(BUILD_TIME),
@@ -151,9 +162,7 @@ export default defineConfig({
                 maxEntries: 1500,
                 maxAgeSeconds: 60 * 60 * 24 * 60, // 60 jours
               },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
+              plugins: [rejectHtmlPlugin],
             },
           },
           {
@@ -166,15 +175,16 @@ export default defineConfig({
                 maxEntries: 100,
                 maxAgeSeconds: 60 * 60 * 24 * 60, // 60 jours
               },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
+              plugins: [rejectHtmlPlugin],
             },
           },
           {
             urlPattern: ({ url }) => url.origin === globalThis.location.origin,
             handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'static-assets' },
+            options: {
+              cacheName: 'static-assets',
+              plugins: [rejectHtmlPlugin],
+            },
           },
         ],
       },
@@ -200,6 +210,9 @@ export default defineConfig({
   ],
 
   build: {
+    // Nouvelle adresse pour tous les fichiers : les navigateurs qui gardent une page HTML sous
+    // une ancienne adresse de `/assets/` repartent sur des fichiers sains.
+    assetsDir: 'assets/v2',
     // Les gros chunks sont connus : données du jeu (~1,7 Mo) et textes fr/en (~1 Mo chacun).
     // Au-delà, l'avertissement signale une vraie dérive.
     chunkSizeWarningLimit: 1800,

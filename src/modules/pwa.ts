@@ -1,4 +1,5 @@
 import type { UserModule } from '~/types'
+import { recoverFromChunkError } from '~/utils/chunkRecovery'
 import { isNativeApp } from '~/utils/nativeApp'
 
 // https://github.com/antfu/vite-plugin-pwa#automatic-reload-when-new-content-available
@@ -6,6 +7,11 @@ export const install: UserModule = ({ isClient, router }) => {
   // Dans l'appli, les fichiers sont sur le téléphone : voir `modules/ota.ts`.
   if (!isClient || isNativeApp)
     return
+
+  // Avant `router.isReady()` : si le morceau de la première page manque, le routeur n'est jamais prêt.
+  window.addEventListener('vite:preloadError', () => {
+    void recoverFromChunkError()
+  })
 
   router.isReady()
     .then(async () => {
