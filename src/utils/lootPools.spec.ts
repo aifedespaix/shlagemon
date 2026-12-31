@@ -167,6 +167,15 @@ describe('ce que les boîtes hautes réservent', () => {
     })).not.toContain('back-or')
   })
 
+  it('les objets de la chambre attendent qu\'elle soit accessible', () => {
+    const ids = (anomaly: boolean) => buildLootPool(3, { ...late, anomaly })
+      .flatMap(e => e.kind === 'cosmetic'
+        ? [...e.ids]
+        : [])
+    expect(ids(false)).not.toContain('wall-lingots')
+    expect(ids(true)).toContain('wall-lingots')
+  })
+
   it('une boîte légendaire a toujours un cadeau légendaire', () => {
     let seed = 11
     const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647

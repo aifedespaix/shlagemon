@@ -20,7 +20,13 @@ function back(id: string, anomaly?: boolean): Cosmetic {
 }
 
 function room(id: string, icon: string): Cosmetic {
-  return { id, kind: 'room', icon }
+  // La chambre est au QG du Village F : rien à gagner pour elle avant.
+  return {
+    id,
+    kind: 'room',
+    icon,
+    anomaly: true,
+  }
 }
 
 // @unocss-include
