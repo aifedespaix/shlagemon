@@ -13,6 +13,8 @@ const props = defineProps<{
   character: Character
   /** Aura d'anomalie : halo violet autour du portrait. */
   corrupted?: boolean
+  /** Pas encore en scène (il est sur l'écran « VS ») : caché et muet. */
+  offstage?: boolean
   /** Dernier événement du combat ; la clé change à chaque événement. */
   event?: { kind: Kind, key: number }
 }>()
@@ -110,14 +112,19 @@ watch(() => props.event?.key, () => {
   say(kind)
 })
 
-onMounted(() => {
+function enter() {
   play('talk')
   say('start')
+}
+onMounted(() => {
+  if (!props.offstage)
+    enter()
 })
+watch(() => props.offstage, offstage => offstage || enter())
 </script>
 
 <template>
-  <div class="trainer-actor" aria-hidden="true">
+  <div class="trainer-actor" :class="{ offstage: props.offstage }" aria-hidden="true">
     <div class="actor-body">
       <div class="actor-shadow" />
       <div :key="animKey" class="actor-sprite" :class="[anim, { corrupted: props.corrupted }]">
@@ -125,6 +132,7 @@ onMounted(() => {
           :id="props.character.id"
           :alt="props.character.name"
           :icon="props.character.icon"
+          no-animation
           class="h-full w-full"
         />
       </div>
@@ -142,6 +150,9 @@ onMounted(() => {
   inset: 0;
   z-index: 4;
   pointer-events: none;
+}
+.offstage {
+  visibility: hidden;
 }
 .actor-body {
   position: absolute;

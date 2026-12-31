@@ -127,6 +127,12 @@ onBeforeUnmount(() => {
 const versusAgainst = computed(() => props.versusFoe ?? props.trainer)
 const versus = ref(openWithBall && Boolean(props.versusTitle && (props.versusFoe ?? props.trainer)))
 
+/** Le rideau du « VS » s'ouvre : notre ball part déjà. */
+const versusLeaving = ref(false)
+const versusOpenMs = computed(() => BATTLE_PAUSE.versusOpen * Math.min(1, Math.max(0.6, props.tickDelay / 1000)))
+const trainerActor = ref<{ $el: HTMLElement } | null>(null)
+const versusLanding = () => trainerActor.value?.$el.querySelector<HTMLElement>('.actor-sprite') ?? null
+
 const displayedPlayer = ref(props.player)
 const nextPlayer = ref<DexShlagemon | null>(null)
 const displayedEnemy = ref(props.enemy)
@@ -896,14 +902,23 @@ async function sendOut() {
   if (await throwBall(token))
     release()
 }
-/** L'entrée « VS », puis la ball. */
+/** L'entrée « VS », puis son ouverture, pendant laquelle la ball part. */
 async function faceOff() {
   const token = ++holdToken
   audio.playSynthSfx('versus')
-  await battlePause(BATTLE_PAUSE.versus, props.tickDelay)
-  versus.value = false
+  await pause(BATTLE_PAUSE.versus)
+  if (token !== holdToken) {
+    versus.value = false
+    return
+  }
+  versusLeaving.value = true
+  // La ball part à mi-course, quand notre camp a découvert le terrain.
+  const opened = pause(BATTLE_PAUSE.versusOpen)
+  await pause(BATTLE_PAUSE.versusOpen / 2)
   if (token === holdToken)
     sendOut()
+  await opened
+  versus.value = false
 }
 
 onMounted(() => {
@@ -1217,7 +1232,7 @@ function onClick(e: MouseEvent) {
 
       <!-- Joueur : bas gauche. -->
       <div ref="playerArea" class="zone-player">
-        <span v-if="deploy === 'ball' && !versus" class="deploy-ball" aria-hidden="true"><BallIcon class="h-12 w-12" /></span>
+        <span v-if="deploy === 'ball' && (!versus || versusLeaving)" class="deploy-ball" aria-hidden="true"><BallIcon class="h-12 w-12" /></span>
         <span v-else-if="deploy === 'out'" class="deploy-flash" aria-hidden="true" />
         <Transition name="fade-scale" mode="out-in">
           <div :key="displayedPlayer?.id" class="relative h-full w-full" :class="deploy ? `deploy-${deploy}-mon` : ''">
@@ -1242,13 +1257,16 @@ function onClick(e: MouseEvent) {
         </Transition>
       </div>
 
-      <BattleTrainerActor v-if="props.trainer" :character="props.trainer" :corrupted="props.trainerCorrupted" :event="trainerEvent" />
+      <BattleTrainerActor v-if="props.trainer" ref="trainerActor" :offstage="versus" :character="props.trainer" :corrupted="props.trainerCorrupted" :event="trainerEvent" />
 
       <BattleVersusIntro
         v-if="versus && versusAgainst"
         :title="props.versusTitle"
         :mon="displayedPlayer"
         :trainer="versusAgainst"
+        :leaving="versusLeaving"
+        :open-ms="versusOpenMs"
+        :landing="versusLanding"
       />
 
       <BattleInfoCard
