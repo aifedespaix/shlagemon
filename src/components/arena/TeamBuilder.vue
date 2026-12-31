@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
+import { toast } from '~/modules/toast'
 import { isLevelTooLow, matchupKind, minLevelFor, pickBestTeam } from '~/utils/arenaMatchup'
 
 /**
  * Préparation de l'équipe d'arène : le rang n affronte l'adversaire n.
  * Étroit (mobile) : une ligne par duel. Large : deux rosters face à face et
- * le duel sélectionné au centre. Dans les deux cas, ce sont les types
- * (pastilles rondes, avantage/désavantage) qui guident le choix.
+ * le duel sélectionné au centre. Chaque duel montre son avantage de types et
+ * son pronostic ; glisser un Shlagémon sur un autre rang les échange, et les
+ * pronostics annoncent le résultat avant de lâcher.
  */
 const emit = defineEmits<{
   (e: 'slot', index: number): void
   (e: 'auto'): void
+  (e: 'order'): void
   (e: 'fight'): void
 }>()
 
@@ -59,17 +62,90 @@ const blocker = computed<string | null>(() => {
 })
 const filled = computed(() => allies.value.filter(Boolean).length)
 
+const list = ref<HTMLElement | null>(null)
+const forecast = useArenaForecast()
+
+function swapRefusal(from: number, to: number) {
+  for (const [mon, rank] of [
+    [allies.value[from], to],
+    [allies.value[to], from],
+  ] as const) {
+    if (mon && isLevelTooLow(mon, foes.value[rank])) {
+      return {
+        name: t(mon.base.name),
+        level: minLevelFor(foes.value[rank]),
+        n: rank + 1,
+      }
+    }
+  }
+  return null
+}
+
+function swap(from: number, to: number) {
+  if (!allies.value[from])
+    return
+  const refusal = swapRefusal(from, to)
+  if (refusal) {
+    toast.info(t('components.arena.TeamBuilder.swapTooLow', refusal), { category: 'combat', level: 0 })
+    return
+  }
+  arena.swapPlayers(from, to)
+  focus.value = to
+}
+
+const drag = useSlotDrag(root, list, { onDrop: swap })
+const { from: dragFrom, over: dragOver, x: dragX, y: dragY } = drag
+const dragged = computed(() => dragFrom.value === null
+  ? null
+  : allies.value[dragFrom.value])
+
+/** Rang touché par l'échange en cours de glissement. */
+function previewed(i: number) {
+  const from = dragFrom.value
+  const to = dragOver.value
+  return from !== null && to !== null && from !== to && (i === from || i === to)
+}
+/** Allié qui occuperait ce rang si on lâchait maintenant. */
+function allyAt(i: number) {
+  if (!previewed(i))
+    return allies.value[i]
+  return allies.value[i === dragFrom.value
+    ? dragOver.value!
+    : dragFrom.value!]
+}
+const rows = computed(() => foes.value.map((foe, i) => {
+  const ally = allyAt(i)
+  return {
+    preview: previewed(i),
+    ally,
+    refused: !!ally && isLevelTooLow(ally, foe),
+    forecast: ally
+      ? forecast(ally, foe)
+      : null,
+  }
+}))
+
+function nudge(i: number, step: -1 | 1) {
+  const to = i + step
+  if (to < 0 || to >= foes.value.length)
+    return
+  swap(i, to)
+  nextTick(() => root.value?.querySelector<HTMLElement>(`[data-slot="${to}"] [data-drag]`)?.focus())
+}
+
 function kind(i: number) {
   const ally = allies.value[i]
   return ally
     ? matchupKind(ally, foes.value[i])
     : null
 }
+const verdicts = { win: 'i-carbon-checkmark', close: 'i-carbon-warning-alt', lose: 'i-carbon-close' } as const
 const tally = computed(() => {
-  const kinds = allies.value.map((_, i) => kind(i))
+  const list = rows.value.map(row => row.refused ? 'lose' : row.forecast?.verdict)
   return {
-    good: kinds.filter(k => k === 'good').length,
-    bad: kinds.filter(k => k === 'bad').length,
+    win: list.filter(v => v === 'win').length,
+    close: list.filter(v => v === 'close').length,
+    lose: list.filter(v => v === 'lose').length,
   }
 })
 
@@ -80,45 +156,69 @@ function choose(i: number) {
 </script>
 
 <template>
-  <div ref="root" class="builder">
+  <div ref="root" class="builder" :class="{ 'is-dragging': dragFrom !== null }">
     <div class="head">
       <div class="head-text">
         <h2>{{ t('components.arena.TeamBuilder.title') }}</h2>
         <p>{{ t('components.arena.TeamBuilder.hint') }}</p>
       </div>
       <div v-if="filled" class="tally" :aria-label="t('components.arena.TeamBuilder.tally', tally)">
-        <span class="tally-good"><span class="i-carbon-caret-up" aria-hidden="true" />{{ tally.good }}</span>
-        <span class="tally-bad"><span class="i-carbon-caret-down" aria-hidden="true" />{{ tally.bad }}</span>
+        <span v-for="(icon, verdict) in verdicts" v-show="tally[verdict]" :key="verdict" :class="`tally-${verdict}`">
+          <span :class="icon" aria-hidden="true" />{{ tally[verdict] }}
+        </span>
       </div>
     </div>
 
     <!-- Étroit : une ligne par duel -->
-    <ul v-if="!wide" class="duels tiny-scrollbar">
-      <li v-for="(foe, i) in foes" :key="foe.id" class="duel" :class="{ 'is-focus': focus === i }">
+    <ul v-if="!wide" ref="list" class="duels tiny-scrollbar">
+      <li
+        v-for="(foe, i) in foes"
+        :key="foe.id"
+        class="duel"
+        :data-slot="i"
+        :class="{ 'is-source': dragFrom === i, 'is-over': dragFrom !== null && dragOver === i && dragFrom !== i }"
+      >
         <span class="rank">{{ i + 1 }}</span>
-        <ArenaCombatant :mon="foe" side="enemy" sprite class="cell" />
+        <ArenaTile :mon="foe" side="enemy" class="cell" />
         <div class="vs">
           <span class="vs-text">VS</span>
           <ArenaMatchupBadge v-if="kind(i)" :kind="kind(i)!" compact />
         </div>
-        <div class="cell cell-ally">
-          <ArenaCombatant v-if="allies[i]" :mon="allies[i]!" side="player" sprite>
-            <template #aside>
-              <UiButton class="aside" variant="ghost" tone="neutral" size="xs" @click="choose(i)">
-                {{ t('components.arena.TeamBuilder.change') }}
-              </UiButton>
-            </template>
-          </ArenaCombatant>
+        <div
+          class="cell cell-ally"
+          :class="{ 'is-grabbable': allies[i] }"
+          @pointerdown="allies[i] && drag.start(i, $event)"
+        >
+          <button
+            v-if="allies[i]"
+            type="button"
+            data-drag
+            class="grip"
+            :aria-label="t('components.arena.TeamBuilder.move', { name: t(allies[i]!.base.name) })"
+            @pointerdown.stop="drag.start(i, $event, true)"
+            @keydown.up.prevent="nudge(i, -1)"
+            @keydown.down.prevent="nudge(i, 1)"
+          >
+            <span class="i-carbon-draggable" aria-hidden="true" />
+          </button>
+          <ArenaTile v-if="allies[i]" :mon="allies[i]!" side="player" @change="choose(i)" />
           <button v-else type="button" class="slot-empty text-blue-600 dark:text-blue-300" @click="choose(i)">
             <span class="i-carbon-add-large" aria-hidden="true" />
             {{ t('components.arena.TeamBuilder.choose') }}
           </button>
         </div>
+        <ArenaForecast
+          v-if="rows[i]?.forecast"
+          class="row-forecast"
+          :forecast="rows[i]!.forecast"
+          :refused="rows[i]!.refused"
+          :preview="rows[i]!.preview"
+        />
       </li>
     </ul>
 
     <!-- Large : deux rosters et le duel au centre -->
-    <div v-else class="wide tiny-scrollbar">
+    <div v-else ref="list" class="wide tiny-scrollbar">
       <ul class="roster is-foe">
         <li v-for="(foe, i) in foes" :key="foe.id">
           <button type="button" class="token is-foe" :class="{ 'is-focus': focus === i }" :aria-label="t(foe.base.name)" @click="focus = i">
@@ -142,6 +242,12 @@ function choose(i: number) {
           <span class="i-carbon-add-large" aria-hidden="true" />
           {{ t('components.arena.TeamBuilder.choose') }}
         </button>
+        <ArenaForecast
+          v-if="rows[focus]?.forecast"
+          :forecast="rows[focus]!.forecast"
+          :refused="rows[focus]!.refused"
+          :preview="rows[focus]!.preview"
+        />
         <UiButton v-if="allies[focus]" variant="tonal" tone="brand" @click="choose(focus)">
           {{ t('components.arena.TeamBuilder.change') }}
         </UiButton>
@@ -152,8 +258,19 @@ function choose(i: number) {
           <button
             type="button"
             class="token is-ally"
-            :class="{ 'is-focus': focus === i, 'is-empty': !allies[i] }"
+            data-drag
+            :data-slot="i"
+            :class="{
+              'is-focus': focus === i,
+              'is-empty': !allies[i],
+              'is-grabbable': allies[i],
+              'is-source': dragFrom === i,
+              'is-over': dragFrom !== null && dragOver === i && dragFrom !== i,
+            }"
             :aria-label="allies[i] ? t(allies[i]!.base.name) : t('components.arena.TeamBuilder.choose')"
+            @pointerdown="allies[i] && drag.start(i, $event)"
+            @keydown.up.prevent="nudge(i, -1)"
+            @keydown.down.prevent="nudge(i, 1)"
             @click="focus = i"
           >
             <ShlagemonImage
@@ -165,7 +282,14 @@ function choose(i: number) {
             />
             <span v-else class="i-carbon-add-large token-plus" aria-hidden="true" />
             <span class="token-rank">{{ i + 1 }}</span>
-            <ArenaMatchupBadge v-if="kind(i)" :kind="kind(i)!" compact class="token-matchup ring-2 ring-white dark:ring-slate-900" />
+            <span
+              v-if="rows[i]?.forecast"
+              class="token-verdict ring-2 ring-white dark:ring-slate-900"
+              :class="`tally-${rows[i]!.refused ? 'lose' : rows[i]!.forecast!.verdict}`"
+              aria-hidden="true"
+            >
+              <span :class="verdicts[rows[i]!.refused ? 'lose' : rows[i]!.forecast!.verdict]" />
+            </span>
           </button>
         </li>
       </ul>
@@ -181,18 +305,41 @@ function choose(i: number) {
         variant="tonal"
         tone="brand"
         size="sm"
+        :type="wide ? 'default' : 'icon'"
+        :aria-label="t('components.arena.TeamBuilder.auto')"
         :disabled="!canAuto"
         @click="emit('auto')"
       >
         <span class="i-carbon-magic-wand" aria-hidden="true" />
-        {{ t('components.arena.TeamBuilder.auto') }}
+        <template v-if="wide">
+          {{ t('components.arena.TeamBuilder.auto') }}
+        </template>
+      </UiButton>
+      <UiButton
+        v-tooltip="t('components.arena.TeamBuilder.orderHint')"
+        variant="outline"
+        tone="neutral"
+        size="sm"
+        :disabled="filled < 2"
+        @click="emit('order')"
+      >
+        <span class="i-carbon-arrows-vertical" aria-hidden="true" />
+        {{ t('components.arena.TeamBuilder.order') }}
       </UiButton>
       <slot name="extra" />
-      <span class="foot-count">{{ filled }}/{{ foes.length }}</span>
-      <UiButton variant="plain" tone="boss" :disabled="!complete" @click="emit('fight')">
+      <!-- Étroit : le bilan en haut suffit, la place va aux boutons. -->
+      <span v-if="wide" class="foot-count">{{ filled }}/{{ foes.length }}</span>
+      <UiButton class="ml-auto" variant="plain" tone="boss" :disabled="!complete" @click="emit('fight')">
         {{ t('components.arena.TeamBuilder.fight') }}
       </UiButton>
     </div>
+    <Teleport to="body">
+      <div v-if="dragged" class="drag-ghost" :style="{ transform: `translate(${dragX}px, ${dragY}px)` }" aria-hidden="true">
+        <div class="ghost-card">
+          <ShlagemonImage :id="dragged.base.id" :alt="t(dragged.base.name)" :shiny="dragged.isShiny" :ultra="dragged.isUltra" class="ghost-img" />
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -252,16 +399,24 @@ p {
   font-size: 11px;
   font-weight: 800;
 }
-.tally-good {
+.tally-win {
   background: var(--sc-chip-new-bg, #dcfce7);
   color: var(--sc-chip-new-fg, #166534);
 }
-.tally-bad {
+.tally-close {
+  background: #fef3c7;
+  color: #92400e;
+}
+.tally-lose {
   background: var(--sc-stripe-red-a, #fee2e2);
   color: var(--sc-stripe-red-fg, #7f1d1d);
 }
 .tally span > span:first-child {
-  font-size: 16px;
+  margin-right: 2px;
+  font-size: 14px;
+}
+.tally span {
+  padding-left: 4px;
 }
 
 /* ---- Étroit ---- */
@@ -280,7 +435,7 @@ p {
   grid-template-columns: 16px minmax(0, 1fr) 34px minmax(0, 1fr);
   gap: 6px;
   align-items: start;
-  padding: 8px 6px;
+  padding: 6px;
   border-radius: 12px;
   border: 1px solid rgb(148 163 184 / 0.35);
 }
@@ -306,7 +461,11 @@ p {
 .cell {
   min-width: 0;
 }
+.row-forecast {
+  grid-column: 2 / -1;
+}
 .cell-ally {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -314,6 +473,74 @@ p {
 }
 .cell-ally > .slot-empty {
   flex: 1;
+}
+.is-grabbable {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.is-grabbable :deep(img) {
+  -webkit-user-drag: none;
+}
+.is-dragging,
+.is-dragging * {
+  cursor: grabbing !important;
+}
+.grip {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 20px;
+  touch-action: none;
+  cursor: grab;
+}
+.duel.is-source {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.duel.is-over {
+  border-color: rgb(var(--brand-solid));
+  box-shadow: 0 0 0 2px rgb(var(--brand-solid));
+  background: rgb(var(--brand-solid) / 0.08);
+}
+.token.is-source {
+  opacity: 0.55;
+}
+.token.is-over {
+  box-shadow: 0 0 0 4px rgb(var(--brand-solid));
+}
+.drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+/* Au-dessus du doigt : sinon on ne voit pas ce qu'on tient. */
+.ghost-card {
+  width: 72px;
+  height: 72px;
+  margin: -84px 0 0 -36px;
+  padding: 4px;
+  border-radius: 16px;
+  border: 3px solid #3b82f6;
+  background: rgb(255 255 255 / 0.95);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
+}
+:global(html.dark .ghost-card) {
+  background: rgb(15 23 42 / 0.95);
+}
+.ghost-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .slot-empty {
   display: flex;
@@ -399,11 +626,16 @@ p {
   font-size: 11px;
   font-weight: 800;
 }
-.token-matchup {
+.token-verdict {
   position: absolute;
   right: -8px;
   bottom: -8px;
-  padding: 0 2px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  font-size: 14px;
 }
 .center {
   display: flex;
@@ -428,6 +660,7 @@ p {
 /* ---- Pied ---- */
 .foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding: 10px 12px;

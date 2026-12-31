@@ -27,9 +27,10 @@ components:
       debug:
         finish: Terminer l'arène instantanément
       levelHeal: 'Niveau gagné : +{n} PV'
+      orderKept: C'est déjà le meilleur ordre pour cette équipe
     SelectionModal:
       title: 'Duel {n} : contre {name}'
-      hint: Les types qui l'emportent sont en tête. Touche un Shlagémon pour le choisir.
+      hint: Les meilleurs pronostics sont en tête. Touche un Shlagémon pour le choisir.
       close: Fermer
       sort: Trier la liste
       sortAdvice: Conseillés
@@ -37,7 +38,7 @@ components:
       level: Nv {n}
       advice: Meilleur choix
       current: Choisi ici
-      elsewhere: Placé sur un autre duel
+      elsewhere: Déjà placé
       busy: Occupé
       tooLow: 'Niveau trop bas : il faut au moins {n}'
     MatchupBadge:
@@ -46,17 +47,21 @@ components:
       bad: Désavantage
     TeamBuilder:
       title: Compose ton équipe
-      hint: Chaque Shlagémon affronte l'adversaire de son rang. Touche un type pour voir ses forces et faiblesses.
-      tally: '{good} avantages, {bad} désavantages'
+      hint: Glisse tes Shlagémons pour changer l'ordre.
+      tally: '{win} duels gagnés, {close} serrés, {lose} perdus'
       choose: Choisir
       change: Changer
       duel: Duel {n} sur {total}
       quit: Abandonner
       auto: Auto
-      autoHint: Choisit l'équipe selon les niveaux et les avantages de types
+      autoHint: Choisit l'équipe qui a les meilleurs pronostics
       fight: Combattre
       noCandidate: "Aucun Shlagémon assez haut niveau pour le duel {n} : il faut au moins le niveau {level}. Fais-en gagner de l'expérience."
       tooLow: '{name} est trop bas niveau pour le duel {n} : il faut au moins le niveau {level}.'
+      move: Déplacer {name} (flèches haut et bas)
+      order: Ordonner
+      orderHint: Range ton équipe aux meilleurs rangs, sans changer de Shlagémons
+      swapTooLow: '{name} a besoin du niveau {level} pour le rang {n}'
     BattleHeader:
       duel: Duel {n}/{total}
       progress: Progression des duels
@@ -134,6 +139,16 @@ components:
       duel: Duel {n}/{total}
       last: Dernier duel !
       versus: contre
+    Forecast:
+      win: ✓ Tu gagnes
+      close: ≈ Serré
+      lose: ✕ Tu perds
+      refused: ✕ Niveau trop bas
+      detail: Il te faut {win} s pour le mettre K.O., il lui en faut {lose} pour t'avoir.
+    Tile:
+      level: Nv {n}
+      info: Fiche de {name}, niveau {level}
+      change: Remplacer {name}, niveau {level}
   audio:
     SettingsModal:
       title: Son

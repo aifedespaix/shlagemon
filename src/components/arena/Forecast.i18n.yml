@@ -1,0 +1,12 @@
+fr:
+  win: ✓ Tu gagnes
+  close: ≈ Serré
+  lose: ✕ Tu perds
+  refused: ✕ Niveau trop bas
+  detail: Il te faut {win} s pour le mettre K.O., il lui en faut {lose} pour t'avoir.
+en:
+  win: ✓ You win
+  close: ≈ Close call
+  lose: ✕ You lose
+  refused: ✕ Level too low
+  detail: You need {win}s to knock it out, it needs {lose}s to get you.

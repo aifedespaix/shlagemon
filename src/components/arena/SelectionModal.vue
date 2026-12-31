@@ -33,16 +33,18 @@ const open = useVModel(props, 'modelValue', emit)
 const { t } = useI18n()
 const dex = useShlagedexStore()
 const busyIds = useBusyShlagemonIds()
+const forecast = useArenaForecast()
 
 type Sort = 'advice' | 'level'
 const sort = ref<Sort>('advice')
 
 const ordered = computed(() => {
   const list = sort.value === 'advice'
-    ? sortByAdvantage(dex.shlagemons, props.mon)
+    ? sortByAdvantage(dex.shlagemons, props.mon, (ally, foe) => Math.log(forecast(ally, foe).margin))
     : [...dex.shlagemons].sort((a, b) => b.lvl - a.lvl)
   return list.map(m => ({
     mon: m,
+    verdict: forecast(m, props.mon).verdict,
     kind: matchupKind(m, props.mon),
     busy: busyIds.value.includes(m.id),
     tooLow: isLevelTooLow(m, props.mon),
@@ -111,6 +113,7 @@ function pick(mon: DexShlagemon) {
                 <span class="flex-none text-xs text-gray-600 dark:text-gray-300">{{ t('components.arena.SelectionModal.level', { n: row.mon.lvl }) }}</span>
               </span>
               <span class="mt-1 flex flex-wrap items-center gap-1.5">
+                <span v-if="!row.tooLow" class="note" :class="`is-${row.verdict}`">{{ t(`components.arena.Forecast.${row.verdict}`) }}</span>
                 <span v-if="row.tooLow" class="note">{{ t('components.arena.SelectionModal.tooLow', { n: minLevel }) }}</span>
                 <span v-else-if="row.busy" class="note">{{ t('components.arena.SelectionModal.busy') }}</span>
                 <span v-else-if="row.mon.id === initial?.id" class="note">{{ t('components.arena.SelectionModal.current') }}</span>
@@ -171,6 +174,18 @@ function pick(mon: DexShlagemon) {
   padding: 1px 8px;
   border-radius: 99px;
   background: rgb(148 163 184 / 0.25);
+}
+.arena-pick-dialog .note.is-win {
+  background: #dcfce7;
+  color: #166534;
+}
+.arena-pick-dialog .note.is-close {
+  background: #fef3c7;
+  color: #92400e;
+}
+.arena-pick-dialog .note.is-lose {
+  background: #fee2e2;
+  color: #7f1d1d;
 }
 .arena-pick-dialog .note.is-advice {
   background: rgb(var(--brand-solid) / 0.16);

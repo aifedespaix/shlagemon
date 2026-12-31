@@ -103,11 +103,23 @@ export const useArenaStore = defineStore('arena', () => {
 
   function selectPlayer(index: number, id: string | null) {
     if (id) {
+      // Déjà placé ailleurs : les deux rangs échangent leurs places.
       const other = selections.value.findIndex((s, i) => s === id && i !== index)
       if (other !== -1)
-        selections.value[other] = null
+        selections.value[other] = selections.value[index] ?? null
     }
     selections.value[index] = id
+  }
+
+  /** Échange deux rangs (un rang vide compte : le Shlagémon s'y déplace). */
+  function swapPlayers(a: number, b: number) {
+    const next = [...selections.value]
+    if (a === b || a < 0 || b < 0 || a >= next.length || b >= next.length)
+      return
+    const held = next[a]
+    next[a] = next[b]
+    next[b] = held
+    selections.value = next
   }
 
   function start(player: DexShlagemon[], enemy: DexShlagemon[]) {
@@ -227,6 +239,7 @@ export const useArenaStore = defineStore('arena', () => {
     open,
     setLineup,
     selectPlayer,
+    swapPlayers,
     start,
     finish,
     reset,
