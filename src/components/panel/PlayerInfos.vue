@@ -27,7 +27,7 @@ const currentBallCount = computed(() => ballStore.current
   <div class="w-full inline-flex items-center justify-around gap-3 rounded bg-white p-1 text-xs font-mono dark:bg-gray-900 sm:text-sm">
     <span
       v-if="player.pseudo"
-      v-tooltip="t(`components.room.Modal.titles.${room.title}`)"
+      v-tooltip="t(`components.room.View.titles.${room.title}`)"
       class="min-w-0 flex items-center gap-1 border-2 rounded-md px-1 font-bold"
       :class="roomFrames.find(f => f.id === room.frame)?.style"
     >

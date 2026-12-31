@@ -5,8 +5,7 @@ en:
     title: Title
     frame: Frame
     wall: Wall
-    decor: Stuff
-  need: '{have}/{n} achievements'
+    decor: Furniture
   box: Loot box
   fromBox: '{choice}: found in legendary boxes.'
   secret: Secret
@@ -54,8 +53,7 @@ fr:
     title: Titre
     frame: Cadre
     wall: Mur
-    decor: Objets
-  need: '{have}/{n} succès'
+    decor: Meubles
   box: Butin
   fromBox: '{choice} : se trouve dans les boîtes légendaires.'
   secret: Secret

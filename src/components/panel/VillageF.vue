@@ -14,7 +14,7 @@ const { t } = useI18n()
 
 /** Fenêtre trop basse pour les deux cartes : on n'en montre qu'une. */
 const shown = ref<VfMissionId>(VF_MISSIONS[0].id)
-type View = { name: 'hub' | 'signal' | 'landing' } | { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }
+type View = { name: 'hub' | 'room' | 'signal' | 'landing' } | { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }
 // Avant le QG : capter le signal des résistants, puis débarquer (une seule fois).
 const view = ref<View>({
   name: !vf.found
@@ -49,11 +49,13 @@ const missions = computed(() => VF_MISSIONS.map(({ id, village }) => {
 
 /** Au-dessus du QG, « Quitter » ferme le panneau ; dans un jeu, il y ramène. */
 const top = computed(() => ['hub', 'signal', 'landing'].includes(view.value.name))
-const title = computed(() => view.value.name === 'signal'
-  ? t('components.panel.VillageF.radio')
-  : top.value
-    ? t('components.panel.VillageF.title')
-    : t(`components.panel.VillageF.${view.value.name}`))
+const title = computed(() => {
+  if (view.value.name === 'room')
+    return t('components.room.View.title')
+  if (view.value.name === 'signal')
+    return t('components.panel.VillageF.radio')
+  return t(`components.panel.VillageF.${top.value ? 'title' : view.value.name}`)
+})
 
 function exit() {
   if (top.value)
@@ -71,7 +73,8 @@ function exit() {
     :show-footer="false"
     @exit="exit"
   >
-    <template v-if="view.name === 'signal'">
+    <RoomView v-if="view.name === 'room'" />
+    <template v-else-if="view.name === 'signal'">
       <VillageFRadio v-if="vf.bottle >= VF_BOTTLE_WINS" mission="signal" @back="seeMap" />
       <p v-else class="m-auto max-w-sm text-center">
         {{ t('components.panel.VillageF.silence') }}
@@ -83,9 +86,16 @@ function exit() {
     <VillageFTags v-else-if="view.name === 'tags'" :mission="view.mission" />
     <VillageFRaid v-else-if="view.name === 'raid'" :mission="view.mission" @back="back" />
     <div v-else class="hq">
-      <p class="m-0 text-center text-sm text-gray-600 dark:text-gray-300">
-        {{ t('components.panel.VillageF.freed', { n: vf.freedCount, total: missions.length }) }}
-      </p>
+      <!-- Sur une seule ligne : aux petites hauteurs, le hub n'a pas un pixel à perdre. -->
+      <div class="flex items-center justify-between gap-2">
+        <p class="m-0 text-sm text-gray-600 dark:text-gray-300">
+          {{ t('components.panel.VillageF.freed', { n: vf.freedCount, total: missions.length }) }}
+        </p>
+        <UiButton class="shrink-0" variant="tonal" tone="neutral" size="sm" native-type="button" data-test="vf-room" @click="view = { name: 'room' }">
+          <span class="i-mdi:bed" aria-hidden="true" />
+          {{ t('components.room.View.open') }}
+        </UiButton>
+      </div>
       <div class="hq__tabs">
         <UiButton v-for="m in missions" :key="m.id" size="sm" :variant="shown === m.id ? 'tonal' : 'ghost'" native-type="button" :aria-pressed="shown === m.id" @click="shown = m.id">
           {{ t(`components.panel.VillageF.tab.${m.id}`) }}

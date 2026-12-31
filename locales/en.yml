@@ -2636,6 +2636,7 @@ components:
       daily: Daily reward
       dailyDescription: See the login calendar and the countdown to the next box.
       dailyOpen: Open
+      name: Your name
     ShortcutsSection:
       title: Keyboard shortcuts
       description: Bind a key to an item to use it in one move. Click the key, then press the new one.
@@ -6629,6 +6630,71 @@ components:
       save: Save the name
       shelf: Trophy shelf
       empty: Your achievements will fill the shelf.
+      hint: Drag furniture around. Tap one to flip or store it.
+      changeName: Name
+      flip: Flip
+      store: Store
+      tidy: Reset layout
+      items:
+        window: Window
+        sign: Name plate
+        shelf: Trophy shelf
+        bed: Bed
+        pizza: Pizza slice
+        plant: Cactus
+        poster: Poster
+        disco: Disco mirror
+        toilet: Throne
+        lavalamp: Lava lamp
+        slot: Slot machine
+        jacuzzi: Hot tub
+    View:
+      open: My bedroom
+      title: My bedroom
+      tabs:
+        title: Title
+        frame: Frame
+        wall: Wall
+        decor: Furniture
+      box: Loot box
+      fromBox: '{choice}: found in legendary boxes.'
+      secret: Secret
+      missing: '{choice}: {n} more achievements.'
+      missingSecret: A well-hidden achievement unlocks this.
+      titles:
+        nobody: Total nobody
+        regular: Barfly
+        binman: Elite binman
+        sleeper: Walking mattress
+        gambler: Professionally broke
+        collector: Compulsive collector
+        menace: Public menace
+        legend: Local legend
+        resistant: In the resistance from hour one
+      frames:
+        none: None
+        bronze: Bronze
+        silver: Silver
+        gold: Gold
+        toxic: Toxic
+        royal: Royal
+        neon: Neon
+      walls:
+        damp: Mould
+        stripes: Stripes
+        dots: Polka dots
+        night: Starry night
+        lingots: Gold bars
+      decors:
+        pizza: Pizza slice
+        plant: Cactus
+        poster: Poster
+        disco: Disco mirror
+        crown: Crown
+        toilet: Throne
+        lavalamp: Lava lamp
+        slot: Slot machine
+        jacuzzi: Hot tub
   workbench:
     Melt:
       potions: Three of a kind, one grade up
