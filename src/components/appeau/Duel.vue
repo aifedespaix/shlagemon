@@ -265,7 +265,8 @@ useVillageExitGuard(() => fighting.value
     }
   : null)
 
-// Comme en arène : potions du joueur en pause, sac et Shlagédex fermés, principal rendu à la sortie.
+// Potions du joueur en pause, sac et Shlagédex fermés, principal rendu à la sortie.
+// Les quêtes et succès restent ouverts : les consulter ne change rien au duel.
 let savedActive: DexShlagemon | null = null
 onMounted(() => audio.fadeToMusic(APPEAU_DUEL_MUSIC))
 // En quittant le village, c'est la musique de la destination qui prend le relais.
@@ -276,7 +277,9 @@ onUnmounted(() => {
 onMounted(() => {
   savedActive = dex.activeShlagemon
   dex.suspendEffects()
-  featureLock.lockAll()
+  featureLock.lockInventory()
+  featureLock.lockShlagedex()
+  featureLock.lockZones()
 })
 onUnmounted(() => {
   stopTimers()

@@ -9,7 +9,6 @@ const layout = useLayoutStore()
 const dialog = useDialogStore()
 const inventory = useInventoryStore()
 const usage = useItemUsageStore()
-const arena = useArenaStore()
 const achievements = useAchievementsStore()
 const shlagedex = useShlagedexStore()
 const panel = useMainPanelStore()
@@ -21,13 +20,14 @@ const newZoneCount = computed(() => visit.newZoneCount)
 const newItemCount = computed(() => usage.unusedItemCount)
 const newDexCount = computed(() => shlagedex.newCount)
 
-const menuDisabled = computed(() => dialog.isDialogVisible || panel.current === 'arena')
+// L'arène ne ferme rien, comme sur PC : seules les potions y sont bloquées.
+const menuDisabled = computed(() => dialog.isDialogVisible)
 const dexDisabled = computed(() => menuDisabled.value || shlagedex.shlagemons.length === 0)
 const achievementsDisabled = computed(() => menuDisabled.value || (!achievements.hasAny && shlagedex.shlagemons.length === 0))
 const quests = useQuests()
 const hasNewAchievements = computed(() => achievements.hasNewUnlocked && !quests.rewardCount.value)
 const inventoryDisabled = computed(() =>
-  menuDisabled.value || inventory.list.length === 0 || arena.inBattle || lockStore.isInventoryLocked,
+  menuDisabled.value || inventory.list.length === 0 || lockStore.isInventoryLocked,
 )
 
 function toggleInventory() {

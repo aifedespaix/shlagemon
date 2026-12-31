@@ -599,7 +599,6 @@ function noteCowardice() {
 onMounted(() => {
   featureLock.lockShlagedex()
   featureLock.lockZones()
-  featureLock.lockAchievements()
   battleCooldown.reset()
 })
 onUnmounted(() => {
