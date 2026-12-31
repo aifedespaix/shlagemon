@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useDark, useMounted, useToggle } from '@vueuse/core'
 import { getFestivalTrack, getRandomHomeTrack, isHomeTrack } from '~/data/music'
+import { allShlagemons } from '~/data/shlagemons'
 import { allowDirectGameEntry } from '~/utils/gameEntry'
 import { localizedPath } from '~/utils/localized-path'
 
@@ -196,7 +197,7 @@ async function toggleLanguage() {
           <h3 class="mb-1 text-gray-800 font-semibold dark:text-gray-100">
             {{ t('pages.home.about.catchTitle') }}
           </h3>
-          <p>{{ t('pages.home.about.catch') }}</p>
+          <p>{{ t('pages.home.about.catch', { count: allShlagemons.length }) }}</p>
         </div>
         <div>
           <h3 class="mb-1 text-gray-800 font-semibold dark:text-gray-100">

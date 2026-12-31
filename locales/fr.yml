@@ -13287,7 +13287,7 @@ pages:
       title: Un jeu de capture et de combat complètement shlag
       intro: "Shlagémon est un jeu gratuit qui se joue directement dans le navigateur, sur ordinateur comme sur mobile, sans rien installer. C'est une parodie de Pokémon : les monstres sont moches, ils sentent mauvais et le monde est sur le point de pourrir."
       catchTitle: Capture et collectionne
-      catch: Plus de 200 Shlagémons à attraper, avec leurs types, leurs évolutions et leurs versions chromatiques, à ranger dans ton Shlagédex.
+      catch: '{count} Shlagémons à attraper, avec leurs types, leurs évolutions et leurs versions chromatiques, à ranger dans ton Shlagédex.'
       battleTitle: Combats et progression
       battle: Affronte des dresseurs, des champions d'arène et des rois de village, améliore ton équipe et explore des zones de plus en plus délirantes.
       freeTitle: Gratuit et sans compte

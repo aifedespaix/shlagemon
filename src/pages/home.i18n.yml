@@ -14,7 +14,7 @@ fr:
     title: Un jeu de capture et de combat complètement shlag
     intro: "Shlagémon est un jeu gratuit qui se joue directement dans le navigateur, sur ordinateur comme sur mobile, sans rien installer. C'est une parodie de Pokémon : les monstres sont moches, ils sentent mauvais et le monde est sur le point de pourrir."
     catchTitle: Capture et collectionne
-    catch: 'Plus de 200 Shlagémons à attraper, avec leurs types, leurs évolutions et leurs versions chromatiques, à ranger dans ton Shlagédex.'
+    catch: '{count} Shlagémons à attraper, avec leurs types, leurs évolutions et leurs versions chromatiques, à ranger dans ton Shlagédex.'
     battleTitle: Combats et progression
     battle: "Affronte des dresseurs, des champions d'arène et des rois de village, améliore ton équipe et explore des zones de plus en plus délirantes."
     freeTitle: Gratuit et sans compte
@@ -39,7 +39,7 @@ en:
     title: A thoroughly smelly monster-catching and battling game
     intro: 'Shlagemon is a free game you play right in your browser, on desktop or mobile, with nothing to install. It is a Pokémon parody where the monsters are ugly, they stink and the world is about to rot.'
     catchTitle: Catch and collect
-    catch: 'Over 200 Shlagemons to catch, with their types, evolutions and shiny versions, all stored in your Shlagedex.'
+    catch: '{count} Shlagemons to catch, with their types, evolutions and shiny versions, all stored in your Shlagedex.'
     battleTitle: Battles and progression
     battle: 'Fight trainers, gym champions and village kings, upgrade your team and explore ever more outrageous zones.'
     freeTitle: 'Free, no account needed'

@@ -13285,7 +13285,7 @@ pages:
       title: A thoroughly smelly monster-catching and battling game
       intro: Shlagemon is a free game you play right in your browser, on desktop or mobile, with nothing to install. It is a Pokémon parody where the monsters are ugly, they stink and the world is about to rot.
       catchTitle: Catch and collect
-      catch: Over 200 Shlagemons to catch, with their types, evolutions and shiny versions, all stored in your Shlagedex.
+      catch: '{count} Shlagemons to catch, with their types, evolutions and shiny versions, all stored in your Shlagedex.'
       battleTitle: Battles and progression
       battle: Fight trainers, gym champions and village kings, upgrade your team and explore ever more outrageous zones.
       freeTitle: Free, no account needed
