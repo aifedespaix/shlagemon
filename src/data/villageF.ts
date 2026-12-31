@@ -32,3 +32,7 @@ export function vfGuards(id: VfMissionId, bonus = 0) {
   const { rond, ...others } = RULES(VF_YARDS[id].level).guards as Record<string, number>
   return Math.max(1, rond - bonus) + Object.values(others).reduce((sum, n) => sum + n, 0)
 }
+
+/** Trois murs tagués au plus comptent ; chacun ralentit la détection des gardes. */
+export const VF_TAGS_MAX = 3
+export const VF_TAG_SLOWDOWN = 0.15

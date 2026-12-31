@@ -1,6 +1,6 @@
 import type { VfMissionId } from '~/data/villageF'
 import { defineStore } from 'pinia'
-import { VF_CAPTURES_NEEDED, VF_GUARDS_SWING, VF_MISSIONS, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
+import { VF_CAPTURES_NEEDED, VF_GUARDS_SWING, VF_MISSIONS, VF_TAGS_MAX, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 
 type PerMission = Partial<Record<VfMissionId, number>>
@@ -21,6 +21,11 @@ export const useVillageFStore = defineStore('villageF', () => {
   /** Meilleur service à la douane : contacts admis moins fachos admis. */
   const customs = ref<PerMission>({})
 
+  /** Murs tagués lors de la meilleure sortie, par mission. */
+  const tags = ref<PerMission>({})
+  /** Meilleures étoiles de chaque pochoir : une entrée par pochoir au plus. */
+  const stencils = ref<Record<string, number>>({})
+
   const freedCount = computed(() => Object.keys(raid.value).length)
 
   function keepBest(target: Ref<PerMission>, id: VfMissionId, stars: number) {
@@ -34,6 +39,17 @@ export const useVillageFStore = defineStore('villageF', () => {
 
   const winCustoms = (id: VfMissionId, bonus: number) =>
     keepBest(customs, id, Math.max(-VF_GUARDS_SWING, Math.min(VF_GUARDS_SWING, bonus)))
+
+  const winTags = (id: VfMissionId, walls: number) => keepBest(tags, id, Math.min(VF_TAGS_MAX, walls))
+  /** `known` écarte les textes libres : la sauvegarde reste bornée. */
+  function keepStencil(id: string, stars: number, known: boolean) {
+    if (known) {
+      stencils.value = {
+        ...stencils.value,
+        [id]: Math.max(stars, stencils.value[id] ?? 0),
+      }
+    }
+  }
 
   /** Un combat ou une capture ne compte que pour une mission captée et pas encore libérée. */
   function count(target: Ref<PerMission>, max: number, zoneId: string) {
@@ -59,9 +75,15 @@ export const useVillageFStore = defineStore('villageF', () => {
     captures.value = {}
     raid.value = {}
     customs.value = {}
+    tags.value = {}
+    stencils.value = {}
   }
 
   return {
+    tags,
+    stencils,
+    winTags,
+    keepStencil,
     customs,
     winCustoms,
     radio,

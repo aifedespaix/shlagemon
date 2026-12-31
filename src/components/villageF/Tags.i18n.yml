@@ -1,0 +1,357 @@
+fr:
+  title: Les tags
+  wall: 'Mur {n}/{total}'
+  tagged: '{n}/3 murs tagués'
+  effect: 'Repérage des gardes −{n} %'
+  noEffect: Tague pour les ralentir
+  stick: Poser le pochoir
+  remove: Retirer le pochoir
+  removeAt: 'Retirer · {n} %'
+  validate: Signer
+  shake: Secouer
+  size: Taille
+  paint: Peinture restante
+  restart: Recommencer
+  next: Mur suivant
+  another: Encore un pochoir
+  done: Affiche ruinée.
+  signed: C’est signé.
+  now: 'Ça dit maintenant : « {text} »'
+  stars: '{n} étoiles sur 3'
+  unlocked: 'Nouveaux pochoirs : {list}.'
+  free: Tag libre
+  mine: Mon texte
+  text: Ton slogan
+  font: 'Police {name}'
+  cut: Découper le pochoir
+  cancel: Annuler
+  locked: 'Encore {n} étoile(s) pour « {name} ».'
+  previous: Pochoirs précédents
+  following: Pochoirs suivants
+  stage: Affiche à taguer
+  color: 'Couleur {name}'
+  cap: 'Jet {name}'
+  hint: 'Choisis un pochoir, place-le, puis pose-le.'
+  hintPaint: 'Arrose le trou, déborde sans crainte.'
+  hintFree: 'Tag libre : fais ce que tu veux, puis signe.'
+  ready: 'C’est bon : fignole, puis retire.'
+  missing: Il manque de la peinture dans le trou.
+  empty: 'Bombe vide : secoue-la.'
+  colors:
+    black: noir
+    red: rouge
+    yellow: jaune
+    green: vert
+    blue: bleu
+    purple: violet
+    white: blanc
+  caps:
+    - fin
+    - moyen
+    - gros
+  names:
+    moustache: La moustache
+    clownNose: Le nez de clown
+    crown: La couronne en carton
+    anarchyA: "Le A de l'anarchie"
+    donkeyEars: "Les oreilles d'âne"
+    arrows: Les trois flèches
+    rainbowHeart: Le cœur arc-en-ciel
+    no: Un NON énorme
+    antifa: ANTIFA en grand
+    star: "L'étoile"
+    equality: "L'égalité"
+    glasses: Les lunettes de travers
+    horns: Les cornes
+    shush: CHUT
+    rat: Le rat
+    bolt: "L'éclair"
+    tear: La grosse larme
+    brows: Les gros sourcils
+    boo: BOUH
+    exclamation: Le point d’exclamation
+    question: Le point d’interrogation
+    gapSmile: Le sourire édenté
+    clownMouth: La bouche de clown
+    pigNose: Le nez de cochon
+    shame: LA HONTE
+    n161: '161'
+    poo: La crotte
+    fly: La mouche
+    halo: L’auréole
+    tongue: La langue tirée
+    eyepatch: Le bandeau de pirate
+    thumbDown: Le pouce en bas
+    resist: RÉSISTE
+    notHere: PAS DE FACHOS ICI
+    forbidden: Interdit aux fachos
+    bin: À la poubelle
+    broom: Le coup de balai
+    ghost: Le fantôme
+    flame: La flamme
+    solidarity: SOLI DARITÉ
+    noGods: NI DIEU NI MAÎTRE
+    peace: La paix
+    sun: Le soleil
+    rainbow: "L'arc-en-ciel"
+    skull: La tête de mort
+    chain: La chaîne brisée
+    noPasaran: NO PASARÁN
+    fist: Le poing levé
+    cat: Le chat noir
+    flag: Le drapeau
+    rose: La rose
+    siamo: SIAMO TUTTI ANTIFASCISTI
+    megaphone: Le mégaphone
+    dove: La colombe
+    barricade: La barricade
+  words:
+    no:
+      - NON
+    antifa:
+      - ANTI
+      - FA
+    shush:
+      - CHUT
+    boo:
+      - BOUH
+    shame:
+      - LA
+      - HONTE
+    n161:
+      - '161'
+    resist:
+      - RÉSISTE
+    notHere:
+      - PAS DE
+      - FACHOS ICI
+    solidarity:
+      - SOLI
+      - DARITÉ
+    noGods:
+      - NI DIEU
+      - NI MAÎTRE
+    noPasaran:
+      - NO
+      - PASARÁN
+    siamo:
+      - SIAMO TUTTI
+      - ANTIFASCISTI
+  slogans:
+    proute: ON NE PEUT PLUS RIEN DIRE (24 H/24)
+    trompe: LE MUR SERA PAYÉ PAR CEUX QUI LE VOIENT
+    marcon: TRAVERSE LA RUE (PAS LA MIENNE)
+    lahaine: "L'ARGENT DE L'EUROPE D'ABORD"
+    bavardella: LES FRANÇAIS VEULENT DES RÉPONSES. BIENTÔT.
+    putain: 'TON JARDIN EST À MOI, HISTORIQUEMENT'
+    muscle: 'PARLE LIBREMENT : ABONNE-TOI OU TAIS-TOI'
+    moranus: "JE TRIE PAS, J'AI UN NUANCIER"
+    zemmerde: TON PRÉNOM EST INTERDIT
+    vote: VOTEZ ZEMMERDE
+    control: VIVE LE CONTRÔLE
+    order: "MOI, JE SUIS L'ORDRE"
+  signs:
+    proute: PROUTE TV
+    trompe: 'TROMPE, TOUJOURS GAGNANT'
+    marcon: EN MÊME TEMPS
+    lahaine: LAHAINE 2027
+    bavardella: 'BAVARDELLA, EN DIRECT'
+    putain: OPÉRATION SPÉCIALE
+    muscle: ÉTRON MUSCLE
+    moranus: MORANUS
+    zemmerde: 'ZEMMERDE, TOUT COURT'
+    vote: 'ZEMMERDE, TOUT COURT'
+    control: 'TROMPE, TOUJOURS GAGNANT'
+    order: LAHAINE 2027
+  twists:
+    vote:
+      name: Changer le bulletin
+      strike: ZEM
+      after: VOTEZ MERDE
+    control:
+      name: Rectifier le programme
+      strike: TRÔLE
+      after: VIVE LE CON
+    order:
+      name: La lettre qui manque
+      at: "L'ORD"
+      letter: U
+      after: "MOI, JE SUIS L'ORDURE"
+en:
+  title: Tagging
+  wall: 'Wall {n}/{total}'
+  tagged: '{n}/3 walls tagged'
+  effect: 'Guard spotting −{n}%'
+  noEffect: Tag to slow the guards
+  stick: Stick the stencil
+  remove: Peel the stencil off
+  removeAt: 'Peel off · {n}%'
+  validate: Sign
+  shake: Shake
+  size: Size
+  paint: Paint left
+  restart: Restart
+  next: Next wall
+  another: One more stencil
+  done: Poster ruined.
+  signed: Signed.
+  now: 'It now reads: "{text}"'
+  stars: '{n} stars out of 3'
+  unlocked: 'New stencils: {list}.'
+  free: Free tag
+  mine: My text
+  text: Your slogan
+  font: 'Font {name}'
+  cut: Cut the stencil
+  cancel: Cancel
+  locked: '{n} more star(s) to get "{name}".'
+  previous: Previous stencils
+  following: Next stencils
+  stage: Poster to tag
+  color: 'Colour {name}'
+  cap: '{name} nozzle'
+  hint: 'Pick a stencil, place it, then stick it.'
+  hintPaint: 'Fill the hole, spill all you like.'
+  hintFree: 'Free tag: do what you want, then sign.'
+  ready: 'Good: touch it up, then peel it off.'
+  missing: Some paint is missing in the hole.
+  empty: 'Empty can: shake it.'
+  colors:
+    black: black
+    red: red
+    yellow: yellow
+    green: green
+    blue: blue
+    purple: purple
+    white: white
+  caps:
+    - Fine
+    - Medium
+    - Wide
+  names:
+    moustache: Moustache
+    clownNose: Clown nose
+    crown: Cardboard crown
+    anarchyA: Anarchy A
+    donkeyEars: Donkey ears
+    arrows: Three arrows
+    rainbowHeart: Rainbow heart
+    no: A huge NO
+    antifa: ANTIFA in big letters
+    star: Star
+    equality: Equals
+    glasses: Wonky glasses
+    horns: Horns
+    shush: Hush
+    rat: Rat
+    bolt: Lightning
+    tear: Big tear
+    brows: Thick eyebrows
+    boo: Boo
+    exclamation: Exclamation mark
+    question: Question mark
+    gapSmile: Gap-toothed grin
+    clownMouth: Clown mouth
+    pigNose: Pig snout
+    shame: Shame
+    n161: '161'
+    poo: Turd
+    fly: Fly
+    halo: Halo
+    tongue: Tongue out
+    eyepatch: Eye patch
+    thumbDown: Thumbs down
+    resist: Resist
+    notHere: No fascists here
+    forbidden: No fascists sign
+    bin: In the bin
+    broom: Sweep them out
+    ghost: Ghost
+    flame: Flame
+    solidarity: Solidarity
+    noGods: No gods no masters
+    peace: Peace
+    sun: Sun
+    rainbow: Rainbow
+    skull: Skull
+    chain: Broken chain
+    noPasaran: No pasarán
+    fist: Raised fist
+    cat: Black cat
+    flag: Flag
+    rose: Rose
+    siamo: Siamo tutti antifascisti
+    megaphone: Megaphone
+    dove: Dove
+    barricade: Barricade
+  words:
+    no:
+      - NO
+    antifa:
+      - ANTI
+      - FA
+    shush:
+      - HUSH
+    boo:
+      - BOO
+    shame:
+      - SHAME
+    n161:
+      - '161'
+    resist:
+      - RESIST
+    notHere:
+      - NO FASCISTS
+      - HERE
+    solidarity:
+      - SOLI
+      - DARITY
+    noGods:
+      - NO GODS
+      - NO MASTERS
+    noPasaran:
+      - NO
+      - PASARÁN
+    siamo:
+      - SIAMO TUTTI
+      - ANTIFASCISTI
+  slogans:
+    proute: YOU CANNOT SAY ANYTHING ANY MORE (24/7)
+    trompe: THE WALL WILL BE PAID FOR BY THOSE WHO SEE IT
+    marcon: CROSS THE STREET (NOT MINE)
+    lahaine: "EUROPE'S MONEY FIRST"
+    bavardella: THE PEOPLE WANT ANSWERS. SOON.
+    putain: 'YOUR GARDEN IS MINE, HISTORICALLY'
+    muscle: 'SPEAK FREELY: SUBSCRIBE OR SHUT UP'
+    moranus: "I DON'T SORT PEOPLE, I HAVE A COLOUR CHART"
+    zemmerde: YOUR FIRST NAME IS BANNED
+    vote: VOTE ZEMMERDE
+    control: LONG LIVE CONTROL
+    order: I AM THE LAW
+  signs:
+    proute: PROUTE TV
+    trompe: 'TROMPE, ALWAYS WINNING'
+    marcon: AT THE SAME TIME
+    lahaine: LAHAINE 2027
+    bavardella: 'BAVARDELLA, LIVE'
+    putain: SPECIAL OPERATION
+    muscle: ÉTRON MUSCLE
+    moranus: MORANUS
+    zemmerde: 'ZEMMERDE, FULL STOP'
+    vote: 'ZEMMERDE, FULL STOP'
+    control: 'TROMPE, ALWAYS WINNING'
+    order: LAHAINE 2027
+  twists:
+    vote:
+      name: Fix the ballot
+      strike: ZEM
+      after: VOTE MERDE
+    control:
+      name: Correct the manifesto
+      strike: TROL
+      after: LONG LIVE CON
+    order:
+      name: The missing letter
+      at: 'THE '
+      letter: F
+      after: I AM THE FLAW

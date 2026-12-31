@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
 import { Howler } from 'howler'
-import { VF_YARDS } from '~/data/villageF'
+import { VF_TAG_SLOWDOWN, VF_YARDS } from '~/data/villageF'
 import { mountRaid } from '~/utils/villageF/raid/game'
 import { createRaidSound } from '~/utils/villageF/raid/sound'
 
@@ -56,6 +56,8 @@ function start() {
   try {
     game = mountRaid(root.value!, {
       ...VF_YARDS[props.mission],
+      // chaque mur tagué ralentit la détection
+      vigilance: 1 - (store.tags[props.mission] ?? 0) * VF_TAG_SLOWDOWN,
       // la douane retire ou ajoute des rondes
       extra: -(store.customs[props.mission] ?? 0),
       sprite: `/shlagemons/${hero.value}/${hero.value}.webp`,

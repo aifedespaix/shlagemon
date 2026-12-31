@@ -2,8 +2,9 @@ fr:
   title: Village F
   radio: La radio
   raid: Infiltration
+  tags: Tags
   douane: Douane
-  prepare: Préparer (facultatif)
+  prepare: Préparer
   guards: '{n} gardes'
   guardsChange: 'Gardes : {before} → {after}'
   leave: Quitter
@@ -27,8 +28,9 @@ en:
   title: Village F
   radio: The radio
   raid: Infiltration
+  tags: Tags
   douane: Border
-  prepare: Prepare (optional)
+  prepare: Prepare
   guards: '{n} guards'
   guardsChange: 'Guards: {before} → {after}'
   leave: Leave

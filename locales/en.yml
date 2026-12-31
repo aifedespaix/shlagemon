@@ -2392,9 +2392,10 @@ components:
         paume: Paumé
         boule: Sux-Mais-Bouls
       douane: Border
-      prepare: Prepare (optional)
+      prepare: Prepare
       guards: '{n} guards'
       guardsChange: 'Guards: {before} → {after}'
+      tags: Tags
   settings:
     AccessibilityTab:
       autoHide:
@@ -7673,6 +7674,185 @@ components:
           - Me?! My bag is full of stickers!
           - Turning away the solidarity soup… Proute will send you flowers.
           - Well done. Three hundred bowls stay outside.
+    Tags:
+      title: Tagging
+      wall: Wall {n}/{total}
+      tagged: '{n}/3 walls tagged'
+      effect: Guard spotting −{n}%
+      noEffect: Tag to slow the guards
+      stick: Stick the stencil
+      remove: Peel the stencil off
+      removeAt: Peel off · {n}%
+      validate: Sign
+      shake: Shake
+      size: Size
+      paint: Paint left
+      restart: Restart
+      next: Next wall
+      another: One more stencil
+      back: Back to HQ
+      done: Poster ruined.
+      signed: Signed.
+      now: 'It now reads: "{text}"'
+      stars: '{n} stars out of 3'
+      unlocked: 'New stencils: {list}.'
+      free: Free tag
+      mine: My text
+      text: Your slogan
+      font: Font {name}
+      cut: Cut the stencil
+      cancel: Cancel
+      locked: '{n} more star(s) to get "{name}".'
+      previous: Previous stencils
+      following: Next stencils
+      stage: Poster to tag
+      color: Colour {name}
+      cap: '{name} nozzle'
+      hint: Pick a stencil, place it, then stick it.
+      hintPaint: Fill the hole, spill all you like.
+      hintFree: 'Free tag: do what you want, then sign.'
+      ready: 'Good: touch it up, then peel it off.'
+      missing: Some paint is missing in the hole.
+      empty: 'Empty can: shake it.'
+      colors:
+        black: black
+        red: red
+        yellow: yellow
+        green: green
+        blue: blue
+        purple: purple
+        white: white
+      caps:
+        - Fine
+        - Medium
+        - Wide
+      names:
+        moustache: Moustache
+        clownNose: Clown nose
+        crown: Cardboard crown
+        anarchyA: Anarchy A
+        donkeyEars: Donkey ears
+        arrows: Three arrows
+        rainbowHeart: Rainbow heart
+        no: A huge NO
+        antifa: ANTIFA in big letters
+        star: Star
+        equality: Equals
+        glasses: Wonky glasses
+        horns: Horns
+        shush: Hush
+        rat: Rat
+        bolt: Lightning
+        tear: Big tear
+        brows: Thick eyebrows
+        boo: Boo
+        exclamation: Exclamation mark
+        question: Question mark
+        gapSmile: Gap-toothed grin
+        clownMouth: Clown mouth
+        pigNose: Pig snout
+        shame: Shame
+        n161: '161'
+        poo: Turd
+        fly: Fly
+        halo: Halo
+        tongue: Tongue out
+        eyepatch: Eye patch
+        thumbDown: Thumbs down
+        resist: Resist
+        notHere: No fascists here
+        forbidden: No fascists sign
+        bin: In the bin
+        broom: Sweep them out
+        ghost: Ghost
+        flame: Flame
+        solidarity: Solidarity
+        noGods: No gods no masters
+        peace: Peace
+        sun: Sun
+        rainbow: Rainbow
+        skull: Skull
+        chain: Broken chain
+        noPasaran: No pasarán
+        fist: Raised fist
+        cat: Black cat
+        flag: Flag
+        rose: Rose
+        siamo: Siamo tutti antifascisti
+        megaphone: Megaphone
+        dove: Dove
+        barricade: Barricade
+      words:
+        no:
+          - NO
+        antifa:
+          - ANTI
+          - FA
+        shush:
+          - HUSH
+        boo:
+          - BOO
+        shame:
+          - SHAME
+        n161:
+          - '161'
+        resist:
+          - RESIST
+        notHere:
+          - NO FASCISTS
+          - HERE
+        solidarity:
+          - SOLI
+          - DARITY
+        noGods:
+          - NO GODS
+          - NO MASTERS
+        noPasaran:
+          - NO
+          - PASARÁN
+        siamo:
+          - SIAMO TUTTI
+          - ANTIFASCISTI
+      slogans:
+        proute: YOU CANNOT SAY ANYTHING ANY MORE (24/7)
+        trompe: THE WALL WILL BE PAID FOR BY THOSE WHO SEE IT
+        marcon: CROSS THE STREET (NOT MINE)
+        lahaine: EUROPE'S MONEY FIRST
+        bavardella: THE PEOPLE WANT ANSWERS. SOON.
+        putain: YOUR GARDEN IS MINE, HISTORICALLY
+        muscle: 'SPEAK FREELY: SUBSCRIBE OR SHUT UP'
+        moranus: I DON'T SORT PEOPLE, I HAVE A COLOUR CHART
+        zemmerde: YOUR FIRST NAME IS BANNED
+        vote: VOTE ZEMMERDE
+        control: LONG LIVE CONTROL
+        order: I AM THE LAW
+      signs:
+        proute: PROUTE TV
+        trompe: TROMPE, ALWAYS WINNING
+        marcon: AT THE SAME TIME
+        lahaine: LAHAINE 2027
+        bavardella: BAVARDELLA, LIVE
+        putain: SPECIAL OPERATION
+        muscle: ÉTRON MUSCLE
+        moranus: MORANUS
+        zemmerde: ZEMMERDE, FULL STOP
+        vote: ZEMMERDE, FULL STOP
+        control: TROMPE, ALWAYS WINNING
+        order: LAHAINE 2027
+      twists:
+        vote:
+          name: Fix the ballot
+          strike: ZEM
+          after: VOTE MERDE
+        control:
+          name: Correct the manifesto
+          strike: TROL
+          after: LONG LIVE CON
+        order:
+          name: The missing letter
+          at: 'THE '
+          letter: F
+          after: I AM THE FLAW
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

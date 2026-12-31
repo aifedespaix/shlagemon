@@ -2399,9 +2399,10 @@ components:
         paume: Paumé
         boule: Sux-Mais-Bouls
       douane: Douane
-      prepare: Préparer (facultatif)
+      prepare: Préparer
       guards: '{n} gardes'
       guardsChange: 'Gardes : {before} → {after}'
+      tags: Tags
   settings:
     AccessibilityTab:
       autoHide:
@@ -7680,6 +7681,186 @@ components:
           - Moi ?! J’ai des autocollants plein le sac !
           - Refouler la soupe solidaire… Proute va vous envoyer des fleurs.
           - Bravo. Trois cents bols restent dehors.
+    Tags:
+      title: Les tags
+      wall: Mur {n}/{total}
+      tagged: '{n}/3 murs tagués'
+      effect: Repérage des gardes −{n} %
+      noEffect: Tague pour les ralentir
+      stick: Poser le pochoir
+      remove: Retirer le pochoir
+      removeAt: Retirer · {n} %
+      validate: Signer
+      shake: Secouer
+      size: Taille
+      paint: Peinture restante
+      restart: Recommencer
+      next: Mur suivant
+      another: Encore un pochoir
+      back: Retour au QG
+      done: Affiche ruinée.
+      signed: C’est signé.
+      now: 'Ça dit maintenant : « {text} »'
+      stars: '{n} étoiles sur 3'
+      unlocked: 'Nouveaux pochoirs : {list}.'
+      free: Tag libre
+      mine: Mon texte
+      text: Ton slogan
+      font: Police {name}
+      cut: Découper le pochoir
+      cancel: Annuler
+      locked: Encore {n} étoile(s) pour « {name} ».
+      previous: Pochoirs précédents
+      following: Pochoirs suivants
+      stage: Affiche à taguer
+      color: Couleur {name}
+      cap: Jet {name}
+      hint: Choisis un pochoir, place-le, puis pose-le.
+      hintPaint: Arrose le trou, déborde sans crainte.
+      hintFree: 'Tag libre : fais ce que tu veux, puis signe.'
+      ready: 'C’est bon : fignole, puis retire.'
+      missing: Il manque de la peinture dans le trou.
+      empty: 'Bombe vide : secoue-la.'
+      colors:
+        black: noir
+        red: rouge
+        yellow: jaune
+        green: vert
+        blue: bleu
+        purple: violet
+        white: blanc
+      caps:
+        - fin
+        - moyen
+        - gros
+      names:
+        moustache: La moustache
+        clownNose: Le nez de clown
+        crown: La couronne en carton
+        anarchyA: Le A de l'anarchie
+        donkeyEars: Les oreilles d'âne
+        arrows: Les trois flèches
+        rainbowHeart: Le cœur arc-en-ciel
+        no: Un NON énorme
+        antifa: ANTIFA en grand
+        star: L'étoile
+        equality: L'égalité
+        glasses: Les lunettes de travers
+        horns: Les cornes
+        shush: CHUT
+        rat: Le rat
+        bolt: L'éclair
+        tear: La grosse larme
+        brows: Les gros sourcils
+        boo: BOUH
+        exclamation: Le point d’exclamation
+        question: Le point d’interrogation
+        gapSmile: Le sourire édenté
+        clownMouth: La bouche de clown
+        pigNose: Le nez de cochon
+        shame: LA HONTE
+        n161: '161'
+        poo: La crotte
+        fly: La mouche
+        halo: L’auréole
+        tongue: La langue tirée
+        eyepatch: Le bandeau de pirate
+        thumbDown: Le pouce en bas
+        resist: RÉSISTE
+        notHere: PAS DE FACHOS ICI
+        forbidden: Interdit aux fachos
+        bin: À la poubelle
+        broom: Le coup de balai
+        ghost: Le fantôme
+        flame: La flamme
+        solidarity: SOLI DARITÉ
+        noGods: NI DIEU NI MAÎTRE
+        peace: La paix
+        sun: Le soleil
+        rainbow: L'arc-en-ciel
+        skull: La tête de mort
+        chain: La chaîne brisée
+        noPasaran: NO PASARÁN
+        fist: Le poing levé
+        cat: Le chat noir
+        flag: Le drapeau
+        rose: La rose
+        siamo: SIAMO TUTTI ANTIFASCISTI
+        megaphone: Le mégaphone
+        dove: La colombe
+        barricade: La barricade
+      words:
+        no:
+          - NON
+        antifa:
+          - ANTI
+          - FA
+        shush:
+          - CHUT
+        boo:
+          - BOUH
+        shame:
+          - LA
+          - HONTE
+        n161:
+          - '161'
+        resist:
+          - RÉSISTE
+        notHere:
+          - PAS DE
+          - FACHOS ICI
+        solidarity:
+          - SOLI
+          - DARITÉ
+        noGods:
+          - NI DIEU
+          - NI MAÎTRE
+        noPasaran:
+          - NO
+          - PASARÁN
+        siamo:
+          - SIAMO TUTTI
+          - ANTIFASCISTI
+      slogans:
+        proute: ON NE PEUT PLUS RIEN DIRE (24 H/24)
+        trompe: LE MUR SERA PAYÉ PAR CEUX QUI LE VOIENT
+        marcon: TRAVERSE LA RUE (PAS LA MIENNE)
+        lahaine: L'ARGENT DE L'EUROPE D'ABORD
+        bavardella: LES FRANÇAIS VEULENT DES RÉPONSES. BIENTÔT.
+        putain: TON JARDIN EST À MOI, HISTORIQUEMENT
+        muscle: 'PARLE LIBREMENT : ABONNE-TOI OU TAIS-TOI'
+        moranus: JE TRIE PAS, J'AI UN NUANCIER
+        zemmerde: TON PRÉNOM EST INTERDIT
+        vote: VOTEZ ZEMMERDE
+        control: VIVE LE CONTRÔLE
+        order: MOI, JE SUIS L'ORDRE
+      signs:
+        proute: PROUTE TV
+        trompe: TROMPE, TOUJOURS GAGNANT
+        marcon: EN MÊME TEMPS
+        lahaine: LAHAINE 2027
+        bavardella: BAVARDELLA, EN DIRECT
+        putain: OPÉRATION SPÉCIALE
+        muscle: ÉTRON MUSCLE
+        moranus: MORANUS
+        zemmerde: ZEMMERDE, TOUT COURT
+        vote: ZEMMERDE, TOUT COURT
+        control: TROMPE, TOUJOURS GAGNANT
+        order: LAHAINE 2027
+      twists:
+        vote:
+          name: Changer le bulletin
+          strike: ZEM
+          after: VOTEZ MERDE
+        control:
+          name: Rectifier le programme
+          strike: TRÔLE
+          after: VIVE LE CON
+        order:
+          name: La lettre qui manque
+          at: L'ORD
+          letter: U
+          after: MOI, JE SUIS L'ORDURE
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

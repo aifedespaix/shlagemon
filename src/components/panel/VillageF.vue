@@ -14,7 +14,7 @@ const { t } = useI18n()
 
 /** Fenêtre trop basse pour les deux cartes : on n'en montre qu'une. */
 const shown = ref<VfMissionId>(VF_MISSIONS[0].id)
-const view = ref<{ name: 'hub' } | { name: 'radio' | 'raid' | 'douane', mission: VfMissionId }>({ name: 'hub' })
+const view = ref<{ name: 'hub' } | { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }>({ name: 'hub' })
 const back = () => (view.value = { name: 'hub' })
 useBackLayer(back, () => view.value.name !== 'hub')
 
@@ -56,6 +56,7 @@ function exit() {
   >
     <VillageFRadio v-if="view.name === 'radio'" :mission="view.mission" @back="back" />
     <VillageFDouane v-else-if="view.name === 'douane'" :mission="view.mission" @back="back" />
+    <VillageFTags v-else-if="view.name === 'tags'" :mission="view.mission" />
     <VillageFRaid v-else-if="view.name === 'raid'" :mission="view.mission" @back="back" />
     <div v-else class="hq">
       <p class="m-0 text-center text-sm text-gray-600 dark:text-gray-300">
@@ -92,16 +93,19 @@ function exit() {
               {{ t('components.panel.VillageF.go') }}
             </UiButton>
           </div>
-          <div v-if="!m.stars" class="step">
+          <div v-if="!m.stars" class="step step--prep">
             <span class="i-mdi:card-account-details-outline" aria-hidden="true" />
             <span class="step__label">
-              <span class="block">{{ t('components.panel.VillageF.prepare') }}</span>
+              <span class="block truncate">{{ t('components.panel.VillageF.prepare') }}</span>
               <span class="block" :class="m.guardsNow < m.guards ? 'text-green-700 dark:text-green-400' : m.guardsNow > m.guards ? 'text-rose-700 dark:text-rose-300' : 'opacity-70'">
                 {{ m.guardsNow === m.guards ? t('components.panel.VillageF.guards', { n: m.guards }) : t('components.panel.VillageF.guardsChange', { before: m.guards, after: m.guardsNow }) }}
               </span>
             </span>
             <UiButton size="sm" variant="tonal" native-type="button" :disabled="!m.heard" :data-test="`vf-douane-${m.id}`" @click="view = { name: 'douane', mission: m.id }">
               {{ t('components.panel.VillageF.douane') }}
+            </UiButton>
+            <UiButton size="sm" variant="tonal" native-type="button" :disabled="!m.heard" :data-test="`vf-tags-${m.id}`" @click="view = { name: 'tags', mission: m.id }">
+              {{ t('components.panel.VillageF.tags') }}
             </UiButton>
           </div>
           <div class="step">
@@ -172,6 +176,10 @@ function exit() {
   gap: 0.5rem;
   min-height: 2.5rem;
   font-size: 0.8125rem;
+}
+.step--prep {
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto auto;
+  gap: 0.375rem;
 }
 .step__label {
   min-width: 0;

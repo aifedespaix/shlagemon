@@ -566,6 +566,7 @@ declare module 'vue' {
     VillageFDouane: typeof import('./components/villageF/Douane.vue')['default']
     VillageFRadio: typeof import('./components/villageF/Radio.vue')['default']
     VillageFRaid: typeof import('./components/villageF/Raid.vue')['default']
+    VillageFTags: typeof import('./components/villageF/Tags.vue')['default']
     VillageMap: typeof import('./components/village/Map.vue')['default']
     VillagePlaceCard: typeof import('./components/village/PlaceCard.vue')['default']
     VillageProgress: typeof import('./components/village/Progress.vue')['default']
