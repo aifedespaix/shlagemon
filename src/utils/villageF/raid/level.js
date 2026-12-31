@@ -49,10 +49,14 @@ export function RULES(lvl) {
   }
 }
 // z = 0 : la sortie au fond ; z = H-1 : la cellule, devant
+/** La douane retire ou ajoute au plus ce nombre de gardes. */
+export const GUARDS_SWING = 3
 export function generate(lvl, seed, extra = 0) {
   const R = RULES(lvl); const { W, H } = R; const rand = rng(seed * 977 + lvl); const int = n => Math.floor(rand() * n)
-  // les renforts (ou les absents) se voient sur les rondes
-  R.guards.rond = Math.max(1, R.guards.rond + extra)
+  // La cour ne change pas avec la douane : on place tous les renforts possibles,
+  // puis on retire des rondes. Murs et caisses restent aux mêmes places.
+  const rounds = Math.max(1, R.guards.rond + extra)
+  R.guards.rond += GUARDS_SWING
   for (let tries = 0; tries < 200; tries++) {
     const key = (x, z) => `${x},${z}`
     const used = new Set(); const start = {
@@ -129,6 +133,12 @@ export function generate(lvl, seed, extra = 0) {
     }
     for (const [kind, n] of Object.entries(R.guards)) {
       for (let i = 0; i < n; i++) add(kind)
+    }
+    for (let i = guards.length - 1, spare = guards.filter(g => g.kind === 'rond').length - rounds; i >= 0 && spare > 0; i--) {
+      if (guards[i].kind === 'rond') {
+        guards.splice(i, 1)
+        spare--
+      }
     }
     const place = (n) => {
       const out = []; for (let i = 0; i < 600 && out.length < n; i++) {

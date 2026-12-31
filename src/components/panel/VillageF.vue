@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
-import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfGuards, vfWildZone } from '~/data/villageF'
+import { VF_BOTTLE_WINS, VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfGuards, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 
 /**
@@ -14,9 +14,22 @@ const { t } = useI18n()
 
 /** Fenêtre trop basse pour les deux cartes : on n'en montre qu'une. */
 const shown = ref<VfMissionId>(VF_MISSIONS[0].id)
-const view = ref<{ name: 'hub' } | { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }>({ name: 'hub' })
+type View = { name: 'hub' | 'signal' | 'landing' } | { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }
+// Avant le QG : capter le signal des résistants, puis débarquer (une seule fois).
+const view = ref<View>({
+  name: !vf.found
+    ? 'signal'
+    : !vf.arrived
+        ? 'landing'
+        : 'hub',
+})
+const layout = useLayoutStore()
+function seeMap() {
+  panel.reset()
+  layout.openMap()
+}
 const back = () => (view.value = { name: 'hub' })
-useBackLayer(back, () => view.value.name !== 'hub')
+useBackLayer(back, () => !['hub', 'signal', 'landing'].includes(view.value.name))
 
 const missions = computed(() => VF_MISSIONS.map(({ id, village }) => {
   const zone = vfWildZone(id, zonesData)
@@ -34,12 +47,16 @@ const missions = computed(() => VF_MISSIONS.map(({ id, village }) => {
   }
 }))
 
-const title = computed(() => view.value.name === 'hub'
-  ? t('components.panel.VillageF.title')
-  : t(`components.panel.VillageF.${view.value.name}`))
+/** Au-dessus du QG, « Quitter » ferme le panneau ; dans un jeu, il y ramène. */
+const top = computed(() => ['hub', 'signal', 'landing'].includes(view.value.name))
+const title = computed(() => view.value.name === 'signal'
+  ? t('components.panel.VillageF.radio')
+  : top.value
+    ? t('components.panel.VillageF.title')
+    : t(`components.panel.VillageF.${view.value.name}`))
 
 function exit() {
-  if (view.value.name === 'hub')
+  if (top.value)
     panel.reset()
   else
     back()
@@ -49,12 +66,19 @@ function exit() {
 <template>
   <LayoutTitledPanel
     :title="title"
-    :exit-text="t(view.name === 'hub' ? 'components.panel.VillageF.leave' : 'components.panel.VillageF.back')"
-    :exit-label="t(view.name === 'hub' ? 'components.panel.VillageF.leave' : 'components.panel.VillageF.back')"
+    :exit-text="t(top ? 'components.panel.VillageF.leave' : 'components.panel.VillageF.back')"
+    :exit-label="t(top ? 'components.panel.VillageF.leave' : 'components.panel.VillageF.back')"
     :show-footer="false"
     @exit="exit"
   >
-    <VillageFRadio v-if="view.name === 'radio'" :mission="view.mission" @back="back" />
+    <template v-if="view.name === 'signal'">
+      <VillageFRadio v-if="vf.bottle >= VF_BOTTLE_WINS" mission="signal" @back="seeMap" />
+      <p v-else class="m-auto max-w-sm text-center">
+        {{ t('components.panel.VillageF.silence') }}
+      </p>
+    </template>
+    <VillageFLanding v-else-if="view.name === 'landing'" @done="vf.landed = true; back()" />
+    <VillageFRadio v-else-if="view.name === 'radio'" :mission="view.mission" @back="back" />
     <VillageFDouane v-else-if="view.name === 'douane'" :mission="view.mission" @back="back" />
     <VillageFTags v-else-if="view.name === 'tags'" :mission="view.mission" />
     <VillageFRaid v-else-if="view.name === 'raid'" :mission="view.mission" @back="back" />

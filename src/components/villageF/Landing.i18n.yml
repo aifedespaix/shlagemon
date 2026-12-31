@@ -1,0 +1,60 @@
+fr:
+  aria: Arrivée au Village F
+  skip: Passer
+  next: Suite
+  enter: Entrer au QG
+  name: Village F
+  sign: QG SECRET
+  stamps:
+    fascist: Facho ?
+    tourist: Touriste ?
+    inspector: Contrôleur ?
+    ok: Pas facho
+  sea:
+    kicker: Trois jours de rame plus tard
+    text: Merdant t’a donné un itinéraire. Classé par ordre alphabétique.
+  shore:
+    kicker: Une île sur aucune carte
+    text: Des barricades, une marmite et un panneau « QG secret ». Très grand, le panneau.
+  guard:
+    kicker: La vigie
+    text: '« Halte ! T’es facho, touriste ou contrôleur ? Grouille, mon petit déj refroidit. »'
+  mon:
+    kicker: '{name} tend sa tartine'
+    text: « Il partage. Un facho aurait d’abord demandé d’où venait le pain. Entre. »
+  villages:
+    kicker: La carte, tachée de confiture
+    text: '« Ils tiennent Paume et Boule. Ils ont des miradors. Nous, on a une louche. Enfin, plusieurs. »'
+  title:
+    kicker: La Résistance Shlag
+    text: '« Ici, y a pas de chef. Pour la vaisselle, par contre, c’est le dernier arrivé. »'
+en:
+  aria: Arriving at Village F
+  skip: Skip
+  next: Next
+  enter: Enter the HQ
+  name: Village F
+  sign: SECRET HQ
+  stamps:
+    fascist: Fascist?
+    tourist: Tourist?
+    inspector: Inspector?
+    ok: Not a fascist
+  sea:
+    kicker: Three days of rowing later
+    text: Merdant gave you directions. In alphabetical order.
+  shore:
+    kicker: An island on no map
+    text: Barricades, a cauldron and a sign saying 'Secret HQ'. A very big sign.
+  guard:
+    kicker: The lookout
+    text: '''Halt! Fascist, tourist or ticket inspector? Hurry up, my breakfast is getting cold.'''
+  mon:
+    kicker: '{name} holds out its toast'
+    text: '''It shares. A fascist would have asked where the bread was from first. Come in.'''
+  villages:
+    kicker: The map, jam stains and all
+    text: '''They hold Paume and Boule. They have watchtowers. We have a ladle. Well, several.'''
+  title:
+    kicker: The Shlag Resistance
+    text: '''No boss round here. Dishes, though, go to whoever got in last.'''

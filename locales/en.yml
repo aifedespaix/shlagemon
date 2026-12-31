@@ -2396,6 +2396,7 @@ components:
       guards: '{n} guards'
       guardsChange: 'Guards: {before} → {after}'
       tags: Tags
+      silence: The radio only spits static. You are missing the frequency.
   settings:
     AccessibilityTab:
       autoHide:
@@ -7114,13 +7115,18 @@ components:
       unlocked:
         paume: Take back Paume
         boule: Take back Boule
+        signal: Someone answers, in the east.
       message:
-        paume1: MEETING TONIGHT AT PAUME VILLAGE HALL. BRING YOUR CAPS.
-        paume2: THE BOSS SLEEPS AT PAUME VILLAGE HALL. ONE GUARD. HE IS SCARED OF THE DARK.
+        paume1: MEETING TONIGHT AT PAUME VILLAGE HALL. BRING YOUR CAPS. BRING FRIENDS, THERE ARE ALREADY FOUR OF YOU.
+        paume2: THE BOSS SLEEPS AT PAUME VILLAGE HALL. ONE GUARD. HE IS SCARED OF THE DARK. DON'T SAY THAT ON THE RADIO.
         paume3: OUR POSTERS ARE STORED IN PAUME. THE KEY IS UNDER THE PATRIOTIC DOORMAT.
         boule1: THE LEAFLET VAN SPENDS THE NIGHT IN BOULE. DO NOT TELL GÉRARD WHERE.
         boule2: THE VAN STAYS IN BOULE TONIGHT. WE FEAR FOR THE PERMS.
         boule3: PROUTE ARRIVES IN BOULE BY VAN. PLAN A CROWD. OR CARDBOARD CROWDS.
+        signal: THIS IS THE SHLAG RESISTANCE. IF YOU CAN HEAR ME, COME FROM THE EAST. BRING FOOD.
+      map: See the map
+      leave: Leave
+      wonSignal: The island is on the map
     Raid:
       detection: Detection
       info: '{n} guards'
@@ -7390,7 +7396,7 @@ components:
             - A treatise on race. Of hens. I breed them.
             - '"Ruling with an iron hand": an ironing manual.'
           milit:
-            - The village during the war. There are names, very instructive.
+            - 'The village in the war: who hid whom. I take notes.'
             - Newspapers. Several. Then I cry, but informed.
         yesterday:
           q: What did you do last night?
@@ -7413,8 +7419,8 @@ components:
             - Drill in uniform. Town brass band, I play triangle.
           milit:
             - Pasting over their posters. I still have glue on me.
-            - I held the door for people. All night. Long story.
-            - Residents meeting. Three hours to vote on the colour of a bench.
+            - I hid two neighbours while the poster goons did their rounds.
+            - Meeting against the militia. Three hours to vote on the word 'out'.
         change:
           q: What would you change in this country?
           ok:
@@ -7647,7 +7653,7 @@ components:
           - Great. Now to find my shoes.
           - See, my face is not a crime.
         badIn:
-          - Thanks, comrade. Er, neighbour.
+          - Thanks, chief. Er, sir.
           - Too easy. I will tell the others.
           - Heil… Hey! Hey there, thanks.
           - Perfect. Where is the most visible wall?
@@ -7853,6 +7859,36 @@ components:
           at: 'THE '
           letter: F
           after: I AM THE FLAW
+    Landing:
+      aria: Arriving at Village F
+      skip: Skip
+      next: Next
+      enter: Enter the HQ
+      sea:
+        kicker: Three days of rowing later
+        text: Merdant gave you directions. In alphabetical order.
+      shore:
+        kicker: An island on no map
+        text: Barricades, a cauldron and a sign saying 'Secret HQ'. A very big sign.
+      guard:
+        kicker: The lookout
+        text: "'Halt! Fascist, tourist or ticket inspector? Hurry up, my breakfast is getting cold.'"
+      mon:
+        kicker: '{name} holds out its toast'
+        text: "'It shares. A fascist would have asked where the bread was from first. Come in.'"
+      title:
+        kicker: The Shlag Resistance
+        text: "'No boss round here. Dishes, though, go to whoever got in last.'"
+      name: Village F
+      sign: SECRET HQ
+      stamps:
+        fascist: Fascist?
+        tourist: Tourist?
+        inspector: Inspector?
+        ok: Not a fascist
+      villages:
+        kicker: The map, jam stains and all
+        text: "'They hold Paume and Boule. They have watchtowers. We have a ladle. Well, several.'"
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -13083,6 +13119,23 @@ data:
           title: Take back Boule
           line: "'Go in quietly, come out with the area. I will guard the door, from very far away.'"
           hint: 'Village F › Infiltration: cross the yard without getting caught.'
+    vfile:
+      title: The island that is not there
+      reward: The island's on your map. Merdant wasn't allowed to colour it in.
+      outro: "Professor Merdant: 'I asked the Resistance who was in charge. They handed me a sponge.'"
+      steps:
+        '1':
+          title: Fish out the bottle
+          line: "'Resistance fighters are said to hide on an island missing from my maps. All filed, mind you. Beat some wild ones: a clue will wash up.'"
+          hint: 'Win 10 wild fights: a bottle will wash ashore.'
+        '2':
+          title: Pick up their signal
+          line: "'A scrap of map and a frequency in lipstick. Take my radio. Don't touch my presets, they're filed.'"
+          hint: Tune Merdant's radio to their wave.
+        '3':
+          title: Land on the island
+          line: "'It's broadcasting from the east. Off you go. I'm a bit glowy, it looks untidy. And bring me a list of… Sorry. Come back in one piece.'"
+          hint: Tap the Village F flag, east on the map.
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -14834,6 +14887,8 @@ stores:
     empty: Your decoy call is out of breath. It recharges while you fight without one.
     ambush: 'Surprise attack repelled: {value}/{need}.'
     next: One call is out of breath, the next one takes over.
+  villageF:
+    bottle: A bottle washed ashore, with a piece of map in it. Check your quests.
 common:
   loading: Loading…
   pleaseWait: Please wait

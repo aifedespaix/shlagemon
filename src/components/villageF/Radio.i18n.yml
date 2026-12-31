@@ -3,6 +3,8 @@ fr:
   pad: ↔ longueur · ↕ hauteur
   time: Temps d’émission restant
   decoded: Message décodé
+  map: Voir la carte
+  leave: Quitter
   restart: Recommencer
   back: Retour au QG
   ad: '« Matelas Souverain : dormez entre vous. »'
@@ -14,16 +16,19 @@ fr:
     shorter: ← resserre l’onde
     higher: ↑ plus haut
     lower: ↓ plus bas
+  wonSignal: L’île est sur la carte
   won: Mission débloquée
   lost: Ils ont raccroché
   lostText: '{n} % du message décodé.'
   stars: '{n} étoiles sur 3'
   unlocked:
+    signal: Quelqu’un répond, à l’est.
     paume: Reprendre Paume
     boule: Reprendre Boule
   message:
-    paume1: RÉUNION CE SOIR À LA SALLE DES FÊTES DE PAUME. APPORTEZ VOS CASQUETTES.
-    paume2: LE CHEF DORT À LA SALLE DES FÊTES DE PAUME. UN SEUL VIGILE. IL A PEUR DU NOIR.
+    signal: ICI LA RÉSISTANCE SHLAG. SI TU M’ENTENDS, VIENS PAR L’EST. APPORTE À MANGER.
+    paume1: RÉUNION CE SOIR À LA SALLE DES FÊTES DE PAUME. APPORTEZ VOS CASQUETTES. VENEZ NOMBREUX, VOUS ÊTES DÉJÀ QUATRE.
+    paume2: LE CHEF DORT À LA SALLE DES FÊTES DE PAUME. UN SEUL VIGILE. IL A PEUR DU NOIR. NE LE DITES PAS À LA RADIO.
     paume3: NOS AFFICHES SONT STOCKÉES À PAUME. LA CLÉ EST SOUS LE PAILLASSON PATRIOTE.
     boule1: LA CAMIONNETTE DE TRACTS PASSE LA NUIT À BOULE. NE DITES PAS À GÉRARD OÙ.
     boule2: LA CAMIONNETTE RESTE À BOULE CETTE NUIT. ON CRAINT POUR LES PERMANENTES.
@@ -33,6 +38,8 @@ en:
   pad: ↔ length · ↕ height
   time: Broadcast time left
   decoded: Message decoded
+  map: See the map
+  leave: Leave
   restart: Restart
   back: Back to HQ
   ad: '''Sovereign Mattresses: sleep among yourselves.'''
@@ -44,16 +51,19 @@ en:
     shorter: ← squeeze the wave
     higher: ↑ higher
     lower: ↓ lower
+  wonSignal: The island is on the map
   won: Mission unlocked
   lost: They hung up
   lostText: '{n}% of the message decoded.'
   stars: '{n} stars out of 3'
   unlocked:
+    signal: Someone answers, in the east.
     paume: Take back Paume
     boule: Take back Boule
   message:
-    paume1: MEETING TONIGHT AT PAUME VILLAGE HALL. BRING YOUR CAPS.
-    paume2: THE BOSS SLEEPS AT PAUME VILLAGE HALL. ONE GUARD. HE IS SCARED OF THE DARK.
+    signal: THIS IS THE SHLAG RESISTANCE. IF YOU CAN HEAR ME, COME FROM THE EAST. BRING FOOD.
+    paume1: MEETING TONIGHT AT PAUME VILLAGE HALL. BRING YOUR CAPS. BRING FRIENDS, THERE ARE ALREADY FOUR OF YOU.
+    paume2: THE BOSS SLEEPS AT PAUME VILLAGE HALL. ONE GUARD. HE IS SCARED OF THE DARK. DON'T SAY THAT ON THE RADIO.
     paume3: OUR POSTERS ARE STORED IN PAUME. THE KEY IS UNDER THE PATRIOTIC DOORMAT.
     boule1: THE LEAFLET VAN SPENDS THE NIGHT IN BOULE. DO NOT TELL GÉRARD WHERE.
     boule2: THE VAN STAYS IN BOULE TONIGHT. WE FEAR FOR THE PERMS.

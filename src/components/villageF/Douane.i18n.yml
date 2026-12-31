@@ -224,7 +224,7 @@ fr:
         - Un traité sur la race. Des poules. J’ai un élevage.
         - '« Comment diriger d’une main de fer » : un manuel de repassage.'
       milit:
-        - 'L’histoire du village pendant la guerre. Il y a des noms, c’est instructif.'
+        - 'L’histoire du village pendant la guerre : qui a caché qui. Je prends des notes.'
         - 'Des journaux. Plusieurs. Après je pleure, mais informé.'
     yesterday:
       q: Vous faisiez quoi hier soir ?
@@ -247,8 +247,8 @@ fr:
         - 'Entraînement en uniforme. Fanfare municipale, je fais le triangle.'
       milit:
         - Collage d’affiches par-dessus les leurs. J’ai encore de la colle.
-        - J’ai tenu la porte à des gens. Toute la nuit. Longue histoire.
-        - Assemblée de quartier. Trois heures pour voter la couleur du banc.
+        - J’ai caché deux voisins pendant la rafle aux affiches.
+        - Assemblée contre la milice. Trois heures pour voter le mot « dehors ».
     change:
       q: Vous changeriez quoi au pays ?
       ok:
@@ -314,7 +314,7 @@ fr:
         - Un pitbull d’attaque. Il attaque les croquettes.
       milit:
         - Un chien qui grogne devant les bottes qui claquent. Brave bête.
-        - La chatte des voisins expulsés. Je la garde jusqu’à leur retour.
+        - Le chat des voisins expulsés. Je le garde jusqu’à leur retour.
     tv:
       q: Vous regardez quoi à la télé ?
       ok:
@@ -481,7 +481,7 @@ fr:
       - Chouette. J’ai plus qu’à retrouver mes chaussures.
       - Vous voyez que ma tête n’est pas un délit.
     badIn:
-      - 'Merci, camarade. Euh, voisin.'
+      - 'Merci, chef. Euh, monsieur.'
       - Trop facile. Je préviens les autres.
       - Heil… Hé ! Hé bien merci.
       - Parfait. Où est le mur le plus visible ?
@@ -734,7 +734,7 @@ en:
         - A treatise on race. Of hens. I breed them.
         - '"Ruling with an iron hand": an ironing manual.'
       milit:
-        - 'The village during the war. There are names, very instructive.'
+        - 'The village in the war: who hid whom. I take notes.'
         - 'Newspapers. Several. Then I cry, but informed.'
     yesterday:
       q: What did you do last night?
@@ -757,8 +757,8 @@ en:
         - 'Drill in uniform. Town brass band, I play triangle.'
       milit:
         - Pasting over their posters. I still have glue on me.
-        - I held the door for people. All night. Long story.
-        - Residents meeting. Three hours to vote on the colour of a bench.
+        - I hid two neighbours while the poster goons did their rounds.
+        - 'Meeting against the militia. Three hours to vote on the word ''out''.'
     change:
       q: What would you change in this country?
       ok:
@@ -991,7 +991,7 @@ en:
       - Great. Now to find my shoes.
       - 'See, my face is not a crime.'
     badIn:
-      - 'Thanks, comrade. Er, neighbour.'
+      - 'Thanks, chief. Er, sir.'
       - Too easy. I will tell the others.
       - 'Heil… Hey! Hey there, thanks.'
       - Perfect. Where is the most visible wall?

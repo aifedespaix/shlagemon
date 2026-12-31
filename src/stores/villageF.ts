@@ -1,7 +1,9 @@
 import type { VfMissionId } from '~/data/villageF'
 import { defineStore } from 'pinia'
-import { VF_CAPTURES_NEEDED, VF_GUARDS_SWING, VF_MISSIONS, VF_TAGS_MAX, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
+import { VF_BOTTLE_WINS, VF_CAPTURES_NEEDED, VF_GUARDS_SWING, VF_MISSIONS, VF_TAGS_MAX, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
+import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
 
 type PerMission = Partial<Record<VfMissionId, number>>
 
@@ -25,6 +27,15 @@ export const useVillageFStore = defineStore('villageF', () => {
   const tags = ref<PerMission>({})
   /** Meilleures étoiles de chaque pochoir : une entrée par pochoir au plus. */
   const stencils = ref<Record<string, number>>({})
+
+  /** Découverte de l'île : la bouteille, le signal capté, la première arrivée. */
+  const bottle = ref(0)
+  const signal = ref(false)
+  const landed = ref(false)
+  // Une partie d'avant la découverte, déjà passée par la radio, connaît l'île.
+  const played = computed(() => Object.keys(radio.value).length > 0)
+  const found = computed(() => signal.value || played.value)
+  const arrived = computed(() => landed.value || played.value)
 
   const freedCount = computed(() => Object.keys(raid.value).length)
 
@@ -59,7 +70,15 @@ export const useVillageFStore = defineStore('villageF', () => {
         target.value = { ...target.value, [id]: value + 1 }
     }
   }
-  const trackWin = (zoneId: string) => count(wins, VF_WINS_NEEDED, zoneId)
+  function trackWin(zoneId: string) {
+    if (useAnomalyStore().active && bottle.value < VF_BOTTLE_WINS) {
+      bottle.value++
+      // La bouteille ne doit pas passer inaperçue au milieu des combats.
+      if (bottle.value === VF_BOTTLE_WINS && !found.value)
+        toast.info(i18n.global.t('stores.villageF.bottle'))
+    }
+    count(wins, VF_WINS_NEEDED, zoneId)
+  }
   const trackCapture = (zoneId: string) => count(captures, VF_CAPTURES_NEEDED, zoneId)
 
   /** La mission est prête pour l'infiltration. */
@@ -77,9 +96,17 @@ export const useVillageFStore = defineStore('villageF', () => {
     customs.value = {}
     tags.value = {}
     stencils.value = {}
+    bottle.value = 0
+    signal.value = false
+    landed.value = false
   }
 
   return {
+    bottle,
+    signal,
+    landed,
+    found,
+    arrived,
     tags,
     stencils,
     winTags,

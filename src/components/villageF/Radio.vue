@@ -8,7 +8,7 @@ import { createRadioSound } from '~/utils/villageF/radioSound'
  * l'horizontale, la hauteur à la verticale ; le message se décode tant que les
  * deux ondes se superposent.
  */
-const props = defineProps<{ mission: VfMissionId }>()
+const props = defineProps<{ mission: VfMissionId | 'signal' }>()
 const emit = defineEmits<{ (e: 'back'): void }>()
 
 type Wave = [length: number, height: number]
@@ -19,7 +19,16 @@ const store = useVillageFStore()
 const audio = useAudioStore()
 
 /** Difficulté de chaque émission. */
-const SETUPS: Record<VfMissionId, { time: number, drift: number, decoys: number, faint: boolean, jam: boolean, pitch: number }> = {
+const SETUPS: Record<VfMissionId | 'signal', { time: number, drift: number, decoys: number, faint: boolean, jam: boolean, pitch: number }> = {
+  // Le signal des résistants : une seule onde, sans piège.
+  signal: {
+    time: 60,
+    drift: 8,
+    decoys: 0,
+    faint: false,
+    jam: false,
+    pitch: 140,
+  },
   paume: {
     time: 50,
     drift: 14,
@@ -90,7 +99,9 @@ function startSound() {
 }
 
 function start() {
-  const lines = [1, 2, 3].map(n => `${k}.message.${props.mission}${n}`)
+  const lines = props.mission === 'signal'
+    ? [`${k}.message.signal`]
+    : [1, 2, 3].map(n => `${k}.message.${props.mission}${n}`)
   message.value = t(lines[Math.floor(Math.random() * lines.length)])
   time = 0
   jam = 0
@@ -120,7 +131,10 @@ function finish(ok: boolean) {
     : ratio > 0.2
       ? 2
       : 1
-  store.captureRadio(props.mission, stars.value)
+  if (props.mission === 'signal')
+    store.signal = true
+  else
+    store.captureRadio(props.mission, stars.value)
 }
 
 /** Forme ronde (la tienne, la pub) ou en angles (eux, au pas). */
@@ -377,7 +391,7 @@ onBeforeUnmount(() => {
     </UiButton>
 
     <div v-if="phase !== 'play'" class="result" role="status">
-      <b class="text-2xl">{{ t(`${k}.${phase}`) }}</b>
+      <b class="text-2xl">{{ t(`${k}.${phase === 'won' && mission === 'signal' ? 'wonSignal' : phase}`) }}</b>
       <template v-if="phase === 'won'">
         <span class="text-3xl text-amber-300" :aria-label="t(`${k}.stars`, { n: stars })">{{ '★'.repeat(stars) }}{{ '☆'.repeat(3 - stars) }}</span>
         <p class="m-0 max-w-sm">
@@ -393,7 +407,7 @@ onBeforeUnmount(() => {
           {{ t(`${k}.restart`) }}
         </UiButton>
         <UiButton @click="emit('back')">
-          {{ t(`${k}.back`) }}
+          {{ t(`${k}.${mission !== 'signal' ? 'back' : phase === 'won' ? 'map' : 'leave'}`) }}
         </UiButton>
       </div>
     </div>

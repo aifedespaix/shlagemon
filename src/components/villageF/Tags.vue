@@ -181,7 +181,8 @@ async function choose(next: Cut) {
 
 function finished(stars: number) {
   const before = total.value
-  if (stars > 0) {
+  // Le tag libre n'a pas de note : un coup de bombe suffit à ruiner le mur.
+  if (stars > 0 || (cut.value.free && state.value.paint < 100)) {
     store.keepStencil(cut.value.id, stars, VF_STENCILS.some(s => s.id === cut.value.id))
     tagged.value.add(wall.value.id)
     store.winTags(props.mission, tagged.value.size)

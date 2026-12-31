@@ -13,7 +13,7 @@ import { getArenaByZoneId } from '~/data/arenas'
 import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
 import { allShlagemons } from '~/data/shlagemons'
-import { VF_MISSIONS } from '~/data/villageF'
+import { VF_BOTTLE_WINS, VF_MISSIONS } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -140,6 +140,9 @@ export const useQuests = createSharedComposable(() => {
       ]))),
     }
     const vf = useVillageFStore()
+    extra.vfbottle = () => vf.found ? VF_BOTTLE_WINS : vf.bottle
+    extra.vfsignal = () => Number(vf.found)
+    extra.vfland = () => Number(vf.arrived)
     for (const { id } of VF_MISSIONS) {
       extra[`vfradio:${id}`] = () => Number(!!vf.radio[id])
       extra[`vfwins:${id}`] = () => vf.wins[id] ?? 0
@@ -939,6 +942,7 @@ export const useQuests = createSharedComposable(() => {
       total: series.steps.length,
       step: series.steps[count],
       open: (!series.anomaly || anomaly.active)
+        && (!series.island || useVillageFStore().arrived)
         && (count > 0 || (!series.secret && dex.highestLevel >= series.level)),
     }
   }
