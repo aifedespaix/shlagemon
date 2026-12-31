@@ -1,22 +1,84 @@
 <script setup lang="ts">
 import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
+import { isMotionReduced } from '~/utils/motion'
 
 /**
  * Face-à-face avant un combat de dresseur : les deux camps arrivent chacun de son
- * côté, le « VS » claque au milieu, puis tout s'efface.
+ * côté, le « VS » claque au milieu, puis le rideau s'ouvre sur la scène et le
+ * portrait de l'adversaire glisse jusqu'à la place qu'il y tiendra.
  */
 const props = defineProps<{
   title: string
   mon: DexShlagemon
   trainer: Character
+  /** Le rideau s'ouvre. */
+  leaving?: boolean
+  /** Durée de l'ouverture (ms). */
+  openMs: number
+  /** Portrait en scène où l'adversaire doit atterrir ; sans lui, il part avec son camp. */
+  landing?: () => HTMLElement | null
 }>()
 
 const { t } = useI18n()
+
+const root = ref<HTMLElement | null>(null)
+const foeArt = ref<HTMLElement | null>(null)
+
+/** Rectangle réellement dessiné : une image « contain » ne remplit pas sa boîte. */
+function drawnRect(el: HTMLElement) {
+  const box = el.getBoundingClientRect()
+  if (!(el instanceof HTMLImageElement) || !el.naturalWidth)
+    return box
+  const scale = Math.min(box.width / el.naturalWidth, box.height / el.naturalHeight)
+  const width = el.naturalWidth * scale
+  const height = el.naturalHeight * scale
+  return new DOMRect(box.x + (box.width - width) / 2, box.y + (box.height - height) / 2, width, height)
+}
+
+/** Une copie du portrait sort de son camp (qui la rognerait) et vole jusqu'à la scène. */
+function flyToScene() {
+  const portrait = (el?: HTMLElement | null) => el?.querySelector<HTMLElement>('img, [role="img"]')
+  const source = portrait(foeArt.value)
+  const target = portrait(props.landing?.())
+  if (!root.value || !source || !target || isMotionReduced() || typeof source.animate !== 'function')
+    return
+  const from = drawnRect(source)
+  const to = drawnRect(target)
+  if (!from.width || !to.width)
+    return
+  const origin = root.value.getBoundingClientRect()
+  const clone = source.cloneNode(true) as HTMLElement
+  // Sans ses classes : l'image rejouerait son fondu d'arrivée.
+  // Et son adresse de secours (hors du <picture>) : on garde l'image vraiment chargée.
+  if (clone instanceof HTMLImageElement) {
+    clone.removeAttribute('class')
+    clone.src = (source as HTMLImageElement).currentSrc
+  }
+  Object.assign(clone.style, {
+    position: 'absolute',
+    left: `${from.x - origin.x}px`,
+    top: `${from.y - origin.y}px`,
+    width: `${from.width}px`,
+    height: `${from.height}px`,
+    maxWidth: 'none',
+    maxHeight: 'none',
+    zIndex: '2',
+    transformOrigin: '0 0',
+  })
+  root.value.append(clone)
+  source.style.visibility = 'hidden'
+  clone.animate([
+    { transform: 'none' },
+    { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) scale(${to.width / from.width})` },
+  ], { duration: props.openMs, easing: 'cubic-bezier(0.65, 0, 0.25, 1)', fill: 'forwards' })
+}
+
+watch(() => props.leaving, leaving => leaving && flyToScene())
 </script>
 
 <template>
-  <div class="versus" role="status">
+  <div ref="root" class="versus" :class="{ leaving: props.leaving }" :style="{ '--open': `${props.openMs}ms` }" role="status">
     <strong class="title">{{ props.title }}</strong>
     <div class="side ally">
       <!-- En miroir, comme dans la scène : les images regardent à gauche, et l'adversaire est à droite. -->
@@ -25,9 +87,11 @@ const { t } = useI18n()
     </div>
     <span class="vs" aria-hidden="true">VS</span>
     <div class="side foe">
-      <AnomalyAura :active="props.trainer.aura" class="art">
-        <CharacterImage :id="props.trainer.id" :alt="props.trainer.name" :icon="props.trainer.icon" class="object-contain" />
-      </AnomalyAura>
+      <div ref="foeArt" class="art">
+        <AnomalyAura :active="props.trainer.aura">
+          <CharacterImage :id="props.trainer.id" :alt="props.trainer.name" :icon="props.trainer.icon" class="object-contain" />
+        </AnomalyAura>
+      </div>
       <b>{{ props.trainer.name }}</b>
     </div>
   </div>
@@ -45,7 +109,6 @@ const { t } = useI18n()
   color: #fff;
   text-align: center;
   pointer-events: none;
-  animation: versus-out 1.5s ease both;
 }
 .title {
   padding: 10px 12px 4px;
@@ -140,16 +203,71 @@ const { t } = useI18n()
     scale: 2.6;
   }
 }
-@keyframes versus-out {
-  85% {
-    opacity: 1;
+/* Ouverture : chaque camp repart par son bord et découvre la scène. */
+.versus.leaving {
+  background: transparent;
+  transition: background-color var(--open) ease-in;
+}
+.leaving .title {
+  animation: title-out var(--open) cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+.leaving .foe {
+  animation: to-top var(--open) cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+.leaving .ally {
+  animation: to-bottom var(--open) cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+.leaving .foe b {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.leaving .vs {
+  animation: burst calc(var(--open) * 0.7) ease-in both;
+}
+@container scene (min-width: 700px) {
+  .leaving .ally {
+    animation-name: to-left;
   }
-  100% {
+  .leaving .foe {
+    animation-name: to-right;
+  }
+}
+/* La course dépasse la taille du camp : le titre occupe aussi de la place au-dessus. */
+@keyframes to-top {
+  to {
+    transform: translateY(-135%);
+  }
+}
+@keyframes title-out {
+  to {
     opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+@keyframes to-bottom {
+  to {
+    transform: translateY(105%);
+  }
+}
+@keyframes to-left {
+  to {
+    transform: translateX(-105%);
+  }
+}
+@keyframes to-right {
+  to {
+    transform: translateX(105%);
+  }
+}
+@keyframes burst {
+  to {
+    opacity: 0;
+    scale: 3.2;
   }
 }
 html.reduce-motion .side,
-html.reduce-motion .vs {
+html.reduce-motion .vs,
+html.reduce-motion .title {
   animation: none;
 }
 </style>
