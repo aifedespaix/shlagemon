@@ -42,6 +42,8 @@ export const useAppeauStore = defineStore('appeau', () => {
   const baselineFor = ref<AppeauCounter | null>(null)
   /** Appeau sorti de l'étui : 0 à 9, `SPACE_APPEAU`, ou aucun. */
   const active = ref<number | null>(null)
+  /** File d'attente : les appeaux qui prennent le relais, dans l'ordre choisi (sans l'actif ni doublon). */
+  const queue = ref<number[]>([])
   const grandLevel = ref(100)
   /** Charges restantes, une case par appeau (celui de l'espace en dernier). */
   const charges = ref<number[]>(Array.from({ length: SPACE_APPEAU + 1 }, (_, i) => maxCharges(i)))
@@ -200,11 +202,63 @@ export const useAppeauStore = defineStore('appeau', () => {
     return index >= 0 && index < tier.value && appeaux[index].min <= levelCap.value
   }
 
-  function use(index: number | null) {
-    if ((index !== null && !canUse(index)) || active.value === index)
+  /** La file telle qu'on la joue : l'appeau qui sonne, puis les suivants. */
+  const lineup = computed(() => active.value === null
+    ? []
+    : [active.value, ...queue.value])
+
+  /** Fait sonner un appeau ; le combat ne rappelle un adversaire que s'il change. */
+  function ring(index: number | null) {
+    if (active.value === index)
       return
     active.value = index
     calls.value += 1
+  }
+
+  /** Le prochain appeau jouable de la file (les autres en sortent). */
+  function takeNext(): number | null {
+    while (queue.value.length) {
+      const [index, ...rest] = queue.value
+      queue.value = rest
+      if (canUse(index))
+        return index
+    }
+    return null
+  }
+
+  /** Fait sonner cet appeau seul, ou range tout (`null`). */
+  function use(index: number | null) {
+    if (index !== null && !canUse(index))
+      return
+    queue.value = []
+    ring(index)
+  }
+
+  /** Toucher un appeau : il rejoint la fin de la file, ou en sort s'il y était. */
+  function toggle(index: number) {
+    if (active.value === index) {
+      ring(takeNext())
+    }
+    else if (queue.value.includes(index)) {
+      queue.value = queue.value.filter(i => i !== index)
+    }
+    else if (canUse(index)) {
+      if (active.value === null)
+        ring(index)
+      else
+        queue.value = [...queue.value, index]
+    }
+  }
+
+  /** Tous les sifflets de tranche jouables, du plus bas niveau au plus haut. */
+  const chainable = computed(() => appeaux.map((_, i) => i).filter(canUse))
+
+  function chainAll() {
+    const [first, ...rest] = chainable.value
+    if (first === undefined)
+      return
+    queue.value = rest
+    ring(first)
   }
 
   function setGrandLevel(level: number) {
@@ -224,8 +278,12 @@ export const useAppeauStore = defineStore('appeau', () => {
       charges.value[index] -= 1
       if (charges.value[index] > 0)
         return
-      active.value = null
-      toast.info(i18n.global.t('stores.appeau.empty'))
+      // Le suivant de la file prend le relais ; l'adversaire d'après sort à sa hauteur.
+      const next = takeNext()
+      active.value = next
+      toast.info(i18n.global.t(next === null
+        ? 'stores.appeau.empty'
+        : 'stores.appeau.next'))
       return
     }
     if (!tier.value)
@@ -279,6 +337,7 @@ export const useAppeauStore = defineStore('appeau', () => {
     baseline.value = null
     baselineFor.value = null
     active.value = null
+    queue.value = []
     grandLevel.value = 100
     charges.value = Array.from({ length: SPACE_APPEAU + 1 }, (_, i) => maxCharges(i))
     winsSinceCharge.value = 0
@@ -295,6 +354,9 @@ export const useAppeauStore = defineStore('appeau', () => {
     baseline,
     baselineFor,
     active,
+    queue,
+    lineup,
+    chainable,
     grandLevel,
     charges,
     winsSinceCharge,
@@ -314,6 +376,8 @@ export const useAppeauStore = defineStore('appeau', () => {
     meet,
     canUse,
     use,
+    toggle,
+    chainAll,
     setGrandLevel,
     wildDefeated,
     rewardZoneLevel,

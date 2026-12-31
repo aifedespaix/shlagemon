@@ -2,9 +2,11 @@ en:
   ambush: 'Surprise attack repelled: {value}/{need}.'
   won: 'New decoy call: {name}.'
   grand: The Space Call is yours. Pick the exact level of every wild Shlagémon.
+  next: One call is out of breath, the next one takes over.
   empty: Your decoy call is out of breath. It recharges while you fight without one.
 fr:
   ambush: 'Attaque surprise repoussée : {value}/{need}.'
   won: 'Nouvel appeau : {name}.'
   grand: L'Appeau de l'espace est à toi. Tu choisis le niveau exact de tous les sauvages.
+  next: Un appeau n'a plus de souffle, le suivant prend le relais.
   empty: Ton appeau n'a plus de souffle. Il se recharge quand tu combats sans appeau.

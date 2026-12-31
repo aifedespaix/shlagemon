@@ -7,6 +7,15 @@ en:
   short: Lv. {min}-{max}
   exact: Level {n}
   activate: Activate
+  enqueue: Queue
+  remove: Remove
+  now: Calling
+  queue: Call queue
+  fights: '{n} fight | {n} fights'
+  clear: Clear the queue
+  chain: Chain them all
+  hide: Go to the hide
+  shortExact: 'Lv. {n}'
   putAway: Put away
   empty: Empty
   closed: Its level zones are not open.
@@ -24,6 +33,15 @@ fr:
   short: Niv. {min}-{max}
   exact: Niveau {n}
   activate: Activer
+  enqueue: À la suite
+  remove: Retirer
+  now: En cours
+  queue: File d’appeaux
+  fights: '{n} combat | {n} combats'
+  clear: Vider la file
+  chain: Tout enchaîner
+  hide: La Palombière
+  shortExact: 'Niv. {n}'
   putAway: Ranger
   empty: Vide
   closed: Zones de ce niveau fermées.

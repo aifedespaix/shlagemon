@@ -2373,6 +2373,10 @@ components:
       streak: '{n} beaux coups d’affilée !'
       quiet: Les bois se taisent. Zemmerde trouve ça louche.
       goPc: Aller le lire sur un PC
+      enqueue: Mettre à la suite
+      unqueue: Retirer de la file (n° {n})
+      queued: En file, n° {n}. Il prendra le relais quand ceux d’avant seront vides.
+      unqueued: Retiré de la file.
   settings:
     AccessibilityTab:
       autoHide:
@@ -6853,6 +6857,15 @@ components:
       closed: Zones de ce niveau fermées.
       shut: Fermé
       short: Niv. {min}-{max}
+      enqueue: À la suite
+      remove: Retirer
+      now: En cours
+      queue: File d’appeaux
+      fights: '{n} combat | {n} combats'
+      clear: Vider la file
+      chain: Tout enchaîner
+      hide: La Palombière
+      shortExact: Niv. {n}
     Contest:
       title: Concours d'appeau
       round: Manche {n} / {total}
@@ -13990,6 +14003,7 @@ stores:
     grand: L'Appeau de l'espace est à toi. Tu choisis le niveau exact de tous les sauvages.
     empty: Ton appeau n'a plus de souffle. Il se recharge quand tu combats sans appeau.
     ambush: 'Attaque surprise repoussée : {value}/{need}.'
+    next: Un appeau n'a plus de souffle, le suivant prend le relais.
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

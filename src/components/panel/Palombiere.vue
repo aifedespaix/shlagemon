@@ -73,13 +73,34 @@ const flight = ref(0)
 const birds = ref(0)
 const streak = ref(0)
 
+/** Place de l'appeau choisi dans la file (0 : il n'y est pas). */
+const place = computed(() => appeau.lineup.indexOf(selected.value) + 1)
+
 function toggle() {
-  const on = !shown.value.active
-  appeau.use(on ? selected.value : null)
-  note.value = t(on
-    ? `${k}.activated`
-    : `${k}.stored`)
+  const was = place.value
+  appeau.toggle(selected.value)
+  if (was) {
+    note.value = t(was === 1
+      ? `${k}.stored`
+      : `${k}.unqueued`)
+  }
+  else {
+    note.value = t(place.value === 1
+      ? `${k}.activated`
+      : `${k}.queued`, { n: place.value })
+  }
 }
+
+const toggleLabel = computed(() => {
+  if (place.value) {
+    return t(place.value === 1
+      ? `${k}.putAway`
+      : `${k}.unqueue`, { n: place.value })
+  }
+  return t(appeau.active === null
+    ? `${k}.activate`
+    : `${k}.enqueue`)
+})
 
 function blown(result: 'short' | 'good' | 'long') {
   streak.value = result === 'good'
@@ -179,17 +200,17 @@ function createIntro(next: () => void): DialogNode[] {
 
           <template v-if="shown.owned">
             <UiButton
-              :variant="shown.active ? 'outline' : 'plain'"
-              :tone="shown.active ? 'neutral' : 'brand'"
+              :variant="place ? 'outline' : 'plain'"
+              :tone="place ? 'neutral' : 'brand'"
               native-type="button"
               block
-              :disabled="!shown.active && !usable"
+              :disabled="!place && !usable"
               data-test="appeau-toggle"
               @click="toggle"
             >
-              {{ t(shown.active ? `${k}.putAway` : `${k}.activate`) }}
+              {{ toggleLabel }}
             </UiButton>
-            <span v-if="!shown.active && !usable" class="text-xs op-70">{{ shown.empty ? t(`${k}.empty`, { wins: WINS_PER_CHARGE }) : t(`${k}.closed`) }}</span>
+            <span v-if="!place && !usable" class="text-xs op-70">{{ shown.empty ? t(`${k}.empty`, { wins: WINS_PER_CHARGE }) : t(`${k}.closed`) }}</span>
             <template v-if="selected === SPACE_APPEAU">
               <div class="flex items-center gap-2">
                 <input

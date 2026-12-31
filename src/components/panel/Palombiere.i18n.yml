@@ -23,6 +23,10 @@ en:
   active: Calling
   activate: Activate
   putAway: Put it away
+  enqueue: Queue it next
+  unqueue: 'Remove from the queue (no. {n})'
+  queued: 'Queued at no. {n}. It takes over when the ones before run out.'
+  unqueued: Removed from the queue.
   activated: Hung around your neck. It calls in your next wild zone.
   stored: Back on the rack. Wild levels return to normal.
   closed: No zone open at these levels yet.
@@ -64,6 +68,10 @@ fr:
   active: Sonne
   activate: Activer
   putAway: Ranger
+  enqueue: Mettre à la suite
+  unqueue: 'Retirer de la file (n° {n})'
+  queued: 'En file, n° {n}. Il prendra le relais quand ceux d’avant seront vides.'
+  unqueued: Retiré de la file.
   activated: Autour de ton cou. Il sonnera dès ta prochaine zone sauvage.
   stored: Raccroché. Les sauvages reprennent leurs niveaux.
   closed: Aucune zone ouverte à ces niveaux pour l’instant.
