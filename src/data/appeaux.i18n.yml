@@ -93,7 +93,7 @@ en:
     name: End of the World Call
     lore: Zemmerde has announced it every night for thirty years. This time it works.
     steps:
-      '1': Beat 3 surprise attacks in a row.
+      '1': 'Win 3 surprise attacks: after a wild fight, an infected king sometimes challenges you. The Fascist Repellent stops them.'
       '2': Win 2 arena fights during the anomaly.
       '3': Destroy 100 asteroids at the lab.
       '4': Win 100 fights.
@@ -194,7 +194,7 @@ fr:
     name: Appeau à Fin du Monde
     lore: 'Zemmerde l''annonce tous les soirs depuis trente ans. Cette fois ça marche.'
     steps:
-      '1': '3 attaques surprises repoussées d''affilée.'
+      '1': 'Gagne 3 attaques surprises : après un combat sauvage, un roi contaminé te défie parfois. Le répulsif à fachos les empêche.'
       '2': '2 victoires d''arène pendant l''anomalie.'
       '3': 100 astéroïdes détruits au labo.
       '4': 100 combats gagnés.

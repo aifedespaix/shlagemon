@@ -223,7 +223,7 @@ fr:
       '55':
         title: Appeau à Fin du Monde 1/6
         line: '« Tiens tête aux enragés trois fois. Ce sont mes lecteurs : ils sont agités, ils n''ont pas fini le livre. »'
-        hint: '3 attaques surprises repoussées d''affilée.'
+        hint: 'Gagne 3 attaques surprises : après un combat sauvage, un roi contaminé te défie parfois. Le répulsif à fachos les empêche.'
       '56':
         title: Appeau à Fin du Monde 2/6
         line: « Deux arènes sous le ciel qui tourne. Le ciel aussi est contre nous. »
@@ -954,7 +954,7 @@ en:
       '55':
         title: End of the World Call 1/6
         line: '"Hold off the rabid three times. They are my readers: restless, they never finished the book."'
-        hint: Beat 3 surprise attacks in a row.
+        hint: 'Win 3 surprise attacks: after a wild fight, an infected king sometimes challenges you. The Fascist Repellent stops them.'
       '56':
         title: End of the World Call 2/6
         line: '"Two arenas under the spinning sky. The sky is against us too."'

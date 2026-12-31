@@ -259,11 +259,16 @@ export const useAppeauStore = defineStore('appeau', () => {
     duelsWon.value += 1
   }
 
-  /** Une attaque surprise repoussée allonge la série, une fuite ou une défaite la casse. */
-  function noteAmbush(won: boolean) {
-    ambushStreak.value = won
-      ? ambushStreak.value + 1
-      : 0
+  /** Une attaque surprise gagnée compte ; une défaite ou une fuite ne retire rien. */
+  function noteAmbush() {
+    ambushStreak.value += 1
+    if (currentStep.value?.counter !== 'ambush' || !goal.value)
+      return
+    const { value, need } = goal.value
+    toast.success(i18n.global.t('stores.appeau.ambush', { value, need }), {
+      category: 'achievement',
+      level: 1,
+    })
   }
 
   function reset() {

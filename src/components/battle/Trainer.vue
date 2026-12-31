@@ -486,7 +486,6 @@ async function settle(type: 'capture' | 'win' | 'lose' | 'draw') {
     if (isAmbush.value) {
       // Aucune pénalité : pas de défaite comptée, juste un peu de répit avant la prochaine attaque.
       ambush.grantRelief()
-      useAppeauStore().noteAmbush(false)
     }
     else {
       if (isZoneKing.value && !rematch.value)
@@ -509,7 +508,7 @@ async function settle(type: 'capture' | 'win' | 'lose' | 'draw') {
 /** Victoire sur une attaque : Schlags purs, et une loot box à la première victoire sur ce dresseur. */
 function settleAmbush() {
   notifyAchievement({ type: 'ambush-win' })
-  useAppeauStore().noteAmbush(true)
+  useAppeauStore().noteAmbush()
   const gain = ambushShlagpur(roster.value, resistance.shlagpurPct, mon => isFachHour(mon))
   ambushPur.value = gain
   if (gain > 0)

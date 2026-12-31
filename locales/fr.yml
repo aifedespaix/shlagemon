@@ -12127,7 +12127,7 @@ data:
         '55':
           title: Appeau à Fin du Monde 1/6
           line: "« Tiens tête aux enragés trois fois. Ce sont mes lecteurs : ils sont agités, ils n'ont pas fini le livre. »"
-          hint: 3 attaques surprises repoussées d'affilée.
+          hint: 'Gagne 3 attaques surprises : après un combat sauvage, un roi contaminé te défie parfois. Le répulsif à fachos les empêche.'
         '56':
           title: Appeau à Fin du Monde 2/6
           line: « Deux arènes sous le ciel qui tourne. Le ciel aussi est contre nous. »
@@ -13149,7 +13149,7 @@ data:
     apocalypse:
       name: Appeau à Fin du Monde
       steps:
-        '1': 3 attaques surprises repoussées d'affilée.
+        '1': 'Gagne 3 attaques surprises : après un combat sauvage, un roi contaminé te défie parfois. Le répulsif à fachos les empêche.'
         '2': 2 victoires d'arène pendant l'anomalie.
         '3': 100 astéroïdes détruits au labo.
         '4': 100 combats gagnés.
@@ -13967,6 +13967,7 @@ stores:
     won: 'Nouvel appeau : {name}.'
     grand: L'Appeau de l'espace est à toi. Tu choisis le niveau exact de tous les sauvages.
     empty: Ton appeau n'a plus de souffle. Il se recharge quand tu combats sans appeau.
+    ambush: 'Attaque surprise repoussée : {value}/{need}.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

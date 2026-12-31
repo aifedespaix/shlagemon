@@ -12125,7 +12125,7 @@ data:
         '55':
           title: End of the World Call 1/6
           line: '"Hold off the rabid three times. They are my readers: restless, they never finished the book."'
-          hint: Beat 3 surprise attacks in a row.
+          hint: 'Win 3 surprise attacks: after a wild fight, an infected king sometimes challenges you. The Fascist Repellent stops them.'
         '56':
           title: End of the World Call 2/6
           line: '"Two arenas under the spinning sky. The sky is against us too."'
@@ -13147,7 +13147,7 @@ data:
     apocalypse:
       name: End of the World Call
       steps:
-        '1': Beat 3 surprise attacks in a row.
+        '1': 'Win 3 surprise attacks: after a wild fight, an infected king sometimes challenges you. The Fascist Repellent stops them.'
         '2': Win 2 arena fights during the anomaly.
         '3': Destroy 100 asteroids at the lab.
         '4': Win 100 fights.
@@ -13965,6 +13965,7 @@ stores:
     won: 'New decoy call: {name}.'
     grand: The Space Call is yours. Pick the exact level of every wild Shlagémon.
     empty: Your decoy call is out of breath. It recharges while you fight without one.
+    ambush: 'Surprise attack repelled: {value}/{need}.'
 common:
   loading: Loading…
   pleaseWait: Please wait
