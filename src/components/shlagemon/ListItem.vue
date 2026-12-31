@@ -17,6 +17,8 @@ const _props = defineProps({
   isActive: { type: Boolean, default: false },
   isHighlighted: { type: Boolean, default: false },
   locked: { type: Boolean, default: false },
+  /** Liste consultable : la carte s'ouvre, mais le principal ne se change pas. */
+  frozen: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
   item: { type: Object as PropType<WearableItem | null>, default: null },
   showCheckbox: { type: Boolean, default: false },
@@ -391,7 +393,7 @@ function onActivate() {
           v-if="showCheckbox"
           class="shrink-0 scale-110"
           :model-value="isActive"
-          :disabled="locked || disabled"
+          :disabled="locked || disabled || frozen"
           @update:model-value="onActivate"
           @click.stop
         />
@@ -449,7 +451,7 @@ function onActivate() {
             v-if="showCheckbox"
             class="scale-90"
             :model-value="isActive"
-            :disabled="locked || disabled"
+            :disabled="locked || disabled || frozen"
             @update:model-value="onActivate"
             @click.stop
           />

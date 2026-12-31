@@ -205,7 +205,7 @@ const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
   dex: {
     title: t('components.layout.GameGrid.dex'),
     component: PanelShlagedex,
-    locked: lockStore.isShlagedexLocked,
+    locked: !lockStore.isShlagedexReadable,
     badge: shlagedex.newCount,
     badgeColor: 'primary',
     badgeClick: shlagedex.markAllSeen,

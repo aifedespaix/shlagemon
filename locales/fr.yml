@@ -2755,6 +2755,7 @@ components:
       ultraOn: Affichée
       ultraOff: Afficher
       releaseFight: Impossible de relâcher un Shlagémon en plein combat
+      readOnly: 'Combat en cours : fiche en lecture seule'
       lastOne: C'est ton dernier Shlagémon, il ne peut pas être relâché.
       genes: Tirage
       genesTip: Propre à ce Shlagémon, de −5 à +5 %. Un doublon garde le meilleur de chaque stat.

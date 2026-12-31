@@ -64,6 +64,9 @@ const lineage = useLineageStore()
 const baseLocked = computed(() => props.locked ?? featureLock.isShlagedexLocked)
 const isLegendaryBattle = computed(() => laboratory.isLegendaryBattleActive)
 const isLocked = computed(() => baseLocked.value || isLegendaryBattle.value)
+/** Combat de dresseur : on consulte les fiches, seuls les changements sont fermés. */
+const isReadOnly = computed(() => props.locked === undefined && featureLock.isShlagedexLocked
+  && featureLock.isShlagedexReadable && !isLegendaryBattle.value)
 
 const items = Object.fromEntries(allItems.map(i => [i.id, i])) as Record<string, typeof allItems[number]>
 const panelRef = ref<{ scrollToTop: () => void } | null>(null)
@@ -492,7 +495,8 @@ watch(
                 :is-active="isActive(mon)"
                 :is-highlighted="isHighlighted(mon)"
                 :disabled="props.disabledIds.includes(mon.id)"
-                :locked="isLocked"
+                :locked="isLocked && !isReadOnly"
+                :frozen="isReadOnly"
                 :item="mon.heldItemId ? items[mon.heldItemId] : null"
                 :show-checkbox="props.showCheckbox"
                 :show-lineage="props.showLineage || props.multiExpMode"

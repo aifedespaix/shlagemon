@@ -5,8 +5,8 @@ import { combos } from '~/data/combos'
 import { allItems } from '~/data/items'
 import { wearableEffect } from '~/utils/itemEffect'
 
-/** Objet tenu. Avec `editable` : boutons équiper / déséquiper ; sinon lecture seule (rien si aucun objet). */
-const props = defineProps<{ mon: DexShlagemon, editable?: boolean }>()
+/** Objet tenu. Avec `editable` : boutons équiper / déséquiper ; sinon lecture seule (rien si aucun objet, sauf avec `always`). */
+const props = defineProps<{ mon: DexShlagemon, editable?: boolean, always?: boolean }>()
 const { t } = useI18n()
 const equipment = useEquipmentStore()
 const equipModal = useWearableEquipModalStore()
@@ -22,7 +22,7 @@ const effect = computed(() => heldItem.value
 </script>
 
 <template>
-  <ShlagemonDetailBlock v-if="editable || heldItem" :title="t('components.shlagemon.Detail.heldItem')">
+  <ShlagemonDetailBlock v-if="editable || always || heldItem" :title="t('components.shlagemon.Detail.heldItem')">
     <div v-if="heldItem" class="flex flex-col gap-1.5">
       <div class="flex items-center gap-2 text-sm">
         <WearableItemIcon :item="heldItem" class="h-8 w-8 shrink-0" />
@@ -47,7 +47,7 @@ const effect = computed(() => heldItem.value
     </div>
     <div v-else class="flex items-center justify-between gap-2 text-sm">
       <span class="text-gray-500 dark:text-gray-400">{{ t('components.shlagemon.Detail.noItem') }}</span>
-      <UiButton size="sm" :title="t('components.shlagemon.Detail.equipItemTitle')" @click="equipModal.open(mon)">
+      <UiButton v-if="editable" size="sm" :title="t('components.shlagemon.Detail.equipItemTitle')" @click="equipModal.open(mon)">
         <div i-carbon-add />
         {{ t('components.shlagemon.Detail.equip') }}
       </UiButton>

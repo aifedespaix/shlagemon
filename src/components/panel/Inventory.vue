@@ -185,7 +185,8 @@ function getTabComponent(category: ItemCategory | 'all') {
           layout: filter.view,
           disabled: !entry.holder && isCardDisabled(entry.item),
           actionDisabled: entry.holder
-            ? featureLock.isInventoryLocked
+            // Retirer un objet tenu est aussi un changement : pas en combat de dresseur.
+            ? featureLock.isInventoryLocked || isTrainerBattle.value
             : isActionDisabled(entry.item),
           holder: entry.holder,
           onUse: () => onUse(entry.item),

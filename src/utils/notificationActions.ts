@@ -150,12 +150,15 @@ export function actionBlockedReason(action: NotificationAction | undefined): str
         ? t(`${k}.locked`)
         : undefined
     case 'dex':
+      return lock.isShlagedexReadable
+        ? undefined
+        : t(`${k}.locked`)
     case 'multiExp':
       return lock.isShlagedexLocked
         ? t(`${k}.locked`)
         : undefined
     case 'shlagemon':
-      if (lock.isShlagedexLocked)
+      if (!lock.isShlagedexReadable)
         return t(`${k}.locked`)
       return useShlagedexStore().shlagemons.some(m => m.id === action.ref)
         ? undefined

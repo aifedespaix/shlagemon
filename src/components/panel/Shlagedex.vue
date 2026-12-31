@@ -8,6 +8,7 @@ const principalChange = usePrincipalChangeStore()
 const multiExp = useMultiExpStore()
 const multiExpModal = useMultiExpModalStore()
 const { visible: labObjective } = useLabObjective()
+const featureLock = useFeatureLockStore()
 const multiMode = computed(() => multiExp.unlocked && multiExpModal.isVisible)
 const sheetTitle = computed(() => t(multiExpModal.sheet === 'swap'
   ? 'components.multiExp.Swap.title'
@@ -60,7 +61,7 @@ function open(mon: DexShlagemon | null) {
       </template>
       <template #header-extra>
         <UiButton
-          v-if="multiExp.unlocked"
+          v-if="multiExp.unlocked && !featureLock.isShlagedexLocked"
           v-tooltip="t(multiExpItem.name)"
           :aria-label="multiExp.paused ? t('components.multiExp.Bar.off') : `${t(multiExpItem.name)} (${multiExp.members.length}/${multiExp.slots})`"
           :aria-pressed="multiMode"
@@ -77,13 +78,13 @@ function open(mon: DexShlagemon | null) {
           </span>
           <MultiExpBadges v-else corner />
         </UiButton>
-        <template v-if="!multiMode">
+        <template v-if="!multiMode && !featureLock.isShlagedexLocked">
           <CroaButton />
           <BeltButton />
         </template>
       </template>
       <template #content-top>
-        <ShlagemonFinishedBanner v-if="!multiMode" />
+        <ShlagemonFinishedBanner v-if="!multiMode && !featureLock.isShlagedexLocked" />
         <div v-if="newCount > 0" class="col-span-full mb-1">
           <UiInfo
             color="info"

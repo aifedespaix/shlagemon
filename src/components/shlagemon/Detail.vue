@@ -44,6 +44,9 @@ const mainBlocked = computed(() => {
     return 'mainSick'
   return ''
 })
+/** Combat de dresseur, duel, dialogue : la fiche se lit, rien ne s'y change. */
+const featureLock = useFeatureLockStore()
+const readOnly = computed(() => featureLock.isShlagedexLocked)
 /** Ouverte depuis un combat : le Shlagémon engagé ne peut pas être relâché en plein combat. */
 const releaseBlocked = computed(() => !!props.fight)
 /** Le dernier Shlagémon ne peut pas être relâché (plus aucun combat possible). */
@@ -144,7 +147,7 @@ function toggleUltra() {
           <ShlagemonDetailVisual :mon="mon">
             <ShlagemonDetailStatus :mon="mon" :is-active="isActive" :is-sick="isSick" :activity-text="activity?.text" />
           </ShlagemonDetailVisual>
-          <div v-if="mon.ultraUnlocked" class="flex items-center justify-between gap-3 border border-violet-500/40 rounded-xl bg-violet-500/10 px-3 py-2 text-sm">
+          <div v-if="mon.ultraUnlocked && !readOnly" class="flex items-center justify-between gap-3 border border-violet-500/40 rounded-xl bg-violet-500/10 px-3 py-2 text-sm">
             <span class="font-semibold">{{ t('components.shlagemon.Detail.ultraForm') }}</span>
             <UiButton size="sm" :type="mon.isUltra ? 'valid' : 'default'" :variant="mon.isUltra ? 'solid' : 'outline'" :aria-pressed="!!mon.isUltra" @click="toggleUltra">
               {{ mon.isUltra ? t('components.shlagemon.Detail.ultraOn') : t('components.shlagemon.Detail.ultraOff') }}
@@ -163,19 +166,19 @@ function toggleUltra() {
         </h3>
         <ShlagemonDetailVitals :hp="hpNow" :hp-max="hpMaxNow" :xp="mon.xp" :xp-max="xpMax" :max-level="isMaxLevel" />
         <ShlagemonFatigueBar :mon="mon" always />
-        <ShlagemonInnButton v-if="fatigue.exhausted(mon)" />
+        <ShlagemonInnButton v-if="fatigue.exhausted(mon) && !readOnly" />
         <ShlagemonDetailStatBars :mon="mon" show-implants />
       </div>
       <div class="tiny-scrollbar flex flex-col gap-3 overflow-y-auto p-4 pt-14">
         <h3 class="col-title -mt-10">
           {{ t('components.shlagemon.Detail.colProgress') }}
         </h3>
-        <ShlagemonDetailEvolution :mon="mon" editable />
-        <ShlagemonDetailHeldItem :mon="mon" editable />
-        <ShlagemonDetailUseItem :mon="mon" />
-        <MultiExpDetailAction :mon="mon" />
-        <ShlagemonXpLockToggle :mon="mon" />
-        <ShlagemonFinishToggle :mon="mon" />
+        <ShlagemonDetailEvolution :mon="mon" :editable="!readOnly" />
+        <ShlagemonDetailHeldItem :mon="mon" :editable="!readOnly" always />
+        <ShlagemonDetailUseItem v-if="!readOnly" :mon="mon" />
+        <MultiExpDetailAction v-if="!readOnly" :mon="mon" />
+        <ShlagemonXpLockToggle v-if="!readOnly" :mon="mon" />
+        <ShlagemonFinishToggle v-if="!readOnly" :mon="mon" />
         <ShlagemonDetailHistory :mon="mon" />
       </div>
     </div>
@@ -228,8 +231,8 @@ function toggleUltra() {
         <section class="page" role="tabpanel" aria-labelledby="detail-tab-essential">
           <ShlagemonDetailStatBars :mon="mon" show-implants />
           <ShlagemonDetailLineage :mon="mon" />
-          <ShlagemonDetailEvolution :mon="mon" editable />
-          <div v-if="mon.ultraUnlocked" class="flex items-center justify-between gap-3 border border-violet-500/40 rounded-xl bg-violet-500/10 px-3 py-2 text-sm">
+          <ShlagemonDetailEvolution :mon="mon" :editable="!readOnly" />
+          <div v-if="mon.ultraUnlocked && !readOnly" class="flex items-center justify-between gap-3 border border-violet-500/40 rounded-xl bg-violet-500/10 px-3 py-2 text-sm">
             <span class="font-semibold">{{ t('components.shlagemon.Detail.ultraForm') }}</span>
             <UiButton size="sm" :type="mon.isUltra ? 'valid' : 'default'" :variant="mon.isUltra ? 'solid' : 'outline'" :aria-pressed="!!mon.isUltra" @click="toggleUltra">
               {{ mon.isUltra ? t('components.shlagemon.Detail.ultraOn') : t('components.shlagemon.Detail.ultraOff') }}
@@ -237,11 +240,11 @@ function toggleUltra() {
           </div>
         </section>
         <section class="page" role="tabpanel" aria-labelledby="detail-tab-equipment">
-          <ShlagemonDetailHeldItem :mon="mon" editable />
-          <ShlagemonDetailUseItem :mon="mon" />
-          <MultiExpDetailAction :mon="mon" />
-          <ShlagemonXpLockToggle :mon="mon" />
-          <ShlagemonFinishToggle :mon="mon" />
+          <ShlagemonDetailHeldItem :mon="mon" :editable="!readOnly" always />
+          <ShlagemonDetailUseItem v-if="!readOnly" :mon="mon" />
+          <MultiExpDetailAction v-if="!readOnly" :mon="mon" />
+          <ShlagemonXpLockToggle v-if="!readOnly" :mon="mon" />
+          <ShlagemonFinishToggle v-if="!readOnly" :mon="mon" />
         </section>
         <section class="page" role="tabpanel" aria-labelledby="detail-tab-story">
           <ShlagemonDetailHistory :mon="mon" />
@@ -257,7 +260,11 @@ function toggleUltra() {
     </template>
 
     <!-- Actions : toujours visibles en bas de la fiche -->
-    <footer class="flex shrink-0 flex-wrap items-center gap-2 border-t border-gray-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-gray-900">
+    <p v-if="readOnly" class="flex shrink-0 items-center justify-center gap-2 border-t border-gray-200 px-4 py-3 text-center text-sm text-gray-600 dark:border-white/10 dark:text-gray-300" data-test="detail-read-only">
+      <span class="i-carbon-locked shrink-0" aria-hidden="true" />
+      {{ t('components.shlagemon.Detail.readOnly') }}
+    </p>
+    <footer v-else class="flex shrink-0 flex-wrap items-center gap-2 border-t border-gray-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-gray-900">
       <UiButton
         type="danger"
         variant="outline"

@@ -597,7 +597,9 @@ function noteCowardice() {
 }
 
 onMounted(() => {
-  featureLock.lockShlagedex()
+  featureLock.lockShlagedexChanges()
+  // Le mode Multi-EXP laissé ouvert changerait l'équipe en plein combat.
+  useMultiExpModalStore().close()
   featureLock.lockZones()
   battleCooldown.reset()
 })
