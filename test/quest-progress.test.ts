@@ -11,14 +11,14 @@ describe('suivi des quêtes à quantité', () => {
   it('compte les combats d’une épreuve d’appeau, même sans visite à la Palombière', async () => {
     const appeau = useAppeauStore()
     const achievements = useAchievementsStore()
-    // Troisième épreuve du premier appeau : cent combats.
+    // Troisième épreuve du premier appeau : trente combats.
     appeau.step = 2
     await nextTick()
     await nextTick()
     achievements.counters.wins += 7
     const quests = useQuests()
 
-    expect(quests.stepProgress('series:appeaux:3')).toMatchObject({ value: 7, min: 100 })
+    expect(quests.stepProgress('series:appeaux:3')).toMatchObject({ value: 7, min: 30 })
     // Les autres épreuves ne montrent rien.
     expect(quests.stepProgress('series:appeaux:4')).toBeNull()
   })

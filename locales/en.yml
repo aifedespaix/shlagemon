@@ -11920,8 +11920,8 @@ data:
           hint: "At Caillou's, Village Boule: one TV session on the couch."
         '3':
           title: Snotty Brat Call 3/6
-          line: '"One hundred victories. Napoleon did as many, I proved it in volume seven."'
-          hint: Win 100 fights.
+          line: '"Thirty victories. Napoleon did as many, I proved it in volume seven."'
+          hint: Win 30 fights.
         '4':
           title: Snotty Brat Call 4/6
           line: '"Topple a king. Only because he is the wrong one."'
@@ -11944,16 +11944,16 @@ data:
           hint: Sell ÉTRC at a profit once.
         '9':
           title: Pimply Call 3/6
-          line: '"Catch fifty so I can file them. For purely historical reasons."'
-          hint: Catch 50 Shlagémons.
+          line: '"Catch ten so I can file them. For purely historical reasons."'
+          hint: Catch 10 Shlagémons.
         '10':
           title: Pimply Call 4/6
           line: '"Poker: lying with confidence in front of people. Just watch me."'
           hint: Win one game of poker.
         '11':
           title: Pimply Call 5/6
-          line: '"Five blackjack hands. Twenty-one, the age people start contradicting me."'
-          hint: Win 5 blackjack hands.
+          line: '"Three blackjack hands. Twenty-one, the age people start contradicting me."'
+          hint: Win 3 blackjack hands.
         '12':
           title: Pimply Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -11973,11 +11973,11 @@ data:
         '16':
           title: Cheapskate Call 4/6
           line: '"Merge. No, not peoples. Items. Do not confuse them."'
-          hint: Craft 5 times at the Caca Boudin workbench.
+          hint: Craft 3 times at the Caca Boudin workbench.
         '17':
           title: Cheapskate Call 5/6
-          line: '"Three arenas. The third counts as a diploma, I already hold judicial ones."'
-          hint: Win 3 arena fights.
+          line: '"Two arenas. The second counts as a diploma, I already hold judicial ones."'
+          hint: Win 2 arena fights.
         '18':
           title: Cheapskate Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -12017,7 +12017,7 @@ data:
         '27':
           title: Redneck Call 3/6
           line: '"Implants. Against replacement I stand. For spare parts I am in favour."'
-          hint: Install 10 implants at the factory.
+          hint: Install 3 implants at the factory.
         '28':
           title: Redneck Call 4/6
           line: '"Make pairs. Like with like, that is my whole plan for society."'
@@ -12033,39 +12033,39 @@ data:
         '31':
           title: Clumsy Oaf Call 1/6
           line: '"Push back the sky. Whatever comes from elsewhere goes back, meteorites included."'
-          hint: Destroy 150 asteroids at the lab.
+          hint: Destroy 50 asteroids at the lab.
         '32':
           title: Clumsy Oaf Call 2/6
-          line: '"Three expeditions. I stay: someone has to comment."'
-          hint: Run 3 lab expeditions.
+          line: '"Two expeditions. I stay: someone has to comment."'
+          hint: Run 2 lab expeditions.
         '33':
           title: Clumsy Oaf Call 3/6
-          line: "\"Three nights at the inn. Note who sleeps there. A historian's curiosity.\""
-          hint: Stay 3 times at the Au Veau Couché inn, Veaux du Gland.
+          line: "\"Two nights at the inn. Note who sleeps there. A historian's curiosity.\""
+          hint: Stay 2 times at the Au Veau Couché inn, Veaux du Gland.
         '34':
           title: Clumsy Oaf Call 4/6
           line: '"Tarot. Our national game, invented by Italians, do not repeat that."'
           hint: Win one deal of tarot.
         '35':
           title: Clumsy Oaf Call 5/6
-          line: '"Three naps. France will wake up when I am done with mine."'
-          hint: 3 TV sessions at Caillou's, Village Boule.
+          line: '"Two naps. France will wake up when I am done with mine."'
+          hint: 2 TV sessions at Caillou's, Village Boule.
         '36':
           title: Clumsy Oaf Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
           hint: 'At the hide: win the card duel.'
         '37':
           title: Pain-in-the-neck Call 1/6
-          line: '"Find three shinies. Different colours obsess me, it is medical."'
-          hint: Catch 3 shiny Shlagémons.
+          line: '"Find one shiny. Different colours obsess me, it is medical."'
+          hint: Catch one shiny Shlagémon.
         '38':
           title: Pain-in-the-neck Call 2/6
-          line: '"Ten births. A birth rate I will only complain about tomorrow."'
-          hint: Hatch 10 eggs.
+          line: '"Five births. A birth rate I will only complain about tomorrow."'
+          hint: Hatch 5 eggs.
         '39':
           title: Pain-in-the-neck Call 3/6
-          line: '"Two hundred catches. For the file. What file? The one that does not exist."'
-          hint: Catch 200 Shlagémons.
+          line: '"Twenty catches. For the file. What file? The one that does not exist."'
+          hint: Catch 20 Shlagémons.
         '40':
           title: Pain-in-the-neck Call 4/6
           line: '"Chess. White moves first. That is all I retain from the game."'
@@ -12080,24 +12080,24 @@ data:
           hint: 'At the hide: win the card duel.'
         '43':
           title: Trailer Park Call 1/6
-          line: '"Ten kings. I only oppose monarchy until someone offers it to me."'
-          hint: Beat kings or queens 10 times, rematches included.
+          line: '"Three kings. I only oppose monarchy until someone offers it to me."'
+          hint: Beat kings or queens 3 times, rematches included.
         '44':
           title: Trailer Park Call 2/6
           line: '"A challenge. A real one, not a debate: in debates I cut the mic."'
           hint: Clear one arena challenge.
         '45':
           title: Trailer Park Call 3/6
-          line: '"Five sessions. Decline stops with sweat; I do not sweat, so you stop it."'
-          hint: Finish 5 dojo sessions.
+          line: '"Three sessions. Decline stops with sweat; I do not sweat, so you stop it."'
+          hint: Finish 3 dojo sessions.
         '46':
           title: Trailer Park Call 4/6
-          line: '"Give ten items to the poor. Our poor. Check their papers first."'
-          hint: Donate 10 items to Émmosüce.
+          line: '"Give five items to the poor. Our poor. Check their papers first."'
+          hint: Donate 5 items to Émmosüce.
         '47':
           title: Trailer Park Call 5/6
-          line: '"Open twenty boxes. One may contain a reader of my book."'
-          hint: Open 20 loot boxes.
+          line: '"Open five boxes. One may contain a reader of my book."'
+          hint: Open 5 loot boxes.
         '48':
           title: Trailer Park Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -12105,19 +12105,19 @@ data:
         '49':
           title: Goon Call 1/6
           line: '"Barter on the black market. Among patriots we declare nothing."'
-          hint: Make 3 trades on Slip Road.
+          hint: Make 2 trades on Slip Road.
         '50':
           title: Goon Call 2/6
-          line: '"Ten rounds. After the sixth, my figures are almost right."'
-          hint: Drink 10 rounds at the bar.
+          line: '"Five rounds. After the third, my figures are almost right."'
+          hint: Drink 5 rounds at the bar.
         '51':
           title: Goon Call 3/6
-          line: '"Three challenges. My campaign got seven percent, I know hardship."'
-          hint: Clear 3 arena challenges.
+          line: '"Two challenges. My campaign got seven percent, I know hardship."'
+          hint: Clear 2 arena challenges.
         '52':
           title: Goon Call 4/6
-          line: '"Ten hands. My fines do not pay themselves."'
-          hint: Win 10 blackjack hands.
+          line: '"Five hands. My fines do not pay themselves."'
+          hint: Win 5 blackjack hands.
         '53':
           title: Goon Call 5/6
           line: '"The arena. Rome fell for lack of arenas. That is false, but I say it with authority."'
@@ -12129,23 +12129,23 @@ data:
         '55':
           title: End of the World Call 1/6
           line: '"Hold off the rabid three times. They are my readers: restless, they never finished the book."'
-          hint: Beat 3 surprise attacks in a row.
+          hint: 'Win 3 surprise attacks: after a wild fight, an infected king sometimes challenges you. The Fascist Repellent stops them.'
         '56':
           title: End of the World Call 2/6
-          line: '"Three arenas under the spinning sky. The sky is against us too."'
-          hint: Win 3 arena fights during the anomaly.
+          line: '"Two arenas under the spinning sky. The sky is against us too."'
+          hint: Win 2 arena fights during the anomaly.
         '57':
           title: End of the World Call 3/6
-          line: '"Five hundred rocks. I announced them in volume eleven, under another name."'
-          hint: Destroy 500 asteroids at the lab.
+          line: '"One hundred rocks. I announced them in volume eleven, under another name."'
+          hint: Destroy 100 asteroids at the lab.
         '58':
           title: End of the World Call 4/6
-          line: '"Five hundred fights. A war of civilisations, fought by you, narrated by me."'
-          hint: Win 500 fights.
+          line: '"One hundred fights. A war of civilisations, fought by you, narrated by me."'
+          hint: Win 100 fights.
         '59':
           title: End of the World Call 5/6
-          line: '"Twenty crowns. One will be left for me. That is a fact."'
-          hint: Beat kings or queens 20 times, rematches included.
+          line: '"Five crowns. One will be left for me. That is a fact."'
+          hint: Beat kings or queens 5 times, rematches included.
         '60':
           title: End of the World Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -13113,7 +13113,7 @@ data:
       steps:
         '1': Destroy 50 asteroids at the lab.
         '2': Run 2 lab expeditions.
-        '3': Stay twice at the Au Veau Couché inn, Veaux du Gland.
+        '3': Stay 2 times at the Au Veau Couché inn, Veaux du Gland.
         '4': Win one deal of tarot.
         '5': 2 TV sessions at Caillou's, Village Boule.
         '6': Beat Zemmerde in a card duel at the hide.
@@ -13151,7 +13151,7 @@ data:
     apocalypse:
       name: End of the World Call
       steps:
-        '1': Beat 3 surprise attacks in a row.
+        '1': 'Win 3 surprise attacks: after a wild fight, an infected king sometimes challenges you. The Fascist Repellent stops them.'
         '2': Win 2 arena fights during the anomaly.
         '3': Destroy 100 asteroids at the lab.
         '4': Win 100 fights.
@@ -13969,6 +13969,7 @@ stores:
     won: 'New decoy call: {name}.'
     grand: The Space Call is yours. Pick the exact level of every wild Shlagémon.
     empty: Your decoy call is out of breath. It recharges while you fight without one.
+    ambush: 'Surprise attack repelled: {value}/{need}.'
 common:
   loading: Loading…
   pleaseWait: Please wait

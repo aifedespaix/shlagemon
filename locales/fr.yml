@@ -11922,8 +11922,8 @@ data:
           hint: 'Chez Caillou, au Village Boule : une séance télé sur son canapé.'
         '3':
           title: Appeau à Morveux 3/6
-          line: « Cent victoires. Napoléon en a fait autant, je l'ai démontré au tome sept. »
-          hint: 100 combats gagnés.
+          line: « Trente victoires. Napoléon en a fait autant, je l'ai démontré au tome sept. »
+          hint: 30 combats gagnés.
         '4':
           title: Appeau à Morveux 4/6
           line: « Renverse un roi. Uniquement parce que ce n'est pas le bon. »
@@ -11946,16 +11946,16 @@ data:
           hint: Une vente d'ÉTRC gagnante.
         '9':
           title: Appeau à Boutonneux 3/6
-          line: « Attrape-en cinquante, que je les fiche. Pour des raisons purement historiques. »
-          hint: 50 Shlagémons capturés.
+          line: « Attrape-en dix, que je les fiche. Pour des raisons purement historiques. »
+          hint: 10 Shlagémons capturés.
         '10':
           title: Appeau à Boutonneux 4/6
           line: "« Le poker : mentir avec aplomb devant des gens. Je n'ai rien à t'apprendre, regarde-moi. »"
           hint: Une partie de poker gagnée.
         '11':
           title: Appeau à Boutonneux 5/6
-          line: « Cinq mains au blackjack. Vingt et un, l'âge où l'on commence à me contredire. »
-          hint: 5 mains gagnées au blackjack.
+          line: « Trois mains au blackjack. Vingt et un, l'âge où l'on commence à me contredire. »
+          hint: 3 mains gagnées au blackjack.
         '12':
           title: Appeau à Boutonneux 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -11975,11 +11975,11 @@ data:
         '16':
           title: Appeau à Crevards 4/6
           line: « Fusionne. Non, pas les peuples. Les objets. Ne confonds pas. »
-          hint: 5 fusions à l’établi de Caca Boudin.
+          hint: 3 fusions à l’établi de Caca Boudin.
         '17':
           title: Appeau à Crevards 5/6
-          line: « Trois arènes. La troisième compte comme un diplôme, j'en ai déjà de judiciaires. »
-          hint: 3 combats d'arène gagnés.
+          line: « Deux arènes. La deuxième compte comme un diplôme, j'en ai déjà de judiciaires. »
+          hint: 2 combats d'arène gagnés.
         '18':
           title: Appeau à Crevards 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -12019,7 +12019,7 @@ data:
         '27':
           title: Appeau à Beaufs 3/6
           line: « Des implants. Contre le remplacement, je suis. Pour les pièces de rechange, je suis pour. »
-          hint: 10 implants posés à l'usine.
+          hint: 3 implants posés à l'usine.
         '28':
           title: Appeau à Beaufs 4/6
           line: « Reforme des paires. Un même avec un même, c'est tout mon projet de société. »
@@ -12035,39 +12035,39 @@ data:
         '31':
           title: Appeau à Lourdauds 1/6
           line: « Repousse le ciel. Tout ce qui vient d'ailleurs doit y retourner, météorites comprises. »
-          hint: 150 astéroïdes détruits au labo.
+          hint: 50 astéroïdes détruits au labo.
         '32':
           title: Appeau à Lourdauds 2/6
-          line: "« Trois expéditions. Moi, je reste : quelqu'un doit commenter. »"
-          hint: 3 expéditions menées au labo.
+          line: "« Deux expéditions. Moi, je reste : quelqu'un doit commenter. »"
+          hint: 2 expéditions menées au labo.
         '33':
           title: Appeau à Lourdauds 3/6
-          line: « Trois nuits à l'auberge. Note qui y dort. Simple curiosité d'historien. »
-          hint: 3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.
+          line: « Deux nuits à l'auberge. Note qui y dort. Simple curiosité d'historien. »
+          hint: 2 séjours à l’auberge Au Veau Couché, à Veaux du Gland.
         '34':
           title: Appeau à Lourdauds 4/6
           line: « Le tarot. Jeu national, inventé par des Italiens, ne le répète pas. »
           hint: Une donne de tarot gagnée.
         '35':
           title: Appeau à Lourdauds 5/6
-          line: « Trois siestes. La France se réveillera quand j'aurai fini les miennes. »
-          hint: 3 séances télé chez Caillou, au Village Boule.
+          line: « Deux siestes. La France se réveillera quand j'aurai fini les miennes. »
+          hint: 2 séances télé chez Caillou, au Village Boule.
         '36':
           title: Appeau à Lourdauds 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
           hint: 'Palombière : gagne le duel de cartes.'
         '37':
           title: Appeau à Relous 1/6
-          line: « Trouve trois chromatiques. La couleur différente m'obsède, c'est médical. »
-          hint: 3 Shlagémons chromatiques capturés.
+          line: « Trouve un chromatique. La couleur différente m'obsède, c'est médical. »
+          hint: Un Shlagémon chromatique capturé.
         '38':
           title: Appeau à Relous 2/6
-          line: « Dix naissances. Enfin un taux de natalité dont je ne me plaindrai que demain. »
-          hint: 10 œufs éclos.
+          line: « Cinq naissances. Enfin un taux de natalité dont je ne me plaindrai que demain. »
+          hint: 5 œufs éclos.
         '39':
           title: Appeau à Relous 3/6
-          line: « Deux cents captures. Pour le fichier. Quel fichier ? Celui qui n'existe pas. »
-          hint: 200 Shlagémons capturés.
+          line: « Vingt captures. Pour le fichier. Quel fichier ? Celui qui n'existe pas. »
+          hint: 20 Shlagémons capturés.
         '40':
           title: Appeau à Relous 4/6
           line: « Les échecs. Les blancs commencent. C'est tout ce que je retiens du jeu. »
@@ -12082,24 +12082,24 @@ data:
           hint: 'Palombière : gagne le duel de cartes.'
         '43':
           title: Appeau à Cassos 1/6
-          line: « Dix rois. Je ne suis contre la monarchie que tant qu'on ne me la propose pas. »
-          hint: 10 victoires contre des rois ou des reines, revanches comprises.
+          line: « Trois rois. Je ne suis contre la monarchie que tant qu'on ne me la propose pas. »
+          hint: 3 victoires contre des rois ou des reines, revanches comprises.
         '44':
           title: Appeau à Cassos 2/6
           line: '« Un défi. Un vrai, pas un débat : dans les débats, je coupe le micro. »'
           hint: Un défi d'arène réussi.
         '45':
           title: Appeau à Cassos 3/6
-          line: « Cinq entraînements. Le déclin s'arrête à la sueur, je ne transpire pas, c'est toi qui l'arrêtes. »
-          hint: 5 entraînements au dojo.
+          line: « Trois entraînements. Le déclin s'arrête à la sueur, je ne transpire pas, c'est toi qui l'arrêtes. »
+          hint: 3 entraînements au dojo.
         '46':
           title: Appeau à Cassos 4/6
-          line: « Donne dix objets aux pauvres. Aux nôtres. Vérifie leurs papiers avant. »
-          hint: 10 objets donnés chez Émmosüce.
+          line: « Donne cinq objets aux pauvres. Aux nôtres. Vérifie leurs papiers avant. »
+          hint: 5 objets donnés chez Émmosüce.
         '47':
           title: Appeau à Cassos 5/6
-          line: « Ouvre vingt boîtes. L'une d'elles contient peut-être un lecteur de mon livre. »
-          hint: 20 loot boxes ouvertes.
+          line: « Ouvre cinq boîtes. L'une d'elles contient peut-être un lecteur de mon livre. »
+          hint: 5 loot boxes ouvertes.
         '48':
           title: Appeau à Cassos 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -12107,19 +12107,19 @@ data:
         '49':
           title: Appeau à Nervis 1/6
           line: « Fais du troc au marché noir. Entre patriotes, on ne déclare rien. »
-          hint: 3 trocs sur Slip Road.
+          hint: 2 trocs sur Slip Road.
         '50':
           title: Appeau à Nervis 2/6
-          line: « Dix tournées. Après la sixième, mes chiffres deviennent presque justes. »
-          hint: 10 tournées au bar.
+          line: « Cinq tournées. Après la troisième, mes chiffres deviennent presque justes. »
+          hint: 5 tournées au bar.
         '51':
           title: Appeau à Nervis 3/6
-          line: « Trois défis. Ma candidature a fait sept pour cent, je sais ce qu'est la difficulté. »
-          hint: 3 défis d'arène réussis.
+          line: « Deux défis. Ma candidature a fait sept pour cent, je sais ce qu'est la difficulté. »
+          hint: 2 défis d'arène réussis.
         '52':
           title: Appeau à Nervis 4/6
-          line: « Dix mains. Mes amendes ne se paient pas toutes seules. »
-          hint: 10 mains gagnées au blackjack.
+          line: « Cinq mains. Mes amendes ne se paient pas toutes seules. »
+          hint: 5 mains gagnées au blackjack.
         '53':
           title: Appeau à Nervis 5/6
           line: « L'arène. Rome est tombée faute d'arènes. C'est faux, mais je le dis avec autorité. »
@@ -12131,23 +12131,23 @@ data:
         '55':
           title: Appeau à Fin du Monde 1/6
           line: "« Tiens tête aux enragés trois fois. Ce sont mes lecteurs : ils sont agités, ils n'ont pas fini le livre. »"
-          hint: 3 attaques surprises repoussées d'affilée.
+          hint: 'Gagne 3 attaques surprises : après un combat sauvage, un roi contaminé te défie parfois. Le répulsif à fachos les empêche.'
         '56':
           title: Appeau à Fin du Monde 2/6
-          line: « Trois arènes sous le ciel qui tourne. Le ciel aussi est contre nous. »
-          hint: 3 victoires d'arène pendant l'anomalie.
+          line: « Deux arènes sous le ciel qui tourne. Le ciel aussi est contre nous. »
+          hint: 2 victoires d'arène pendant l'anomalie.
         '57':
           title: Appeau à Fin du Monde 3/6
-          line: « Cinq cents cailloux. Je les avais annoncés, au tome onze, sous un autre nom. »
-          hint: 500 astéroïdes détruits au labo.
+          line: « Cent cailloux. Je les avais annoncés, au tome onze, sous un autre nom. »
+          hint: 100 astéroïdes détruits au labo.
         '58':
           title: Appeau à Fin du Monde 4/6
-          line: « Cinq cents combats. Une guerre de civilisation, menée par toi, commentée par moi. »
-          hint: 500 combats gagnés.
+          line: « Cent combats. Une guerre de civilisation, menée par toi, commentée par moi. »
+          hint: 100 combats gagnés.
         '59':
           title: Appeau à Fin du Monde 5/6
-          line: « Vingt couronnes. Il en restera une pour moi. C'est un fait. »
-          hint: 20 victoires contre des rois ou des reines, revanches comprises.
+          line: « Cinq couronnes. Il en restera une pour moi. C'est un fait. »
+          hint: 5 victoires contre des rois ou des reines, revanches comprises.
         '60':
           title: Appeau à Fin du Monde 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -13153,7 +13153,7 @@ data:
     apocalypse:
       name: Appeau à Fin du Monde
       steps:
-        '1': 3 attaques surprises repoussées d'affilée.
+        '1': 'Gagne 3 attaques surprises : après un combat sauvage, un roi contaminé te défie parfois. Le répulsif à fachos les empêche.'
         '2': 2 victoires d'arène pendant l'anomalie.
         '3': 100 astéroïdes détruits au labo.
         '4': 100 combats gagnés.
@@ -13971,6 +13971,7 @@ stores:
     won: 'Nouvel appeau : {name}.'
     grand: L'Appeau de l'espace est à toi. Tu choisis le niveau exact de tous les sauvages.
     empty: Ton appeau n'a plus de souffle. Il se recharge quand tu combats sans appeau.
+    ambush: 'Attaque surprise repoussée : {value}/{need}.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

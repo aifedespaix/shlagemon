@@ -63,3 +63,21 @@ describe('épreuve allégée en cours de partie', () => {
     expect(appeau.step).toBe(3)
   })
 })
+
+describe('épreuve des attaques surprises', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+
+  it('cumule les victoires et valide à la troisième', async () => {
+    useAnomalyStore().active = true
+    const appeau = useAppeauStore()
+    appeau.tier = 9
+    await nextTick()
+    await nextTick()
+    for (let n = 1; n <= 2; n++) appeau.noteAmbush()
+
+    expect(appeau.goal?.value).toBe(2)
+    appeau.noteAmbush()
+    await nextTick()
+    expect(appeau.step).toBe(1)
+  })
+})
