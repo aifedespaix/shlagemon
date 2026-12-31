@@ -4,6 +4,7 @@ fr:
   capTitle: Niveau de capture
   capText: Tu pourras capturer des Shlagémons jusqu'au niveau
   collect: Récupérer le badge
+  back: Retour au village
   challengeTitle: Défi {n} réussi !
   boxTextChallenge: Une boîte par jour et par palier de Défi. Ouvre-la maintenant ou plus tard, depuis l'inventaire.
   boxDoneTitle: Boîte du jour déjà obtenue
@@ -33,6 +34,7 @@ en:
   capTitle: Capture level
   capText: You will be able to catch Shlagemon up to level
   collect: Collect the badge
+  back: Back to the village
   challengeTitle: Challenge {n} cleared!
   boxTextChallenge: One box a day per challenge tier. Open it now or later from the inventory.
   boxDoneTitle: Today's box already collected

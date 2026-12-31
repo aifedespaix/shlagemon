@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { arenas } from '~/data/arenas'
 import { arenaChallengeKey, arenaChallengeTier } from '~/data/lootbox/tiers'
+import { challengeProfile } from '~/utils/arenaChallenge'
+import { MAX_ARENA_LEVEL_GAP } from '~/utils/arenaMatchup'
 
 /**
  * Accueil de l'arène : qui t'attend, les règles, les six adversaires (types bien
@@ -22,7 +24,7 @@ const wide = computed(() => width.value >= 720)
 const data = computed(() => arena.arenaData)
 const progress = useZoneProgressStore()
 const zone = useZoneStore()
-const isChallenge = computed(() => !!data.value && progress.isArenaCompleted(zone.current.id))
+const isChallenge = computed(() => arena.challenge > 0)
 const cleared = computed(() => progress.getChallengeCleared(zone.current.id))
 const anomaly = useAnomalyStore()
 /** Le palier « Anomalie » (200/200) s'ajoute aux trois paliers de Défi une fois l'anomalie ouverte. */
@@ -34,6 +36,18 @@ const lootBox = useLootBoxStore()
 function boxReady(n: number) {
   return !!data.value && lootBox.dailyAvailable(arenaChallengeKey(data.value.id, n))
 }
+/** Niveau affiché sur chaque palier. */
+function tierLevel(n: 1 | 2 | 3 | 4) {
+  return data.value
+    ? challengeProfile(data.value.level, n).level
+    : 0
+}
+/** Ce que demande le palier choisi (tous les adversaires se valent). */
+const selected = computed(() => data.value && arena.challenge > 0
+  ? challengeProfile(data.value.level, arena.challenge as 1 | 2 | 3 | 4)
+  : null)
+/** La boîte du jour de ce palier est déjà prise : on le dit avant le combat. */
+const noBox = computed(() => arena.challenge > 0 && !boxReady(arena.challenge))
 function pickTier(n: 1 | 2 | 3 | 4) {
   if (data.value)
     arena.setArena(data.value, n)
@@ -98,11 +112,17 @@ function start() {
               :aria-checked="arena.challenge === n"
               @click="pickTier(n)"
             >
-              <strong>{{ n === 4 ? t('components.arena.Hub.anomalyTier') : `+${n * 10} %` }}</strong>
+              <strong>{{ n === 4 ? t('components.arena.Hub.anomalyTier') : t('components.arena.Hub.level', { n: tierLevel(n) }) }}</strong>
               <small>{{ boxReady(n) ? t(`components.arena.Hub.tier.${arenaChallengeTier[n]}`) : t('components.arena.Hub.boxTomorrow') }}</small>
               <span v-if="cleared >= n" class="i-carbon-checkmark tier-done" aria-hidden="true" />
             </button>
           </div>
+          <p v-if="selected" class="foes-hint">
+            {{ t('components.arena.Hub.challengeNeeds', { level: selected.level, rarity: selected.rarity, min: selected.level - MAX_ARENA_LEVEL_GAP }) }}
+            <template v-if="selected.kit">
+              {{ t('components.arena.Hub.challengeKit') }}
+            </template>
+          </p>
           <p class="foes-hint">
             {{ t('components.arena.Hub.challengeHint') }}
           </p>
@@ -158,6 +178,10 @@ function start() {
     </div>
 
     <div class="foot">
+      <p v-if="noBox" class="no-box" role="status">
+        <span class="i-carbon-time" aria-hidden="true" />
+        {{ t('components.arena.Hub.noBox') }}
+      </p>
       <UiButton variant="plain" tone="boss" size="lg" class="start" @click="start">
         {{ t('components.arena.Hub.start') }}
       </UiButton>
@@ -326,7 +350,7 @@ h3 {
 }
 .tiers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
   gap: 8px;
 }
 .tier {
@@ -414,6 +438,23 @@ h3 {
   gap: 8px;
   padding: 10px 12px;
   border-top: 1px solid rgb(148 163 184 / 0.35);
+}
+.foot {
+  flex-wrap: wrap;
+}
+.no-box {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: #b45309;
+}
+:global(html.dark .no-box) {
+  color: #fbbf24;
 }
 .start {
   flex: 1;

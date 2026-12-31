@@ -118,5 +118,5 @@ Mode Défi (arène terminée rejouable, source `arena-challenge`) : traité à p
 
 ## Quotidien et village terminé
 
-- `grantDaily(tier, source, key)` : une boîte par jour calendaire et par clé (`dailyAvailable(key)` pour le savoir avant). Utilisé par le Défi d'arène : une boîte par jour, par arène et par palier (`arenaChallengeKey`). Rejouer le même palier le même jour ne redonne rien (la fin de combat l'explique).
+- `grantDaily(tier, source, key)` : une boîte par jour calendaire et par clé (`dailyAvailable(key)` pour le savoir avant). Utilisé par le Défi d'arène : une boîte par jour, par arène et par palier (`arenaChallengeKey`). Rejouer le même palier le même jour ne redonne rien (l'accueil de l'arène le signale avant le combat et la fin de combat l'explique). Niveau et rareté des adversaires par palier : `utils/arenaChallenge.ts`.
 - Village terminé à 100 % (`village/Progress.vue`) : `grant(villageCompleteTier(niveau max de la zone sauvage), 'village', 'village:<id>')`, une seule fois par village, avec un toast. Rattrapage automatique pour un village déjà fini.

@@ -5,5 +5,7 @@ export function cloneDexShlagemon(mon: DexShlagemon): DexShlagemon {
     ...mon,
     base: mon.base,
     baseStats: { ...mon.baseStats },
+    // Les potions de soin se consomment en combat : la copie a les siennes.
+    kit: mon.kit && { ...mon.kit },
   }
 }

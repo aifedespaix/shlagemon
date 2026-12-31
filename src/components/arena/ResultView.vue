@@ -23,7 +23,7 @@ const { width } = useElementSize(root)
 const wide = computed(() => width.value >= 720)
 
 const won = computed(() => arena.result === 'win')
-/** Boîte offerte à la première victoire de cette arène (aucune si déjà obtenue). */
+/** Boîte en jeu : première victoire de l'arène, ou boîte du jour d'un palier de Défi. */
 const lootBox = useLootBoxStore()
 const challenge = computed(() => arena.challenge)
 const boxTier = computed(() => {
@@ -167,7 +167,9 @@ const cause = computed(() => {
           {{ t('components.arena.ResultView.collectKeep') }}
         </UiButton>
         <UiButton variant="plain" tone="ok" size="lg" class="grow" @click="emit('collect', true)">
-          {{ boxTier ? t('components.arena.ResultView.collectOpen') : t('components.arena.ResultView.collect') }}
+          {{ boxTier
+            ? t('components.arena.ResultView.collectOpen')
+            : challenge > 0 ? t('components.arena.ResultView.back') : t('components.arena.ResultView.collect') }}
         </UiButton>
       </template>
       <template v-else>
