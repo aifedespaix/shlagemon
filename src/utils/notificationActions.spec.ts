@@ -1,5 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { arenaZoneIds } from '~/data/arenas'
 import { zonesData } from '~/data/zones'
 import { actionBlockedReason, nearestTravelAction, openAchievementAction, openShlagemonAction, travelAction } from '~/utils/notificationActions'
 
@@ -16,6 +17,25 @@ describe('notification shortcuts', () => {
   it('finds a village with a bar', () => {
     const action = nearestTravelAction('bar')
     expect(action?.kind).toBe('travel')
+  })
+
+  it('only sends to a village whose arena can be opened', () => {
+    useZoneStore().currentId = 'village-caca-boudin'
+    useShlagedexStore().highestLevel = 100
+    const zoneId = () => {
+      const action = nearestTravelAction('arena')
+      return action?.kind === 'travel'
+        ? action.zoneId
+        : undefined
+    }
+    expect(zoneId()).toBe('village-boule')
+    usePlayerStore().arenaBadges = { arena20: true }
+    expect(zoneId()).toBe('village-paume')
+  })
+
+  it('has an arena behind every arena marker', () => {
+    const marked = zonesData.filter(z => z.type === 'village' && z.pois.arena)
+    expect(marked.map(z => z.id)).toEqual([...arenaZoneIds])
   })
 
   it('does not block a trip to the zone the player is already in', () => {

@@ -1,5 +1,6 @@
 import type { NotificationAction, NotificationPanelTarget } from '~/type/notification'
 import type { VillageZone } from '~/type/zone'
+import { getArenaByZoneId } from '~/data/arenas'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 
@@ -92,7 +93,8 @@ export function openAchievementAction(id: string): NotificationAction {
 export function nearestTravelAction(poi: NotificationPoi): NotificationAction | undefined {
   const villages = zonesData.filter((zone): zone is VillageZone =>
     zone.type === 'village'
-    && Object.values(zone.pois).some(p => p.type === poi),
+    && Object.values(zone.pois).some(p => p.type === poi)
+    && (poi !== 'arena' || isArenaOpen(zone.id)),
   )
   if (!villages.length)
     return undefined
@@ -106,6 +108,12 @@ export function nearestTravelAction(poi: NotificationPoi): NotificationAction | 
     .sort((a, b) => a.d - b.d)[0]
     .v
   return travelToZoneAction(best.id)
+}
+
+/** Whether the arena of a village accepts the player (previous badge included). */
+function isArenaOpen(villageId: string): boolean {
+  const arena = getArenaByZoneId(villageId)
+  return !!arena && (!arena.requiredBadgeId || usePlayerStore().hasBadge(arena.requiredBadgeId))
 }
 
 /** Whether the player has unlocked a zone (same rule as the map). */

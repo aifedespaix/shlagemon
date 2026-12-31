@@ -82,12 +82,6 @@ export const village100: Zone = {
         fabulousPotion,
       ],
     },
-    arena: {
-      id: 'arena',
-      type: 'arena',
-      label: 'Arène du Village',
-      position: { lat: -173.0700852564047, lng: 54.829043706440956 },
-    },
     minigame: {
       id: 'minigame',
       type: 'minigame',

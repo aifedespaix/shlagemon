@@ -64,12 +64,6 @@ export const village50: Zone = {
         defibrillator,
       ],
     },
-    arena: {
-      id: 'arena',
-      type: 'arena',
-      label: 'Arène des Flageolets',
-      position: { lat: -164.06202154659638, lng: 156.93085810742366 },
-    },
     minigame: {
       id: 'minigame',
       type: 'minigame',
