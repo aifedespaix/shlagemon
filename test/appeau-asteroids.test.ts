@@ -1,6 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
+import { useAchievementsStore } from '~/stores/achievements'
 import { useAnomalyStore } from '~/stores/anomaly'
 import { useAppeauStore } from '~/stores/appeau'
 import { useLaboratoryStore } from '~/stores/laboratory'
@@ -18,11 +19,11 @@ async function lourdauds() {
 describe('épreuve des astéroïdes', () => {
   beforeEach(() => setActivePinia(createPinia()))
 
-  it('compte les astéroïdes détruits jusqu’à 150', async () => {
+  it('compte les astéroïdes détruits jusqu’à 50', async () => {
     const appeau = await lourdauds()
     useLaboratoryStore().recordAsteroids(40)
 
-    expect(appeau.goal?.need).toBe(150)
+    expect(appeau.goal?.need).toBe(50)
     expect(appeau.goal?.value).toBe(40)
   })
 
@@ -38,5 +39,27 @@ describe('épreuve des astéroïdes', () => {
 
     expect(appeau.baseline).toBe(12)
     expect(appeau.goal?.value).toBe(0)
+  })
+})
+
+describe('épreuve allégée en cours de partie', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+
+  it('valide tout de suite une capture déjà assez avancée', async () => {
+    const stats = useAchievementsStore()
+    useAnomalyStore().active = true
+    const appeau = useAppeauStore()
+    // Sauvegarde d'avant : troisième épreuve des Relous, 35 captures sur 200.
+    stats.counters.captures = 135
+    appeau.$patch({
+      tier: 6,
+      step: 2,
+      baseline: 100,
+      baselineFor: 'captures',
+    })
+    await nextTick()
+    await nextTick()
+
+    expect(appeau.step).toBe(3)
   })
 })
