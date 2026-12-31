@@ -267,7 +267,7 @@ function openLaboratory() {
         tone="red"
         icon="i-mdi:sword-cross"
         :label="arenaCompleted ? t('components.village.ZoneActions.challenge') : t('components.village.ZoneActions.arena')"
-        :hint="arenaCompleted ? t('components.village.ZoneActions.challengeHint', { n: progress.getChallengeCleared(zone.current.id) }) : t('components.village.ZoneActions.arenaHint')"
+        :hint="arenaCompleted ? t('components.village.ZoneActions.challengeHint', { n: Math.min(3, progress.getChallengeCleared(zone.current.id)) }) : t('components.village.ZoneActions.arenaHint')"
         :disabled="arena.inBattle"
         @click="openArena"
       />

@@ -91,14 +91,20 @@ export const useArenaStore = defineStore('arena', () => {
     setLineup(data, profile.level, profile.rarity, profile.kit)
   }
 
-  /** Ouvre l'arène : normale, ou Défi au premier palier non réussi si elle est terminée. */
+  /**
+   * Ouvre l'arène : normale, ou Défi si elle est terminée. Le Défi proposé est le
+   * premier non réussi, et toujours le 200/200 une fois l'anomalie ouverte.
+   */
   function open(arena: Arena, zoneId: string) {
     const progress = useZoneProgressStore()
     // Le badge compte aussi : une arène déjà gagnée ne se rejoue qu'en Défi.
     const done = progress.isArenaCompleted(zoneId) || usePlayerStore().hasBadge(arena.id)
-    setArena(arena, done
-      ? progress.nextChallenge(zoneId) as 1 | 2 | 3
-      : 0)
+    if (!done)
+      setArena(arena)
+    else if (useAnomalyStore().active)
+      setArena(arena, 4)
+    else
+      setArena(arena, progress.nextChallenge(zoneId) as 1 | 2 | 3)
   }
 
   function selectPlayer(index: number, id: string | null) {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { arenas } from '~/data/arenas'
 import { arenaChallengeKey, arenaChallengeTier } from '~/data/lootbox/tiers'
-import { challengeProfile } from '~/utils/arenaChallenge'
+import { challengeProfile, challengeTiers } from '~/utils/arenaChallenge'
 import { MAX_ARENA_LEVEL_GAP } from '~/utils/arenaMatchup'
 
 /**
@@ -27,10 +27,7 @@ const zone = useZoneStore()
 const isChallenge = computed(() => arena.challenge > 0)
 const cleared = computed(() => progress.getChallengeCleared(zone.current.id))
 const anomaly = useAnomalyStore()
-/** Le palier « Anomalie » (200/200) s'ajoute aux trois paliers de Défi une fois l'anomalie ouverte. */
-const tiers = computed(() => anomaly.active
-  ? [1, 2, 3, 4] as const
-  : [1, 2, 3] as const)
+const tiers = computed(() => challengeTiers(anomaly.active))
 const lootBox = useLootBoxStore()
 /** Le palier peut-il encore donner sa boîte aujourd'hui ? */
 function boxReady(n: number) {

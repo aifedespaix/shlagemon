@@ -84,7 +84,7 @@ export function useVillageProgress(target?: MaybeRefOrGetter<VillageZone | null>
     }
     if (getArenaByZoneId(v.id)) {
       const badge = progress.isArenaCompleted(v.id)
-      const tier = progress.getChallengeCleared(v.id)
+      const tier = Math.min(3, progress.getChallengeCleared(v.id))
       list.push({
         id: 'arena',
         icon: 'i-mdi:sword-cross',

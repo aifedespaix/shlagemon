@@ -139,7 +139,9 @@ function earnChallenge(): string | null {
   if (arena.challenge <= progress.getChallengeCleared(zone.current.id))
     notifyAchievement({ type: 'tally', key: 'challengerematch' })
   progress.clearChallenge(zone.current.id, arena.challenge)
-  toast.success(t('components.arena.ResultView.challengeTitle', { n: arena.challenge }), { category: 'combat', level: 1 })
+  toast.success(arena.challenge === 4
+    ? t('components.arena.ResultView.anomalyTitle')
+    : t('components.arena.ResultView.challengeTitle', { n: arena.challenge }), { category: 'combat', level: 1 })
   const boxId = lootBox.grantDaily(arenaChallengeTier[arena.challenge], 'arena-challenge', challengeKey(arena.arenaData?.id ?? zone.current.id, arena.challenge))
   // Défi Anomalie : la première victoire du jour rapporte aussi des Schlags purs.
   if (boxId && arena.challenge === 4)
@@ -154,6 +156,9 @@ function earnBadge(): string | null {
     return null
   useQuestsStore().trackDaily({ kind: 'arena' })
   notifyAchievement({ type: 'tally', key: 'arenawin' })
+  // Victoire pendant l'anomalie hors Défi 200/200 (celui-là a son compteur).
+  if (useAnomalyStore().active && arena.challenge !== 4)
+    notifyAchievement({ type: 'tally', key: 'anomalyarena' })
   if (arena.challenge > 0)
     return earnChallenge()
   player.earnBadge(arena.arenaData.id)

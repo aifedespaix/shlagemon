@@ -88,9 +88,11 @@ const cause = computed(() => {
             :alt="t(badge.name)"
           >
           <h2>
-            {{ challenge > 0
-              ? t('components.arena.ResultView.challengeTitle', { n: challenge })
-              : t('components.arena.ResultView.winTitle', { name: badge ? t(badge.name) : '' }) }}
+            {{ challenge === 4
+              ? t('components.arena.ResultView.anomalyTitle')
+              : challenge > 0
+                ? t('components.arena.ResultView.challengeTitle', { n: challenge })
+                : t('components.arena.ResultView.winTitle', { name: badge ? t(badge.name) : '' }) }}
           </h2>
           <p>{{ t('components.arena.ResultView.winText', { n: total }) }}</p>
         </template>

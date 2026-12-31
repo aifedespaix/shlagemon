@@ -6,6 +6,7 @@ fr:
   collect: Récupérer le badge
   back: Retour au village
   challengeTitle: Défi {n} réussi !
+  anomalyTitle: Défi Anomalie réussi !
   boxTextChallenge: Une boîte par jour et par palier de Défi. Ouvre-la maintenant ou plus tard, depuis l'inventaire.
   boxDoneTitle: Boîte du jour déjà obtenue
   boxDoneText: Ce palier ne redonne une boîte que demain. Tu peux le rejouer pour le plaisir.
@@ -36,6 +37,7 @@ en:
   collect: Collect the badge
   back: Back to the village
   challengeTitle: Challenge {n} cleared!
+  anomalyTitle: Anomaly challenge cleared!
   boxTextChallenge: One box a day per challenge tier. Open it now or later from the inventory.
   boxDoneTitle: Today's box already collected
   boxDoneText: This tier gives another box tomorrow. You can still replay it for fun.
