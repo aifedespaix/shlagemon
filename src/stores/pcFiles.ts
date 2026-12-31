@@ -297,7 +297,8 @@ export const usePcFilesStore = defineStore('pcFiles', () => {
   }
 
   function setWallpaper(id: string | null) {
-    wallpaper.value = id && !id.startsWith(DOC_PREFIX) && get(id)?.kind === 'image'
+    // `tag:` : une affiche de la galerie du Village F, gardée hors du disque virtuel.
+    wallpaper.value = id && (id.startsWith('tag:') || (!id.startsWith(DOC_PREFIX) && get(id)?.kind === 'image'))
       ? id
       : null
   }

@@ -31,7 +31,9 @@ fr:
   stage: Affiche à taguer
   color: 'Couleur {name}'
   cap: 'Jet {name}'
-  hint: 'Choisis un pochoir, place-le, puis pose-le.'
+  saved: Enregistrée dans tes affiches.
+  gallery: Mes affiches
+  hint: 'Place-le, tire un scotch pour tourner.'
   hintPaint: 'Arrose le trou, déborde sans crainte.'
   hintFree: 'Tag libre : fais ce que tu veux, puis signe.'
   ready: 'C’est bon : fignole, puis retire.'
@@ -210,7 +212,9 @@ en:
   stage: Poster to tag
   color: 'Colour {name}'
   cap: '{name} nozzle'
-  hint: 'Pick a stencil, place it, then stick it.'
+  saved: Saved to your posters.
+  gallery: My posters
+  hint: 'Place it, pull a tape to turn it.'
   hintPaint: 'Fill the hole, spill all you like.'
   hintFree: 'Free tag: do what you want, then sign.'
   ready: 'Good: touch it up, then peel it off.'

@@ -54,9 +54,16 @@ usePcApps().sync()
 const secrets = usePcSecretsStore()
 // Files left by other customers appear as the player progresses.
 watchEffect(() => secrets.discover())
+const gallery = useTagGallery()
 /** Wallpaper chosen by the player (a picture of the game or a drawing), else the village's. */
 const chosenWallpaper = computed(() => {
   const id = files.wallpaper
+  if (id?.startsWith('tag:')) {
+    const shot = gallery.shots.value.find(s => `tag:${s.id}` === id)
+    return shot
+      ? { src: shot.src, pixelated: false }
+      : null
+  }
   const node = id
     ? files.get(id)
     : undefined

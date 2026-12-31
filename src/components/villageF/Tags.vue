@@ -19,6 +19,10 @@ const k = 'components.villageF.Tags'
 const { t, tm, rt, locale } = useI18n()
 const store = useVillageFStore()
 const audio = useAudioStore()
+const gallery = useTagGallery()
+const galleryOpen = ref(false)
+/** Une affiche par mur ouvert : les pochoirs ajoutés la mettent à jour. */
+let shotId = ''
 
 const STYLES = [
   'Pochoir',
@@ -95,6 +99,7 @@ const state = ref<State>({
   shaking: false,
 })
 const message = ref('')
+const shots = ref(0)
 const result = ref<null | { stars: number, gained: string[] }>(null)
 /** Murs ruinés depuis l'ouverture de l'écran. */
 const tagged = ref(new Set<string>())
@@ -133,6 +138,7 @@ function hint() {
 
 async function loadWall() {
   result.value = null
+  shotId = `${wall.value.id}-${Date.now()}`
   cut.value = wall.value.twist
     ? twist(wall.value)
     : (cut.value.strike || cut.value.insert
@@ -188,7 +194,10 @@ function finished(stars: number) {
     store.winTags(props.mission, tagged.value.size)
   }
   const gained = VF_STENCILS.filter(s => s.need > before && s.need <= total.value).map(s => t(`${k}.names.${s.id}`))
+  shots.value++
   result.value = { stars, gained }
+  if (engine)
+    void gallery.save(shotId, engine.snapshot())
   audio.playSynthSfx(gained.length ? 'lootRare' : 'capCatch')
 }
 
@@ -210,6 +219,19 @@ const mainLabel = computed(() => {
   return state.value.ready
     ? t(`${k}.remove`)
     : t(`${k}.removeAt`, { n: state.value.percent })
+})
+
+const verdict = computed(() => {
+  const text = cut.value.free
+    ? t(`${k}.signed`)
+    : wall.value.twist
+      ? t(`${k}.now`, {
+          text: t(`${k}.twists.${wall.value.id}.after`),
+        })
+      : t(`${k}.done`)
+  return result.value?.stars
+    ? `${text} ${'★'.repeat(result.value.stars)}`
+    : text
 })
 
 function restart() {
@@ -305,6 +327,9 @@ function cutText() {
       <span class="min-w-0 flex-1 truncate text-right" :class="best ? 'text-green-700 font-bold dark:text-green-400' : 'opacity-70'">
         {{ best ? t(`${k}.effect`, { n: Math.round(best * VF_TAG_SLOWDOWN * 100) }) : t(`${k}.noEffect`) }}
       </span>
+      <button type="button" class="tags__gallery" :aria-label="t(`${k}.gallery`)" data-test="vf-tags-gallery" @click="galleryOpen = true">
+        <span class="i-carbon:image" aria-hidden="true" />
+      </button>
       <span class="shrink-0" :aria-label="t(`${k}.tagged`, { n: Math.min(tagged.size, VF_TAGS_MAX) })">{{ Math.min(tagged.size, VF_TAGS_MAX) }}/{{ VF_TAGS_MAX }}</span>
     </header>
 
@@ -313,6 +338,10 @@ function cutText() {
       <canvas ref="art" />
       <canvas ref="guide" class="tags__guide" />
       <canvas ref="paint" />
+      <!-- la note passe et s'efface : on admire ensuite -->
+      <p v-if="result?.stars" :key="shots" class="tags__flash" aria-hidden="true">
+        {{ '★'.repeat(result.stars) }}{{ '☆'.repeat(3 - result.stars) }}
+      </p>
       <div v-show="!result" ref="can" class="tags__can" :class="{ 'tags__can--shaking': state.shaking }">
         <svg viewBox="0 0 56 100" aria-hidden="true">
           <rect x="22" y="2" width="12" height="10" rx="2" fill="#e5e7eb" />
@@ -323,30 +352,23 @@ function cutText() {
       </div>
     </div>
 
-    <!-- la fin prend la place des commandes : l'affiche ruinée reste entière à l'écran -->
-    <div v-if="result" class="tags__end" data-test="vf-tags-end" aria-live="polite">
-      <p class="tags__title">
-        <b class="min-w-0">
-          {{ cut.free ? t(`${k}.signed`) : wall.twist ? t(`${k}.now`, { text: t(`${k}.twists.${wall.id}.after`) }) : t(`${k}.done`) }}
-        </b>
-        <span v-if="result.stars" class="tags__stars" :aria-label="t(`${k}.stars`, { n: result.stars })">{{ '★'.repeat(result.stars) }}{{ '☆'.repeat(3 - result.stars) }}</span>
-      </p>
-      <p v-if="result.gained.length" class="tags__gained">
-        {{ t(`${k}.unlocked`, { list: result.gained.join(', ') }) }}
+    <p class="tags__msg" aria-live="polite">
+      {{ result ? verdict : message }}
+    </p>
+
+    <div v-if="result" class="tags__end" data-test="vf-tags-end">
+      <p class="tags__gained">
+        {{ result.gained.length ? t(`${k}.unlocked`, { list: result.gained.join(', ') }) : t(`${k}.saved`) }}
       </p>
       <div class="flex justify-center gap-2">
-        <UiButton size="sm" native-type="button" data-test="vf-tags-next" @click="nextWall">
-          {{ t(`${k}.next`) }}
-        </UiButton>
-        <UiButton v-if="!wall.twist" size="sm" variant="tonal" native-type="button" @click="another">
+        <UiButton v-if="!wall.twist" variant="tonal" native-type="button" @click="another">
           {{ t(`${k}.another`) }}
+        </UiButton>
+        <UiButton native-type="button" data-test="vf-tags-next" @click="nextWall">
+          {{ t(`${k}.next`) }}
         </UiButton>
       </div>
     </div>
-
-    <p v-if="!result" class="tags__msg" aria-live="polite">
-      {{ message }}
-    </p>
 
     <div v-show="!result" class="tags__bar">
       <label v-if="state.phase === 'place'" class="tags__size">
@@ -410,6 +432,8 @@ function cutText() {
       </div>
     </div>
 
+    <VillageFGallery v-model="galleryOpen" />
+
     <UiModal v-model="writing" size="sm" :title="t(`${k}.mine`)">
       <form class="flex flex-col gap-2" @submit.prevent="cutText">
         <input v-model="text" maxlength="28" class="min-h-11 w-full border-2 rounded-lg bg-transparent px-3 text-lg font-bold" :placeholder="t(`${k}.text`)" :aria-label="t(`${k}.text`)">
@@ -470,6 +494,7 @@ function cutText() {
 }
 .tags__head {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
   font-size: 0.75rem;
 }
@@ -534,39 +559,62 @@ function cutText() {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* même hauteur que message + barre + plateau : l'affiche ne change pas de taille */
+/* même hauteur que barre + plateau : l'affiche ne change pas de taille */
 .tags__end {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 0.375rem;
-  height: 9.75rem;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  height: 8.25rem;
   overflow: hidden;
   text-align: center;
-}
-.tags__end p {
-  margin: 0;
-}
-.tags__title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 0.5rem;
-  font-size: 1.125rem;
-  line-height: 1.3;
 }
 .tags__gained {
   display: -webkit-box;
   overflow: hidden;
+  margin: 0;
   font-size: 0.8125rem;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
 }
-.tags__stars {
-  color: #d97706;
-  font-size: 1.375rem;
-  letter-spacing: 0.125rem;
+.tags__flash {
+  position: absolute;
+  top: 8%;
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: #fbbf24;
+  font-size: 2.75rem;
+  text-align: center;
+  text-shadow: 0 2px 6px #000;
+  pointer-events: none;
+  animation: flash 2.2s ease both;
+}
+@keyframes flash {
+  0% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+  12%,
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+  }
+}
+.tags__gallery {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.5rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.125rem;
+  cursor: pointer;
 }
 .tags__bar {
   display: flex;
@@ -713,6 +761,19 @@ function cutText() {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* Fenêtre très basse : l'affiche passe avant le plateau. */
+@media (max-height: 34rem) {
+  .tags__tray {
+    height: 3.75rem;
+  }
+  .tags__end {
+    height: 6.75rem;
+  }
+  .tags__tile small {
+    display: none;
+  }
+}
+:global(html.reduce-motion .tags__flash),
 :global(html.reduce-motion .tags__can svg),
 :global(html.reduce-motion .tags__guide.lift) {
   animation: none !important;

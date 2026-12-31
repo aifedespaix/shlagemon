@@ -12,7 +12,7 @@ export function mountTag(els, opts) {
   ]
   let color = opts.color; let cap = 1; let paintLeft = 1; let spraying = null; const dens = new Map(); let drips = []; let shaking = 0; let shakeT = 0
   let target = null; let placing = true; let spot = { x: 0.5, y: 0.45 }; let done = false; let dpr = 1; let width = 0; let height = 0; let box = null; let cover = 0; let checkT = 0
-  let holes = []; let blink = 0; let sheet = null; let lifting = false; let zoom = 1; let face = null; let obj = null; let raf = 0; let sent = ''; let dead = false
+  let holes = []; let blink = 0; let sheet = null; let lifting = false; let zoom = 1; let angle = 0; let face = null; let obj = null; let raf = 0; let sent = ''; let dead = false
   const events = new AbortController(); const on = { signal: events.signal }; const timers = []
   const images = new Map()
   const image = (url) => { let i = images.get(url); if (!i) { i = new Image(); i.src = url; images.set(url, i) } return i }
@@ -71,7 +71,7 @@ export function mountTag(els, opts) {
   }
   // place le pochoir choisi sur le visage s'il en a un, au milieu sinon
   function home() {
-    zoom = 1
+    zoom = 1; angle = 0
     const at = fit(obj)
     spot = at
       ? { x: (at.x - box.x) / box.w, y: (at.y - box.y) / box.h }
@@ -131,7 +131,7 @@ export function mountTag(els, opts) {
   }
   // trace la forme demandée : sur le masque (pleine) et sur le guide (pointillés)
   // découpe la forme demandée dans le masque
-  function shape(ctx) {
+  function shape(ctx, turned = 0) {
     const x = obj
     if (!x || x.free)
       return
@@ -156,6 +156,12 @@ export function mountTag(els, opts) {
       return
     }
     const size = (fit(x)?.size || box.w * (x.size || 0.6)) * zoom; const cx = box.x + box.w * spot.x; const cy = box.y + box.h * spot.y
+    ctx.save(); turn(ctx, cx, cy, turned)
+    draw(ctx, x, size, cx, cy)
+    ctx.restore()
+  }
+  const turn = (ctx, cx, cy, by) => { ctx.translate(cx, cy); ctx.rotate(by); ctx.translate(-cx, -cy) }
+  function draw(ctx, x, size, cx, cy) {
     if (x.text) {
       let f = size * 0.5
       ctx.font = FONT(f, x.font); while (f > 8 && Math.max(...x.text.map(t => ctx.measureText(t).width)) > size) ctx.font = FONT(--f, x.font)
@@ -173,8 +179,11 @@ export function mountTag(els, opts) {
   const scratch = document.createElement('canvas'); const X = scratch.getContext('2d')
   // la plaque de carton, trouée à la forme
   function drawGuide() {
-    M.setTransform(1, 0, 0, 1, 0, 0); M.clearRect(0, 0, mask.width, mask.height); M.setTransform(dpr, 0, 0, dpr, 0, 0)
-    M.strokeStyle = M.fillStyle = '#000'; shape(M)
+    const stamp = (by) => {
+      M.setTransform(1, 0, 0, 1, 0, 0); M.clearRect(0, 0, mask.width, mask.height); M.setTransform(dpr, 0, 0, dpr, 0, 0)
+      M.strokeStyle = M.fillStyle = '#000'; shape(M, by)
+    }
+    stamp(0)
     G.setTransform(1, 0, 0, 1, 0, 0); G.clearRect(0, 0, guide.width, guide.height); sheet = null
     if (done || !obj || obj.free)
       return
@@ -188,30 +197,65 @@ export function mountTag(els, opts) {
     if (x1 <= x0)
       return
     const pad = 26 * dpr
+    const fixed = !!(obj.strike || obj.insert)
     sheet = {
-      x: Math.max(0, x0 - pad),
-      y: Math.max(0, y0 - pad),
-      w: 0,
-      h: 0,
+      x: x0 - pad,
+      y: y0 - pad,
+      w: x1 - x0 + 2 * pad,
+      h: y1 - y0 + 2 * pad,
+      // le centre de rotation est celui de la forme
+      cx: fixed
+        ? (x0 + x1) / 2
+        : (box.x + box.w * spot.x) * dpr,
+      cy: fixed
+        ? (y0 + y1) / 2
+        : (box.y + box.h * spot.y) * dpr,
+      angle: fixed ? 0 : angle,
     }
-    sheet.w = Math.min(mask.width, x1 + pad) - sheet.x; sheet.h = Math.min(mask.height, y1 + pad) - sheet.y
+    if (sheet.angle)
+      stamp(sheet.angle)
     G.globalAlpha = placing ? 0.82 : 1
-    G.fillStyle = '#b8935f'; G.beginPath(); G.roundRect(sheet.x, sheet.y, sheet.w, sheet.h, 8 * dpr); G.fill()
+    card(G, '#b8935f')
     // bord de découpe sombre : la forme élargie d'un trait, puis évidée
     scratch.width = mask.width; scratch.height = mask.height
     for (let i = 0; i < 8; i++) X.drawImage(mask, Math.cos(i * Math.PI / 4) * 2 * dpr, Math.sin(i * Math.PI / 4) * 2 * dpr)
     X.globalCompositeOperation = 'source-in'; X.fillStyle = '#4a3218'; X.fillRect(0, 0, scratch.width, scratch.height); X.globalCompositeOperation = 'source-over'
     G.drawImage(scratch, 0, 0)
     G.globalCompositeOperation = 'destination-out'; G.globalAlpha = 1; G.drawImage(mask, 0, 0); G.globalCompositeOperation = 'source-over'
-    // adhésifs aux coins
-    G.fillStyle = 'rgba(255,240,190,.85)'
-    for (const [x, y, r] of [
-      [sheet.x, sheet.y, -0.7],
-      [sheet.x + sheet.w, sheet.y, 0.7],
-      [sheet.x, sheet.y + sheet.h, 0.7],
-      [sheet.x + sheet.w, sheet.y + sheet.h, -0.7],
-    ]) { G.save(); G.translate(x, y); G.rotate(r); G.fillRect(-16 * dpr, -6 * dpr, 32 * dpr, 12 * dpr); G.restore() }
+    // adhésifs aux coins : ce sont aussi les poignées pour agrandir et tourner
+    G.fillStyle = 'rgba(255,240,190,.92)'; G.strokeStyle = 'rgba(74,50,24,.55)'; G.lineWidth = dpr
+    for (const [x, y, r] of corners()) {
+      G.save(); G.translate(x, y); G.rotate(r + sheet.angle); G.fillRect(-19 * dpr, -8 * dpr, 38 * dpr, 16 * dpr)
+      if (placing && !fixed) {
+        G.strokeRect(-19 * dpr, -8 * dpr, 38 * dpr, 16 * dpr)
+        G.beginPath(); G.moveTo(-7 * dpr, 0); G.lineTo(7 * dpr, 0); G.moveTo(-3 * dpr, -3 * dpr); G.lineTo(-7 * dpr, 0); G.lineTo(-3 * dpr, 3 * dpr); G.moveTo(3 * dpr, -3 * dpr); G.lineTo(7 * dpr, 0); G.lineTo(3 * dpr, 3 * dpr); G.stroke()
+      }
+      G.restore()
+    }
   }
+  function card(ctx, fill) {
+    ctx.save(); turn(ctx, sheet.cx, sheet.cy, sheet.angle)
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(sheet.x, sheet.y, sheet.w, sheet.h, 8 * dpr); ctx.fill()
+    ctx.restore()
+  }
+  // les quatre coins, tournés, ramenés dans l'écran pour rester attrapables
+  function corners() {
+    const cos = Math.cos(sheet.angle); const sin = Math.sin(sheet.angle); const edge = 14 * dpr
+    return [
+      [0, 0, -0.7],
+      [1, 0, 0.7],
+      [0, 1, 0.7],
+      [1, 1, -0.7],
+    ].map(([i, j, r]) => {
+      const dx = sheet.x + sheet.w * i - sheet.cx; const dy = sheet.y + sheet.h * j - sheet.cy
+      return [
+        Math.max(edge, Math.min(mask.width - edge, sheet.cx + dx * cos - dy * sin)),
+        Math.max(edge, Math.min(mask.height - edge, sheet.cy + dx * sin + dy * cos)),
+        r,
+      ]
+    })
+  }
+  const keep = document.createElement('canvas'); const K = keep.getContext('2d')
   const leaky = document.createElement('canvas'); const Y = leaky.getContext('2d')
   // un pochoir ne plaque jamais parfaitement : la découpe, plus un voile au bord et quelques bavures
   function leak() {
@@ -240,7 +284,13 @@ export function mountTag(els, opts) {
   function commit() {
     scratch.width = paint.width; scratch.height = paint.height
     X.drawImage(paint, 0, 0)
-    if (obj && !obj.free) { X.globalCompositeOperation = 'destination-in'; X.drawImage(leak(), 0, 0); X.globalCompositeOperation = 'source-over' }
+    if (obj && !obj.free && sheet) {
+      keep.width = paint.width; keep.height = paint.height
+      K.fillStyle = '#000'; K.fillRect(0, 0, keep.width, keep.height)
+      K.globalCompositeOperation = 'destination-out'; card(K, '#000'); K.globalCompositeOperation = 'source-over'
+      K.drawImage(leak(), 0, 0)
+      X.globalCompositeOperation = 'destination-in'; X.drawImage(keep, 0, 0); X.globalCompositeOperation = 'source-over'
+    }
     A.drawImage(scratch, 0, 0)
     P.setTransform(1, 0, 0, 1, 0, 0); P.clearRect(0, 0, paint.width, paint.height); drips = []; dens.clear()
   }
@@ -314,8 +364,7 @@ export function mountTag(els, opts) {
   const placeCan = (x, y) => can.style.transform = `translate(${x}px,${y}px)`
   function spray(x, y, amount) {
     const R = CAPS[cap][0]
-    P.save(); if (sheet) { P.setTransform(1, 0, 0, 1, 0, 0); P.beginPath(); P.rect(sheet.x, sheet.y, sheet.w, sheet.h); P.clip() }
-    P.setTransform(dpr, 0, 0, dpr, 0, 0); P.fillStyle = color
+    P.save(); P.setTransform(dpr, 0, 0, dpr, 0, 0); P.fillStyle = color
     // cœur opaque et bord qui mouchette : le débit est franc
     P.globalAlpha = 0.5; P.beginPath(); P.arc(x, y, R * 0.62, 0, 7); P.fill()
     P.globalAlpha = 0.85
@@ -340,8 +389,7 @@ export function mountTag(els, opts) {
     }
   }
   function flow(dt) {
-    P.save(); if (sheet) { P.setTransform(1, 0, 0, 1, 0, 0); P.beginPath(); P.rect(sheet.x, sheet.y, sheet.w, sheet.h); P.clip() }
-    P.setTransform(dpr, 0, 0, dpr, 0, 0)
+    P.save(); P.setTransform(dpr, 0, 0, dpr, 0, 0)
     for (const d of drips) {
       const step = Math.min(d.len, d.v * dt)
       P.fillStyle = d.color; P.fillRect(d.x - d.r / 2, d.y, d.r, step + 1)
@@ -399,29 +447,64 @@ export function mountTag(els, opts) {
   }
   function place(p) {
     spot = {
-      x: Math.max(0.05, Math.min(0.95, (p.x - box.x) / box.w)),
-      y: Math.max(0.03, Math.min(0.97, (p.y - box.y) / box.h)),
+      x: (Math.max(0, Math.min(width, p.x)) - box.x) / box.w,
+      y: (Math.max(0, Math.min(height, p.y)) - box.y) / box.h,
     }; drawGuide()
   }
-  let down = false
+  /** Le scotch sous le doigt, ou le carton : on tourne, ou on déplace sans saut. */
+  function grab(p) {
+    if (sheet && !obj.strike && !obj.insert) {
+      const cx = sheet.cx / dpr; const cy = sheet.cy / dpr
+      if (corners().some(([x, y]) => Math.hypot(x / dpr - p.x, y / dpr - p.y) < 30)) {
+        return {
+          turn: true,
+          d: Math.max(20, Math.hypot(p.x - cx, p.y - cy)),
+          a: Math.atan2(p.y - cy, p.x - cx),
+          cx,
+          cy,
+          zoom,
+          angle,
+        }
+      }
+      const cos = Math.cos(-sheet.angle); const sin = Math.sin(-sheet.angle); const dx = p.x * dpr - sheet.cx; const dy = p.y * dpr - sheet.cy
+      const x = sheet.cx + dx * cos - dy * sin; const y = sheet.cy + dx * sin + dy * cos
+      if (x >= sheet.x && x <= sheet.x + sheet.w && y >= sheet.y && y <= sheet.y + sheet.h)
+        return { dx: cx - p.x, dy: cy - p.y }
+    }
+    return { dx: 0, dy: 0 }
+  }
+  function drag(p) {
+    if (!held.turn)
+      return place({ x: p.x + held.dx, y: p.y + held.dy })
+    zoom = Math.max(0.4, Math.min(2.5, held.zoom * Math.hypot(p.x - held.cx, p.y - held.cy) / held.d))
+    const a = held.angle + Math.atan2(p.y - held.cy, p.x - held.cx) - held.a
+    // revient d'aplomb tout seul quand on en est proche
+    angle = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.09
+      ? 0
+      : a
+    drawGuide(); notify()
+  }
+  let held = null
   stage.addEventListener('pointerdown', (e) => {
-    stage.setPointerCapture(e.pointerId); down = true
+    stage.setPointerCapture(e.pointerId)
     const p = at(e)
     if (lifting || done || !obj)
       return
-    if (placing)
-      return place(p)
+    if (placing) {
+      held = grab(p)
+      return drag(p)
+    }
     spraying = { x: p.x, y: p.y, lx: p.x, ly: p.y }; placeCan(p.x + 14, p.y + 10)
     if (paintLeft > 0)
       sound(true); else opts.onEmpty()
   }, on)
   stage.addEventListener('pointermove', (e) => {
     const p = at(e); if (placing) {
-      if (down)
-        place(p); return
+      if (held)
+        drag(p); return
     } placeCan(p.x + 14, p.y + 10); if (spraying) { spraying.x = p.x; spraying.y = p.y }
   }, on)
-  const stop = () => { down = false; if (spraying) { spraying = null; sound(false) } }
+  const stop = () => { held = null; if (spraying) { spraying = null; sound(false) } }
   stage.addEventListener('pointerup', stop, on); stage.addEventListener('pointercancel', stop, on)
   addEventListener('devicemotion', (e) => {
     const a = e.acceleration; if (a && Math.hypot(a.x || 0, a.y || 0, a.z || 0) > 13)
@@ -430,7 +513,12 @@ export function mountTag(els, opts) {
   const resizeStencil = (z) => { zoom = Math.max(0.4, Math.min(2.5, z)); drawGuide(); notify() }
   stage.addEventListener('wheel', (e) => {
     if (!placing)
-      return; e.preventDefault(); resizeStencil(zoom * (e.deltaY < 0
+      return
+    e.preventDefault()
+    if (e.shiftKey) {
+      angle += Math.sign(e.deltaY || e.deltaX) * 0.09; drawGuide(); return
+    }
+    resizeStencil(zoom * (e.deltaY < 0
       ? 1.08
       : 1 / 1.08))
   }, { passive: false, signal: events.signal })
@@ -504,6 +592,14 @@ export function mountTag(els, opts) {
     },
     reset,
     refill,
+    /** L'affiche telle qu'elle est, en JPEG léger pour la galerie. */
+    snapshot() {
+      const k = Math.min(1, 720 / Math.max(wall.width, wall.height))
+      const out = document.createElement('canvas'); out.width = Math.round(wall.width * k); out.height = Math.round(wall.height * k)
+      const o = out.getContext('2d')
+      for (const layer of [wall, art, paint]) o.drawImage(layer, 0, 0, out.width, out.height)
+      return out.toDataURL('image/jpeg', 0.82)
+    },
     zoom: z => resizeStencil(z / 100),
     color(value) { color = value },
     cap(value) { cap = value },

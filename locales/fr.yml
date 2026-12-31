@@ -7787,7 +7787,7 @@ components:
       stage: Affiche à taguer
       color: Couleur {name}
       cap: Jet {name}
-      hint: Choisis un pochoir, place-le, puis pose-le.
+      hint: Place-le, tire un scotch pour tourner.
       hintPaint: Arrose le trou, déborde sans crainte.
       hintFree: 'Tag libre : fais ce que tu veux, puis signe.'
       ready: 'C’est bon : fignole, puis retire.'
@@ -7933,6 +7933,8 @@ components:
           at: L'ORD
           letter: U
           after: MOI, JE SUIS L'ORDURE
+      saved: Enregistrée dans tes affiches.
+      gallery: Mes affiches
     Landing:
       aria: Arrivée au Village F
       skip: Passer
@@ -7963,6 +7965,22 @@ components:
       villages:
         kicker: La carte, tachée de confiture
         text: « Ils tiennent Paume et Boule. Ils ont des miradors. Nous, on a une louche. Enfin, plusieurs. »
+    Gallery:
+      title: Mes affiches
+      empty: Tes affiches taguées s’enregistrent ici toutes seules.
+      open: Affiche {n}
+      previous: Page précédente
+      next: Page suivante
+      favorite: Favori
+      unfavorite: Retirer des favoris
+      onlyFav: Favoris
+      all: Tout
+      wallpaper: Fond du PC
+      wallpaperDone: C’est le fond d’écran des PC du cyber.
+      download: Télécharger
+      delete: Supprimer
+      confirm: Vraiment ?
+      back: Retour
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

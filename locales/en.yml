@@ -7780,7 +7780,7 @@ components:
       stage: Poster to tag
       color: Colour {name}
       cap: '{name} nozzle'
-      hint: Pick a stencil, place it, then stick it.
+      hint: Place it, pull a tape to turn it.
       hintPaint: Fill the hole, spill all you like.
       hintFree: 'Free tag: do what you want, then sign.'
       ready: 'Good: touch it up, then peel it off.'
@@ -7925,6 +7925,8 @@ components:
           at: 'THE '
           letter: F
           after: I AM THE FLAW
+      saved: Saved to your posters.
+      gallery: My posters
     Landing:
       aria: Arriving at Village F
       skip: Skip
@@ -7955,6 +7957,22 @@ components:
       villages:
         kicker: The map, jam stains and all
         text: "'They hold Paume and Boule. They have watchtowers. We have a ladle. Well, several.'"
+    Gallery:
+      title: My posters
+      empty: Your tagged posters are saved here on their own.
+      open: Poster {n}
+      previous: Previous page
+      next: Next page
+      favorite: Favourite
+      unfavorite: Remove from favourites
+      onlyFav: Favourites
+      all: All
+      wallpaper: PC wallpaper
+      wallpaperDone: It is now the wallpaper of the cybercafé PCs.
+      download: Download
+      delete: Delete
+      confirm: Really?
+      back: Back
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

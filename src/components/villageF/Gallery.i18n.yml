@@ -1,0 +1,32 @@
+fr:
+  title: Mes affiches
+  empty: Tes affiches taguées s’enregistrent ici toutes seules.
+  open: Affiche {n}
+  previous: Page précédente
+  next: Page suivante
+  favorite: Favori
+  unfavorite: Retirer des favoris
+  onlyFav: Favoris
+  all: Tout
+  wallpaper: Fond du PC
+  wallpaperDone: C’est le fond d’écran des PC du cyber.
+  download: Télécharger
+  delete: Supprimer
+  confirm: Vraiment ?
+  back: Retour
+en:
+  title: My posters
+  empty: Your tagged posters are saved here on their own.
+  open: Poster {n}
+  previous: Previous page
+  next: Next page
+  favorite: Favourite
+  unfavorite: Remove from favourites
+  onlyFav: Favourites
+  all: All
+  wallpaper: PC wallpaper
+  wallpaperDone: It is now the wallpaper of the cybercafé PCs.
+  download: Download
+  delete: Delete
+  confirm: Really?
+  back: Back
