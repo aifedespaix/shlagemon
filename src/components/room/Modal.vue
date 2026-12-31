@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { RoomChoice } from '~/data/room'
+import { getCharacterTrack } from '~/data/music'
 import { isRoomChoiceOpen, roomDecors, roomFrames, roomTitles, roomWalls } from '~/data/room'
 import { achievementMeta } from '~/utils/achievementMeta'
 
@@ -15,6 +16,31 @@ const achievements = useAchievementsStore()
 const room = useRoomStore()
 const cosmetics = useCosmeticsStore()
 const audio = useAudioStore()
+
+/** Le thème d'aife accompagne la chambre, puis la musique d'avant revient. */
+const ROOM_MUSIC = getCharacterTrack('aife')
+let previousMusic: string | undefined
+
+function leaveRoomMusic() {
+  if (!ROOM_MUSIC || audio.currentTrack() !== ROOM_MUSIC)
+    return
+  if (previousMusic)
+    audio.fadeToMusic(previousMusic)
+  else
+    audio.fadeOutMusic()
+}
+
+watch(open, (shown) => {
+  if (!shown) {
+    leaveRoomMusic()
+  }
+  else if (ROOM_MUSIC) {
+    previousMusic = audio.currentTrack()
+    audio.fadeToMusic(ROOM_MUSIC)
+  }
+}, { immediate: true })
+
+onBeforeUnmount(leaveRoomMusic)
 
 const SHELF_SIZE = 12
 /** Les plus belles médailles d'abord. */

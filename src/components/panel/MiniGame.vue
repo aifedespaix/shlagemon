@@ -20,7 +20,8 @@ const flow = ref<InstanceType<typeof PanelPoiDialogFlow> | null>(null)
 const gameKey = ref(0)
 
 const miniGameMusic = '/audio/musics/games/mini-game.ogg'
-const zoneTrack = computed(() => getZoneTrack(zone.current.id, zone.current.type) ?? miniGameMusic)
+const zoneTrack = computed(() => getZoneTrack(zone.current.id, zone.current.type))
+const audio = useAudioStore()
 const gameDef = computed(() => mini.currentId
   ? getMiniGame(mini.currentId)
   : undefined)
@@ -35,6 +36,8 @@ watchEffect(async () => {
 
 watch(() => mini.phase, (phase) => {
   if (phase === 'game') {
+    // Le thème du personnage accompagne l'intro, celui des mini-jeux la partie.
+    audio.fadeToMusic(miniGameMusic)
     gameKey.value++
     flow.value?.startContent()
   }
