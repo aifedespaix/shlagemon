@@ -563,6 +563,7 @@ declare module 'vue' {
     UiToggleBar: typeof import('./components/ui/ToggleBar.vue')['default']
     UiTypingText: typeof import('./components/ui/TypingText.vue')['default']
     UpdateSnackbar: typeof import('./components/UpdateSnackbar.vue')['default']
+    VillageFDouane: typeof import('./components/villageF/Douane.vue')['default']
     VillageFRadio: typeof import('./components/villageF/Radio.vue')['default']
     VillageFRaid: typeof import('./components/villageF/Raid.vue')['default']
     VillageMap: typeof import('./components/village/Map.vue')['default']

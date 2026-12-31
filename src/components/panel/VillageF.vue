@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
-import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
+import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfGuards, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 
 /**
@@ -14,7 +14,7 @@ const { t } = useI18n()
 
 /** Fenêtre trop basse pour les deux cartes : on n'en montre qu'une. */
 const shown = ref<VfMissionId>(VF_MISSIONS[0].id)
-const view = ref<{ name: 'hub' } | { name: 'radio' | 'raid', mission: VfMissionId }>({ name: 'hub' })
+const view = ref<{ name: 'hub' } | { name: 'radio' | 'raid' | 'douane', mission: VfMissionId }>({ name: 'hub' })
 const back = () => (view.value = { name: 'hub' })
 useBackLayer(back, () => view.value.name !== 'hub')
 
@@ -28,6 +28,8 @@ const missions = computed(() => VF_MISSIONS.map(({ id, village }) => {
     wins: vf.wins[id] ?? 0,
     captures: vf.captures[id] ?? 0,
     ready: vf.ready(id),
+    guards: vfGuards(id),
+    guardsNow: vfGuards(id, vf.customs[id] ?? 0),
     stars: vf.raid[id] ?? 0,
   }
 }))
@@ -53,6 +55,7 @@ function exit() {
     @exit="exit"
   >
     <VillageFRadio v-if="view.name === 'radio'" :mission="view.mission" @back="back" />
+    <VillageFDouane v-else-if="view.name === 'douane'" :mission="view.mission" @back="back" />
     <VillageFRaid v-else-if="view.name === 'raid'" :mission="view.mission" @back="back" />
     <div v-else class="hq">
       <p class="m-0 text-center text-sm text-gray-600 dark:text-gray-300">
@@ -87,6 +90,18 @@ function exit() {
             </span>
             <UiButton size="sm" variant="tonal" native-type="button" :disabled="!m.heard" @click="quests.go({ kind: 'zone', zone: m.zone })">
               {{ t('components.panel.VillageF.go') }}
+            </UiButton>
+          </div>
+          <div v-if="!m.stars" class="step">
+            <span class="i-mdi:card-account-details-outline" aria-hidden="true" />
+            <span class="step__label">
+              <span class="block">{{ t('components.panel.VillageF.prepare') }}</span>
+              <span class="block" :class="m.guardsNow < m.guards ? 'text-green-700 dark:text-green-400' : m.guardsNow > m.guards ? 'text-rose-700 dark:text-rose-300' : 'opacity-70'">
+                {{ m.guardsNow === m.guards ? t('components.panel.VillageF.guards', { n: m.guards }) : t('components.panel.VillageF.guardsChange', { before: m.guards, after: m.guardsNow }) }}
+              </span>
+            </span>
+            <UiButton size="sm" variant="tonal" native-type="button" :disabled="!m.heard" :data-test="`vf-douane-${m.id}`" @click="view = { name: 'douane', mission: m.id }">
+              {{ t('components.panel.VillageF.douane') }}
             </UiButton>
           </div>
           <div class="step">
@@ -130,7 +145,7 @@ function exit() {
   justify-content: center;
   gap: 0.5rem;
 }
-@container (max-width: 35.99rem) and (max-height: 22rem) {
+@container (max-width: 35.99rem) and (max-height: 31rem) {
   .hq__tabs {
     display: flex;
   }

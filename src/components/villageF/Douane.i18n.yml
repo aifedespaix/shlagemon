@@ -1,0 +1,1020 @@
+fr:
+  title: La Douane
+  traveller: 'Voyageur {n} sur {total} · {score} bien jugé(s)'
+  lives: '{n} erreur(s) permise(s)'
+  band: RÉPUBLIQUE DU SHLAG
+  name: Nom
+  type: Type
+  level: Niveau
+  born: Né à
+  expires: Expire le
+  motive: Motif
+  sign: Signe particulier
+  signature: Signature
+  seal: Sceau
+  photo: 'Photo de {name}'
+  dex: Consulter le Dex
+  dexTitle: 'Dex · {name}'
+  dexType: 'Type : {type}'
+  dexLevel: 'Niveau relevé : {n}'
+  askBorn: Vous êtes né où ?
+  askWhy: Vous venez pour quoi ?
+  noteOk: Rien à signaler
+  noteFacho: Louche
+  noteAmbiguous: 'Ambigu : relis bien'
+  noteCompare: Compare avec la carte
+  refuse: Refouler
+  admit: Laisser passer
+  refused: REFOULÉ
+  admitted: ADMIS
+  next: Voyageur suivant
+  last: Fin de service
+  rightBad: 'Bien vu, un infiltré de moins.'
+  rightMilit: 'Bien vu : un contact pour la Résistance.'
+  rightHonest: 'Bien vu, c’était un honnête voyageur.'
+  wrongBad: 'Raté : il tague déjà la porte en entrant.'
+  wrongHonest: 'Raté : ce voyageur était honnête.'
+  intro: 'Huit voyageurs, dont des fachos infiltrés. Lis la carte, pose tes questions, compare avec le Dex, puis tranche.'
+  stakes: 'Chaque contact admis retire un garde, chaque facho admis en ajoute un. Trois erreurs et tu es viré.'
+  start: Prendre son service
+  restart: Recommencer
+  back: Retour au QG
+  won: Service terminé
+  lost: Viré !
+  stars: '{n} étoiles sur 3'
+  summary: '{score} bons jugements sur {total} · {contacts} contact(s) · {spies} facho(s) admis'
+  guards: 'Gardes à l’infiltration : {before} → {after}'
+  kept: Ton meilleur service reste compté.
+  fired: 'Trois erreurs : ce service ne compte pas.'
+  tell:
+    facho: '« {q} » : {a} C’est du facho tout cru.'
+    subtil: '« {q} » : {a} C’est du facho poli : ça vise des gens.'
+    trap: '« {q} » : faux piège, ça sonnait louche mais ça ne visait personne.'
+    milit: '« {q} » : voix engagée, mais contre les fachos.'
+    story: 'Sa carte dit « né à {town} » et « {motive} », il raconte autre chose.'
+    type: 'La carte dit {card}, le Dex dit {dex}.'
+    sigShape: La signature n’a pas du tout la forme de celle du Dex.
+    sigCount: La signature n’a pas le même nombre de boucles que celle du Dex.
+    sigEnd: Le paraphe de la signature ne correspond pas au Dex.
+    sigDots: 'Il manque, ou il y a en trop, un point sur la signature.'
+    expired: La carte est périmée (on est le 31/12/2026).
+    noDate: 'Le {date} n’existe pas en {year}.'
+    head: L’en-tête de la carte est mal recopié.
+    seal: L’étoile du sceau est à l’envers.
+    points: L’étoile du sceau n’a pas cinq branches.
+    mrz: La bande du bas épelle mal son nom.
+    born: '« {town} » n’existe pas. Les villages : {towns}.'
+    level: 'Son niveau a baissé par rapport au Dex : impossible.'
+    face: La photo est inversée par rapport à celle du Dex.
+    color: La photo n’a pas les mêmes couleurs que celle du Dex.
+    leap: '29/02/2028 : 2028 est bissextile, la date existe.'
+    stillValid: 'Expire le {date} : on est le 31/12/2026, elle est encore valable.'
+    none: 'Rien à lui reprocher : carte, Dex et réponses concordaient.'
+  q:
+    who:
+      q: Vous venez voir qui ?
+      ok:
+        - 'Ma tante Gisèle. Soupe de courge, le mardi.'
+        - Un type qui me doit un tupperware.
+        - 'Personne. C’est ça, les vacances.'
+        - 'Ma grand-mère. Elle ne me reconnaît pas, ça tombe bien.'
+        - Un dentiste. Enfin un monsieur avec une pince.
+        - Mon ex. J’ai oublié une chaussette.
+        - Un correspondant. On s’écrit des menus.
+        - Le cousin du voisin de mon coiffeur. On est très proches.
+      facho:
+        - Des amis qui trient les voisins par ordre de préférence.
+        - 'Des patriotes. On se réunit en cagoule, entre gens ouverts.'
+        - 'Le chef. Enfin, UN chef. N’importe lequel, tant qu’il crie.'
+        - Pascal Proute. Il signe des autographes et des expulsions.
+        - La milice des Voisins Vigilants. Surtout vigilants envers les voisins.
+      subtil:
+        - Des gens de bon sens. Du vrai bon sens. Pas celui des autres.
+        - Une association de quartier. Surtout contre le quartier.
+        - Un collectif qui compte les prénoms sur les boîtes aux lettres.
+        - Des gens qui disent tout haut ce que personne ne leur demandait.
+      piege:
+        - Le chef ! Mon chef de cuisine. Il me frappe avec une louche.
+        - 'Mon groupe. On est douze, crânes rasés. Une histoire de poux.'
+        - Un monsieur qui fait des listes. Il est organisateur de mariages.
+      milit:
+        - Le collectif « Une soupe pour tout le monde ». J’apporte les bols.
+        - Des copains. On efface les croix gammées en les repeignant en moulins à vent.
+        - Mamie. Elle héberge deux voisins et un accordéon.
+    others:
+      q: Les Shlagémons d’ailleurs ?
+      ok:
+        - Ailleurs d’où ? Moi je viens de la porte d’à côté.
+        - Ils cuisinent mieux que moi. C’est pas dur.
+        - Mon voisin en est un. Il ronfle.
+        - 'Je leur dois de l’argent, à certains.'
+        - Ma belle-sœur. Très forte au tarot.
+        - 'Aucune idée, je regarde surtout par terre. Pour les crottes.'
+      facho:
+        - 'Chacun chez soi. Moi je suis chez vous, c’est différent.'
+        - Dehors ! Sauf mon kebab. Et mon médecin. Et mon plombier.
+        - J’ai une pétition. Elle est très longue et très mal écrite.
+        - Il faudrait un mur. Avec une porte pour moi.
+      subtil:
+        - 'J’ai rien contre. La preuve, j’ai un dossier.'
+        - On ne peut plus rien dire. Alors je le répète très fort.
+        - 'Je ne suis pas raciste, mais alors pas avant le « mais ».'
+        - 'J’en connais un très bien. C’est l’exception, il est d’accord.'
+        - C’est pas eux le problème. C’est leur nombre. Et leur tête.
+        - 'Moi ce que j’en dis, c’est que je pose des questions. Très orientées.'
+      piege:
+        - Franchement ? Ils prennent toute la place. Au cours de zumba.
+        - 'Faut les renvoyer chez eux ! Il est deux heures, ils ont bu chez moi.'
+      milit:
+        - 'D’ailleurs, ici, là-bas… Ça change quoi à la soupe ?'
+        - 'Ma famille est venue à pied. On a gardé les chaussures, au cas où.'
+        - 'Ils m’inspirent : « bienvenue ». Et « il reste du gratin ».'
+    sleeve:
+      q: Retroussez vos manches.
+      ok:
+        - 'Un tatouage : « GISÈLE ». Avec une courge.'
+        - 'Rien. Juste de l’eczéma, vous voulez toucher ?'
+        - Une liste de courses au stylo.
+        - Trois élastiques à cheveux. Et je suis chauve.
+        - Une montre arrêtée. Deux fois par jour elle a raison.
+        - Un dauphin. J’avais dix-huit ans et un coupon.
+      facho:
+        - C’est un pansement. Un pansement avec un brassard dessus.
+        - « PROUTE POUR TOUJOURS ». C’est un autre Proute.
+        - Un aigle. Enfin une poule très fâchée. Qui marche au pas.
+        - Une croix bizarre. C’est le plan d’un carrefour. Avec des virages.
+      subtil:
+        - Un simple nombre. Ma pointure. Quatre-vingt-huit.
+        - 'Un chêne, des racines, et la mention « pas les tiennes ».'
+        - 'Mon arbre généalogique. Il ne fait qu’une seule branche, et j’en suis fier.'
+      piege:
+        - Un brassard ! « Baby-sitter de garde ». Le petit mord.
+        - 'Une cicatrice en forme d’éclair. Grille-pain, 2021.'
+      milit:
+        - 'Un petit « No pasarán ». Je l’ai fait à cause d’un portillon, puis pour de vrai.'
+        - 'Un feutre. Quand je vois une croix gammée sur un mur, je la transforme en moulin.'
+    pocket:
+      q: Videz vos poches.
+      ok:
+        - 'Un trognon, un bouton, et de l’espoir.'
+        - Des miettes. Une quantité inquiétante de miettes.
+        - Un caillou que j’aime bien.
+        - Un ticket de loto perdant de 2019.
+        - Une tétine. Pas de bébé.
+        - Des clés d’une maison que je n’ai plus.
+        - Une Shlagéball vide. Il s’est barré.
+      facho:
+        - Quarante autocollants « ON EST CHEZ NOUS ». Et un porte-voix.
+        - 'La carte du Rassemblement Nasal. Périmée, hein.'
+        - Une matraque. Pour les mouches. Et les étudiants.
+        - Des ciseaux à découper les affiches des autres.
+      subtil:
+        - 'Un mètre ruban. Pour mesurer les crânes. Enfin les chapeaux. Non, les crânes.'
+        - Une liste de prénoms. Certains barrés. C’est… un faire-part.
+        - Un drapeau très grand et un mouchoir très petit. Les priorités.
+      piege:
+        - 'Un couteau énorme. Pour le saucisson, qui est énorme aussi.'
+        - Une cagoule. Il fait froid et j’ai le nez fragile.
+      milit:
+        - Des tracts « Le fascisme pue plus que nous ». Vous en voulez ?
+        - Un numéro d’avocat et douze sandwichs. Pour la manif.
+        - Une craie. Je transforme les slogans des autres en recettes.
+    sing:
+      q: Chantez-moi quelque chose.
+      ok:
+        - 'Il était un petit prout, lalalère…'
+        - 'Joyeux anniversaire, c’est tout ce que j’ai.'
+        - La la la. Voilà. Je peux y aller ?
+        - La pub des saucisses. La version longue.
+        - 'Je chante faux, vous allez me refouler.'
+        - Un canon. Tout seul. C’est compliqué.
+      facho:
+        - Une marche militaire. Avec les bras. Surtout le droit.
+        - 'Maréchal, nous v’là… pour le saucisson !'
+        - Le générique de Proute TV. En pleurant.
+      subtil:
+        - 'C’était mieux avaaant, quand on avait peur ensemble…'
+        - 'Douce Fraaance, rien qu’à moi, pas à touaaa…'
+        - Une vieille chanson. Vos grands-parents ne l’aimaient pas.
+      piege:
+        - Du métal. HRAAAA. C’est pour endormir les enfants.
+        - Un chant de stade très agressif. Sur le badminton.
+      milit:
+        - 'Bella ciao, ciao, ciao. Surtout « ciao » aux fachos.'
+        - 'Le chant des partisans, mais sifflé, j’ai un appareil dentaire.'
+        - Une berceuse de ma grand-mère. Elle la chantait dans la cave.
+    read:
+      q: Vous lisez quoi ?
+      ok:
+        - La notice de mon grille-pain.
+        - Un roman avec un pirate et beaucoup de torse.
+        - 'Les ingrédients, au petit-déjeuner.'
+        - 'L’horoscope de la semaine dernière, pour vérifier.'
+        - Un livre sur les champignons. Le dernier chapitre manque.
+      facho:
+        - '« Le Grand Remplacement des chaussettes », tome trois.'
+        - 'Les Prénoms Interdits, d’Éric Zemmerde. Dédicacé.'
+        - « Comment marcher au pas en trois jours ».
+      subtil:
+        - 'Un seul journal, celui qui est d’accord avec moi.'
+        - Des commentaires sous les vidéos. J’en écris aussi.
+        - L’Histoire. La vraie. Imprimée à la cave par mon beau-frère.
+        - 'Je lis pas, je « m’informe ». Trois heures de Proute par soir.'
+      piege:
+        - Un traité sur la race. Des poules. J’ai un élevage.
+        - '« Comment diriger d’une main de fer » : un manuel de repassage.'
+      milit:
+        - 'L’histoire du village pendant la guerre. Il y a des noms, c’est instructif.'
+        - 'Des journaux. Plusieurs. Après je pleure, mais informé.'
+    yesterday:
+      q: Vous faisiez quoi hier soir ?
+      ok:
+        - Un bain de pieds devant un documentaire sur les loutres.
+        - Tarot. J’ai perdu mon slip.
+        - Rien. J’ai très bien réussi.
+        - 'J’ai appelé ma mère. J’y suis encore, là, dans ma poche.'
+        - Concours de pets. Demi-finale.
+      facho:
+        - Retraite aux flambeaux. Surtout les flambeaux.
+        - 'Collage d’affiches de Jordan Bavardella. La nuit, en courant.'
+        - Atelier cagoules. Point de croix gam… point de croix.
+      subtil:
+        - Une réunion entre gens qui se ressemblent. Beaucoup. Trop.
+        - Une ronde. Pour protéger le quartier de gens qui y habitent.
+        - J’ai signalé des voisins. Pour leur bien. Surtout pour le mien.
+      piege:
+        - J’ai brûlé des trucs. Des merguez. Toutes.
+        - 'Entraînement en uniforme. Fanfare municipale, je fais le triangle.'
+      milit:
+        - Collage d’affiches par-dessus les leurs. J’ai encore de la colle.
+        - J’ai tenu la porte à des gens. Toute la nuit. Longue histoire.
+        - Assemblée de quartier. Trois heures pour voter la couleur du banc.
+    change:
+      q: Vous changeriez quoi au pays ?
+      ok:
+        - Les bancs. Ils sont trop bas.
+        - Plus de toilettes publiques. C’est mon programme.
+        - Que le mardi dure moins longtemps.
+        - La recette de la cantine.
+        - 'Moi je toucherais à rien, je casse tout ce que je touche.'
+      facho:
+        - 'Un seul chef, une seule file, une seule couleur de slip.'
+        - Interdire les gens. Pas tous. Ceux des autres.
+        - 'Remettre Marine Lahaine. N’importe où, mais la remettre.'
+      subtil:
+        - Retrouver l’ordre d’avant. Avant quoi ? Avant vous.
+        - Que les vrais gens d’ici passent devant. Je déciderai qui.
+        - 'Une bonne remise à plat. Des gens, surtout.'
+      piege:
+        - 'Remettre de l’ordre ! Dans mon garage, c’est invivable.'
+        - Des frontières. Entre mon potager et le chien du voisin.
+      milit:
+        - Des logements. Et des chaises pour ceux qui font la queue ici.
+        - Que Proute TV diffuse la météo. Que la météo.
+        - Plus personne ne dort dehors. Et des frites à la cantine.
+    job:
+      q: Vous faites quoi dans la vie ?
+      ok:
+        - Testeur de chaises.
+        - Je souffle dans les ballons des autres.
+        - 'Vendeur de boue, au détail.'
+        - Entre deux métiers depuis onze ans.
+        - Figurant. Je fais la foule à moi tout seul.
+      facho:
+        - Chef de section. De quelle section ? De la bonne.
+        - Garde du corps d’une idée très bête.
+        - 'Influenceur patriote. Trois abonnés, tous en cagoule.'
+      subtil:
+        - 'Consultant en « identité ». La vôtre, je la trouve douteuse.'
+        - Éditorialiste. Je m’inquiète contre rémunération.
+        - 'Je fais du fichage. Des recettes, hein. Et un peu des gens.'
+      piege:
+        - Coupeur de têtes. De poissons.
+        - Je suis dans l’extrême. L’extrême onction… des gaufres.
+      milit:
+        - Prof. J’apprends à des enfants à vérifier ce qu’on leur raconte.
+        - Docker. La semaine dernière on a « égaré » les cartons de tracts de Proute.
+        - 'Infirmière de nuit. Je soigne qui vient, je ne demande pas les papiers.'
+    animal:
+      q: Des animaux à déclarer ?
+      ok:
+        - Un pou. Il s’appelle Gérard.
+        - Un poisson rouge qui est mort mais je l’ignore.
+        - 'Une limace de compagnie, en règle.'
+        - 'Des puces. Les miennes, promis.'
+        - 'Mon chat, mais lui ne me déclare pas.'
+      facho:
+        - Un doberman nommé « Ordre ». Il obéit mieux que moi.
+        - 'Un aigle. Il est à la maison, il répète son discours.'
+      subtil:
+        - Un chien qui n’aboie que sur certaines personnes. Je l’ai très bien dressé.
+        - Des moutons. Blancs. J’ai renvoyé les autres.
+      piege:
+        - 'Deux cents rats. Je les ai classés par race, pour le concours.'
+        - Un pitbull d’attaque. Il attaque les croquettes.
+      milit:
+        - Un chien qui grogne devant les bottes qui claquent. Brave bête.
+        - La chatte des voisins expulsés. Je la garde jusqu’à leur retour.
+    tv:
+      q: Vous regardez quoi à la télé ?
+      ok:
+        - « Shlag Academy ». Je vote pour le plus nul.
+        - La mire. C’est reposant.
+        - Des gens qui retapent des caravanes.
+        - La chaîne du téléachat. J’ai onze essoreuses.
+        - 'Je n’ai plus de télé, je regarde la machine à laver.'
+      facho:
+        - 'Proute TV, en boucle. Même les pubs font peur.'
+        - 'Les discours de Vladimir Putain. Torse nu, forcément.'
+      subtil:
+        - Des débats où tout le monde est d’accord contre quelqu’un d’absent.
+        - 'Une émission très équilibrée : cinq fâchés contre un micro coupé.'
+        - Juste les faits divers. Je coche les prénoms.
+      piege:
+        - 'Que des films de guerre. Ma voisine joue dedans, elle fait l’infirmière.'
+        - Un documentaire sur les dictateurs. Pour savoir qui éviter.
+      milit:
+        - Plus Proute TV. J’ai débranché et j’ai parlé à mon voisin. Choc.
+        - Le direct de la manif. Ma mère est au premier rang avec sa canne.
+    hat:
+      q: 'C’est quoi, ce couvre-chef ?'
+      ok:
+        - Un abat-jour. Il a du style.
+        - Une casquette « J’aime les gaufres ».
+        - Un bonnet de bain. Au cas où.
+        - 'Des cheveux. C’est des vrais, merci.'
+        - Une passoire. Ça aère.
+      facho:
+        - 'Un casque à pointe. La pointe, c’est pour la discussion.'
+        - 'Une casquette rouge « Make Boule Great Again », signée Donald Trompe.'
+      subtil:
+        - 'Un béret. Le même que le monsieur sur les vieilles photos, en plus fier.'
+        - 'Un chapeau neutre. Sans opinion. Comme la Suisse, comme vos registres.'
+      piege:
+        - Une cagoule noire. Allergie au soleil.
+        - Un képi. Je suis chef de gare miniature.
+      milit:
+        - 'Un bonnet phrygien. Tricoté par la voisine, ça gratte.'
+        - 'Une casquette « Refugees welcome », en laine, avec pompon.'
+    food:
+      q: Votre plat préféré ?
+      ok:
+        - La gaufre froide.
+        - 'Les pâtes à l’eau, sans les pâtes.'
+        - Le gratin de Gisèle.
+        - 'Un kébab, puis un autre pour accompagner.'
+        - La soupe de chaussette. Spécialité de Paume.
+      facho:
+        - Le saucisson-pinard obligatoire. Surtout obligatoire.
+        - La soupe « pour nous d’abord ». Les autres regardent.
+      subtil:
+        - Que du local. Et des clients locaux. Depuis sept générations.
+        - 'La blanquette. Tout ce qui est bien blanc, en fait.'
+      piege:
+        - La tête de veau. Je suis un peu extrémiste là-dessus.
+        - Le steak tartare. Je veux voir le sang.
+      milit:
+        - 'Le couscous de la voisine. Si on touche à la voisine, je mords.'
+        - 'La soupe populaire : je la fais, je la sers, je la mange.'
+  bornOk:
+    - 'À {x}. Comme ma mère.'
+    - '{x}. Vous connaissez la boulangerie ?'
+    - 'Je suis de {x}, ça s’entend, non ?'
+    - '{x}, derrière les poubelles. Un bel endroit.'
+    - 'On m’a dit {x}. J’étais petit, je ne me souviens pas.'
+    - '{x}. Pas le joli côté.'
+  whyOk:
+    - '{x}. Écrit là, sur la carte.'
+    - 'Alors… {x}. C’est prévu de longue date.'
+    - '{x}, et après je rentre.'
+    - '{x}. Me jugez pas.'
+    - 'Pour ça : {x}. J’en rêve depuis mardi.'
+    - '{x}. J’ai posé un jour exprès.'
+  hello:
+    - Bonjour. Je suis un voyageur parfaitement normal.
+    - Il y a la queue depuis ce matin.
+    - Mes papiers sont en règle. Enfin je crois.
+    - 'Faites vite, ma glace fond.'
+    - Jolie casquette. C’est pour le métier ?
+    - Vérifiez. Vérifiez bien.
+    - J’ai rien à déclarer. Sauf une envie pressante.
+    - On se connaît ? Non ? Tant mieux.
+    - 'Je transpire, mais c’est le manteau.'
+    - Ma photo date d’un bon jour.
+    - 'Vous tamponnez à gauche, s’il vous plaît ?'
+    - Bonsoir. Ou bonjour. Je voyage beaucoup.
+    - J’ai préparé mes papiers et un sandwich.
+    - 'Le précédent a mis des heures, non ?'
+    - 'Attention, la carte colle. Ne demandez pas.'
+    - C’est ici pour les gens ? Et les poules ?
+    - 'Je suis pressé, j’ai un truc sur le feu depuis jeudi.'
+    - 'Coucou. C’est encore moi. Non, c’est la première fois.'
+    - Vous avez une tête à aimer les tampons.
+    - 'Si je sens le fromage, c’est normal.'
+    - 'J’ai répété dans la file, allez-y.'
+    - Prenez la carte par le coin propre.
+    - Le professeur Merdant m’a dit que ce serait rapide. Il ment ?
+    - 'Mon Carapouffe attend dehors, soyez bref.'
+    - Bonne année en avance. Ou en retard. Je ne sais plus.
+    - Je n’ai jamais été aussi innocent qu’aujourd’hui.
+  signs:
+    - odeur de vieille chaussette
+    - grain de beauté en forme de Boule
+    - ronfle debout
+    - un poil très long
+    - rote en morse
+    - allergique au savon
+    - louche (strabisme)
+    - porte deux slips
+    - bave un peu
+    - orteil palmé
+    - rit avant la blague
+    - haleine certifiée
+    - sourcil unique
+    - collectionne les croûtes
+    - n’a jamais fini un livre
+    - applaudit à l’atterrissage
+    - dit « au jour d’aujourd’hui »
+    - a connu le Casino de Boule
+    - ancien champion de crachat
+    - aisselles classées
+    - mâche les stylos
+    - 'aucun, et c’est suspect'
+  motives:
+    - Voir sa tante
+    - Cure de boue
+    - Concours de pets
+    - Tourisme
+    - Acheter des chaussettes
+    - Mariage d’un cousin
+    - Rendre un saladier
+    - Entretien d’embauche
+    - Tournoi de pétanque
+    - Rage de dents
+    - Récupérer un chien
+    - Foire au boudin
+    - Stage de poterie
+    - Déménagement
+    - Enterrement d’un hamster
+    - Championnat de sieste
+    - Congrès du slip
+    - Visite chez le podologue
+    - Festival de la flaque
+    - Retrouver un dentier
+    - Vide-grenier
+    - Baptême d’une limace
+    - Cours de zumba
+    - Réclamation à La Poste
+  motivesMilit:
+    - Manif contre Proute
+    - Soupe solidaire
+    - Festival « Fachos dehors »
+    - Réunion du syndicat
+    - Bénévolat à l’auberge
+    - Procès d’un facho (public)
+  after:
+    goodIn:
+      - Merci ! Je vous ramène du boudin.
+      - 'Voilà un métier bien fait. C’est rare, gardez-le.'
+      - Bisou. Non ? Bon.
+      - Je dirai à Gisèle que vous êtes charmant.
+      - Chouette. J’ai plus qu’à retrouver mes chaussures.
+      - Vous voyez que ma tête n’est pas un délit.
+    badIn:
+      - 'Merci, camarade. Euh, voisin.'
+      - Trop facile. Je préviens les autres.
+      - Heil… Hé ! Hé bien merci.
+      - Parfait. Où est le mur le plus visible ?
+      - Vous êtes des nôtres ? Non ? Dommage pour vous.
+    goodOut:
+      - C’est une honte ! J’écrirai au maire. Il ne sait pas lire.
+      - Censure ! On ne peut plus rien franchir !
+      - 'Vous avez gagné cette fois, fonctionnaire.'
+      - 'Mon manteau brun ? Quoi, mon manteau brun ?'
+      - Proute en parlera ce soir. Une heure.
+      - Je reviendrai avec une moustache.
+    badOut:
+      - Mais… ma tante ! La soupe refroidit !
+      - J’ai fait six heures de queue. SIX.
+      - D’accord. Je vais pleurer juste là.
+      - Vous refoulez les gens au hasard ou c’est une vocation ?
+      - Je le note dans mon journal intime. En majuscules.
+    militIn:
+      - 'Merci ! Tenez, l’adresse du prochain collage. Mangez-la après.'
+      - 'Chouette. Si vous voyez des affiches de Proute tomber, c’est la météo.'
+      - Vous êtes des bons. Je laisse un sandwich à la Résistance.
+      - On se reverra. Cherchez la craie sur les murs.
+    militOut:
+      - Moi ?! J’ai des autocollants plein le sac !
+      - Refouler la soupe solidaire… Proute va vous envoyer des fleurs.
+      - Bravo. Trois cents bols restent dehors.
+en:
+  title: Border control
+  traveller: 'Traveller {n} of {total} · {score} judged right'
+  lives: '{n} mistake(s) allowed'
+  band: RÉPUBLIQUE DU SHLAG
+  name: Name
+  type: Type
+  level: Level
+  born: Born in
+  expires: Expires
+  motive: Reason
+  sign: Distinguishing mark
+  signature: Signature
+  seal: Seal
+  photo: 'Photo of {name}'
+  dex: Check the Dex
+  dexTitle: 'Dex · {name}'
+  dexType: 'Type: {type}'
+  dexLevel: 'Recorded level: {n}'
+  askBorn: Where were you born?
+  askWhy: What brings you here?
+  noteOk: Nothing to report
+  noteFacho: Fishy
+  noteAmbiguous: 'Unclear: read again'
+  noteCompare: Compare with the card
+  refuse: Turn away
+  admit: Let in
+  refused: REFUSED
+  admitted: ADMITTED
+  next: Next traveller
+  last: End of shift
+  rightBad: 'Well spotted, one infiltrator less.'
+  rightMilit: 'Well spotted: a contact for the Resistance.'
+  rightHonest: 'Well spotted, an honest traveller.'
+  wrongBad: 'Missed: already tagging the door on the way in.'
+  wrongHonest: 'Missed: that traveller was honest.'
+  intro: 'Eight travellers, some of them fascist infiltrators. Read the card, ask your questions, compare with the Dex, then decide.'
+  stakes: 'Each contact let in removes a guard, each fascist let in adds one. Three mistakes and you are fired.'
+  start: Start your shift
+  restart: Restart
+  back: Back to HQ
+  won: Shift over
+  lost: Fired!
+  stars: '{n} stars out of 3'
+  summary: '{score} of {total} judged right · {contacts} contact(s) · {spies} fascist(s) let in'
+  guards: 'Guards during the raid: {before} → {after}'
+  kept: Your best shift still counts.
+  fired: 'Three mistakes: this shift does not count.'
+  tell:
+    facho: '"{q}": {a} Pure raw fascism.'
+    subtil: '"{q}": {a} Polite fascism: it targets people.'
+    trap: '"{q}": false alarm, it sounded fishy but targeted nobody.'
+    milit: '"{q}": outspoken, but against the fascists.'
+    story: 'The card says "born in {town}" and "{motive}", the story does not match.'
+    type: 'The card says {card}, the Dex says {dex}.'
+    sigShape: The signature is nothing like the one in the Dex.
+    sigCount: The signature does not have as many loops as in the Dex.
+    sigEnd: "The signature's flourish does not match the Dex."
+    sigDots: 'The signature has a dot too many, or too few.'
+    expired: The card has expired (today is 31/12/2026).
+    noDate: '{date} does not exist in {year}.'
+    head: The card header is badly copied.
+    seal: The star on the seal is upside down.
+    points: The star on the seal does not have five points.
+    mrz: The bottom strip misspells the name.
+    born: '"{town}" does not exist. The villages: {towns}.'
+    level: 'The level went down compared with the Dex: impossible.'
+    face: The photo is mirrored compared with the Dex.
+    color: The photo does not have the same colours as in the Dex.
+    leap: '29/02/2028: 2028 is a leap year, the date exists.'
+    stillValid: 'Expires {date}: today is 31/12/2026, still valid.'
+    none: 'Nothing wrong: card, Dex and answers all matched.'
+  q:
+    who:
+      q: Who are you visiting?
+      ok:
+        - 'My aunt Gisèle. Squash soup, on Tuesdays.'
+        - A guy who owes me a lunchbox.
+        - Nobody. That is what holidays are for.
+        - 'My gran. She does not recognise me, which is handy.'
+        - 'A dentist. Well, a man with pliers.'
+        - My ex. I forgot a sock.
+        - A pen pal. We write each other menus.
+        - "My hairdresser's neighbour's cousin. We are very close."
+      facho:
+        - Friends who rank the neighbours by preference.
+        - 'Patriots. We meet in balaclavas, very open-minded.'
+        - 'The leader. Well, A leader. Any one, as long as he shouts.'
+        - Pascal Proute. He signs autographs and evictions.
+        - The Neighbourhood Watch militia. Mostly watching the neighbours.
+      subtil:
+        - Sensible people. Real common sense. Not the other sort.
+        - A residents group. Mostly against the residents.
+        - A collective that counts the first names on letterboxes.
+        - People who say out loud what nobody asked them.
+      piege:
+        - The chef! My head chef. He hits me with a ladle.
+        - 'My group. Twelve of us, shaved heads. Long story, lice.'
+        - A man who makes lists. He plans weddings.
+      milit:
+        - 'The "Soup for Everyone" collective. I bring the bowls.'
+        - Friends. We wipe out swastikas by painting them into windmills.
+        - Granny. She is putting up two neighbours and an accordion.
+    others:
+      q: Shlagémons from elsewhere?
+      ok:
+        - Elsewhere from where? I come from next door.
+        - They cook better than me. Not hard.
+        - My neighbour is one. He snores.
+        - I owe some of them money.
+        - My sister-in-law. Deadly at cards.
+        - 'No idea, I mostly watch the ground. For poo.'
+      facho:
+        - 'Everyone at home. I am at yours, that is different.'
+        - Out! Except my kebab man. And my doctor. And my plumber.
+        - I have a petition. Very long and very badly written.
+        - We need a wall. With a door for me.
+      subtil:
+        - 'Nothing against them. Proof: I keep a file.'
+        - You cannot say anything any more. So I repeat it very loudly.
+        - 'I am not racist, but not before the "but".'
+        - 'I know a very nice one. He is the exception, he agrees.'
+        - They are not the problem. Their number is. And their faces.
+        - All I am doing is asking questions. Very pointed ones.
+      piege:
+        - Honestly? They take up all the room. At zumba.
+        - Send them home! It is two a.m. and they drank at mine.
+      milit:
+        - 'Elsewhere, here, over there… What difference to the soup?'
+        - 'My family came on foot. We kept the shoes, just in case.'
+        - 'They inspire me to say "welcome". And "there is gratin left".'
+    sleeve:
+      q: Roll up your sleeves.
+      ok:
+        - 'A tattoo: "GISÈLE". With a squash.'
+        - 'Nothing. Just eczema, want to touch?'
+        - A shopping list in biro.
+        - Three hair ties. And I am bald.
+        - A stopped watch. Right twice a day.
+        - A dolphin. I was eighteen and had a voucher.
+      facho:
+        - It is a plaster. A plaster with an armband on top.
+        - '"PROUTE FOREVER". A different Proute.'
+        - 'An eagle. Well, a very angry hen. Goose-stepping.'
+        - A funny cross. It is a map of a junction. With bends.
+      subtil:
+        - Just a number. My shoe size. Eighty-eight.
+        - 'An oak, some roots, and the words "not yours".'
+        - My family tree. It has one single branch and I am proud.
+      piege:
+        - 'An armband! "Babysitter on duty". The kid bites.'
+        - 'A lightning-shaped scar. Toaster, 2021.'
+      milit:
+        - 'A little "No pasarán". First because of a gate, then for real.'
+        - 'A marker pen. When I see a swastika on a wall, I turn it into a windmill.'
+    pocket:
+      q: Empty your pockets.
+      ok:
+        - 'An apple core, a button, and hope.'
+        - Crumbs. A worrying amount of crumbs.
+        - A pebble I am fond of.
+        - A losing lottery ticket from 2019.
+        - A dummy. No baby.
+        - Keys to a house I no longer have.
+        - An empty Shlagéball. He legged it.
+      facho:
+        - 'Forty "THIS IS OUR HOME" stickers. And a megaphone.'
+        - 'My Nasal Rally card. Expired, mind.'
+        - A truncheon. For flies. And students.
+        - "Scissors for cutting up other people's posters."
+      subtil:
+        - 'A tape measure. For measuring skulls. Hats. No, skulls.'
+        - A list of first names. Some crossed out. It is… a birth notice.
+        - A very big flag and a very small hanky. Priorities.
+      piege:
+        - 'A huge knife. For the sausage, which is huge too.'
+        - A balaclava. It is cold and my nose is delicate.
+      milit:
+        - 'Leaflets: "Fascism stinks worse than we do". Want one?'
+        - "A lawyer's number and twelve sandwiches. For the march."
+        - "Chalk. I turn other people's slogans into recipes."
+    sing:
+      q: Sing me something.
+      ok:
+        - 'There once was a little fart, tra-la-la…'
+        - 'Happy birthday, that is all I have.'
+        - La la la. There. Can I go?
+        - The sausage advert. Long version.
+        - 'I sing flat, you will turn me away.'
+        - A round. On my own. Tricky.
+      facho:
+        - A military march. With the arms. Mainly the right one.
+        - 'Marshal, here we come… for the sausage!'
+        - The Proute TV theme. In tears.
+      subtil:
+        - 'It was better befooore, when we were scared togetheeer…'
+        - 'Sweet Fraaance, just for me, not for youuu…'
+        - An old song. Your grandparents did not care for it.
+      piege:
+        - Metal. HRAAAA. It gets the kids to sleep.
+        - A very aggressive football chant. About badminton.
+      milit:
+        - 'Bella ciao, ciao, ciao. Mostly "ciao" to the fascists.'
+        - 'The partisan song, but whistled, I wear braces.'
+        - "My gran's lullaby. She used to sing it in the cellar."
+    read:
+      q: What are you reading?
+      ok:
+        - My toaster manual.
+        - A novel with a pirate and a lot of chest.
+        - 'Ingredients, at breakfast.'
+        - "Last week's horoscope, to check."
+        - A book on mushrooms. The last chapter is missing.
+      facho:
+        - '"The Great Replacement of Socks", volume three.'
+        - 'Forbidden First Names, by Éric Zemmerde. Signed.'
+        - '"Learn to goose-step in three days".'
+      subtil:
+        - 'Just the one paper, the one that agrees with me.'
+        - Comments under videos. I write some too.
+        - "History. The real one. Printed in my brother-in-law's cellar."
+        - "I don't read, I \"do my research\". Three hours of Proute a night."
+      piege:
+        - A treatise on race. Of hens. I breed them.
+        - '"Ruling with an iron hand": an ironing manual.'
+      milit:
+        - 'The village during the war. There are names, very instructive.'
+        - 'Newspapers. Several. Then I cry, but informed.'
+    yesterday:
+      q: What did you do last night?
+      ok:
+        - A foot bath with a documentary on otters.
+        - Cards. I lost my pants.
+        - Nothing. I did it very well.
+        - 'I rang my mum. Still on, here, in my pocket.'
+        - Farting contest. Semi-final.
+      facho:
+        - Torchlight parade. Mainly the torches.
+        - 'Putting up Jordan Bavardella posters. At night, running.'
+        - Balaclava workshop. Cross stitch… hooked cross st… stitch.
+      subtil:
+        - A meeting of people who look alike. A lot. Too much.
+        - A patrol. To protect the area from people who live there.
+        - I reported some neighbours. For their own good. Mostly mine.
+      piege:
+        - I burnt some stuff. Sausages. All of them.
+        - 'Drill in uniform. Town brass band, I play triangle.'
+      milit:
+        - Pasting over their posters. I still have glue on me.
+        - I held the door for people. All night. Long story.
+        - Residents meeting. Three hours to vote on the colour of a bench.
+    change:
+      q: What would you change in this country?
+      ok:
+        - The benches. Too low.
+        - More public toilets. That is my manifesto.
+        - Make Tuesdays shorter.
+        - The canteen recipe.
+        - 'I would touch nothing, I break all I touch.'
+      facho:
+        - 'One leader, one queue, one colour of pants.'
+        - "Ban people. Not all of them. Other people's."
+        - 'Bring back Marine Lahaine. Anywhere, just bring her back.'
+      subtil:
+        - Get back the order of before. Before what? Before you.
+        - Real locals to the front. I will decide who.
+        - 'A good clear-out. Of people, mainly.'
+      piege:
+        - 'Restore order! In my garage, it is unlivable.'
+        - "Borders. Between my veg patch and the neighbour's dog."
+      milit:
+        - Homes. And chairs for the people queuing here.
+        - Proute TV should broadcast the weather. Only the weather.
+        - Nobody sleeping outside. And chips in the canteen.
+    job:
+      q: What do you do for a living?
+      ok:
+        - Chair tester.
+        - "I blow up other people's balloons."
+        - 'Mud seller, retail.'
+        - Between two jobs for eleven years.
+        - Film extra. I do the crowd on my own.
+      facho:
+        - Section leader. Which section? The right one.
+        - Bodyguard to a very stupid idea.
+        - 'Patriot influencer. Three followers, all in balaclavas.'
+      subtil:
+        - '"Identity" consultant. Yours looks dubious to me.'
+        - Columnist. I worry for a fee.
+        - 'I keep files. Recipes, mind. And a few people.'
+      piege:
+        - Head chopper. Of fish.
+        - I work with the extreme. Extreme unction… of waffles.
+      milit:
+        - Teacher. I show kids how to check what they are told.
+        - 'Docker. Last week we "mislaid" the boxes of Proute leaflets.'
+        - 'Night nurse. I treat whoever comes, I do not ask for papers.'
+    animal:
+      q: Any animals to declare?
+      ok:
+        - A louse. He is called Gérard.
+        - A goldfish that died but I do not know it yet.
+        - 'A pet slug, all in order.'
+        - 'Fleas. Mine, promise.'
+        - 'My cat, but he does not declare me.'
+      facho:
+        - 'A Doberman called "Order". He obeys better than me.'
+        - 'An eagle. At home, rehearsing his speech.'
+      subtil:
+        - A dog that only barks at certain people. I trained him well.
+        - Sheep. White ones. I sent the others back.
+      piege:
+        - 'Two hundred rats. Sorted by breed, for the show.'
+        - An attack pit bull. It attacks its biscuits.
+      milit:
+        - A dog that growls at stamping boots. Good lad.
+        - "The evicted neighbours' cat. I am keeping her until they are back."
+    tv:
+      q: What do you watch on telly?
+      ok:
+        - '"Shlag Academy". I vote for the worst one.'
+        - The test card. Very soothing.
+        - People doing up caravans.
+        - The shopping channel. I own eleven salad spinners.
+        - 'No telly any more, I watch the washing machine.'
+      facho:
+        - 'Proute TV, on a loop. Even the adverts are scary.'
+        - "Vladimir Putain's speeches. Shirtless, naturally."
+      subtil:
+        - Debates where everyone agrees against someone absent.
+        - 'A very balanced show: five angry men against a muted mic.'
+        - Just the crime stories. I tick off the first names.
+      piege:
+        - 'Only war films. My neighbour is in them, she plays the nurse.'
+        - A documentary on dictators. To know who to avoid.
+      milit:
+        - No more Proute TV. I unplugged and spoke to my neighbour. Shock.
+        - 'The march, live. My mum is in the front row with her stick.'
+    hat:
+      q: What is that on your head?
+      ok:
+        - A lampshade. It has style.
+        - 'An "I love waffles" cap.'
+        - A swimming cap. Just in case.
+        - 'Hair. It is real, thank you.'
+        - A colander. It breathes.
+      facho:
+        - A spiked helmet. The spike is for discussions.
+        - 'A red "Make Boule Great Again" cap, signed Donald Trompe.'
+      subtil:
+        - 'A beret. Same as the man in the old photos, but prouder.'
+        - 'A neutral hat. No opinion. Like Switzerland, like your records.'
+      piege:
+        - A black balaclava. Sun allergy.
+        - A peaked cap. I am a miniature station master.
+      milit:
+        - 'A liberty cap. Knitted by the neighbour, it itches.'
+        - 'A woolly "Refugees welcome" hat, with a bobble.'
+    food:
+      q: Your favourite dish?
+      ok:
+        - Cold waffle.
+        - 'Pasta water, without the pasta.'
+        - "Gisèle's gratin."
+        - 'A kebab, with another on the side.'
+        - Sock soup. A Paume speciality.
+      facho:
+        - Compulsory sausage and wine. Mainly compulsory.
+        - '"Us first" soup. The others watch.'
+      subtil:
+        - Only local. And local customers. For seven generations.
+        - 'Veal in white sauce. Anything good and white, really.'
+      piege:
+        - "Calf's head. I am a bit of an extremist on that."
+        - Steak tartare. I want to see blood.
+      milit:
+        - "My neighbour's couscous. Touch my neighbour and I bite."
+        - 'The soup kitchen: I cook it, serve it, eat it.'
+  bornOk:
+    - 'In {x}. Like my mother.'
+    - '{x}. Know the bakery?'
+    - 'I am from {x}, you can hear it, no?'
+    - '{x}, behind the bins. Lovely spot.'
+    - 'They told me {x}. I was little, I forget.'
+    - '{x}. Not the pretty side.'
+  whyOk:
+    - '{x}. Written there, on the card.'
+    - 'So… {x}. Planned for ages.'
+    - '{x}, then I go home.'
+    - '{x}. Do not judge me.'
+    - 'For this: {x}. Dreaming of it since Tuesday.'
+    - '{x}. I took a day off for it.'
+  hello:
+    - Hello. I am a perfectly normal traveller.
+    - There has been a queue since this morning.
+    - My papers are in order. I think.
+    - 'Be quick, my ice cream is melting.'
+    - Nice cap. Comes with the job?
+    - Check. Check carefully.
+    - Nothing to declare. Except an urgent need.
+    - Do we know each other? No? Good.
+    - 'I am sweating, but it is the coat.'
+    - My photo was taken on a good day.
+    - 'Could you stamp on the left, please?'
+    - Good evening. Or morning. I travel a lot.
+    - I got my papers and a sandwich ready.
+    - 'The last one took ages, eh?'
+    - 'Careful, the card is sticky. Do not ask.'
+    - Is this the one for people? And hens?
+    - 'I am in a rush, something has been on the hob since Thursday.'
+    - 'Hi. Me again. No, first time.'
+    - You look like someone who loves stamps.
+    - 'If I smell of cheese, that is normal.'
+    - 'I rehearsed in the queue, go on.'
+    - Hold the card by the clean corner.
+    - Professor Merdant said this would be quick. Is he lying?
+    - 'My Carapouffe is waiting outside, be brief.'
+    - Happy new year in advance. Or late. I lost track.
+    - I have never been as innocent as today.
+  signs:
+    - smells of old shoe
+    - mole shaped like Boule
+    - snores standing up
+    - one very long hair
+    - burps in Morse
+    - allergic to soap
+    - squint
+    - wears two pairs of pants
+    - drools a bit
+    - webbed toe
+    - laughs before the joke
+    - certified breath
+    - single eyebrow
+    - collects scabs
+    - never finished a book
+    - claps when the plane lands
+    - 'says "at this moment in time"'
+    - remembers the Boule Casino
+    - former spitting champion
+    - listed armpits
+    - chews pens
+    - 'none, which is suspicious'
+  motives:
+    - Visiting an aunt
+    - Mud cure
+    - Farting contest
+    - Tourism
+    - Buying socks
+    - "A cousin's wedding"
+    - Returning a salad bowl
+    - Job interview
+    - Pétanque tournament
+    - Toothache
+    - Collecting a dog
+    - Black pudding fair
+    - Pottery course
+    - Moving house
+    - A hamster funeral
+    - Napping championship
+    - Underpants congress
+    - Seeing the foot doctor
+    - Puddle festival
+    - Finding a denture
+    - Car boot sale
+    - A slug christening
+    - Zumba class
+    - Complaint at the post office
+  motivesMilit:
+    - March against Proute
+    - Solidarity soup
+    - '"Fascists out" festival'
+    - Union meeting
+    - Volunteering at the inn
+    - "A fascist's trial (public)"
+  after:
+    goodIn:
+      - Thanks! I will bring you black pudding.
+      - 'A job well done. Rare, keep it.'
+      - Kiss? No? Fine.
+      - I will tell Gisèle you are charming.
+      - Great. Now to find my shoes.
+      - 'See, my face is not a crime.'
+    badIn:
+      - 'Thanks, comrade. Er, neighbour.'
+      - Too easy. I will tell the others.
+      - 'Heil… Hey! Hey there, thanks.'
+      - Perfect. Where is the most visible wall?
+      - Are you one of us? No? Pity for you.
+    goodOut:
+      - Outrageous! I will write to the mayor. He cannot read.
+      - Censorship! You cannot cross anything any more!
+      - 'You win this time, pen pusher.'
+      - My brown coat? What about my brown coat?
+      - Proute will talk about this tonight. For an hour.
+      - I will be back with a moustache.
+    badOut:
+      - But… my aunt! The soup is getting cold!
+      - I queued for six hours. SIX.
+      - Fine. I will cry right there.
+      - Do you turn people away at random or is it a calling?
+      - This goes in my diary. In capitals.
+    militIn:
+      - Thanks! Here is the address of the next paste-up. Eat it after.
+      - 'Nice. If Proute posters start falling, blame the weather.'
+      - You are good ones. I am leaving a sandwich for the Resistance.
+      - We will meet again. Look for chalk on the walls.
+    militOut:
+      - Me?! My bag is full of stickers!
+      - Turning away the solidarity soup… Proute will send you flowers.
+      - Well done. Three hundred bowls stay outside.

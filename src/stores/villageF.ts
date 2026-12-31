@@ -1,6 +1,6 @@
 import type { VfMissionId } from '~/data/villageF'
 import { defineStore } from 'pinia'
-import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
+import { VF_CAPTURES_NEEDED, VF_GUARDS_SWING, VF_MISSIONS, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 
 type PerMission = Partial<Record<VfMissionId, number>>
@@ -18,16 +18,22 @@ export const useVillageFStore = defineStore('villageF', () => {
   /** Étoiles de la meilleure infiltration réussie : la zone est libérée. */
   const raid = ref<PerMission>({})
 
+  /** Meilleur service à la douane : contacts admis moins fachos admis. */
+  const customs = ref<PerMission>({})
+
   const freedCount = computed(() => Object.keys(raid.value).length)
 
   function keepBest(target: Ref<PerMission>, id: VfMissionId, stars: number) {
     target.value = {
       ...target.value,
-      [id]: Math.max(stars, target.value[id] ?? 0),
+      [id]: Math.max(stars, target.value[id] ?? -Infinity),
     }
   }
   const captureRadio = (id: VfMissionId, stars: number) => keepBest(radio, id, stars)
   const winRaid = (id: VfMissionId, stars: number) => keepBest(raid, id, stars)
+
+  const winCustoms = (id: VfMissionId, bonus: number) =>
+    keepBest(customs, id, Math.max(-VF_GUARDS_SWING, Math.min(VF_GUARDS_SWING, bonus)))
 
   /** Un combat ou une capture ne compte que pour une mission captée et pas encore libérée. */
   function count(target: Ref<PerMission>, max: number, zoneId: string) {
@@ -52,9 +58,12 @@ export const useVillageFStore = defineStore('villageF', () => {
     wins.value = {}
     captures.value = {}
     raid.value = {}
+    customs.value = {}
   }
 
   return {
+    customs,
+    winCustoms,
     radio,
     wins,
     captures,

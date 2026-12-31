@@ -1,4 +1,5 @@
 import type { SavageZoneId, VillageZoneId } from '~/type/zone'
+import { RULES } from '~/utils/villageF/raid/level'
 
 /** Les zones tenues par les fachos, que la Résistance reprend depuis le Village F. */
 export const VF_MISSIONS = [
@@ -15,4 +16,19 @@ export const VF_CAPTURES_NEEDED = 3
 export function vfWildZone(id: VfMissionId, zones: readonly { id: string, attachedTo?: string }[]): SavageZoneId {
   const village = VF_MISSIONS.find(m => m.id === id)!.village
   return zones.find(z => z.id === village)!.attachedTo as SavageZoneId
+}
+
+/** La cour à infiltrer : toujours la même pour une zone, pour pouvoir faire mieux. */
+export const VF_YARDS: Record<VfMissionId, { level: number, seed: number }> = {
+  paume: { level: 2, seed: 3 },
+  boule: { level: 4, seed: 11 },
+}
+
+/** La douane retire ou ajoute au plus trois gardes. */
+export const VF_GUARDS_SWING = 3
+
+/** Nombre de gardes dans la cour, `bonus` = contacts admis moins fachos admis. */
+export function vfGuards(id: VfMissionId, bonus = 0) {
+  const { rond, ...others } = RULES(VF_YARDS[id].level).guards as Record<string, number>
+  return Math.max(1, rond - bonus) + Object.values(others).reduce((sum, n) => sum + n, 0)
 }

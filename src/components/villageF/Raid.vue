@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
 import { Howler } from 'howler'
+import { VF_YARDS } from '~/data/villageF'
 import { mountRaid } from '~/utils/villageF/raid/game'
 import { createRaidSound } from '~/utils/villageF/raid/sound'
 
@@ -10,12 +11,6 @@ import { createRaidSound } from '~/utils/villageF/raid/sound'
  */
 const props = defineProps<{ mission: VfMissionId }>()
 const emit = defineEmits<{ (e: 'back'): void }>()
-
-/** Taille de la cour et plan : toujours les mêmes, pour pouvoir faire mieux. */
-const SETUPS: Record<VfMissionId, { level: number, seed: number }> = {
-  paume: { level: 2, seed: 3 },
-  boule: { level: 4, seed: 11 },
-}
 
 interface Bonus { kind: 'cape' | 'flash' | 'iem', color: string, left: number }
 interface End { won: boolean, reason?: 'guard' | 'light', time?: number, ghost?: boolean, sweep?: boolean, down?: number, total?: number, stars?: number }
@@ -60,7 +55,9 @@ function start() {
     audio.pauseMusic()
   try {
     game = mountRaid(root.value!, {
-      ...SETUPS[props.mission],
+      ...VF_YARDS[props.mission],
+      // la douane retire ou ajoute des rondes
+      extra: -(store.customs[props.mission] ?? 0),
       sprite: `/shlagemons/${hero.value}/${hero.value}.webp`,
       sound,
       onInfo: (value: { guards: number, lights: number }) => (info.value = value),

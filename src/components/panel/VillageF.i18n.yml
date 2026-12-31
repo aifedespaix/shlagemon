@@ -2,6 +2,10 @@ fr:
   title: Village F
   radio: La radio
   raid: Infiltration
+  douane: Douane
+  prepare: Préparer (facultatif)
+  guards: '{n} gardes'
+  guardsChange: 'Gardes : {before} → {after}'
   leave: Quitter
   back: QG
   freed: '{n} zone(s) reprise(s) sur {total}'
@@ -23,6 +27,10 @@ en:
   title: Village F
   radio: The radio
   raid: Infiltration
+  douane: Border
+  prepare: Prepare (optional)
+  guards: '{n} guards'
+  guardsChange: 'Guards: {before} → {after}'
   leave: Leave
   back: HQ
   freed: '{n} of {total} areas taken back'
