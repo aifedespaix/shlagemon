@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shlagemon",
+  // Compte Cloudflare du jeu : `wrangler deploy` échoue si l'on est connecté à un autre.
+  "account_id": "752f268e9ac2961d73d088ca95172aee",
   "compatibility_date": "2026-12-01",
   "observability": {
     "enabled": true
