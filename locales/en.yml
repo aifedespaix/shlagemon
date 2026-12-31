@@ -6828,6 +6828,8 @@ components:
       paused: Recharge is paused while a whistle is calling.
       next: +1 charge each after {n} more win. | +1 charge each after {n} more wins.
       closed: Its level zones are not open.
+      shut: Closed
+      short: Lv. {min}-{max}
     Contest:
       title: Decoy call contest
       round: Round {n} / {total}

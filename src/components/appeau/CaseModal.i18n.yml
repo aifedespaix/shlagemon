@@ -4,11 +4,13 @@ en:
   grand: Space Call
   charges: '{n}/{max} charges'
   levels: Levels {min} to {max}
+  short: Lv. {min}-{max}
   exact: Level {n}
   activate: Activate
   putAway: Put away
   empty: Empty
   closed: Its level zones are not open.
+  shut: Closed
   full: All whistles are full.
   paused: Recharge is paused while a whistle is calling.
   next: '+1 charge each after {n} more win. | +1 charge each after {n} more wins.'
@@ -19,11 +21,13 @@ fr:
   grand: Appeau de l’espace
   charges: '{n}/{max} charges'
   levels: Niveaux {min} à {max}
+  short: Niv. {min}-{max}
   exact: Niveau {n}
   activate: Activer
   putAway: Ranger
   empty: Vide
   closed: Zones de ce niveau fermées.
+  shut: Fermé
   full: Tous les sifflets sont pleins.
   paused: La recharge attend que tu ranges l’appeau qui sonne.
   next: '+1 charge à chacun dans {n} victoire. | +1 charge à chacun dans {n} victoires.'

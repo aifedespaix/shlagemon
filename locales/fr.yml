@@ -6835,6 +6835,8 @@ components:
       paused: La recharge attend que tu ranges l’appeau qui sonne.
       next: +1 charge à chacun dans {n} victoire. | +1 charge à chacun dans {n} victoires.
       closed: Zones de ce niveau fermées.
+      shut: Fermé
+      short: Niv. {min}-{max}
     Contest:
       title: Concours d'appeau
       round: Manche {n} / {total}
