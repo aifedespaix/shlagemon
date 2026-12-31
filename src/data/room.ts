@@ -41,6 +41,17 @@ export const roomFrames: (RoomChoice & { style: string })[] = [
   },
 ]
 
+/** Le même cadre, dessiné autour de la plaque dans la chambre. */
+export const roomFrameColors: Record<string, string> = {
+  none: 'transparent',
+  bronze: '#b45309',
+  silver: '#94a3b8',
+  gold: '#facc15',
+  toxic: '#84cc16',
+  royal: '#d946ef',
+  neon: '#22d3ee',
+}
+
 export const roomWalls: (RoomChoice & { style: string })[] = [
   { id: 'damp', need: 0, style: 'background:#cbd5c0' },
   { id: 'stripes', need: 15, style: 'background:repeating-linear-gradient(90deg,#f3d9a4 0 18px,#e9c67f 18px 36px)' },

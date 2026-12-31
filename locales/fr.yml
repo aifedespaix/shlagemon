@@ -2642,6 +2642,7 @@ components:
       daily: Récompense quotidienne
       dailyDescription: Revoir le calendrier de connexion et le compte à rebours de la prochaine boîte.
       dailyOpen: Voir
+      name: Ton nom
     ShortcutsSection:
       title: Raccourcis clavier
       description: Associez une touche à un objet pour l'utiliser en un geste. Cliquez sur la touche, puis appuyez sur la nouvelle.
@@ -6635,6 +6636,71 @@ components:
       save: Valider le nom
       shelf: Étagère à trophées
       empty: Tes succès viendront remplir l’étagère.
+      hint: Glisse les meubles. Touche-en un pour le retourner ou le ranger.
+      changeName: Nom
+      flip: Retourner
+      store: Ranger
+      tidy: Tout remettre
+      items:
+        window: Fenêtre
+        sign: Plaque
+        shelf: Étagère à trophées
+        bed: Lit
+        pizza: Part de pizza
+        plant: Cactus
+        poster: Poster
+        disco: Miroir disco
+        toilet: Trône
+        lavalamp: Lampe à lave
+        slot: Bandit manchot
+        jacuzzi: Jacuzzi
+    View:
+      open: Ma chambre
+      title: Ma chambre
+      tabs:
+        title: Titre
+        frame: Cadre
+        wall: Mur
+        decor: Meubles
+      box: Butin
+      fromBox: '{choice} : se trouve dans les boîtes légendaires.'
+      secret: Secret
+      missing: '{choice} : encore {n} succès.'
+      missingSecret: Un succès bien caché ouvre ça.
+      titles:
+        nobody: Parfait inconnu
+        regular: Pilier de comptoir
+        binman: Éboueur d’élite
+        sleeper: Matelas sur pattes
+        gambler: Ruiné professionnel
+        collector: Ramasseur compulsif
+        menace: Menace publique
+        legend: Légende du quartier
+        resistant: Résistant de la première heure
+      frames:
+        none: Aucun
+        bronze: Bronze
+        silver: Argent
+        gold: Or
+        toxic: Toxique
+        royal: Royal
+        neon: Néon
+      walls:
+        damp: Moisi
+        stripes: Rayures
+        dots: Pois
+        night: Nuit étoilée
+        lingots: Lingots
+      decors:
+        pizza: Part de pizza
+        plant: Cactus
+        poster: Poster
+        disco: Miroir disco
+        crown: Couronne
+        toilet: Trône
+        lavalamp: Lampe à lave
+        slot: Bandit manchot
+        jacuzzi: Jacuzzi
   workbench:
     Melt:
       potions: Trois pareilles, un cran au-dessus

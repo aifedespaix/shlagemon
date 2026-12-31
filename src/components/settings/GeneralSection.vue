@@ -2,6 +2,7 @@
 import type { Locale } from '~/constants/locales'
 import { storeToRefs } from 'pinia'
 import { availableLocales } from '~/constants/locales'
+import { PSEUDO_MAX_LENGTH } from '~/stores/player'
 import ApkUpdateRow from './ApkUpdateRow.vue'
 import MotionSettings from './MotionSettings.vue'
 import SettingsGroup from './SettingsGroup.vue'
@@ -15,6 +16,15 @@ const router = useRouter()
 const { switchLang } = useLangSwitch()
 const { showVillagesOnMap } = storeToRefs(useInterfaceStore())
 const calendar = useLoginCalendarStore()
+const player = usePlayerStore()
+
+/** Un champ vidé ne fait pas perdre le nom déjà choisi. */
+function rename(event: Event) {
+  const input = event.target as HTMLInputElement
+  if (input.value.trim())
+    player.rename(input.value)
+  input.value = player.pseudo
+}
 
 const options = computed(() => availableLocales.map(l => ({
   label: t(`components.LanguageSelector.${l}`),
@@ -44,6 +54,20 @@ async function changeLanguage(value: string) {
       </div>
     </SettingsGroup>
     <SettingsGroup :title="t('components.settings.GeneralSection.game')">
+      <label class="min-h-14 flex items-center gap-4 px-3 py-2">
+        <span class="min-w-0 flex-1 text-sm font-medium">{{ t('components.settings.GeneralSection.name') }}</span>
+        <input
+          class="h-10 min-w-0 w-40 border border-gray-300 rounded-lg bg-transparent px-2 text-sm dark:border-gray-600"
+          type="text"
+          :value="player.pseudo"
+          :maxlength="PSEUDO_MAX_LENGTH"
+          autocomplete="nickname"
+          enterkeyhint="done"
+          data-testid="settings-name"
+          @change="rename"
+          @keydown.enter="($event.target as HTMLInputElement).blur()"
+        >
+      </label>
       <SettingsToggle
         v-model="showVillagesOnMap"
         :label="t('components.settings.GeneralSection.villagesOnMap')"

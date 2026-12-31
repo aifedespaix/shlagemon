@@ -14,7 +14,7 @@ const { t } = useI18n()
 
 /** Fenêtre trop basse pour les deux cartes : on n'en montre qu'une. */
 const shown = ref<VfMissionId>(VF_MISSIONS[0].id)
-const view = ref<{ name: 'hub' } | { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }>({ name: 'hub' })
+const view = ref<{ name: 'hub' | 'room' } | { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }>({ name: 'hub' })
 const back = () => (view.value = { name: 'hub' })
 useBackLayer(back, () => view.value.name !== 'hub')
 
@@ -34,9 +34,13 @@ const missions = computed(() => VF_MISSIONS.map(({ id, village }) => {
   }
 }))
 
-const title = computed(() => view.value.name === 'hub'
-  ? t('components.panel.VillageF.title')
-  : t(`components.panel.VillageF.${view.value.name}`))
+const title = computed(() => {
+  if (view.value.name === 'room')
+    return t('components.room.View.title')
+  return t(`components.panel.VillageF.${view.value.name === 'hub'
+    ? 'title'
+    : view.value.name}`)
+})
 
 function exit() {
   if (view.value.name === 'hub')
@@ -54,14 +58,22 @@ function exit() {
     :show-footer="false"
     @exit="exit"
   >
-    <VillageFRadio v-if="view.name === 'radio'" :mission="view.mission" @back="back" />
+    <RoomView v-if="view.name === 'room'" />
+    <VillageFRadio v-else-if="view.name === 'radio'" :mission="view.mission" @back="back" />
     <VillageFDouane v-else-if="view.name === 'douane'" :mission="view.mission" @back="back" />
     <VillageFTags v-else-if="view.name === 'tags'" :mission="view.mission" />
     <VillageFRaid v-else-if="view.name === 'raid'" :mission="view.mission" @back="back" />
     <div v-else class="hq">
-      <p class="m-0 text-center text-sm text-gray-600 dark:text-gray-300">
-        {{ t('components.panel.VillageF.freed', { n: vf.freedCount, total: missions.length }) }}
-      </p>
+      <!-- Sur une seule ligne : aux petites hauteurs, le hub n'a pas un pixel à perdre. -->
+      <div class="flex items-center justify-between gap-2">
+        <p class="m-0 text-sm text-gray-600 dark:text-gray-300">
+          {{ t('components.panel.VillageF.freed', { n: vf.freedCount, total: missions.length }) }}
+        </p>
+        <UiButton class="shrink-0" variant="tonal" tone="neutral" size="sm" native-type="button" data-test="vf-room" @click="view = { name: 'room' }">
+          <span class="i-mdi:bed" aria-hidden="true" />
+          {{ t('components.room.View.open') }}
+        </UiButton>
+      </div>
       <div class="hq__tabs">
         <UiButton v-for="m in missions" :key="m.id" size="sm" :variant="shown === m.id ? 'tonal' : 'ghost'" native-type="button" :aria-pressed="shown === m.id" @click="shown = m.id">
           {{ t(`components.panel.VillageF.tab.${m.id}`) }}

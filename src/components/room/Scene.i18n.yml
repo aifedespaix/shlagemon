@@ -5,6 +5,24 @@ en:
   save: Save the name
   shelf: Trophy shelf
   empty: Your achievements will fill the shelf.
+  hint: Drag furniture around. Tap one to flip or store it.
+  changeName: Name
+  flip: Flip
+  store: Store
+  tidy: Reset layout
+  items:
+    window: Window
+    sign: Name plate
+    shelf: Trophy shelf
+    bed: Bed
+    pizza: Pizza slice
+    plant: Cactus
+    poster: Poster
+    disco: Disco mirror
+    toilet: Throne
+    lavalamp: Lava lamp
+    slot: Slot machine
+    jacuzzi: Hot tub
 fr:
   choose: Choisis ton nom
   nameLabel: Ton nom
@@ -12,3 +30,21 @@ fr:
   save: Valider le nom
   shelf: Étagère à trophées
   empty: Tes succès viendront remplir l’étagère.
+  hint: Glisse les meubles. Touche-en un pour le retourner ou le ranger.
+  changeName: Nom
+  flip: Retourner
+  store: Ranger
+  tidy: Tout remettre
+  items:
+    window: Fenêtre
+    sign: Plaque
+    shelf: Étagère à trophées
+    bed: Lit
+    pizza: Part de pizza
+    plant: Cactus
+    poster: Poster
+    disco: Miroir disco
+    toilet: Trône
+    lavalamp: Lampe à lave
+    slot: Bandit manchot
+    jacuzzi: Jacuzzi

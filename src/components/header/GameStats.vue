@@ -46,7 +46,7 @@ const drunkTime = computed(() => {
   <UiModal v-model="show" size="sm" :title="t('components.header.GameStats.title')">
     <div class="flex flex-col gap-3 text-left">
       <p class="text-xs text-gray-600 dark:text-gray-300">
-        <span v-if="player.pseudo" class="font-bold">{{ player.pseudo }}, {{ t(`components.room.Modal.titles.${room.title}`) }} · </span>
+        <span v-if="player.pseudo" class="font-bold">{{ player.pseudo }}, {{ t(`components.room.View.titles.${room.title}`) }} · </span>
         {{ t('components.header.GameStats.hint', { n: shownCount, max: MAX_HEADER_FAVORITES }) }}
       </p>
       <p
