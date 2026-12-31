@@ -19,7 +19,8 @@ const { t } = useI18n()
   <div class="versus" role="status">
     <strong class="title">{{ props.title }}</strong>
     <div class="side ally">
-      <ShlagemonImage :id="props.mon.base.id" :alt="t(props.mon.base.name)" :shiny="props.mon.isShiny" :ultra="props.mon.isUltra" class="art" />
+      <!-- En miroir, comme dans la scène : les images regardent à gauche, et l'adversaire est à droite. -->
+      <ShlagemonImage :id="props.mon.base.id" :alt="t(props.mon.base.name)" :shiny="props.mon.isShiny" :ultra="props.mon.isUltra" class="art -scale-x-100" />
       <b>{{ t(props.mon.base.name) }}</b>
     </div>
     <span class="vs" aria-hidden="true">VS</span>

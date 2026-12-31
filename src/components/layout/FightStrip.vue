@@ -150,7 +150,7 @@ const dragStyle = computed(() => swipe.dragging.value
     <template v-else>
       <div class="side min-w-0 flex items-center gap-1.5">
         <div v-if="player" class="side-sprite h-7 w-7 flex-none" :class="{ 'is-ko': kind === 'defeat' }">
-          <ShlagemonImage :id="player.mon.base.id" :shiny="player.mon.isShiny" :ultra="player.mon.isUltra" :widths="[128, 256]" class="object-contain" />
+          <ShlagemonImage :id="player.mon.base.id" :shiny="player.mon.isShiny" :ultra="player.mon.isUltra" :widths="[128, 256]" class="object-contain -scale-x-100" />
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-baseline justify-between gap-1 text-[11px] leading-3">
