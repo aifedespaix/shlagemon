@@ -13058,7 +13058,7 @@ data:
       steps:
         '1': Win 3 noughts and crosses in Village Boule.
         '2': "At Caillou's, Village Boule: one TV session on the couch."
-        '3': Win 100 fights.
+        '3': Win 30 fights.
         '4': Beat a king or queen (rematches count).
         '5': Win minesweeper on the Veaux du Gland computer.
         '6': Beat Zemmerde in a card duel at the hide.
@@ -13068,9 +13068,9 @@ data:
       steps:
         '1': Win one game of battleship.
         '2': Sell ÉTRC at a profit once.
-        '3': Catch 50 Shlagémons.
+        '3': Catch 10 Shlagémons.
         '4': Win one game of poker.
-        '5': Win 5 blackjack hands.
+        '5': Win 3 blackjack hands.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: A cracked note that breaks halfway. For wildlife in full puberty.
     crevards:
@@ -13079,8 +13079,8 @@ data:
         '1': Solve one sliding puzzle.
         '2': Hatch 3 eggs in the henhouse.
         '3': Solve a picross on the Caca Boudin computer.
-        '4': Craft 5 times at the Caca Boudin workbench.
-        '5': Win 3 arena fights.
+        '4': Craft 3 times at the Caca Boudin workbench.
+        '5': Win 2 arena fights.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Carved from a bone picked twice. Never pays its round.
     tocards:
@@ -13098,7 +13098,7 @@ data:
       steps:
         '1': Crack one ShlagMind in Clito Land.
         '2': Solve a sudoku on the Clito Land computer.
-        '3': Install 10 implants at the factory.
+        '3': Install 3 implants at the factory.
         '4': Win one game of pairs in Giga Schlag village.
         '5': Win the call contest at the hide.
         '6': Beat Zemmerde in a card duel at the hide.
@@ -13106,19 +13106,19 @@ data:
     lourdauds:
       name: Clumsy Oaf Call
       steps:
-        '1': Destroy 150 asteroids at the lab.
-        '2': Run 3 lab expeditions.
-        '3': Stay 3 times at the Au Veau Couché inn, Veaux du Gland.
+        '1': Destroy 50 asteroids at the lab.
+        '2': Run 2 lab expeditions.
+        '3': Stay twice at the Au Veau Couché inn, Veaux du Gland.
         '4': Win one deal of tarot.
-        '5': 3 TV sessions at Caillou's, Village Boule.
+        '5': 2 TV sessions at Caillou's, Village Boule.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Heavy to carry, heavier to hear. The neighbours moved away.
     relous:
       name: Pain-in-the-neck Call
       steps:
-        '1': Catch 3 shiny Shlagémons.
-        '2': Hatch 10 eggs.
-        '3': Catch 200 Shlagémons.
+        '1': Catch one shiny Shlagémon.
+        '2': Hatch 5 eggs.
+        '3': Catch 20 Shlagémons.
         '4': Win a chess game on the Giga Schlag computer.
         '5': Search 3 times on Splotireichy.
         '6': Beat Zemmerde in a card duel at the hide.
@@ -13126,20 +13126,20 @@ data:
     cassos:
       name: Trailer Park Call
       steps:
-        '1': Beat kings or queens 10 times, rematches included.
+        '1': Beat kings or queens 3 times, rematches included.
         '2': Clear one arena challenge.
-        '3': Finish 5 dojo sessions.
-        '4': Donate 10 items to Émmosüce.
-        '5': Open 20 loot boxes.
+        '3': Finish 3 dojo sessions.
+        '4': Donate 5 items to Émmosüce.
+        '5': Open 5 loot boxes.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Held together with tape. Zemmerde calls it national heritage.
     nervis:
       name: Goon Call
       steps:
-        '1': Make 3 trades on Slip Road.
-        '2': Drink 10 rounds at the bar.
-        '3': Clear 3 arena challenges.
-        '4': Win 10 blackjack hands.
+        '1': Make 2 trades on Slip Road.
+        '2': Drink 5 rounds at the bar.
+        '3': Clear 2 arena challenges.
+        '4': Win 5 blackjack hands.
         '5': Win one arena fight.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: One blow and they come running, sticks in hand.
@@ -13147,10 +13147,10 @@ data:
       name: End of the World Call
       steps:
         '1': Beat 3 surprise attacks in a row.
-        '2': Win 3 arena fights during the anomaly.
-        '3': Destroy 500 asteroids at the lab.
-        '4': Win 500 fights.
-        '5': Beat kings or queens 20 times, rematches included.
+        '2': Win 2 arena fights during the anomaly.
+        '3': Destroy 100 asteroids at the lab.
+        '4': Win 100 fights.
+        '5': Beat kings or queens 5 times, rematches included.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Zemmerde has announced it every night for thirty years. This time it works.
   cosmetics:
