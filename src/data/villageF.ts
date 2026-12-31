@@ -1,5 +1,5 @@
 import type { SavageZoneId, VillageZoneId } from '~/type/zone'
-import { RULES } from '~/utils/villageF/raid/level'
+import { GUARDS_SWING, RULES } from '~/utils/villageF/raid/level'
 
 /** Les zones tenues par les fachos, que la Résistance reprend depuis le Village F. */
 export const VF_MISSIONS = [
@@ -25,7 +25,7 @@ export const VF_YARDS: Record<VfMissionId, { level: number, seed: number }> = {
 }
 
 /** La douane retire ou ajoute au plus trois gardes. */
-export const VF_GUARDS_SWING = 3
+export const VF_GUARDS_SWING = GUARDS_SWING
 
 /** Nombre de gardes dans la cour, `bonus` = contacts admis moins fachos admis. */
 export function vfGuards(id: VfMissionId, bonus = 0) {
@@ -36,3 +36,6 @@ export function vfGuards(id: VfMissionId, bonus = 0) {
 /** Trois murs tagués au plus comptent ; chacun ralentit la détection des gardes. */
 export const VF_TAGS_MAX = 3
 export const VF_TAG_SLOWDOWN = 0.15
+
+/** Victoires avant que la bouteille à la mer, et sa carte, ne tombent dans le filet. */
+export const VF_BOTTLE_WINS = 10

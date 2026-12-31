@@ -39,3 +39,7 @@ Aucune sexualisation : le gag du nom reste le nom.
 ## Cinématique finale
 
 Refuse la spore qui se dit chromatique : « J'en ai cinq cent trois. Toi, je te veux pas. Sale merde. »
+
+## Village F
+
+Présente au QG de la Résistance, muette à l'arrivée.

@@ -182,6 +182,10 @@ const HARD: Tell[] = [
  * resservir une réplique, même d'un service à l'autre.
  */
 export function createCustoms(mons: readonly DexMon[], sizes: Sizes, random: Random = Math.random) {
+  // Les dates suivent le calendrier : une carte « valide » l'est le jour où on joue.
+  const year = new Date().getFullYear()
+  /** Première année bissextile après celle-ci (suffisant jusqu'en 2096). */
+  const leapYear = year + 4 - year % 4
   const decks = new Map<string, number[]>()
   const int = (n: number) => Math.floor(random() * n)
   const pick = <T>(list: readonly T[]) => list[int(list.length)]
@@ -313,15 +317,15 @@ export function createCustoms(mons: readonly DexMon[], sizes: Sizes, random: Ran
     },
     exp: (p) => {
       p.expires = pick([
-        '31/02/2027',
-        '31/04/2028',
-        '29/02/2027',
-        '31/06/2029',
-        '12/03/2026',
-        '30/12/2026',
-        '30/06/2025',
+        `31/02/${year + 1}`,
+        `31/04/${year + 2}`,
+        `29/02/${leapYear - 1}`,
+        `31/06/${year + 3}`,
+        `12/03/${year - 1}`,
+        `30/12/${year - 1}`,
+        `30/06/${year - 2}`,
       ])
-      const late = /202[56]$/.test(p.expires)
+      const late = Number(p.expires.slice(6)) < year
       p.tells.push({
         key: late ? 'tell.expired' : 'tell.noDate',
         params: {
@@ -426,7 +430,7 @@ export function createCustoms(mons: readonly DexMon[], sizes: Sizes, random: Ran
       motive: line(kind === 'milit'
         ? 'motivesMilit'
         : 'motives'),
-      expires: `${day}/${month}/${2027 + int(3)}`,
+      expires: `${day}/${month}/${year + 1 + int(3)}`,
       head: 'RÉPUBLIQUE DU SHLAG',
       seal: { flipped: false, points: 5 },
       signature: drawSignature(signature, random),
@@ -477,8 +481,8 @@ export function createCustoms(mons: readonly DexMon[], sizes: Sizes, random: Ran
     }
     // Presque périmée mais encore bonne : autre faux piège.
     if (kind === 'piege' && random() < 0.5) {
-      p.expires = pick(['01/01/2027', '29/02/2028', '02/01/2027'])
-      p.tells.push(p.expires === '29/02/2028'
+      p.expires = pick([`01/01/${year + 1}`, `29/02/${leapYear}`, `02/01/${year + 1}`])
+      p.tells.push(p.expires.startsWith('29/02')
         ? { key: 'tell.leap' }
         : {
             key: 'tell.stillValid',

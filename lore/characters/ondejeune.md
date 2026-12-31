@@ -64,3 +64,7 @@ le début et donne des astuces de base.
 ## Cinématique finale
 
 Refuse la spore qui flatte sa place de reine perdue : « Dégage, tu pues. Je mange. »
+
+## Village F
+
+Vigie de l'île, louche à la main : « T'es facho, touriste ou contrôleur ? Grouille, mon petit déj refroidit. » Laisse entrer qui partage sa tartine.

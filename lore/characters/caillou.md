@@ -56,3 +56,7 @@ le début et donne des astuces de base.
 ## Cinématique finale
 
 Refuse la spore qui lui promet la télé : « Pas de pub chez moi, connard. »
+
+## Village F
+
+À l'arrivée sur l'île : « Ici, y a pas de chef. Pour la vaisselle, par contre, c'est le dernier arrivé. »

@@ -2403,6 +2403,7 @@ components:
       guards: '{n} gardes'
       guardsChange: 'Gardes : {before} → {after}'
       tags: Tags
+      silence: La radio ne crache que de la friture. Il te manque la fréquence.
   settings:
     AccessibilityTab:
       autoHide:
@@ -7187,13 +7188,18 @@ components:
       unlocked:
         paume: Reprendre Paume
         boule: Reprendre Boule
+        signal: Quelqu’un répond, à l’est.
       message:
-        paume1: RÉUNION CE SOIR À LA SALLE DES FÊTES DE PAUME. APPORTEZ VOS CASQUETTES.
-        paume2: LE CHEF DORT À LA SALLE DES FÊTES DE PAUME. UN SEUL VIGILE. IL A PEUR DU NOIR.
+        paume1: RÉUNION CE SOIR À LA SALLE DES FÊTES DE PAUME. APPORTEZ VOS CASQUETTES. VENEZ NOMBREUX, VOUS ÊTES DÉJÀ QUATRE.
+        paume2: LE CHEF DORT À LA SALLE DES FÊTES DE PAUME. UN SEUL VIGILE. IL A PEUR DU NOIR. NE LE DITES PAS À LA RADIO.
         paume3: NOS AFFICHES SONT STOCKÉES À PAUME. LA CLÉ EST SOUS LE PAILLASSON PATRIOTE.
         boule1: LA CAMIONNETTE DE TRACTS PASSE LA NUIT À BOULE. NE DITES PAS À GÉRARD OÙ.
         boule2: LA CAMIONNETTE RESTE À BOULE CETTE NUIT. ON CRAINT POUR LES PERMANENTES.
         boule3: PROUTE ARRIVE À BOULE EN CAMIONNETTE. PRÉVOIR UNE FOULE. OU DES CARTONS DE FOULE.
+        signal: ICI LA RÉSISTANCE SHLAG. SI TU M’ENTENDS, VIENS PAR L’EST. APPORTE À MANGER.
+      map: Voir la carte
+      leave: Quitter
+      wonSignal: L’île est sur la carte
     Raid:
       detection: Détection
       info: '{n} gardes'
@@ -7463,7 +7469,7 @@ components:
             - Un traité sur la race. Des poules. J’ai un élevage.
             - '« Comment diriger d’une main de fer » : un manuel de repassage.'
           milit:
-            - L’histoire du village pendant la guerre. Il y a des noms, c’est instructif.
+            - 'L’histoire du village pendant la guerre : qui a caché qui. Je prends des notes.'
             - Des journaux. Plusieurs. Après je pleure, mais informé.
         yesterday:
           q: Vous faisiez quoi hier soir ?
@@ -7486,8 +7492,8 @@ components:
             - Entraînement en uniforme. Fanfare municipale, je fais le triangle.
           milit:
             - Collage d’affiches par-dessus les leurs. J’ai encore de la colle.
-            - J’ai tenu la porte à des gens. Toute la nuit. Longue histoire.
-            - Assemblée de quartier. Trois heures pour voter la couleur du banc.
+            - J’ai caché deux voisins pendant la rafle aux affiches.
+            - Assemblée contre la milice. Trois heures pour voter le mot « dehors ».
         change:
           q: Vous changeriez quoi au pays ?
           ok:
@@ -7553,7 +7559,7 @@ components:
             - Un pitbull d’attaque. Il attaque les croquettes.
           milit:
             - Un chien qui grogne devant les bottes qui claquent. Brave bête.
-            - La chatte des voisins expulsés. Je la garde jusqu’à leur retour.
+            - Le chat des voisins expulsés. Je le garde jusqu’à leur retour.
         tv:
           q: Vous regardez quoi à la télé ?
           ok:
@@ -7720,7 +7726,7 @@ components:
           - Chouette. J’ai plus qu’à retrouver mes chaussures.
           - Vous voyez que ma tête n’est pas un délit.
         badIn:
-          - Merci, camarade. Euh, voisin.
+          - Merci, chef. Euh, monsieur.
           - Trop facile. Je préviens les autres.
           - Heil… Hé ! Hé bien merci.
           - Parfait. Où est le mur le plus visible ?
@@ -7927,6 +7933,36 @@ components:
           at: L'ORD
           letter: U
           after: MOI, JE SUIS L'ORDURE
+    Landing:
+      aria: Arrivée au Village F
+      skip: Passer
+      next: Suite
+      enter: Entrer au QG
+      sea:
+        kicker: Trois jours de rame plus tard
+        text: Merdant t’a donné un itinéraire. Classé par ordre alphabétique.
+      shore:
+        kicker: Une île sur aucune carte
+        text: Des barricades, une marmite et un panneau « QG secret ». Très grand, le panneau.
+      guard:
+        kicker: La vigie
+        text: « Halte ! T’es facho, touriste ou contrôleur ? Grouille, mon petit déj refroidit. »
+      mon:
+        kicker: '{name} tend sa tartine'
+        text: « Il partage. Un facho aurait d’abord demandé d’où venait le pain. Entre. »
+      title:
+        kicker: La Résistance Shlag
+        text: « Ici, y a pas de chef. Pour la vaisselle, par contre, c’est le dernier arrivé. »
+      name: Village F
+      sign: QG SECRET
+      stamps:
+        fascist: Facho ?
+        tourist: Touriste ?
+        inspector: Contrôleur ?
+        ok: Pas facho
+      villages:
+        kicker: La carte, tachée de confiture
+        text: « Ils tiennent Paume et Boule. Ils ont des miradors. Nous, on a une louche. Enfin, plusieurs. »
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -13152,6 +13188,23 @@ data:
           title: Reprendre Boule
           line: « Entre sans bruit, sors avec la zone. Je garde la porte, de très loin. »
           hint: 'Village F › Infiltration : traverse la cour sans te faire prendre.'
+    vfile:
+      title: L’île qui n’existe pas
+      reward: L’île est sur ta carte. Merdant n’a pas eu le droit de la colorier.
+      outro: 'Professeur Merdant : « J’ai demandé à la Résistance qui la dirigeait. Ils m’ont donné une éponge. »'
+      steps:
+        '1':
+          title: Repêcher la bouteille
+          line: '« Des résistants se cacheraient sur une île absente de mes cartes. Elles sont pourtant toutes classées. Bats des sauvages : un indice finira bien par s’échouer. »'
+          hint: 'Gagne 10 combats sauvages : une bouteille s’échouera.'
+        '2':
+          title: Capter leur signal
+          line: « Un bout de carte et une fréquence au rouge à lèvres. Prends ma radio. Ne touche pas à mes présélections, elles sont classées. »
+          hint: Cale la radio de Merdant sur leur onde.
+        '3':
+          title: Débarquer sur l’île
+          line: « Ça émet à l’est. Vas-y. Moi, je brille un peu, ça fait désordre. Et rapporte-moi la liste des… Pardon. Reviens entier. »
+          hint: Touche le drapeau du Village F, à l’est de la carte.
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -14903,6 +14956,8 @@ stores:
     empty: Ton appeau n'a plus de souffle. Il se recharge quand tu combats sans appeau.
     ambush: 'Attaque surprise repoussée : {value}/{need}.'
     next: Un appeau n'a plus de souffle, le suivant prend le relais.
+  villageF:
+    bottle: Une bouteille s’est échouée, avec un bout de carte dedans. Regarde tes quêtes.
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

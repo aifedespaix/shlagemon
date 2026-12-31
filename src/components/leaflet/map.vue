@@ -144,7 +144,7 @@ onMounted(() => {
     ? { counts: {} }
     : quests.mapQuests.value, next => markers.setQuests(next), { immediate: true })
   map.on('click', () => emit('preview', null))
-  // Le Village F n'existe sur la carte qu'une fois l'anomalie là : rien avant.
+  // Le Village F n'apparaît sur la carte qu'une fois son signal capté.
   const vfMarker = new Marker(VF_POSITION, {
     keyboard: true,
     icon: new DivIcon({
@@ -157,8 +157,9 @@ onMounted(() => {
     useLayoutStore().backToGame()
     quests.go({ kind: 'villageF' })
   })
-  watch(() => anomaly.active, (active) => {
-    if (!active) {
+  const villageF = useVillageFStore()
+  watch(() => anomaly.active && villageF.found, (shown) => {
+    if (!shown) {
       vfMarker.remove()
       return
     }

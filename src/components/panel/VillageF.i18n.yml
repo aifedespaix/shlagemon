@@ -4,6 +4,7 @@ fr:
   raid: Infiltration
   tags: Tags
   douane: Douane
+  silence: La radio ne crache que de la friture. Il te manque la fréquence.
   prepare: Préparer
   guards: '{n} gardes'
   guardsChange: 'Gardes : {before} → {after}'
@@ -30,6 +31,7 @@ en:
   raid: Infiltration
   tags: Tags
   douane: Border
+  silence: The radio only spits static. You are missing the frequency.
   prepare: Prepare
   guards: '{n} guards'
   guardsChange: 'Guards: {before} → {after}'
