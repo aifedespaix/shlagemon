@@ -15,6 +15,7 @@ import PalombierePanel from './Palombiere.vue'
 import PoulaillerPanel from './Poulailler.vue'
 import RestHomePanel from './RestHome.vue'
 import ShopPanel from './Shop.vue'
+import VillageFPanel from './VillageF.vue'
 import WorkbenchPanel from './Workbench.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -41,6 +42,7 @@ const components = {
   palombiere: PalombierePanel,
   nightclub: NightclubPanel,
   workbench: WorkbenchPanel,
+  villageF: VillageFPanel,
   dialog: DialogPanel,
 } as const satisfies Record<ActivityContent, unknown>
 

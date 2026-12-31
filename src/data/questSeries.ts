@@ -1,9 +1,12 @@
+import type { VfMissionId } from '~/data/villageF'
 import type { QuestTarget } from '~/type/quest'
 import { PC_APP_OF_STAT } from '~/data/pc/unlocks'
 import { appeaux } from './appeaux'
 import { fetishSock } from './items/wearables/fetishSock'
 import { tierceTicket } from './items/wearables/tierceTicket'
 import { walkieTalkie } from './items/wearables/walkieTalkie'
+import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfWildZone } from './villageF'
+import { zonesData } from './zones'
 
 /**
  * Séries de quêtes : un personnage, ses étapes dans l'ordre, ses dialogues
@@ -33,6 +36,8 @@ export interface QuestSeries {
   steps: SeriesStep[]
   /** Quête cachée : elle n'apparaît qu'une fois sa première étape remplie par hasard. */
   secret?: boolean
+  /** Invisible tant que l'anomalie n'a pas frappé (le Village F est secret). */
+  anomaly?: boolean
   /** Objet unique remis avec la dernière étape. */
   prize?: string
 }
@@ -59,6 +64,36 @@ function secret(...args: Parameters<typeof series>): QuestSeries {
   return {
     ...series(...args),
     secret: true,
+  }
+}
+
+/** Une zone à reprendre : l'émission, les objectifs sur la carte, puis l'infiltration. */
+function mission(id: VfMissionId): QuestSeries {
+  const zone = vfWildZone(id, zonesData)
+  return {
+    ...series(`vf${id}`, 'prof-merdant', 1, [
+      [
+        `vfradio:${id}`,
+        1,
+        { kind: 'villageF' },
+      ],
+      [
+        `vfwins:${id}`,
+        VF_WINS_NEEDED,
+        { kind: 'zone', zone },
+      ],
+      [
+        `vfcaps:${id}`,
+        VF_CAPTURES_NEEDED,
+        { kind: 'zone', zone },
+      ],
+      [
+        `vfraid:${id}`,
+        1,
+        { kind: 'villageF' },
+      ],
+    ], 'i-mdi:flag'),
+    anomaly: true,
   }
 }
 
@@ -514,6 +549,7 @@ const allSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'bar' },
     ],
   ], 'i-carbon-trash-can'),
+  ...VF_MISSIONS.map(m => mission(m.id)),
 ]
 
 export const questSeries: QuestSeries[] = allSeries.map(s => ({ ...s, prize: prizes[s.id] }))

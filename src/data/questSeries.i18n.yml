@@ -1,4 +1,46 @@
 fr:
+  vfpaume:
+    title: Libérer Paume
+    reward: Paume respire. Les affiches des fachos servent de litière.
+    outro: 'Professeur Merdant : « Paume est libre. J’ai tout noté, surtout mon propre courage. »'
+    steps:
+      '1':
+        title: Capter l’émission de Paume
+        line: '« Les fachos ont leur radio. Écoute-la à ma place, j’ai les oreilles sensibles. »'
+        hint: 'Village F › La radio : capte l’émission de Paume.'
+      '2':
+        title: Recruter sur le terrain
+        line: '« Il nous faut une équipe qui a déjà pris des coups. Dix combats, à côté du village. »'
+        hint: 10 combats gagnés dans la zone voisine de Paume, après l’émission.
+      '3':
+        title: Renforcer les rangs
+        line: « Trois recrues de plus. Même idiotes. Surtout motivées. »
+        hint: 3 Shlagémons capturés dans la zone voisine de Paume.
+      '4':
+        title: Reprendre Paume
+        line: '« Entre sans bruit, sors avec la zone. Je garde la porte, de très loin. »'
+        hint: 'Village F › Infiltration : traverse la cour sans te faire prendre.'
+  vfboule:
+    title: Libérer Boule
+    reward: Boule respire. Les affiches des fachos servent de litière.
+    outro: 'Professeur Merdant : « Boule est libre. J’ai tout noté, surtout mon propre courage. »'
+    steps:
+      '1':
+        title: Capter l’émission de Boule
+        line: '« Les fachos ont leur radio. Écoute-la à ma place, j’ai les oreilles sensibles. »'
+        hint: 'Village F › La radio : capte l’émission de Boule.'
+      '2':
+        title: Recruter sur le terrain
+        line: '« Il nous faut une équipe qui a déjà pris des coups. Dix combats, à côté du village. »'
+        hint: 10 combats gagnés dans la zone voisine de Boule, après l’émission.
+      '3':
+        title: Renforcer les rangs
+        line: « Trois recrues de plus. Même idiotes. Surtout motivées. »
+        hint: 3 Shlagémons capturés dans la zone voisine de Boule.
+      '4':
+        title: Reprendre Boule
+        line: '« Entre sans bruit, sors avec la zone. Je garde la porte, de très loin. »'
+        hint: 'Village F › Infiltration : traverse la cour sans te faire prendre.'
   appeaux:
     title: Les appeaux de Zemmerde
     reward: Zemmerde reconnaît que tu siffles juste, en précisant qu’il refuse de t’être utile.
@@ -730,6 +772,48 @@ fr:
         hint: 'PC du cyber : la Corbeille du bureau.'
 
 en:
+  vfpaume:
+    title: Free Paume
+    reward: Paume can breathe. The fascist posters now line the litter boxes.
+    outro: 'Professor Merdant: ''Paume is free. I wrote it all down, mostly my own bravery.'''
+    steps:
+      '1':
+        title: Pick up the Paume broadcast
+        line: '''The fascists have their radio. Listen to it for me, my ears are sensitive.'''
+        hint: 'Village F › Radio: pick up the Paume broadcast.'
+      '2':
+        title: Recruit in the field
+        line: '''We need a team that has already taken hits. Ten fights, next to the village.'''
+        hint: Win 10 fights in the area next to Paume, after the broadcast.
+      '3':
+        title: Swell the ranks
+        line: '''Three more recruits. Idiots welcome. Motivated ones preferred.'''
+        hint: Catch 3 Shlagémons in the area next to Paume.
+      '4':
+        title: Take back Paume
+        line: '''Go in quietly, come out with the area. I will guard the door, from very far away.'''
+        hint: 'Village F › Infiltration: cross the yard without getting caught.'
+  vfboule:
+    title: Free Boule
+    reward: Boule can breathe. The fascist posters now line the litter boxes.
+    outro: 'Professor Merdant: ''Boule is free. I wrote it all down, mostly my own bravery.'''
+    steps:
+      '1':
+        title: Pick up the Boule broadcast
+        line: '''The fascists have their radio. Listen to it for me, my ears are sensitive.'''
+        hint: 'Village F › Radio: pick up the Boule broadcast.'
+      '2':
+        title: Recruit in the field
+        line: '''We need a team that has already taken hits. Ten fights, next to the village.'''
+        hint: Win 10 fights in the area next to Boule, after the broadcast.
+      '3':
+        title: Swell the ranks
+        line: '''Three more recruits. Idiots welcome. Motivated ones preferred.'''
+        hint: Catch 3 Shlagémons in the area next to Boule.
+      '4':
+        title: Take back Boule
+        line: '''Go in quietly, come out with the area. I will guard the door, from very far away.'''
+        hint: 'Village F › Infiltration: cross the yard without getting caught.'
   appeaux:
     title: Zemmerde's calls
     reward: Zemmerde admits you whistle in tune, while refusing to be of any use.

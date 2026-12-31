@@ -286,7 +286,7 @@ const DEFS: readonly ArtistDef[] = [
           v('cassos-land', 'Cassos Land'),
           v('clitoland', 'Clitoland'),
           v('giga-schlag', 'Giga Schlag'),
-          ['villages/village-f', 'Village F (introuvable)', 200],
+          ['villages/village-f', 'Village F'],
         ],
       ],
     ],

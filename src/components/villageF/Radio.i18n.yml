@@ -1,0 +1,60 @@
+fr:
+  canvas: 'Ondes radio : glisser à l’horizontale pour la longueur, à la verticale pour la hauteur'
+  pad: ↔ longueur · ↕ hauteur
+  time: Temps d’émission restant
+  decoded: Message décodé
+  restart: Recommencer
+  back: Retour au QG
+  ad: '« Matelas Souverain : dormez entre vous. »'
+  status:
+    jam: Brouillage
+    ad: Publicité
+    locked: Canal capté
+    longer: → allonge l’onde
+    shorter: ← resserre l’onde
+    higher: ↑ plus haut
+    lower: ↓ plus bas
+  won: Mission débloquée
+  lost: Ils ont raccroché
+  lostText: '{n} % du message décodé.'
+  stars: '{n} étoiles sur 3'
+  unlocked:
+    paume: Reprendre Paume
+    boule: Reprendre Boule
+  message:
+    paume1: RÉUNION CE SOIR À LA SALLE DES FÊTES DE PAUME. APPORTEZ VOS CASQUETTES.
+    paume2: LE CHEF DORT À LA SALLE DES FÊTES DE PAUME. UN SEUL VIGILE. IL A PEUR DU NOIR.
+    paume3: NOS AFFICHES SONT STOCKÉES À PAUME. LA CLÉ EST SOUS LE PAILLASSON PATRIOTE.
+    boule1: LA CAMIONNETTE DE TRACTS PASSE LA NUIT À BOULE. NE DITES PAS À GÉRARD OÙ.
+    boule2: LA CAMIONNETTE RESTE À BOULE CETTE NUIT. ON CRAINT POUR LES PERMANENTES.
+    boule3: PROUTE ARRIVE À BOULE EN CAMIONNETTE. PRÉVOIR UNE FOULE. OU DES CARTONS DE FOULE.
+en:
+  canvas: 'Radio waves: drag sideways for length, up and down for height'
+  pad: ↔ length · ↕ height
+  time: Broadcast time left
+  decoded: Message decoded
+  restart: Restart
+  back: Back to HQ
+  ad: '''Sovereign Mattresses: sleep among yourselves.'''
+  status:
+    jam: Jamming
+    ad: Advert
+    locked: Channel caught
+    longer: → stretch the wave
+    shorter: ← squeeze the wave
+    higher: ↑ higher
+    lower: ↓ lower
+  won: Mission unlocked
+  lost: They hung up
+  lostText: '{n}% of the message decoded.'
+  stars: '{n} stars out of 3'
+  unlocked:
+    paume: Take back Paume
+    boule: Take back Boule
+  message:
+    paume1: MEETING TONIGHT AT PAUME VILLAGE HALL. BRING YOUR CAPS.
+    paume2: THE BOSS SLEEPS AT PAUME VILLAGE HALL. ONE GUARD. HE IS SCARED OF THE DARK.
+    paume3: OUR POSTERS ARE STORED IN PAUME. THE KEY IS UNDER THE PATRIOTIC DOORMAT.
+    boule1: THE LEAFLET VAN SPENDS THE NIGHT IN BOULE. DO NOT TELL GÉRARD WHERE.
+    boule2: THE VAN STAYS IN BOULE TONIGHT. WE FEAR FOR THE PERMS.
+    boule3: PROUTE ARRIVES IN BOULE BY VAN. PLAN A CROWD. OR CARDBOARD CROWDS.

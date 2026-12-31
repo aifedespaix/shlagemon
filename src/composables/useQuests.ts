@@ -13,6 +13,7 @@ import { getArenaByZoneId } from '~/data/arenas'
 import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
 import { allShlagemons } from '~/data/shlagemons'
+import { VF_MISSIONS } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -137,6 +138,13 @@ export const useQuests = createSharedComposable(() => {
         `appeau-${i + 1}-${j + 1}`,
         () => Number(appeau.tier > i || (appeau.tier === i && appeau.step > j)),
       ]))),
+    }
+    const vf = useVillageFStore()
+    for (const { id } of VF_MISSIONS) {
+      extra[`vfradio:${id}`] = () => Number(!!vf.radio[id])
+      extra[`vfwins:${id}`] = () => vf.wins[id] ?? 0
+      extra[`vfcaps:${id}`] = () => vf.captures[id] ?? 0
+      extra[`vfraid:${id}`] = () => Number(!!vf.raid[id])
     }
     const out: Record<string, number> = {}
     for (const { stat } of questSeries.flatMap(s => s.steps)) {
@@ -614,6 +622,8 @@ export const useQuests = createSharedComposable(() => {
     const panel = useMainPanelStore()
     if (appLock(target))
       return false
+    if (target?.kind === 'villageF')
+      return panel.current === 'villageF'
     if (target?.kind === 'poi') {
       const village = zonesData.find(z => z.id === zone.currentId)
       return (!target.zone || target.zone === zone.currentId)
@@ -702,6 +712,10 @@ export const useQuests = createSharedComposable(() => {
   /** Sort du lieu affiché (comme le bouton « Village »), puis part ou ouvre le bâtiment. */
   async function depart(target: QuestTarget, king: boolean) {
     const panel = useMainPanelStore()
+    if (target.kind === 'villageF') {
+      panel.showVillageF()
+      return
+    }
     if (panel.isActivity) {
       const exit = useVillageExitStore().exit
       if (exit)
@@ -924,7 +938,8 @@ export const useQuests = createSharedComposable(() => {
       count,
       total: series.steps.length,
       step: series.steps[count],
-      open: count > 0 || (!series.secret && dex.highestLevel >= series.level),
+      open: (!series.anomaly || anomaly.active)
+        && (count > 0 || (!series.secret && dex.highestLevel >= series.level)),
     }
   }
 

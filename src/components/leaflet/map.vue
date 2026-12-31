@@ -3,7 +3,7 @@ import type { Polyline } from 'leaflet'
 import type { Zone, ZoneId } from '~/type'
 import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
-import { CircleMarker, Tooltip } from 'leaflet'
+import { CircleMarker, DivIcon, Marker, Tooltip } from 'leaflet'
 import { storeToRefs } from 'pinia'
 import { computed, onBeforeUnmount, onMounted, ref, toRef, unref, watch } from 'vue'
 import { useLeafletMap } from '~/composables/leaflet/useLeafletMap'
@@ -23,11 +23,15 @@ import 'leaflet/dist/leaflet.css'
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps<{ zones?: Zone[] }>()
+
 const emit = defineEmits<{
   (e: 'select', id: ZoneId): void
   /** Touch: a zone was tapped once (info to show), or `null` when the player taps elsewhere. */
   (e: 'preview', preview: { id: ZoneId, html: string, locked: boolean } | null): void
 }>()
+
+/** L'île du Village F, à l'est de la carte. */
+const VF_POSITION: [number, number] = [-124, 158]
 
 const anomaly = useAnomalyStore()
 const { t } = useI18n()
@@ -140,6 +144,31 @@ onMounted(() => {
     ? { counts: {} }
     : quests.mapQuests.value, next => markers.setQuests(next), { immediate: true })
   map.on('click', () => emit('preview', null))
+  // Le Village F n'existe sur la carte qu'une fois l'anomalie là : rien avant.
+  const vfMarker = new Marker(VF_POSITION, {
+    keyboard: true,
+    icon: new DivIcon({
+      className: 'vf-marker',
+      iconSize: [96, 62],
+      iconAnchor: [48, 28],
+    }),
+  })
+  vfMarker.on('click', () => {
+    useLayoutStore().backToGame()
+    quests.go({ kind: 'villageF' })
+  })
+  watch(() => anomaly.active, (active) => {
+    if (!active) {
+      vfMarker.remove()
+      return
+    }
+    vfMarker.addTo(map)
+    const el = vfMarker.getElement()
+    if (!el)
+      return
+    el.innerHTML = '<span class="i-mdi:flag vf-marker__flag" aria-hidden="true"></span><span class="vf-marker__name"></span>'
+    el.querySelector('.vf-marker__name')!.textContent = t('components.leaflet.map.villageF')
+  }, { immediate: true })
   // During a trip the highlight follows the walk, not the zone already changed.
   const travel = useZoneTravelStore()
   watch(currentId, (id) => {
@@ -359,6 +388,28 @@ onMounted(() => {
 </template>
 
 <style>
+.vf-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+.vf-marker__flag {
+  width: 40px;
+  height: 40px;
+  color: #e11d48;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 1px 3px rgb(0 0 0 / 0.5));
+}
+.vf-marker__name {
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: #e11d48;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 /* Zone name shown during a trip (Leaflet tooltip, outside the component's scope). */
 .leaflet-tooltip.travel-cap {
   padding: 2px 9px;

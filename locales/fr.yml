@@ -2377,6 +2377,27 @@ components:
       unqueue: Retirer de la file (n° {n})
       queued: En file, n° {n}. Il prendra le relais quand ceux d’avant seront vides.
       unqueued: Retiré de la file.
+    VillageF:
+      title: Village F
+      radio: La radio
+      raid: Infiltration
+      leave: Quitter
+      back: QG
+      freed: '{n} zone(s) reprise(s) sur {total}'
+      held: Tenue par les fachos
+      stars: '{n} étoiles sur 3'
+      stepRadio: Capter leur émission
+      stepRaid: Reprendre la zone
+      stepFreed: Zone libérée
+      listen: Écouter
+      again: Rejouer
+      go: Y aller
+      infiltrate: Infiltrer
+      wins: 'Combats : {n}/{max}'
+      caps: 'Captures : {n}/{max}'
+      tab:
+        paume: Paumé
+        boule: Sux-Mais-Bouls
   settings:
     AccessibilityTab:
       autoHide:
@@ -3436,6 +3457,7 @@ components:
         locked: Zone verrouillée
         next: Prochaine étape
       zoneMons: Shlagémons de la zone
+      villageF: Village F
   shop:
     ItemDetail:
       unitPrice: Prix unitaire
@@ -7070,6 +7092,80 @@ components:
         cacanus: qui sèment partout de petits souvenirs,
         rhinofaringite: aux bisous qu'on garde toute la semaine,
         coloscopie: et à la curiosité… très profonde.
+  villageF:
+    Radio:
+      canvas: 'Ondes radio : glisser à l’horizontale pour la longueur, à la verticale pour la hauteur'
+      pad: ↔ longueur · ↕ hauteur
+      time: Temps d’émission restant
+      decoded: Message décodé
+      restart: Recommencer
+      back: Retour au QG
+      ad: '« Matelas Souverain : dormez entre vous. »'
+      status:
+        jam: Brouillage
+        ad: Publicité
+        locked: Canal capté
+        longer: → allonge l’onde
+        shorter: ← resserre l’onde
+        higher: ↑ plus haut
+        lower: ↓ plus bas
+      won: Mission débloquée
+      lost: Ils ont raccroché
+      lostText: '{n} % du message décodé.'
+      stars: '{n} étoiles sur 3'
+      unlocked:
+        paume: Reprendre Paume
+        boule: Reprendre Boule
+      message:
+        paume1: RÉUNION CE SOIR À LA SALLE DES FÊTES DE PAUME. APPORTEZ VOS CASQUETTES.
+        paume2: LE CHEF DORT À LA SALLE DES FÊTES DE PAUME. UN SEUL VIGILE. IL A PEUR DU NOIR.
+        paume3: NOS AFFICHES SONT STOCKÉES À PAUME. LA CLÉ EST SOUS LE PAILLASSON PATRIOTE.
+        boule1: LA CAMIONNETTE DE TRACTS PASSE LA NUIT À BOULE. NE DITES PAS À GÉRARD OÙ.
+        boule2: LA CAMIONNETTE RESTE À BOULE CETTE NUIT. ON CRAINT POUR LES PERMANENTES.
+        boule3: PROUTE ARRIVE À BOULE EN CAMIONNETTE. PRÉVOIR UNE FOULE. OU DES CARTONS DE FOULE.
+    Raid:
+      detection: Détection
+      info: '{n} gardes'
+      canvas: La cour tenue par les fachos
+      noWebgl: Ton appareil ne peut pas afficher la cour en 3D.
+      strike: Assommer
+      space: Espace
+      restart: Recommencer
+      back: Retour au QG
+      up: Avancer vers le fond
+      down: Revenir devant
+      left: Aller à gauche
+      right: Aller à droite
+      won: Zone libérée !
+      lost: Repéré
+      stars: '{n} étoiles sur 3'
+      back_at_base: '{name} rentre au QG en {n} s.'
+      ghost: Jamais vu
+      spotted: Repéré au moins une fois
+      sweep: Tous au tapis
+      someDown: '{n} sur {total} au tapis'
+      caught:
+        guard: Un garde t’a reconnu.
+        light: Pris dans le projecteur.
+      bonus:
+        cape: Invisible
+        flash: Flash
+        iem: Coupure
+      msg:
+        startKeys: Flèches pour marcher. Atteins la porte verte sans passer dans la lumière.
+        startTouch: Glisse le pouce ou touche les flèches. Atteins la porte verte.
+        seen: Repéré ! Cache-toi vite.
+        lost: Ouf, semé.
+        stuck: Coincé ! Il ne bouge plus.
+        down: Au tapis. Plus que {n}.
+        allDown: Tous au tapis !
+        strikeAll: Strike ! {n} d’un coup.
+        dog: Le chien fait dodo.
+        guard: Un garde au tapis.
+        crate: 'Un coup de caisse : au tapis.'
+        cape: Invisible !
+        flash: Ils ne voient plus rien.
+        iem: Plus de courant dans les miradors.
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -12253,6 +12349,48 @@ data:
           title: Résoudre 8 énigmes
           line: « Huit mélanges qui marchent. Les meilleurs produits ne s’achètent pas, ils se montent. »
           hint: 'Établi, onglet Énigmes : 8 énigmes résolues en tout.'
+    vfpaume:
+      title: Libérer Paume
+      reward: Paume respire. Les affiches des fachos servent de litière.
+      outro: 'Professeur Merdant : « Paume est libre. J’ai tout noté, surtout mon propre courage. »'
+      steps:
+        '1':
+          title: Capter l’émission de Paume
+          line: « Les fachos ont leur radio. Écoute-la à ma place, j’ai les oreilles sensibles. »
+          hint: 'Village F › La radio : capte l’émission de Paume.'
+        '2':
+          title: Recruter sur le terrain
+          line: « Il nous faut une équipe qui a déjà pris des coups. Dix combats, à côté du village. »
+          hint: 10 combats gagnés dans la zone voisine de Paume, après l’émission.
+        '3':
+          title: Renforcer les rangs
+          line: « Trois recrues de plus. Même idiotes. Surtout motivées. »
+          hint: 3 Shlagémons capturés dans la zone voisine de Paume.
+        '4':
+          title: Reprendre Paume
+          line: « Entre sans bruit, sors avec la zone. Je garde la porte, de très loin. »
+          hint: 'Village F › Infiltration : traverse la cour sans te faire prendre.'
+    vfboule:
+      title: Libérer Boule
+      reward: Boule respire. Les affiches des fachos servent de litière.
+      outro: 'Professeur Merdant : « Boule est libre. J’ai tout noté, surtout mon propre courage. »'
+      steps:
+        '1':
+          title: Capter l’émission de Boule
+          line: « Les fachos ont leur radio. Écoute-la à ma place, j’ai les oreilles sensibles. »
+          hint: 'Village F › La radio : capte l’émission de Boule.'
+        '2':
+          title: Recruter sur le terrain
+          line: « Il nous faut une équipe qui a déjà pris des coups. Dix combats, à côté du village. »
+          hint: 10 combats gagnés dans la zone voisine de Boule, après l’émission.
+        '3':
+          title: Renforcer les rangs
+          line: « Trois recrues de plus. Même idiotes. Surtout motivées. »
+          hint: 3 Shlagémons capturés dans la zone voisine de Boule.
+        '4':
+          title: Reprendre Boule
+          line: « Entre sans bruit, sors avec la zone. Je garde la porte, de très loin. »
+          hint: 'Village F › Infiltration : traverse la cour sans te faire prendre.'
   festivals:
     beaujolais:
       name: Beaujolais nouveau

@@ -80,6 +80,7 @@ const PERSISTED_STORE_GETTERS = {
   splotireichy: useSplotireichyStore,
   stats: useStatsStore,
   throwables: useThrowStore,
+  villageF: useVillageFStore,
   workbench: useWorkbenchStore,
   zone: useZoneStore,
   zoneFavorite: useZoneFavoriteStore,

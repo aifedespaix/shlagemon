@@ -1,0 +1,86 @@
+fr:
+  detection: Détection
+  info: '{n} gardes'
+  canvas: La cour tenue par les fachos
+  noWebgl: Ton appareil ne peut pas afficher la cour en 3D.
+  strike: Assommer
+  space: Espace
+  restart: Recommencer
+  back: Retour au QG
+  up: Avancer vers le fond
+  down: Revenir devant
+  left: Aller à gauche
+  right: Aller à droite
+  won: Zone libérée !
+  lost: Repéré
+  stars: '{n} étoiles sur 3'
+  back_at_base: '{name} rentre au QG en {n} s.'
+  ghost: Jamais vu
+  spotted: Repéré au moins une fois
+  sweep: Tous au tapis
+  someDown: '{n} sur {total} au tapis'
+  caught:
+    guard: Un garde t’a reconnu.
+    light: Pris dans le projecteur.
+  bonus:
+    cape: Invisible
+    flash: Flash
+    iem: Coupure
+  msg:
+    startKeys: Flèches pour marcher. Atteins la porte verte sans passer dans la lumière.
+    startTouch: Glisse le pouce ou touche les flèches. Atteins la porte verte.
+    seen: Repéré ! Cache-toi vite.
+    lost: Ouf, semé.
+    stuck: Coincé ! Il ne bouge plus.
+    down: Au tapis. Plus que {n}.
+    allDown: Tous au tapis !
+    strikeAll: Strike ! {n} d’un coup.
+    dog: Le chien fait dodo.
+    guard: Un garde au tapis.
+    crate: 'Un coup de caisse : au tapis.'
+    cape: Invisible !
+    flash: Ils ne voient plus rien.
+    iem: Plus de courant dans les miradors.
+en:
+  detection: Detection
+  info: '{n} guards'
+  canvas: The yard held by the fascists
+  noWebgl: Your device cannot display the 3D yard.
+  strike: Knock out
+  space: Space
+  restart: Restart
+  back: Back to HQ
+  up: Move away
+  down: Move closer
+  left: Move left
+  right: Move right
+  won: Area freed!
+  lost: Spotted
+  stars: '{n} stars out of 3'
+  back_at_base: '{name} is back at HQ in {n} s.'
+  ghost: Never seen
+  spotted: Spotted at least once
+  sweep: Everyone knocked out
+  someDown: '{n} of {total} knocked out'
+  caught:
+    guard: A guard recognised you.
+    light: Caught in the searchlight.
+  bonus:
+    cape: Invisible
+    flash: Flash
+    iem: Blackout
+  msg:
+    startKeys: Arrows to walk. Reach the green gate without stepping into the light.
+    startTouch: Drag your thumb or tap the arrows. Reach the green gate.
+    seen: Spotted! Hide, quick.
+    lost: Phew, lost them.
+    stuck: Stuck! They cannot move.
+    down: Out cold. {n} left.
+    allDown: Everyone is out cold!
+    strikeAll: Strike! {n} at once.
+    dog: The dog is napping.
+    guard: One guard down.
+    crate: 'Crate to the face: down.'
+    cape: Invisible!
+    flash: They can't see a thing.
+    iem: No power in the watchtowers.

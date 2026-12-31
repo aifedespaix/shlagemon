@@ -1,0 +1,42 @@
+fr:
+  title: Village F
+  radio: La radio
+  raid: Infiltration
+  leave: Quitter
+  back: QG
+  freed: '{n} zone(s) reprise(s) sur {total}'
+  held: Tenue par les fachos
+  stars: '{n} étoiles sur 3'
+  stepRadio: Capter leur émission
+  wins: 'Combats : {n}/{max}'
+  caps: 'Captures : {n}/{max}'
+  stepRaid: Reprendre la zone
+  stepFreed: Zone libérée
+  tab:
+    paume: Paumé
+    boule: Sux-Mais-Bouls
+  listen: Écouter
+  again: Rejouer
+  go: Y aller
+  infiltrate: Infiltrer
+en:
+  title: Village F
+  radio: The radio
+  raid: Infiltration
+  leave: Leave
+  back: HQ
+  freed: '{n} of {total} areas taken back'
+  held: Held by the fascists
+  stars: '{n} stars out of 3'
+  stepRadio: Pick up their broadcast
+  wins: 'Fights: {n}/{max}'
+  caps: 'Catches: {n}/{max}'
+  stepRaid: Take the area back
+  stepFreed: Area freed
+  tab:
+    paume: Paumé
+    boule: Sux-Mais-Bouls
+  listen: Listen
+  again: Replay
+  go: Go
+  infiltrate: Sneak in

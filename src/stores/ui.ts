@@ -1,6 +1,6 @@
 import type { ZoneId, ZoneType } from '~/type/zone'
 import { defineStore } from 'pinia'
-import { getArenaTrack, getCharacterTrack, getZoneBattleTrack, getZoneTrack, PALOMBIERE_MUSIC } from '~/data/music'
+import { getArenaTrack, getCharacterTrack, getVillageTrack, getZoneBattleTrack, getZoneTrack, PALOMBIERE_MUSIC } from '~/data/music'
 import { useZoneAccess } from '~/stores/zoneAccess'
 
 export const useUIStore = defineStore('ui', () => {
@@ -45,6 +45,7 @@ export const useUIStore = defineStore('ui', () => {
     breeding: '/audio/musics/breeding.ogg',
     laboratory: '/audio/musics/laboratory/space.ogg',
     palombiere: PALOMBIERE_MUSIC,
+    villageF: getVillageTrack('village-f'),
   }
   // Explicit tuple typing keeps arguments in sync when adding new sources
   watch<[MainPanel, ZoneId, string | undefined, ZoneType, boolean, boolean, boolean], true>(

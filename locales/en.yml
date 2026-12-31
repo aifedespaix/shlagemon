@@ -2370,6 +2370,27 @@ components:
       unqueue: Remove from the queue (no. {n})
       queued: Queued at no. {n}. It takes over when the ones before run out.
       unqueued: Removed from the queue.
+    VillageF:
+      title: Village F
+      radio: The radio
+      raid: Infiltration
+      leave: Leave
+      back: HQ
+      freed: '{n} of {total} areas taken back'
+      held: Held by the fascists
+      stars: '{n} stars out of 3'
+      stepRadio: Pick up their broadcast
+      stepRaid: Take the area back
+      stepFreed: Area freed
+      listen: Listen
+      again: Replay
+      go: Go
+      infiltrate: Sneak in
+      wins: 'Fights: {n}/{max}'
+      caps: 'Catches: {n}/{max}'
+      tab:
+        paume: Paumé
+        boule: Sux-Mais-Bouls
   settings:
     AccessibilityTab:
       autoHide:
@@ -3429,6 +3450,7 @@ components:
         locked: Locked zone
         next: Next step
       zoneMons: Shlagémons of the zone
+      villageF: Village F
   shop:
     ItemDetail:
       unitPrice: Unit price
@@ -7063,6 +7085,80 @@ components:
         cacanus: leaving little keepsakes everywhere,
         rhinofaringite: whose kisses stay with you all week,
         coloscopie: and a curiosity that runs… very deep.
+  villageF:
+    Radio:
+      canvas: 'Radio waves: drag sideways for length, up and down for height'
+      pad: ↔ length · ↕ height
+      time: Broadcast time left
+      decoded: Message decoded
+      restart: Restart
+      back: Back to HQ
+      ad: "'Sovereign Mattresses: sleep among yourselves.'"
+      status:
+        jam: Jamming
+        ad: Advert
+        locked: Channel caught
+        longer: → stretch the wave
+        shorter: ← squeeze the wave
+        higher: ↑ higher
+        lower: ↓ lower
+      won: Mission unlocked
+      lost: They hung up
+      lostText: '{n}% of the message decoded.'
+      stars: '{n} stars out of 3'
+      unlocked:
+        paume: Take back Paume
+        boule: Take back Boule
+      message:
+        paume1: MEETING TONIGHT AT PAUME VILLAGE HALL. BRING YOUR CAPS.
+        paume2: THE BOSS SLEEPS AT PAUME VILLAGE HALL. ONE GUARD. HE IS SCARED OF THE DARK.
+        paume3: OUR POSTERS ARE STORED IN PAUME. THE KEY IS UNDER THE PATRIOTIC DOORMAT.
+        boule1: THE LEAFLET VAN SPENDS THE NIGHT IN BOULE. DO NOT TELL GÉRARD WHERE.
+        boule2: THE VAN STAYS IN BOULE TONIGHT. WE FEAR FOR THE PERMS.
+        boule3: PROUTE ARRIVES IN BOULE BY VAN. PLAN A CROWD. OR CARDBOARD CROWDS.
+    Raid:
+      detection: Detection
+      info: '{n} guards'
+      canvas: The yard held by the fascists
+      noWebgl: Your device cannot display the 3D yard.
+      strike: Knock out
+      space: Space
+      restart: Restart
+      back: Back to HQ
+      up: Move away
+      down: Move closer
+      left: Move left
+      right: Move right
+      won: Area freed!
+      lost: Spotted
+      stars: '{n} stars out of 3'
+      back_at_base: '{name} is back at HQ in {n} s.'
+      ghost: Never seen
+      spotted: Spotted at least once
+      sweep: Everyone knocked out
+      someDown: '{n} of {total} knocked out'
+      caught:
+        guard: A guard recognised you.
+        light: Caught in the searchlight.
+      bonus:
+        cape: Invisible
+        flash: Flash
+        iem: Blackout
+      msg:
+        startKeys: Arrows to walk. Reach the green gate without stepping into the light.
+        startTouch: Drag your thumb or tap the arrows. Reach the green gate.
+        seen: Spotted! Hide, quick.
+        lost: Phew, lost them.
+        stuck: Stuck! They cannot move.
+        down: Out cold. {n} left.
+        allDown: Everyone is out cold!
+        strikeAll: Strike! {n} at once.
+        dog: The dog is napping.
+        guard: One guard down.
+        crate: 'Crate to the face: down.'
+        cape: Invisible!
+        flash: They can't see a thing.
+        iem: No power in the watchtowers.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -12251,6 +12347,48 @@ data:
           title: Solve 8 puzzles
           line: '"Eight blends that work. The best products are not bought, they are assembled."'
           hint: 'Workbench, Puzzles tab: 8 puzzles solved in total.'
+    vfpaume:
+      title: Free Paume
+      reward: Paume can breathe. The fascist posters now line the litter boxes.
+      outro: "Professor Merdant: 'Paume is free. I wrote it all down, mostly my own bravery.'"
+      steps:
+        '1':
+          title: Pick up the Paume broadcast
+          line: "'The fascists have their radio. Listen to it for me, my ears are sensitive.'"
+          hint: 'Village F › Radio: pick up the Paume broadcast.'
+        '2':
+          title: Recruit in the field
+          line: "'We need a team that has already taken hits. Ten fights, next to the village.'"
+          hint: Win 10 fights in the area next to Paume, after the broadcast.
+        '3':
+          title: Swell the ranks
+          line: "'Three more recruits. Idiots welcome. Motivated ones preferred.'"
+          hint: Catch 3 Shlagémons in the area next to Paume.
+        '4':
+          title: Take back Paume
+          line: "'Go in quietly, come out with the area. I will guard the door, from very far away.'"
+          hint: 'Village F › Infiltration: cross the yard without getting caught.'
+    vfboule:
+      title: Free Boule
+      reward: Boule can breathe. The fascist posters now line the litter boxes.
+      outro: "Professor Merdant: 'Boule is free. I wrote it all down, mostly my own bravery.'"
+      steps:
+        '1':
+          title: Pick up the Boule broadcast
+          line: "'The fascists have their radio. Listen to it for me, my ears are sensitive.'"
+          hint: 'Village F › Radio: pick up the Boule broadcast.'
+        '2':
+          title: Recruit in the field
+          line: "'We need a team that has already taken hits. Ten fights, next to the village.'"
+          hint: Win 10 fights in the area next to Boule, after the broadcast.
+        '3':
+          title: Swell the ranks
+          line: "'Three more recruits. Idiots welcome. Motivated ones preferred.'"
+          hint: Catch 3 Shlagémons in the area next to Boule.
+        '4':
+          title: Take back Boule
+          line: "'Go in quietly, come out with the area. I will guard the door, from very far away.'"
+          hint: 'Village F › Infiltration: cross the yard without getting caught.'
   festivals:
     beaujolais:
       name: Beaujolais nouveau

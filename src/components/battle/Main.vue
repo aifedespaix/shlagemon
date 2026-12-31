@@ -215,6 +215,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     // Avec un appeau réglé sous la zone, les victoires ne font pas sortir le roi.
     if (!appeau.range || defeated.lvl >= zone.current.minLevel)
       progress.addWin(zone.current.id)
+    useVillageFStore().trackWin(zone.current.id)
     useQuestsStore().trackDaily({
       kind: 'win',
       zone: zone.current.id,

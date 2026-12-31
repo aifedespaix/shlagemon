@@ -74,6 +74,7 @@ export const PERSISTED_STORE_KEYS = [
   'splotireichy',
   'stats',
   'throwables',
+  'villageF',
   'workbench',
   'zone',
   'zoneFavorite',

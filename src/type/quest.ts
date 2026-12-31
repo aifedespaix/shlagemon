@@ -7,6 +7,7 @@ export type QuestTarget
     | { kind: 'poi', poi: 'arena' | 'breeding' | 'dojo' | 'factory' | 'laboratory' | 'bar' | 'shop' | 'restHome' | 'couch' | 'poulailler' | 'emmosuce' | 'casino' | 'minigame' | 'palombiere' | 'workbench' | 'nightclub', zone?: string, app?: PcLockedApp }
     | { kind: 'missing' }
     | { kind: 'multiExp' }
+    | { kind: 'villageF' }
 
 export interface QuestStep {
   /** Identifiant unique et stable : il est enregistré dans la sauvegarde. */

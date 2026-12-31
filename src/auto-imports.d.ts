@@ -583,6 +583,7 @@ declare global {
   const useViewTransitionState: typeof import('./composables/useViewTransitionState').useViewTransitionState
   const useVillageExitGuard: typeof import('./composables/useVillageExitGuard').useVillageExitGuard
   const useVillageExitStore: typeof import('./stores/villageExit').useVillageExitStore
+  const useVillageFStore: typeof import('./stores/villageF').useVillageFStore
   const useVillageProgress: typeof import('./composables/useVillageProgress').useVillageProgress
   const useVirtualList: typeof import('@vueuse/core').useVirtualList
   const useWakeLock: typeof import('@vueuse/core').useWakeLock
@@ -1441,6 +1442,7 @@ declare module 'vue' {
     readonly useViewTransitionState: UnwrapRef<typeof import('./composables/useViewTransitionState')['useViewTransitionState']>
     readonly useVillageExitGuard: UnwrapRef<typeof import('./composables/useVillageExitGuard')['useVillageExitGuard']>
     readonly useVillageExitStore: UnwrapRef<typeof import('./stores/villageExit')['useVillageExitStore']>
+    readonly useVillageFStore: UnwrapRef<typeof import('./stores/villageF')['useVillageFStore']>
     readonly useVillageProgress: UnwrapRef<typeof import('./composables/useVillageProgress')['useVillageProgress']>
     readonly useVirtualList: UnwrapRef<typeof import('@vueuse/core')['useVirtualList']>
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>

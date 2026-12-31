@@ -659,6 +659,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
   /** Le titre d'une quête secrète vendrait la mèche. */
   const secretQuests = new Set(questSeries.filter(q => q.secret).map(q => `series-${q.id}`))
 
+  const anomalyQuests = new Set(questSeries.filter(q => q.anomaly).map(q => `series-${q.id}`))
   const anomaly = useAnomalyStore()
   const slipRoad = useSlipRoadStore()
   function isVisible(id: string): boolean {
@@ -666,6 +667,8 @@ export const useAchievementsStore = defineStore('achievements', () => {
       return true
     if (secretQuests.has(id))
       return false
+    if (anomalyQuests.has(id))
+      return anomaly.active
     const hidden = hiddenSeries.get(id as `${string}-${number}`)
     if (hidden)
       return hidden === 'slip' && slipRoad.discovered
@@ -896,7 +899,8 @@ export const useAchievementsStore = defineStore('achievements', () => {
     const before = recentlyUnlocked.length
     const finished = questGroups.filter(g => quests.done[g.last])
     finished.forEach(g => unlock(`series-${g.id}`))
-    if (finished.length === questGroups.length)
+    // Les zones du Village F, secrètes, ne comptent pas dans « toutes les quêtes ».
+    if (questGroups.every(g => anomalyQuests.has(`series-${g.id}`) || quests.done[g.last]))
       unlock('series-all')
     if (recentlyUnlocked.length > before)
       nextTick(() => announceUnlocked(consumeUnlocked()))
