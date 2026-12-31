@@ -27,9 +27,10 @@ components:
       debug:
         finish: Finish the arena instantly
       levelHeal: 'Level up: +{n} HP'
+      orderKept: This is already the best order for this team
     SelectionModal:
       title: 'Duel {n}: against {name}'
-      hint: Winning types come first. Tap a Shlagemon to pick it.
+      hint: Best forecasts come first. Tap a Shlagemon to pick it.
       close: Close
       sort: Sort the list
       sortAdvice: Recommended
@@ -37,7 +38,7 @@ components:
       level: Lv {n}
       advice: Best pick
       current: Picked here
-      elsewhere: Used in another duel
+      elsewhere: Already placed
       busy: Busy
       tooLow: 'Level too low: at least {n} needed'
     MatchupBadge:
@@ -46,17 +47,21 @@ components:
       bad: Disadvantage
     TeamBuilder:
       title: Build your team
-      hint: Each Shlagemon fights the opponent of its rank. Tap a type to see its strengths and weaknesses.
-      tally: '{good} advantages, {bad} disadvantages'
+      hint: Drag your Shlagemons to change the order.
+      tally: '{win} duels won, {close} close, {lose} lost'
       choose: Choose
       change: Change
       duel: Duel {n} of {total}
       quit: Give up
       auto: Auto
-      autoHint: Picks the team from levels and type advantages
+      autoHint: Picks the team with the best forecasts
       fight: Fight
       noCandidate: 'No Shlagemon of high enough level for duel {n}: level {level} or higher is required. Train one first.'
       tooLow: '{name} is too low-level for duel {n}: level {level} or higher is required.'
+      move: Move {name} (up and down arrows)
+      order: Reorder
+      orderHint: Puts your team in the best ranks, without changing who is in it
+      swapTooLow: '{name} needs level {level} for rank {n}'
     BattleHeader:
       duel: Duel {n}/{total}
       progress: Duel progress
@@ -131,6 +136,16 @@ components:
       duel: Duel {n}/{total}
       last: Last duel!
       versus: vs
+    Forecast:
+      win: ✓ You win
+      close: ≈ Close call
+      lose: ✕ You lose
+      refused: ✕ Level too low
+      detail: You need {win}s to knock it out, it needs {lose}s to get you.
+    Tile:
+      level: Lv {n}
+      info: '{name} sheet, level {level}'
+      change: Replace {name}, level {level}
   audio:
     SettingsModal:
       title: Sound

@@ -1,0 +1,8 @@
+fr:
+  level: Nv {n}
+  info: Fiche de {name}, niveau {level}
+  change: Remplacer {name}, niveau {level}
+en:
+  level: Lv {n}
+  info: '{name} sheet, level {level}'
+  change: Replace {name}, level {level}

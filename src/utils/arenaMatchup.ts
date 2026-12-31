@@ -149,8 +149,13 @@ function assign(cost: number[][]): number[] {
  * Compose la meilleure équipe : l'affectation qui maximise la somme des notes de duel,
  * sans doublon et sans jamais aligner un Shlagémon trop faible pour sa cible.
  * Retourne les identifiants par rang (null si personne de valide pour ce duel).
+ * `score` note un duel (plus c'est haut, mieux c'est) : par défaut le modèle types/stats.
  */
-export function pickBestTeam(candidates: DexShlagemon[], foes: DexShlagemon[]): (string | null)[] {
+export function pickBestTeam(
+  candidates: DexShlagemon[],
+  foes: DexShlagemon[],
+  score: (ally: DexShlagemon, foe: DexShlagemon) => number = duelScore,
+): (string | null)[] {
   if (!foes.length)
     return []
   // Ordre stable : niveau décroissant puis identifiant, pour départager les égalités.
@@ -158,7 +163,7 @@ export function pickBestTeam(candidates: DexShlagemon[], foes: DexShlagemon[]): 
   const cost = foes.map(foe => [
     ...pool.map(mon => isLevelTooLow(mon, foe)
       ? FORBIDDEN
-      : -duelScore(mon, foe)),
+      : -score(mon, foe)),
     // Colonnes « vide » : une cible reste sans allié plutôt que d'en recevoir un interdit.
     ...foes.map(() => EMPTY),
   ])
@@ -172,10 +177,14 @@ export function pickBestTeam(candidates: DexShlagemon[], foes: DexShlagemon[]): 
  * Candidats triés du plus au moins indiqué face à un adversaire : les valides d'abord
  * (par note de duel, puis niveau), les trop faibles à la fin. Ne modifie pas la liste reçue.
  */
-export function sortByAdvantage(candidates: DexShlagemon[], foe: DexShlagemon): DexShlagemon[] {
+export function sortByAdvantage(
+  candidates: DexShlagemon[],
+  foe: DexShlagemon,
+  score: (ally: DexShlagemon, foe: DexShlagemon) => number = duelScore,
+): DexShlagemon[] {
   return [...candidates].sort((a, b) =>
     Number(isLevelTooLow(a, foe)) - Number(isLevelTooLow(b, foe))
-    || duelScore(b, foe) - duelScore(a, foe)
+    || score(b, foe) - score(a, foe)
     || b.lvl - a.lvl
     || a.id.localeCompare(b.id))
 }

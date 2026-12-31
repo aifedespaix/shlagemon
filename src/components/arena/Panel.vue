@@ -51,21 +51,41 @@ useBackLayer(() => {
     quit()
 })
 
+const playerSelection = computed(() =>
+  arena.selections.map(id => dex.shlagemons.find(m => m.id === id) || null),
+)
+
+const forecast = useArenaForecast()
+/** Note d'un duel tirée du pronostic affiché, pour que l'auto et les barres disent pareil. */
+function forecastScore(ally: DexShlagemon, foe: DexShlagemon) {
+  const margin = forecast(ally, foe).margin
+  return Math.max(-4, Math.min(4, Math.log(margin)))
+}
+
+/** Remet les Shlagémons déjà choisis aux meilleurs rangs, sans en changer. */
+function reorder() {
+  const chosen = playerSelection.value.filter(mon => mon !== null)
+  const picks = pickBestTeam(chosen, enemyDexTeam.value, forecastScore)
+  // Quelqu'un ne passe nulle part (trop faible) : mieux vaut ne rien bouger.
+  const placed = picks.filter(Boolean).length === chosen.length
+  if (!placed || picks.every((id, i) => id === arena.selections[i])) {
+    toast.info(t('components.arena.Panel.orderKept'), { category: 'combat', level: 0 })
+    return
+  }
+  arena.selections = picks
+}
+
 /** Équipe automatique : niveaux, stats et surtout avantages de types contre l'arène. */
 async function autoSelect() {
   const busy = new Set(busyIds.value)
   const pool = dex.shlagemons.filter(m => !busy.has(m.id))
-  const picks = pickBestTeam(pool, enemyDexTeam.value)
+  const picks = pickBestTeam(pool, enemyDexTeam.value, forecastScore)
   for (const [i, id] of picks.entries()) {
     // Un rang sans candidat valide est vidé : l'ancien choix ne doit pas rester s'il est devenu interdit.
     arena.selectPlayer(i, id)
     await delay(80)
   }
 }
-
-const playerSelection = computed(() =>
-  arena.selections.map(id => dex.shlagemons.find(m => m.id === id) || null),
-)
 
 function openDex(i: number) {
   activeSlot.value = i
@@ -282,6 +302,7 @@ onUnmounted(() => {
       v-else-if="!showDuel"
       @slot="openDex"
       @auto="autoSelect"
+      @order="reorder"
       @fight="startBattle"
     >
       <template #extra>

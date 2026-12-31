@@ -1,22 +1,30 @@
 fr:
   title: Compose ton équipe
-  hint: Chaque Shlagémon affronte l'adversaire de son rang. Touche un type pour voir ses forces et faiblesses.
-  tally: '{good} avantages, {bad} désavantages'
+  hint: Glisse tes Shlagémons pour changer l'ordre.
+  tally: '{win} duels gagnés, {close} serrés, {lose} perdus'
+  move: Déplacer {name} (flèches haut et bas)
+  order: Ordonner
+  orderHint: Range ton équipe aux meilleurs rangs, sans changer de Shlagémons
+  swapTooLow: '{name} a besoin du niveau {level} pour le rang {n}'
   choose: Choisir
   change: Changer
   duel: Duel {n} sur {total}
   quit: Abandonner
   auto: Auto
-  autoHint: Choisit l'équipe selon les niveaux et les avantages de types
+  autoHint: Choisit l'équipe qui a les meilleurs pronostics
   fight: Combattre
 en:
   title: Build your team
-  hint: Each Shlagemon fights the opponent of its rank. Tap a type to see its strengths and weaknesses.
-  tally: '{good} advantages, {bad} disadvantages'
+  hint: Drag your Shlagemons to change the order.
+  tally: '{win} duels won, {close} close, {lose} lost'
+  move: Move {name} (up and down arrows)
+  order: Reorder
+  orderHint: Puts your team in the best ranks, without changing who is in it
+  swapTooLow: '{name} needs level {level} for rank {n}'
   choose: Choose
   change: Change
   duel: Duel {n} of {total}
   quit: Give up
   auto: Auto
-  autoHint: Picks the team from levels and type advantages
+  autoHint: Picks the team with the best forecasts
   fight: Fight

@@ -221,6 +221,7 @@ declare global {
   const useAppStore: typeof import('./stores/app').useAppStore
   const useAppeauModalStore: typeof import('./stores/appeauModal').useAppeauModalStore
   const useAppeauStore: typeof import('./stores/appeau').useAppeauStore
+  const useArenaForecast: typeof import('./composables/useArenaForecast').useArenaForecast
   const useArenaStore: typeof import('./stores/arena').useArenaStore
   const useArrayDifference: typeof import('@vueuse/core').useArrayDifference
   const useArrayEvery: typeof import('@vueuse/core').useArrayEvery
@@ -523,6 +524,7 @@ declare global {
   const useSlipItemStore: typeof import('./stores/slipItem').useSlipItemStore
   const useSlipRoadScore: typeof import('./composables/useSlipRoadScore').useSlipRoadScore
   const useSlipRoadStore: typeof import('./stores/slipRoad').useSlipRoadStore
+  const useSlotDrag: typeof import('./composables/useSlotDrag').useSlotDrag
   const useSlots: typeof import('vue').useSlots
   const useSortDirectionDefault: typeof import('./composables/useSortDirectionDefault').useSortDirectionDefault
   const useSorted: typeof import('@vueuse/core').useSorted
@@ -694,6 +696,9 @@ declare global {
   // @ts-ignore
   export type { SlidingPuzzle, PuzzleDirection, SlidingHint } from './composables/useSlidingPuzzle'
   import('./composables/useSlidingPuzzle')
+  // @ts-ignore
+  export type { SlotDragOptions } from './composables/useSlotDrag'
+  import('./composables/useSlotDrag')
   // @ts-ignore
   export type { SwipeDirection, SwipeHandleOptions } from './composables/useSwipeHandle'
   import('./composables/useSwipeHandle')
@@ -1074,6 +1079,7 @@ declare module 'vue' {
     readonly useAppStore: UnwrapRef<typeof import('./stores/app')['useAppStore']>
     readonly useAppeauModalStore: UnwrapRef<typeof import('./stores/appeauModal')['useAppeauModalStore']>
     readonly useAppeauStore: UnwrapRef<typeof import('./stores/appeau')['useAppeauStore']>
+    readonly useArenaForecast: UnwrapRef<typeof import('./composables/useArenaForecast')['useArenaForecast']>
     readonly useArenaStore: UnwrapRef<typeof import('./stores/arena')['useArenaStore']>
     readonly useArrayDifference: UnwrapRef<typeof import('@vueuse/core')['useArrayDifference']>
     readonly useArrayEvery: UnwrapRef<typeof import('@vueuse/core')['useArrayEvery']>
@@ -1376,6 +1382,7 @@ declare module 'vue' {
     readonly useSlipItemStore: UnwrapRef<typeof import('./stores/slipItem')['useSlipItemStore']>
     readonly useSlipRoadScore: UnwrapRef<typeof import('./composables/useSlipRoadScore')['useSlipRoadScore']>
     readonly useSlipRoadStore: UnwrapRef<typeof import('./stores/slipRoad')['useSlipRoadStore']>
+    readonly useSlotDrag: UnwrapRef<typeof import('./composables/useSlotDrag')['useSlotDrag']>
     readonly useSlots: UnwrapRef<typeof import('vue')['useSlots']>
     readonly useSortDirectionDefault: UnwrapRef<typeof import('./composables/useSortDirectionDefault')['useSortDirectionDefault']>
     readonly useSorted: UnwrapRef<typeof import('@vueuse/core')['useSorted']>

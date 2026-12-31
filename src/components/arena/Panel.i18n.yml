@@ -1,8 +1,10 @@
 fr:
+  orderKept: C'est déjà le meilleur ordre pour cette équipe
   debug:
     finish: Terminer l'arène instantanément
   levelHeal: 'Niveau gagné : +{n} PV'
 en:
+  orderKept: This is already the best order for this team
   debug:
     finish: Finish the arena instantly
   levelHeal: 'Level up: +{n} HP'
