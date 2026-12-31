@@ -96,6 +96,7 @@ components:
       boxDoneTitle: Today's box already collected
       boxDoneText: This tier gives another box tomorrow. You can still replay it for fun.
       back: Back to the village
+      anomalyTitle: Anomaly challenge cleared!
     Hub:
       intro: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagemon up to level {levelCap}.
       back: Welcome back. Beat them all and you'll catch up to level {levelCap}.

@@ -93,7 +93,8 @@ export const useAppeauStore = defineStore('appeau', () => {
       case 'captures': return achieved().captures
       case 'shiny': return achieved().shiny
       case 'barRounds': return achieved().barRounds
-      case 'arenaAnomaly': return achieved().arenaAnomalyWins
+      // Toute victoire d'arène pendant l'anomalie, pas seulement le Défi 200/200.
+      case 'arenaAnomaly': return achieved().arenaAnomalyWins + (achieved().tallies.anomalyarena ?? 0)
       case 'challenge': return Object.values(useZoneProgressStore().challengeCleared).reduce((sum, n) => sum + n, 0)
         + (achieved().tallies.challengerematch ?? 0)
       case 'donate': return useEmmosuceStore().donatedItems

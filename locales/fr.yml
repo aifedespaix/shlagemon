@@ -100,6 +100,7 @@ components:
       boxDoneTitle: Boîte du jour déjà obtenue
       boxDoneText: Ce palier ne redonne une boîte que demain. Tu peux le rejouer pour le plaisir.
       back: Retour au village
+      anomalyTitle: Défi Anomalie réussi !
     Hub:
       intro: Bienvenue dans l'arène. Si tu en viens à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
       back: Te revoilà. Vaincs-les tous et tu captureras jusqu'au niveau {levelCap}.

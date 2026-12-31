@@ -25,3 +25,13 @@ export function challengeProfile(arenaLevel: number, tier: ChallengeTier): Chall
     kit: tier > 1,
   }
 }
+
+/**
+ * Paliers proposés. Une fois l'anomalie ouverte, le palier Anomalie (200/200)
+ * prend la place du troisième : le Défi le plus dur n'est plus à 100.
+ */
+export function challengeTiers(anomaly: boolean): readonly ChallengeTier[] {
+  return anomaly
+    ? [1, 2, 4]
+    : [1, 2, 3]
+}
