@@ -40,8 +40,20 @@ export const VF_TAG_SLOWDOWN = 0.15
 /** Où l'île sort de l'eau sur la carte du monde, à l'est. */
 export const VF_POSITION: readonly [number, number] = [-124, 158]
 
-/** Là où la côte rencontre la mer, sur le chemin du port à l'île. */
-export const VF_BEACH_LAT = -88.5
+/** La zone sauvage reliée à l'île : on embarque au large du Pâturage Crado. */
+export const VF_ANCHOR = 'paturage-crado' satisfies SavageZoneId
+
+/** Le ponton, là où le chemin du Pâturage atteint la côte est. */
+export const VF_PORT: readonly [number, number] = [-143, 109.5]
+
+/** La route maritime, du ponton jusqu'à l'île. */
+export const VF_SEA_ROUTE: readonly (readonly [number, number])[] = [
+  VF_PORT,
+  [-140, 122],
+  [-132, 133],
+  [-128, 146],
+  VF_POSITION,
+]
 
 /** Victoires avant que la bouteille à la mer, et sa carte, ne tombent dans le filet. */
 export const VF_BOTTLE_WINS = 10

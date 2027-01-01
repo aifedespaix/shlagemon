@@ -17,6 +17,7 @@ const layout = useLayoutStore()
 const dialog = useDialogStore()
 const audio = useAudioStore()
 const ui = useUIStore()
+const accessibility = useAccessibilityStore()
 const waves = useVillageFWaves()
 const { t } = useI18n()
 
@@ -114,11 +115,21 @@ const exitText = computed(() => t(`components.panel.VillageF.${view.value.name =
 function leave() {
   if (waves.phase.value === 'cover')
     return
+  // Depuis l'île, on rentre comme on sort d'un village : sur sa zone, ici par la mer.
+  if (vf.arrived && accessibility.zoneTravelMode !== 'off' && layout.canOpenMap) {
+    audio.setVfAmbience(null)
+    panel.leaveVillageF()
+    return
+  }
   audio.playSynthSfx('boatStroke')
   setTimeout(() => audio.playSynthSfx('boatStroke'), 300)
   waves.cross(() => {
     // Entre-temps, le joueur a pu partir ailleurs.
-    if (panel.current === 'villageF')
+    if (panel.current !== 'villageF')
+      return
+    if (vf.arrived)
+      panel.leaveVillageF()
+    else
       panel.reset()
   })
 }

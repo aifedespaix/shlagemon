@@ -17,6 +17,7 @@ fr:
   villageComplete: Village complété
   openVillage: 'Ouvrir la fiche du village {village}'
   backToZone: Retour à la zone
+  islandSub: Île de la Résistance, au large du Pâturage Crado
 en:
   travelling: 'Trip: {from} to {to}'
   paused: Fight paused
@@ -36,3 +37,4 @@ en:
   villageComplete: Village complete
   openVillage: 'Open the card of village {village}'
   backToZone: Back to the zone
+  islandSub: The Resistance island, off the Filthy Pasture

@@ -3,6 +3,7 @@ import type LeafletMap from '~/components/leaflet/map.vue'
 import type { VillageZone, Zone, ZoneId } from '~/type/zone'
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, onMounted, toRef, watch } from 'vue'
+import { VF_ANCHOR } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 
 /**
@@ -23,6 +24,29 @@ const mapRef = ref<InstanceType<typeof LeafletMap> | null>(null)
 /** The zone clicked once, waiting for the « go » button (same on mouse and touch). */
 const zoneFavorites = useZoneFavoriteStore()
 const preview = ref<{ id: ZoneId, html: string, locked: boolean } | null>(null)
+
+// --- Village F : une île, pas une zone. Sa fiche a le même « Y aller » que les autres.
+const anomaly = useAnomalyStore()
+const villageF = useVillageFStore()
+const islandCard = ref(false)
+const onIsland = computed(() => mainPanel.current === 'villageF' && villageF.arrived)
+const islandKnown = computed(() => anomaly.active && villageF.found)
+function showIsland() {
+  preview.value = null
+  islandCard.value = true
+}
+function goIsland() {
+  islandCard.value = false
+  layout.closeMap()
+  useQuests().go({ kind: 'villageF' })
+}
+useBackLayer(() => {
+  islandCard.value = false
+}, () => islandCard.value, { overMap: true })
+watch(preview, (p) => {
+  if (p)
+    islandCard.value = false
+})
 
 // « Back » (mobile gesture, Escape) closes the zone card first, then the map.
 useBackLayer(() => {
@@ -51,7 +75,7 @@ const prevZone = computed<Zone | null>(() => index.value > 0
 const nextZone = computed<Zone | null>(() => index.value >= 0 && index.value < wildZones.length - 1
   ? wildZones[index.value + 1]
   : null)
-const isHere = computed(() => preview.value?.id === currentZoneId.value)
+const isHere = computed(() => !onIsland.value && preview.value?.id === currentZoneId.value)
 /** Open villages of the zone shown: each one gets a « door » at the bottom of the card. */
 const villages = computed<VillageZone[]>(() => {
   const z = previewZone.value
@@ -127,7 +151,18 @@ function onSelect(id: ZoneId) {
     return
   preview.value = null
   const from = currentZoneId.value
-  // Depuis l'île, choisir la zone où l'on était : on y retourne.
+  // Depuis l'île, on rentre en bateau jusqu'à la zone choisie.
+  if (onIsland.value) {
+    mainPanel.reset()
+    if (id !== from)
+      zone.setZone(id)
+    if (accessibility.zoneTravelMode !== 'off' && !reducedMotion.value)
+      travel.step('village-f', id, { fromMap: true, shortSea: true })
+    else
+      layout.closeMap()
+    return
+  }
+  // Signal capté mais jamais débarqué : choisir sa propre zone, c'est quitter la plage.
   if (id === from && mainPanel.current === 'villageF')
     mainPanel.reset()
   if (id !== from)
@@ -205,7 +240,7 @@ useResizeObserver(root, ([entry]) => {
       class="zone-map relative w-full flex-1 overflow-hidden"
       :style="travel.active ? { opacity: travel.fade } : undefined"
     >
-      <LeafletMap ref="mapRef" @select="onSelect" @preview="preview = $event" />
+      <LeafletMap ref="mapRef" @select="onSelect" @preview="preview = $event; islandCard = false" @island="showIsland" />
       <!-- One click shows the zone; this button goes there (double click / right click / long press skip it). -->
       <div
         v-if="preview && !travel.active"
@@ -273,6 +308,15 @@ useResizeObserver(root, ([entry]) => {
                 :named="villages.length > 1"
                 @open="showCard(village.id)"
               />
+              <button
+                v-if="islandKnown && preview.id === VF_ANCHOR"
+                type="button"
+                class="zone-card__back"
+                @click="showIsland"
+              >
+                <span class="i-mdi:sail-boat" aria-hidden="true" />
+                {{ t('components.leaflet.map.villageF') }}
+              </button>
             </div>
             <div class="zone-card__half">
               <button
@@ -314,6 +358,28 @@ useResizeObserver(root, ([entry]) => {
             <span v-if="!canAccess(nextZone)" class="zone-card__arrow-lock i-carbon:locked" aria-hidden="true" />
           </button>
           <span v-else class="zone-card__arrow-gap" />
+        </div>
+      </div>
+      <div
+        v-if="islandCard && !travel.active"
+        class="zone-card"
+        role="dialog"
+        :aria-label="t('components.leaflet.map.villageF')"
+      >
+        <UiCloseButton class="zone-card__close" :label="t('components.panel.Map.closeCard')" @click="islandCard = false" />
+        <div class="zone-card__page">
+          <div class="zone-card__island">
+            <img src="/map/main/icons/village-f.svg" alt="" class="h-16 w-16 flex-none" draggable="false">
+            <div class="min-w-0">
+              <b class="block">{{ t('components.leaflet.map.villageF') }}</b>
+              <span class="block text-xs opacity-70">{{ t('components.panel.Map.islandSub') }}</span>
+              <span v-if="onIsland" class="zone-card__here inline-block text-xs">{{ t('components.panel.Map.here') }}</span>
+            </div>
+          </div>
+          <button type="button" class="zone-card__go" @click="goIsland">
+            <span class="i-mdi:sail-boat" aria-hidden="true" />
+            {{ t('components.panel.Map.go') }}
+          </button>
         </div>
       </div>
       <template v-if="travel.active">
@@ -523,6 +589,15 @@ useResizeObserver(root, ([entry]) => {
 }
 .zone-card__info {
   min-width: 0;
+}
+.zone-card__island {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 2.5rem;
+}
+.zone-card__page > .zone-card__go {
+  flex: none;
 }
 .zone-card__foot {
   display: grid;

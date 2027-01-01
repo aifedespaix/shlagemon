@@ -17,6 +17,7 @@ fr:
   leaveVillage: 'Retour à {zone}'
   closeMap: Fermer la carte
   escape: Échap
+  sail: Prendre le bateau pour le Village F
 en:
   appeauOn: 'Decoy call: levels {levels}'
   appeauOff: Choose a decoy call
@@ -35,4 +36,5 @@ en:
   enterVillage: 'Enter {village}'
   leaveVillage: 'Back to {zone}'
   closeMap: Close the map
+  sail: Take the boat to Village F
   escape: Esc

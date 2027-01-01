@@ -1,6 +1,8 @@
 import type { SfxId } from '~/data/sfx'
 import type { ActivityPanel, ScenePanel } from '~/type/layout'
+import type { ZoneId } from '~/type/zone'
 import { defineStore } from 'pinia'
+import { VF_ANCHOR } from '~/data/villageF'
 import { ACTIVITY_PANELS } from '~/type/layout'
 
 export type MainPanel = ScenePanel | ActivityPanel
@@ -103,18 +105,36 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     }
   })
 
-  /** Le Village F est une île : on y va en bateau sur la carte la première fois, puis d'une vague. */
+  /** Le Village F est une île : on y va en bateau, par la route maritime de la carte. */
   function sail() {
     const villageF = useVillageFStore()
     const travel = useZoneTravelStore()
     const off = useAccessibilityStore().zoneTravelMode === 'off'
-    if (off || travel.active || !villageF.found || villageF.sailed || !useLayoutStore().canOpenMap) {
+    if (off || travel.active || !villageF.found || !useLayoutStore().canOpenMap) {
       useVillageFWaves().reveal()
       audio.playSynthSfx('vfDock')
       return
     }
+    travel.step(zone.currentId, 'village-f', { shortSea: villageF.sailed })
     villageF.sailed = true
-    travel.step(zone.currentId, 'village-f')
+  }
+
+  /**
+   * Quitte l'île pour une zone (le Pâturage Crado par défaut, comme on ressort
+   * d'un village sur sa zone), en bateau quand le voyage est animé.
+   */
+  function leaveVillageF(to: ZoneId = VF_ANCHOR) {
+    if (current.value !== 'villageF' || arena.inBattle)
+      return
+    const travel = useZoneTravelStore()
+    const { canAccess } = useZoneAccess(toRef(dex, 'highestLevel'))
+    const target = zone.zones.find(z => z.id === to)
+    current.value = zoneScene.value
+    if (!target || !canAccess(target))
+      return
+    zone.setZone(to)
+    if (useAccessibilityStore().zoneTravelMode !== 'off' && !travel.active && useLayoutStore().canOpenMap)
+      travel.step('village-f', to, { shortSea: true })
   }
 
   function showShop() {
@@ -268,6 +288,7 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     showWorkbench,
     showArena,
     showVillageF,
+    leaveVillageF,
     showVillage,
     showLaboratory,
     reset,

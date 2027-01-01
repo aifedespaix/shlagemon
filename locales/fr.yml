@@ -2044,6 +2044,7 @@ components:
       villageComplete: Village complété
       openVillage: Ouvrir la fiche du village {village}
       backToZone: Retour à la zone
+      islandSub: Île de la Résistance, au large du Pâturage Crado
     Casino:
       title: Casino de Paume
       exit: Quitter le casino
@@ -3434,6 +3435,7 @@ components:
       labLocked: 'Laboratoire fermé : {owned}/{total}. Voir ce qui manque'
       appeauOn: 'Appeau : niveaux {levels}'
       appeauOff: Choisir un appeau
+      sail: Prendre le bateau pour le Village F
     TravelCard:
       label: Voyage de {from} vers {to}
       dismiss: Fermer la carte du voyage

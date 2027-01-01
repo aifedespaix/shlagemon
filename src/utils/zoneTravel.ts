@@ -111,7 +111,7 @@ const TO_PORT_MAX_MS = 1800
  * Trajet avec traversée : la marche et la mer ont chacune leur durée, pour que
  * le bateau se savoure autant d'où qu'on parte.
  */
-export function crossing(parts: TravelPart[], scale: number) {
+export function crossing(parts: TravelPart[], scale: number, seaScale = 1) {
   const lengths = parts.map(p => pathLength(p.points))
   const total = lengths.reduce((sum, n) => sum + n, 0) || 1
   const land = parts.reduce((sum, p, i) => p.kind === 'sea'
@@ -119,7 +119,7 @@ export function crossing(parts: TravelPart[], scale: number) {
     : sum + lengths[i], 0)
   const walkMs = Math.min(TO_PORT_MAX_MS, land * MS_PER_UNIT) * scale
   const durations = parts.map((p, i) => p.kind === 'sea'
-    ? SEA_MS * scale
+    ? SEA_MS * scale * seaScale
     : walkMs * lengths[i] / (land || 1))
   return {
     ms: durations.reduce((sum, n) => sum + n, 0),

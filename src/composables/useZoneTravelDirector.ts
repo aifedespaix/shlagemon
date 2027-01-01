@@ -2,7 +2,7 @@ import type { TripStop } from '~/stores/zoneTravel'
 import type { ZoneId } from '~/type/zone'
 import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
-import { VF_BEACH_LAT, VF_POSITION } from '~/data/villageF'
+import { VF_ANCHOR, VF_PORT, VF_POSITION, VF_SEA_ROUTE } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import { crossing, easeInOut, MAP_TRIP_MAX_MS, pathLength, pointAt, stepDuration, travelParts, walkProgress } from '~/utils/zoneTravel'
 
@@ -36,12 +36,6 @@ export function useZoneTravelDirector(): void {
   const reducedMotion = useReducedMotion()
   const savages = zonesData.filter(z => z.type === 'sauvage' && z.position)
   const byId = (id: string) => zonesData.find(z => z.id === id)
-  const toIsland = (z: (typeof savages)[number]) => Math.hypot(z.position.lat - VF_POSITION[0], z.position.lng - VF_POSITION[1])
-  /** Le port : la zone sauvage la plus proche de l'île. */
-  const coast = savages.reduce((best, z) => toIsland(z) < toIsland(best)
-    ? z
-    : best)
-
   const audio = useAudioStore()
   let token = 0
   let frame = 0
@@ -125,29 +119,33 @@ export function useZoneTravelDirector(): void {
     /** Paths of one leg: over the roads between zones, straight across the sea for the island. */
     function legParts(a: TripStop, b: TripStop): TravelPart[] {
       if (a === 'village-f' || b === 'village-f') {
-        // À pied jusqu'à la côte la plus proche de l'île, puis en bateau.
+        // Par les routes jusqu'au Pâturage, à pied jusqu'au ponton, puis en bateau.
         const other = byId((a === 'village-f'
           ? b
           : a) as ZoneId)
-        const port = position(coast.id)
-        const island = position('village-f')
-        if (!other || !port || !island)
+        const anchor = byId(VF_ANCHOR)
+        if (!other || !anchor?.position)
           return []
-        const crossing: TravelPart = {
-          kind: 'sea',
-          points: a === 'village-f'
-            ? [island, port]
-            : [port, island],
-        }
-        return a === 'village-f'
-          ? [
-              crossing,
-              ...travelParts(coast, other, savages),
-            ]
-          : [
-              ...travelParts(other, coast, savages),
-              crossing,
-            ]
+        const out: TravelPart[] = [
+          ...travelParts(other, anchor, savages),
+          {
+            kind: 'village',
+            points: [
+              [anchor.position.lat, anchor.position.lng],
+              [...VF_PORT],
+            ],
+          },
+          {
+            kind: 'sea',
+            points: VF_SEA_ROUTE.map((p): PathPoint => [...p]),
+          },
+        ]
+        return b === 'village-f'
+          ? out
+          : out.reverse().map(part => ({
+              ...part,
+              points: part.points.slice().reverse(),
+            }))
       }
       const from = byId(a)
       const to = byId(b)
@@ -162,9 +160,9 @@ export function useZoneTravelDirector(): void {
       currentDur = stepDuration(current, scale, travel.route.length > 2, fromMap
         ? MAP_TRIP_MAX_MS
         : undefined)
-      // La traversée se savoure : c'est la première, et il n'y en a pas d'autre.
+      // La première traversée se savoure, les suivantes vont plus vite.
       sea = current.some(part => part.kind === 'sea')
-        ? crossing(current, scale)
+        ? crossing(current, scale, travel.shortSea ? 0.55 : 1)
         : null
       if (sea) {
         // Animations réduites : on est tout de suite arrivé.
@@ -266,8 +264,8 @@ export function useZoneTravelDirector(): void {
             : 0, done < travel.route.length - 2
             ? 0
             : 0.12)
-          // La traversée part (ou arrive) à pied entre le port et la plage.
-          const atSea = leg?.part.kind === 'sea' && pointAt(current.flatMap(part => part.points), f)[0] <= VF_BEACH_LAT
+          // La traversée part (ou arrive) à pied entre le Pâturage et le ponton.
+          const atSea = leg?.part.kind === 'sea'
           // La corne une fois au départ du port, puis les rames.
           if (atSea && !sailed) {
             sailed = true

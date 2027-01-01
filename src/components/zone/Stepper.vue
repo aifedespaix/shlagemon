@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { appeaux, SPACE_APPEAU } from '~/data/appeaux'
+import { VF_ANCHOR } from '~/data/villageF'
 import { laboratoryVillage } from '~/data/zones/villages/laboratory'
 import { toast } from '~/modules/toast'
 import { HAPTIC, vibrate } from '~/utils/haptics'
@@ -62,7 +63,7 @@ const villageButtons = computed<VillageButton[]>(() => {
       const on = v.id === zone.current.id
       const lab = !!v.requiresLaboratoryUnlock
       return {
-        id: v.id,
+        id: v.id as string,
         icon: lab ? 'i-carbon:chemistry' : 'i-carbon:home',
         label: on
           ? t('components.zone.Stepper.leaveVillage', {
@@ -85,6 +86,19 @@ const labLocked = computed(() => {
     : zone.current.id
   return lab.locked.value && anchor === laboratoryVillage.attachedTo
 })
+
+const anomaly = useAnomalyStore()
+const villageF = useVillageFStore()
+const mainPanel = useMainPanelStore()
+/** Au Pâturage Crado, le bateau pour le Village F, comme la porte d'un village. */
+const islandHere = computed(() => anomaly.active && villageF.found
+  && zone.current.id === VF_ANCHOR && mainPanel.current !== 'villageF')
+function sailOut(): void {
+  if (busy.value || mapOpen.value)
+    return
+  vibrate(HAPTIC.tick)
+  mainPanel.showVillageF()
+}
 
 const leftVillages = computed(() => villageButtons.value.filter(b => b.side === 'left'))
 const rightVillages = computed(() => villageButtons.value.filter(b => b.side === 'right'))
@@ -251,6 +265,19 @@ function toggleMap(): void {
         @click="pickVillage(b)"
       >
         <span :class="b.icon" class="block text-base" aria-hidden="true" />
+      </button>
+      <button
+        v-if="islandHere"
+        v-tooltip="t('components.zone.Stepper.sail')"
+        type="button"
+        class="zs-village"
+        :class="{ 'zs-off': busy || mapOpen }"
+        :aria-label="t('components.zone.Stepper.sail')"
+        :aria-disabled="busy || mapOpen"
+        data-test="sail-island"
+        @click="sailOut"
+      >
+        <span class="i-mdi:sail-boat block text-base" aria-hidden="true" />
       </button>
       <button
         v-if="showAppeau"

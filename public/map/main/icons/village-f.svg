@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<g stroke="#17121d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<!-- Écume, plage et herbe de l'îlot -->
+<path d="M12 190c0-30 52-52 116-52s116 22 116 52c0 32-52 56-116 56S12 222 12 190z" fill="#bff0ea" stroke="none"/>
+<path d="M24 186c0-27 46-47 104-47s104 20 104 47v8c0 26-46 45-104 45S24 220 24 194z" fill="#b9863f"/>
+<path d="M24 185c0-27 46-47 104-47s104 20 104 47-46 45-104 45S24 212 24 185z" fill="#f0cd7c"/>
+<path d="M40 180c0-22 39-37 88-37s88 15 88 37c0 20-36 33-88 33s-88-13-88-33z" fill="#6fa83c"/>
+<!-- Antenne radio -->
+<path d="M62 180L82 60l20 120z" fill="none"/>
+<path d="M68 148h28M74 112h16M68 148l22-36M96 148l-22-36" fill="none" stroke-width="5"/>
+<circle cx="82" cy="54" r="9" fill="#ffd23f"/>
+<path d="M62 38c-9 9-9 23 0 32M102 38c9 9 9 23 0 32M46 26c-16 17-16 39 0 56M118 26c16 17 16 39 0 56" fill="none" stroke="#fff4c2" stroke-width="7"/>
+<!-- Cabane du QG -->
+<path d="M106 128h78v60h-78z" fill="#a8683a"/>
+<path d="M119 132v52M171 132v52" stroke="#6e3f20" stroke-width="5"/>
+<path d="M94 132l51-44 51 44z" fill="#8f97a6"/>
+<path d="M118 114l8 15M145 92v37M170 111l-8 18" stroke="#5c6472" stroke-width="5"/>
+<path d="M134 188v-34h24v34z" fill="#3a2418"/>
+<path d="M114 146h13v14h-13zM164 146h13v14h-13z" fill="#ffd23f" stroke-width="5"/>
+<!-- Drapeau de la Résistance -->
+<path d="M196 190V58" fill="none" stroke-width="8"/>
+<path d="M200 62c16-9 24 8 44 0v40c-20 8-28-9-44 0z" fill="#e11d48"/>
+<path d="M214 72v22M214 72h14M214 83h10" stroke="#fff" stroke-width="6"/>
+<!-- Barque amarrée et sacs de sable -->
+<path d="M30 208h62c-3 18-14 25-30 25s-28-9-32-25z" fill="#8a5a34"/>
+<path d="M34 216h54" stroke="#5e3b18" stroke-width="5"/>
+<path d="M146 197c0-11 27-11 27 0s-27 11-27 0zM174 197c0-11 27-11 27 0s-27 11-27 0zM160 183c0-11 27-11 27 0s-27 11-27 0z" fill="#d8bd8a" stroke-width="5"/>
+</g>
+</svg>

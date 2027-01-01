@@ -42,6 +42,8 @@ export const useZoneTravelStore = defineStore('zoneTravel', () => {
   const skipRequested = ref(false)
   /** The trip starts from the open map (a zone picked on it): no fade in, and the map closes at the end. */
   const fromMap = ref(false)
+  /** Une traversée déjà connue : la mer passe plus vite qu'à la première. */
+  const shortSea = ref(false)
   /** When the map last closed on a new zone (ms, `Date.now()`): the scene plays its short arrival. */
   const arrivalAt = ref(0)
   const api = shallowRef<TravelMapApi | null>(null)
@@ -57,11 +59,12 @@ export const useZoneTravelStore = defineStore('zoneTravel', () => {
   }
 
   /** Starts a trip, or lengthens the one in progress. */
-  function step(from: TripStop, to: TripStop, options: { fromMap?: boolean } = {}) {
+  function step(from: TripStop, to: TripStop, options: { fromMap?: boolean, shortSea?: boolean } = {}) {
     if (!active.value) {
       route.value = [from, to]
       skipRequested.value = false
       fromMap.value = !!options.fromMap
+      shortSea.value = !!options.shortSea
       fade.value = fromMap.value ? 1 : 0
       active.value = true
       return
@@ -106,6 +109,7 @@ export const useZoneTravelStore = defineStore('zoneTravel', () => {
     fade,
     skipRequested,
     fromMap,
+    shortSea,
     arrivalAt,
     api,
     fromId,

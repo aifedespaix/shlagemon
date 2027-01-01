@@ -9,7 +9,7 @@ import { computed, onBeforeUnmount, onMounted, ref, toRef, unref, watch } from '
 import { useLeafletMap } from '~/composables/leaflet/useLeafletMap'
 import { useMapMarkers } from '~/composables/leaflet/useMapMarkers'
 import { buildNextStepPath, buildVillagePath, buildZigzagPath, roundPath, useMapPaths } from '~/composables/leaflet/useMapPaths'
-import { VF_BEACH_LAT, VF_POSITION } from '~/data/villageF'
+import { VF_ANCHOR, VF_PORT, VF_POSITION, VF_SEA_ROUTE } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -29,6 +29,8 @@ const emit = defineEmits<{
   (e: 'select', id: ZoneId): void
   /** Touch: a zone was tapped once (info to show), or `null` when the player taps elsewhere. */
   (e: 'preview', preview: { id: ZoneId, html: string, locked: boolean } | null): void
+  /** The Village F island was tapped (it is not a zone of the world). */
+  (e: 'island'): void
 }>()
 
 const anomaly = useAnomalyStore()
@@ -143,31 +145,45 @@ onMounted(() => {
     ? { counts: {} }
     : quests.mapQuests.value, next => markers.setQuests(next), { immediate: true })
   map.on('click', () => emit('preview', null))
-  // Le Village F n'apparaît sur la carte qu'une fois son signal capté.
+  // Le Village F (et sa route maritime) n'apparaît qu'une fois son signal capté.
   const vfMarker = new Marker([...VF_POSITION], {
     keyboard: true,
     icon: new DivIcon({
       className: 'vf-marker',
-      iconSize: [96, 62],
-      iconAnchor: [48, 28],
+      iconSize: [96, 84],
+      iconAnchor: [48, 44],
+      html: '<img class="vf-marker__img" src="/map/main/icons/village-f.svg" alt="" draggable="false"><span class="vf-marker__name"></span>',
     }),
   })
-  vfMarker.on('click', () => {
-    useLayoutStore().backToGame()
-    quests.go({ kind: 'villageF' })
+  vfMarker.on('click', () => emit('island'))
+  const vfRoute: Polyline[] = []
+  const pier = new CircleMarker([...VF_PORT], {
+    radius: 5,
+    color: '#1c1438',
+    weight: 2,
+    fillColor: '#ffffff',
+    fillOpacity: 1,
+    interactive: false,
   })
   const villageF = useVillageFStore()
   watch(() => anomaly.active && villageF.found, (shown) => {
+    vfRoute.splice(0).forEach(l => l.remove())
     if (!shown) {
       vfMarker.remove()
+      pier.remove()
       return
     }
+    const anchor = zones.find(z => z.id === VF_ANCHOR)?.position
+    if (anchor) {
+      vfRoute.push(...drawRoute([
+        [anchor.lat, anchor.lng],
+        [...VF_PORT],
+      ], 'village'))
+    }
+    vfRoute.push(...drawRoute(roundPath(VF_SEA_ROUTE.map((p): PathPoint => [...p]), 8), 'ferry'))
+    pier.addTo(map)
     vfMarker.addTo(map)
-    const el = vfMarker.getElement()
-    if (!el)
-      return
-    el.innerHTML = '<span class="i-mdi:flag vf-marker__flag" aria-hidden="true"></span><span class="vf-marker__name"></span>'
-    el.querySelector('.vf-marker__name')!.textContent = t('components.leaflet.map.villageF')
+    vfMarker.getElement()!.querySelector('.vf-marker__name')!.textContent = t('components.leaflet.map.villageF')
   }, { immediate: true })
   // During a trip the highlight follows the walk, not the zone already changed.
   watch(currentId, (id) => {
@@ -266,46 +282,18 @@ onMounted(() => {
     captionId = null
   }
 
-  /** La plage d'embarquement : du port jusqu'ici, c'est encore la terre ferme. */
-  const onLand = (point: PathPoint) => point[0] > VF_BEACH_LAT
-  const landings = new WeakMap<TravelPart, TravelPart[]>()
-  /** Une traversée commence (ou finit) à pied, entre le port et la plage. */
-  function fromBeach(part: TravelPart): TravelPart[] {
-    if (part.kind !== 'sea')
-      return [part]
-    let parts = landings.get(part)
-    if (!parts) {
-      const [a, b] = part.points
-      const f = (VF_BEACH_LAT - a[0]) / (b[0] - a[0])
-      const beach: PathPoint = [VF_BEACH_LAT, a[1] + (b[1] - a[1]) * f]
-      parts = [
-        {
-          kind: onLand(a)
-            ? 'wild'
-            : 'sea',
-          points: [a, beach],
-        },
-        {
-          kind: onLand(a)
-            ? 'sea'
-            : 'wild',
-          points: [beach, b],
-        },
-      ]
-      landings.set(part, parts)
-    }
-    return parts
-  }
-
   travel.registerMap({
     map,
     center: (point: PathPoint) => map.panTo(point, { animate: false }),
-    dim: (on: boolean) => lines.value.forEach(l => l.setStyle({
+    dim: (on: boolean) => [
+      ...lines.value,
+      ...vfRoute,
+    ].forEach(l => l.setStyle({
       opacity: on ? 0.35 : 1,
     })),
     trace: (parts: TravelPart[], walked: number) => {
       let done = 0
-      parts.flatMap(fromBeach).forEach((part, i) => {
+      parts.forEach((part, i) => {
         const len = pathLength(part.points)
         const local = Math.min(1, Math.max(0, (walked - done) / (len || 1)))
         done += len
@@ -329,8 +317,7 @@ onMounted(() => {
       })
       walker.bringToFront()
     },
-    walker: (point: PathPoint | null, crossing = false, west = false) => {
-      const atSea = crossing && !!point && !onLand(point)
+    walker: (point: PathPoint | null, atSea = false, west = false) => {
       if (!point || atSea)
         walker.remove()
       if (!point || !atSea)
@@ -399,7 +386,10 @@ onMounted(() => {
       boat.remove()
       ring.remove()
       removeCaption()
-      lines.value.forEach(l => l.setStyle({ opacity: 1 }))
+      ;[
+        ...lines.value,
+        ...vfRoute,
+      ].forEach(l => l.setStyle({ opacity: 1 }))
     },
   })
   onBeforeUnmount(() => travel.registerMap(null))
@@ -448,11 +438,10 @@ onMounted(() => {
   align-items: center;
   cursor: pointer;
 }
-.vf-marker__flag {
-  width: 40px;
-  height: 40px;
-  color: #e11d48;
-  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 1px 3px rgb(0 0 0 / 0.5));
+.vf-marker__img {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
 }
 .vf-marker__name {
   padding: 1px 7px;
