@@ -107,11 +107,6 @@
     "vue-tsc": "catalog:dev",
     "yaml": "catalog:dev"
   },
-  "resolutions": {
-    "unplugin": "catalog:build",
-    "vite": "catalog:build",
-    "vite-plugin-inspect": "catalog:build"
-  },
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged"
   },
