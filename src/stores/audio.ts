@@ -42,7 +42,7 @@ export const useAudioStore = defineStore('audio', () => {
   })
   const { musicVolume, sfxVolume, isMusicEnabled, isSfxEnabled, mutedCategories } = toRefs(settings)
   const isServer = import.meta.env.SSR
-  const currentMusic = ref<Howl | null>(null)
+  const currentMusic = shallowRef<Howl | null>(null)
   /** Part du volume choisi laissée à la musique, quand un écran a besoin qu'on entende autre chose. */
   let duck = 1
   const musicLevel = () => musicVolume.value * duck
@@ -101,7 +101,7 @@ export const useAudioStore = defineStore('audio', () => {
     import('~/stores/musicLibrary').then(m => m.useMusicLibraryStore().hear(track)).catch(() => {})
   }
 
-  function createMusic(src: string, loop = true) {
+  function createMusic(src: string, loop = true, volume = musicLevel()) {
     if (import.meta.env.VITEST || isServer) {
       const stub = {
         _src: src,
@@ -118,7 +118,7 @@ export const useAudioStore = defineStore('audio', () => {
     }
     const music = new Howl({
       src: [src],
-      volume: musicLevel(),
+      volume,
       loop,
       onplayerror: () => {
         music.once('unlock', () => music.play())
@@ -141,8 +141,12 @@ export const useAudioStore = defineStore('audio', () => {
     currentMusic.value = createMusic(track, options.loop ?? true)
     if (options.onEnd)
       currentMusic.value.once('end', options.onEnd)
-    if (!import.meta.env.VITEST && isMusicEnabled.value)
-      currentMusic.value.play()
+    if (!import.meta.env.VITEST && isMusicEnabled.value) {
+      const music = currentMusic.value
+      // Le volume visé a pu changer pendant le chargement.
+      music.once('play', () => music.volume(musicLevel()))
+      music.play()
+    }
   }
 
   /** Pauses the current music, to be resumed where it stopped. */
@@ -153,8 +157,10 @@ export const useAudioStore = defineStore('audio', () => {
   /** Une piste déjà en lecture n'est pas relancée : Howler en jouerait une seconde par-dessus. */
   function resumeMusic() {
     const music = currentMusic.value
-    if (!import.meta.env.VITEST && isMusicEnabled.value && music && !music.playing())
+    if (!import.meta.env.VITEST && isMusicEnabled.value && music && !music.playing()) {
+      music.volume(musicLevel())
       music.play()
+    }
   }
 
   /**
@@ -166,7 +172,7 @@ export const useAudioStore = defineStore('audio', () => {
       return
     duck = factor
     const music = currentMusic.value
-    if (isServer || import.meta.env.VITEST || !music)
+    if (isServer || import.meta.env.VITEST || !music || music.state() !== 'loaded')
       return
     if (music.playing())
       music.fade(music.volume(), musicLevel(), seconds * 1000)
@@ -201,7 +207,9 @@ export const useAudioStore = defineStore('audio', () => {
 
     noteHeard(track)
     const old = currentMusic.value
-    const next = createMusic(track)
+    const next = createMusic(track, true, isMusicEnabled.value
+      ? 0
+      : musicLevel())
 
     if (import.meta.env.VITEST) {
       old.stop()
@@ -211,14 +219,17 @@ export const useAudioStore = defineStore('audio', () => {
     }
 
     if (isMusicEnabled.value) {
-      next.volume(0)
-      next.play()
-      next.fade(0, musicLevel(), 1000)
-      // Le volume a pu changer pendant le fondu.
-      next.once('fade', () => {
-        if (currentMusic.value === next)
-          next.volume(musicLevel())
+      // Le fondu attend la lecture : pendant le chargement, le volume visé a pu changer.
+      next.once('play', () => {
+        if (currentMusic.value !== next)
+          return
+        next.fade(0, musicLevel(), 1000)
+        next.once('fade', () => {
+          if (currentMusic.value === next)
+            next.volume(musicLevel())
+        })
       })
+      next.play()
       old.fade(old.volume(), 0, 1000)
       fadingOut = old
       fadeTimer = useTimeoutFn(() => {

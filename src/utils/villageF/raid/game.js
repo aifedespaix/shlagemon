@@ -14,8 +14,8 @@ export function mountRaid(root, opts) {
   scene.background = new THREE.Color('#17173f')
   scene.fog = new THREE.Fog('#17173f', 18, 40)
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 80)
-  scene.add(new THREE.HemisphereLight('#b9b6ff', '#2a2350', 1.7))
-  const moon = new THREE.DirectionalLight('#cfd6ff', 1.4)
+  scene.add(new THREE.HemisphereLight('#b9b6ff', '#3a3270', 2.5))
+  const moon = new THREE.DirectionalLight('#dfe4ff', 2)
   moon.position.set(-5, 9, 4)
   moon.castShadow = true
   moon.shadow.mapSize.set(2048, 2048)
@@ -176,7 +176,7 @@ export function mountRaid(root, opts) {
   function fan(color) {
     const geo = new THREE.BufferGeometry()
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * 3 * 28), 3))
-    const m = new THREE.Mesh(geo, flat(color, 0.34))
+    const m = new THREE.Mesh(geo, flat(color, 0.5))
     m.frustumCulled = false
     return m
   }
@@ -448,7 +448,7 @@ export function mountRaid(root, opts) {
           : '#ffd76a')
     o.cone.material.opacity = active('flash')
       ? 0.12
-      : 0.34
+      : hot ? 0.65 : 0.5
   }
   function drawSpot(s, l, hot) {
     const p = s.disc.geometry.attributes.position; const col = s.disc.geometry.attributes.color
@@ -634,7 +634,7 @@ export function mountRaid(root, opts) {
     if (arrow.hidden)
       return
     const x = (door.x + 1) / 2 * w; const y = (1 - door.y) / 2 * h
-    const px = Math.max(30, Math.min(w - 30, x)); const py = Math.max(74, Math.min(h - 30, y))
+    const px = Math.max(30, Math.min(w - 30, x)); const py = Math.max(opts.topMargin?.() ?? 74, Math.min(h - 30, y))
     arrow.style.transform = `translate(${px}px,${py}px) rotate(${Math.atan2(y - py, x - px)}rad)`
   }
   let dist = 12

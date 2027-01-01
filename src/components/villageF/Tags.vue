@@ -631,8 +631,8 @@ function cutText() {
 .tags__gallery {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   margin: -0.5rem 0;
   border: 0;
   background: none;
@@ -785,13 +785,69 @@ function cutText() {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-/* Fenêtre très basse : l'affiche passe avant le plateau. */
+.tags__bar > :deep(button) {
+  min-height: 2.5rem;
+}
+/* Fenêtre très basse : l'affiche d'abord. L'en-tête et la consigne se posent
+   sur les briques, de part et d'autre ; les jets passent en colonne. */
 @media (max-height: 34rem) {
+  .tags {
+    position: relative;
+  }
+  .tags__head {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    left: 0.25rem;
+    z-index: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    pointer-events: none;
+  }
+  .tags__head > :nth-child(2) {
+    display: none;
+  }
+  .tags__head > span {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    background: rgb(20 12 16 / 0.85);
+    color: #fff;
+  }
+  .tags__gallery {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    border-radius: 0.625rem;
+    background: rgb(20 12 16 / 0.85);
+    color: #fff;
+    pointer-events: auto;
+  }
+  .tags__color,
+  .tags__cap {
+    min-height: 2.5rem;
+  }
+  .tags__tools {
+    gap: 0.125rem;
+  }
+  .tags__msg {
+    z-index: 1;
+    max-width: 96%;
+    align-self: center;
+    margin-top: -1.75rem;
+    margin-bottom: 0.25rem;
+    padding: 0 0.5rem;
+    border-radius: 0.375rem;
+    background: rgb(20 12 16 / 0.85);
+    color: #fff;
+    pointer-events: none;
+  }
   .tags__tray {
-    height: 3.75rem;
+    height: 5.125rem;
   }
   .tags__end {
-    height: 6.75rem;
+    height: 8.125rem;
   }
   .tags__tile small {
     display: none;

@@ -2,7 +2,7 @@ import type { TripStop } from '~/stores/zoneTravel'
 import type { ZoneId } from '~/type/zone'
 import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
-import { VF_POSITION } from '~/data/villageF'
+import { VF_BEACH_LAT, VF_POSITION } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import { crossing, easeInOut, MAP_TRIP_MAX_MS, pathLength, pointAt, stepDuration, travelParts, walkProgress } from '~/utils/zoneTravel'
 
@@ -266,7 +266,8 @@ export function useZoneTravelDirector(): void {
             : 0, done < travel.route.length - 2
             ? 0
             : 0.12)
-          const atSea = leg?.part.kind === 'sea'
+          // La traversée part (ou arrive) à pied entre le port et la plage.
+          const atSea = leg?.part.kind === 'sea' && pointAt(current.flatMap(part => part.points), f)[0] <= VF_BEACH_LAT
           // La corne une fois au départ du port, puis les rames.
           if (atSea && !sailed) {
             sailed = true

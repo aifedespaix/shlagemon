@@ -311,11 +311,24 @@ const PLAYERS: Record<VfSfxKind, Player> = {
   vfWallDone3: wallDone(3),
 }
 
+/** Rattrape les sons naturellement faibles, mesurés au même niveau que les autres. */
+const LIFT: Partial<Record<VfSfxKind, number>> = {
+  vfTap: 2,
+  vfDeny: 1.4,
+  vfTalk: 2.8,
+  vfBarrier: 2,
+  vfFired: 2.5,
+  vfFlag: 6,
+  vfLost: 2.5,
+  vfTick: 1.6,
+  vfPeel: 3.5,
+}
+
 export function isVfSfx(kind: string): kind is VfSfxKind {
   return kind in PLAYERS
 }
 
 export function playVfSfx(ctx: BaseAudioContext, destination: AudioNode, kind: VfSfxKind, volume: number): void {
   if (volume > 0)
-    PLAYERS[kind](ctx, destination, volume)
+    PLAYERS[kind](ctx, destination, volume * (LIFT[kind] ?? 1))
 }

@@ -575,6 +575,7 @@ declare module 'vue' {
     VillageFLanding: typeof import('./components/villageF/Landing.vue')['default']
     VillageFLandingBackdrop: typeof import('./components/villageF/LandingBackdrop.vue')['default']
     VillageFLandingScene: typeof import('./components/villageF/LandingScene.vue')['default']
+    VillageFNotice: typeof import('./components/villageF/Notice.vue')['default']
     VillageFPlace: typeof import('./components/villageF/Place.vue')['default']
     VillageFRadio: typeof import('./components/villageF/Radio.vue')['default']
     VillageFRaid: typeof import('./components/villageF/Raid.vue')['default']

@@ -485,25 +485,42 @@ onBeforeUnmount(() => {
         </div>
 
         <div v-if="phase !== 'play'" class="result" role="status">
-          <b class="text-xl leading-tight">{{ t(`${k}.${phase === 'won' && mission === 'signal' ? 'wonSignal' : phase}`) }}</b>
-          <template v-if="phase === 'won'">
-            <span class="text-2xl text-amber-300 leading-none" :aria-label="t(`${k}.stars`, { n: stars })">{{ '★'.repeat(stars) }}{{ '☆'.repeat(3 - stars) }}</span>
-            <p class="m-0 max-w-sm text-sm leading-snug">
-              {{ message }}
-            </p>
-            <b class="text-sm text-emerald-300">{{ t(`${k}.unlocked.${mission}`) }}</b>
-          </template>
-          <p v-else class="m-0">
-            {{ t(`${k}.lostText`, { n: Math.round(done * 100) }) }}
-          </p>
-          <div class="flex flex-wrap justify-center gap-2">
-            <UiButton variant="plain" native-type="button" class="radio__again" @click="again">
-              {{ t(`${k}.restart`) }}
-            </UiButton>
-            <UiButton variant="plain" native-type="button" data-test="vf-radio-back" @click="emit('back')">
-              {{ t(`${k}.${mission !== 'signal' ? 'back' : phase === 'won' ? 'map' : 'leave'}`) }}
-            </UiButton>
-          </div>
+          <VillageFNotice
+            :title="t(`${k}.${phase === 'won' && mission === 'signal' ? 'wonSignal' : phase}`)"
+            :mark="phase === 'won' ? 'yes' : 'no'"
+            :stars="phase === 'won' ? stars : undefined"
+            :stars-label="t(`${k}.stars`, { n: stars })"
+          >
+            <template v-if="phase === 'won'">
+              <p class="printed">
+                {{ message }}
+              </p>
+              <b>{{ t(`${k}.unlocked.${mission}`) }}</b>
+            </template>
+            <span v-else>{{ t(`${k}.lostText`, { n: Math.round(done * 100) }) }}</span>
+            <template #actions>
+              <!-- Capté, on continue ; raté, on réessaie. -->
+              <UiButton
+                :variant="phase === 'won' ? 'plain' : 'outline'"
+                native-type="button"
+                :class="{ second: phase !== 'won' }"
+                data-test="vf-radio-back"
+                @click="emit('back')"
+              >
+                <span v-if="mission !== 'signal'" class="i-carbon:arrow-left" aria-hidden="true" />
+                {{ mission !== 'signal' ? t('components.layout.VillageExit.label') : t(`${k}.${phase === 'won' ? 'map' : 'leave'}`) }}
+              </UiButton>
+              <UiButton
+                :variant="phase === 'won' ? 'outline' : 'plain'"
+                native-type="button"
+                :class="{ second: phase === 'won' }"
+                class="radio__again"
+                @click="again"
+              >
+                {{ t(`${k}.restart`) }}
+              </UiButton>
+            </template>
+          </VillageFNotice>
         </div>
       </div>
     </div>
@@ -548,11 +565,6 @@ onBeforeUnmount(() => {
   stroke: #15131c;
   stroke-width: 5;
   fill: #e11d48;
-}
-/* L'écran est noir dans les deux thèmes : ce bouton ne suit pas le thème clair. */
-.radio__again {
-  background: #f4f1ea;
-  color: #1b1b2f;
 }
 :global(html.dark .radio__antenna) {
   stroke: #8d86a8;
@@ -739,18 +751,27 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .result {
+  container-type: size;
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem;
+  display: grid;
+  place-items: center;
   border-radius: 0.9375rem;
-  background: rgb(3 14 17 / 0.96);
-  color: #fff;
-  text-align: center;
+  background: rgb(3 14 17 / 0.6);
+}
+/* Le message, sur la bande de papier du poste. */
+.printed {
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  border: 2px dashed #b8ad93;
+  background: #f4efe2;
+  font:
+    700 0.75rem/1.25 ui-monospace,
+    monospace;
+}
+.result .second {
+  border: 2px solid #15131c;
+  color: #15131c;
 }
 @container (min-height: 27rem) {
   .radio__antenna {

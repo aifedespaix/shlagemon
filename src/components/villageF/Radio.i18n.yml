@@ -8,7 +8,6 @@ fr:
   map: Voir la carte
   leave: Quitter
   restart: Recommencer
-  back: Retour au QG
   ad: '« Matelas Souverain : dormez entre vous. »'
   status:
     jam: Brouillage
@@ -45,7 +44,6 @@ en:
   map: See the map
   leave: Leave
   restart: Restart
-  back: Back to HQ
   ad: '''Sovereign Mattresses: sleep among yourselves.'''
   status:
     jam: Jamming

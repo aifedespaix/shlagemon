@@ -7289,6 +7289,12 @@ components:
         cape: Invisible !
         flash: Ils ne voient plus rien.
         iem: Plus de courant dans les miradors.
+      intro:
+        title: 'Raid : {town}'
+        door: Atteins la porte verte.
+        light: Évite les lampes et les projecteurs.
+        back: Dans le dos d’un garde, assomme-le.
+        go: Y aller
     Douane:
       title: La Douane
       traveller: Voyageur {n} sur {total} · {score} bien jugé(s)
@@ -7333,8 +7339,8 @@ components:
       won: Service terminé
       lost: Viré !
       stars: '{n} étoiles sur 3'
-      summary: '{score} bons jugements sur {total} · {contacts} contact(s) · {spies} facho(s) admis'
-      guards: 'Gardes à l’infiltration : {before} → {after}'
+      summary: '{score} bons jugements sur {total}. Contacts : {contacts}. Fachos admis : {spies}.'
+      guards: 'Gardes au raid : {before} → {after}'
       kept: Ton meilleur service reste compté.
       fired: 'Trois erreurs : ce service ne compte pas.'
       tell:

@@ -6,7 +6,12 @@ fr:
   strike: Assommer
   space: Espace
   restart: Recommencer
-  back: Retour au QG
+  intro:
+    title: 'Raid : {town}'
+    door: Atteins la porte verte.
+    light: Évite les lampes et les projecteurs.
+    back: Dans le dos d’un garde, assomme-le.
+    go: Y aller
   up: Avancer vers le fond
   down: Revenir devant
   left: Aller à gauche
@@ -49,7 +54,12 @@ en:
   strike: Knock out
   space: Space
   restart: Restart
-  back: Back to HQ
+  intro:
+    title: 'Raid: {town}'
+    door: Reach the green gate.
+    light: Stay out of torches and searchlights.
+    back: Behind a guard, knock him out.
+    go: Go
   up: Move away
   down: Move closer
   left: Move left

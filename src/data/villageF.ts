@@ -40,5 +40,8 @@ export const VF_TAG_SLOWDOWN = 0.15
 /** Où l'île sort de l'eau sur la carte du monde, à l'est. */
 export const VF_POSITION: readonly [number, number] = [-124, 158]
 
+/** Là où la côte rencontre la mer, sur le chemin du port à l'île. */
+export const VF_BEACH_LAT = -88.5
+
 /** Victoires avant que la bouteille à la mer, et sa carte, ne tombent dans le filet. */
 export const VF_BOTTLE_WINS = 10

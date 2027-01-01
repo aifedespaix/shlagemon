@@ -42,12 +42,11 @@ fr:
   stakes: 'Chaque contact admis retire un garde, chaque facho admis en ajoute un. Trois erreurs et tu es viré.'
   start: Prendre son service
   restart: Recommencer
-  back: Retour au QG
   won: Service terminé
   lost: Viré !
   stars: '{n} étoiles sur 3'
-  summary: '{score} bons jugements sur {total} · {contacts} contact(s) · {spies} facho(s) admis'
-  guards: 'Gardes à l’infiltration : {before} → {after}'
+  summary: '{score} bons jugements sur {total}. Contacts : {contacts}. Fachos admis : {spies}.'
+  guards: 'Gardes au raid : {before} → {after}'
   kept: Ton meilleur service reste compté.
   fired: 'Trois erreurs : ce service ne compte pas.'
   tell:
@@ -556,11 +555,10 @@ en:
   stakes: 'Each contact let in removes a guard, each fascist let in adds one. Three mistakes and you are fired.'
   start: Start your shift
   restart: Restart
-  back: Back to HQ
   won: Shift over
   lost: Fired!
   stars: '{n} stars out of 3'
-  summary: '{score} of {total} judged right · {contacts} contact(s) · {spies} fascist(s) let in'
+  summary: '{score} of {total} judged right. Contacts: {contacts}. Fascists let in: {spies}.'
   guards: 'Guards during the raid: {before} → {after}'
   kept: Your best shift still counts.
   fired: 'Three mistakes: this shift does not count.'

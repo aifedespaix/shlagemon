@@ -320,6 +320,7 @@ function save() {
   gap: 0.375rem;
 }
 .bar-label {
+  padding-left: 0.5rem;
   min-width: 0;
   flex: 1;
   overflow: hidden;

@@ -7282,6 +7282,12 @@ components:
         cape: Invisible!
         flash: They can't see a thing.
         iem: No power in the watchtowers.
+      intro:
+        title: 'Raid: {town}'
+        door: Reach the green gate.
+        light: Stay out of torches and searchlights.
+        back: Behind a guard, knock him out.
+        go: Go
     Douane:
       title: Border control
       traveller: Traveller {n} of {total} · {score} judged right
@@ -7326,7 +7332,7 @@ components:
       won: Shift over
       lost: Fired!
       stars: '{n} stars out of 3'
-      summary: '{score} of {total} judged right · {contacts} contact(s) · {spies} fascist(s) let in'
+      summary: '{score} of {total} judged right. Contacts: {contacts}. Fascists let in: {spies}.'
       guards: 'Guards during the raid: {before} → {after}'
       kept: Your best shift still counts.
       fired: 'Three mistakes: this shift does not count.'

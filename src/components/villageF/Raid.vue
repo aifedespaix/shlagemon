@@ -33,6 +33,12 @@ const info = ref({ guards: 0, lights: 0 })
 const end = ref<End | null>(null)
 const message = ref<{ key: string, n?: number } | null>(null)
 const failed = ref(false)
+/** La consigne, le temps de regarder les rondes ; une zone déjà libérée s'en passe. */
+const intro = ref(!store.raid[props.mission])
+const town = computed(() => t(`components.panel.VillageF.tab.${props.mission}`))
+/** On voit le héros franchir la porte avant que la pancarte ne tombe. */
+const WIN_MS = 550
+let winTimer: ReturnType<typeof setTimeout> | undefined
 
 let game: ReturnType<typeof mountRaid> | null = null
 
@@ -67,6 +73,10 @@ function start() {
       vigilance: 1 - (store.tags[props.mission] ?? 0) * VF_TAG_SLOWDOWN,
       // la douane retire ou ajoute des rondes
       extra: -(store.customs[props.mission] ?? 0),
+      // la flèche de la porte se range sous le message, quand il y en a un
+      topMargin: () => text.value && !intro.value
+        ? 74
+        : 28,
       sprite: `/shlagemons/${hero.value}/${hero.value}.webp`,
       sound,
       onInfo: (value: { guards: number, lights: number }) => (info.value = value),
@@ -80,7 +90,11 @@ function start() {
       },
       onStrike: (value: boolean) => (canStrike.value = value),
       onEnd: (value: End | null) => {
-        end.value = value
+        clearTimeout(winTimer)
+        if (value?.won)
+          winTimer = setTimeout(() => (end.value = value), WIN_MS)
+        else
+          end.value = value
         calm.stop()
         if (value)
           calm.start()
@@ -120,12 +134,32 @@ useEventListener('keydown', (event: KeyboardEvent) => {
   emit('back')
 }, { capture: true })
 onBeforeUnmount(() => {
+  clearTimeout(winTimer)
   game?.dispose()
   keyboard.stop()
   audio.duckMusic(1)
 })
 
 const move = (dx: number, dz: number) => game?.move(dx, dz)
+function go() {
+  intro.value = false
+  audio.playSynthSfx('vfTap')
+}
+function retry() {
+  intro.value = false
+  game?.retry()
+}
+// La première flèche vaut « Y aller » : le clavier ne bute pas sur la pancarte.
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (intro.value && !paused.value && /^(?:Arrow|[zqsdwa]$)/.test(event.key))
+    intro.value = false
+})
+const PAD = [
+  ['left', -1, 0, '←'],
+  ['down', 0, 1, '↓'],
+  ['up', 0, -1, '↑'],
+  ['right', 1, 0, '→'],
+] as const
 /** Les boutons répondent dès l'appui ; `click` ne sert qu'au clavier. */
 const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && action()
 </script>
@@ -140,11 +174,14 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
         </div>
       </div>
       <span class="raid__info">{{ t(`${k}.info`, { n: info.guards }) }}</span>
+      <button v-tooltip="t(`${k}.restart`)" type="button" class="raid__again" :class="{ invisible: end || intro }" :aria-label="t(`${k}.restart`)" @click="retry">
+        <span class="i-carbon:restart" aria-hidden="true" />
+      </button>
     </div>
     <div data-r="stage" class="raid__stage" :class="{ 'raid__stage--danger': danger }">
       <canvas data-r="canvas" :aria-label="t(`${k}.canvas`)" />
       <p class="raid__msg" aria-live="polite">
-        <span v-if="failed || text">{{ failed ? t(`${k}.noWebgl`) : text }}</span>
+        <span v-if="failed || (text && !intro && !end)">{{ failed ? t(`${k}.noWebgl`) : text }}</span>
       </p>
       <div data-r="exit" class="raid__exit" hidden aria-hidden="true">
         <span class="i-mdi:arrow-right-bold" />
@@ -158,41 +195,93 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
       <div data-r="stick" class="raid__stick" hidden aria-hidden="true">
         <i>▲</i><i>▼</i><i>◀</i><i>▶</i><b />
       </div>
-      <div v-if="end" class="raid__end" :class="{ 'raid__end--lose': !end.won }" data-test="vf-raid-end">
-        <b class="raid__title">{{ t(`${k}.${end.won ? 'won' : 'lost'}`) }}</b>
-        <template v-if="end.won">
-          <span class="raid__stars" :aria-label="t(`${k}.stars`, { n: end.stars })">{{ '★'.repeat(end.stars!) }}{{ '☆'.repeat(3 - end.stars!) }}</span>
-          <span>{{ t(`${k}.back_at_base`, { name: heroName, n: end.time }) }}</span>
-          <span>{{ end.ghost ? `★ ${t(`${k}.ghost`)}` : `☆ ${t(`${k}.spotted`)}` }}</span>
-          <span>{{ end.sweep ? `★ ${t(`${k}.sweep`)}` : `☆ ${t(`${k}.someDown`, { n: end.down, total: end.total })}` }}</span>
-        </template>
-        <span v-else>{{ t(`${k}.caught.${end.reason}`) }}</span>
-        <div class="flex flex-row-reverse flex-wrap justify-center gap-2">
-          <UiButton size="lg" variant="plain" native-type="button" @click="game?.retry()">
-            {{ t(`${k}.restart`) }}
-          </UiButton>
-          <LayoutVillageExit large class="raid__leave" data-test="vf-raid-back" @click="emit('back')" />
-        </div>
+      <div v-if="intro && !failed" class="raid__end raid__end--intro" data-test="vf-raid-intro">
+        <VillageFNotice :title="t(`${k}.intro.title`, { town })">
+          <ul class="raid__rules">
+            <li v-for="rule in ['door', 'light', 'back']" :key="rule">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <g stroke="#15131c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                  <template v-if="rule === 'door'">
+                    <path d="M4 44V14h40v30z" fill="#7a2f4a" />
+                    <path d="M14 44V12h20v32z" fill="#35d07f" />
+                    <path d="M24 38V22m-6 6l6-7 6 7" fill="none" stroke="#06281a" stroke-width="4" />
+                  </template>
+                  <template v-else-if="rule === 'light'">
+                    <path d="M14 20L46 6v36L14 28z" fill="#ffd76a" />
+                    <circle cx="12" cy="18" r="7" fill="#f0b890" />
+                    <path d="M4 15q8-9 16 0zM4 44V30q8-8 16 0v14z" fill="#4a4fa8" />
+                  </template>
+                  <template v-else>
+                    <path d="M4 42h40" />
+                    <path d="M8 40q-4-12 6-12h20q8 0 8 12z" fill="#4a4fa8" />
+                    <circle cx="12" cy="30" r="8" fill="#f0b890" />
+                    <path d="M9 29l4 3m0-3l-4 3" />
+                    <path d="M14 16l2-7 5 4 5-8 3 8 7-3-2 8z" fill="#ffd23f" />
+                  </template>
+                </g>
+              </svg>
+              <span>{{ t(`${k}.intro.${rule}`) }}</span>
+            </li>
+          </ul>
+          <template #actions>
+            <UiButton size="lg" variant="plain" tone="boss" native-type="button" data-test="vf-raid-go" @click="go">
+              {{ t(`${k}.intro.go`) }}
+            </UiButton>
+          </template>
+        </VillageFNotice>
+      </div>
+      <div v-if="end" class="raid__end" data-test="vf-raid-end">
+        <VillageFNotice
+          :title="t(`${k}.${end.won ? 'won' : 'lost'}`)"
+          :mark="end.won ? 'yes' : 'no'"
+          :stars="end.won ? end.stars : undefined"
+          :stars-label="t(`${k}.stars`, { n: end.stars ?? 0 })"
+        >
+          <template v-if="end.won">
+            <span>{{ t(`${k}.back_at_base`, { name: heroName, n: end.time }) }}</span>
+            <span class="raid__why">
+              <span :class="{ 'is-on': end.ghost }">{{ end.ghost ? `★ ${t(`${k}.ghost`)}` : `☆ ${t(`${k}.spotted`)}` }}</span>
+              <span :class="{ 'is-on': end.sweep }">{{ end.sweep ? `★ ${t(`${k}.sweep`)}` : `☆ ${t(`${k}.someDown`, { n: end.down, total: end.total })}` }}</span>
+            </span>
+          </template>
+          <span v-else>{{ t(`${k}.caught.${end.reason}`) }}</span>
+          <template #actions>
+            <!-- Gagné, on rentre ; repéré, on y retourne. -->
+            <UiButton
+              :variant="end.won ? 'plain' : 'outline'"
+              native-type="button"
+              :class="{ raid__second: !end.won }"
+              data-test="vf-raid-back"
+              @click="emit('back')"
+            >
+              <span class="i-carbon:arrow-left" aria-hidden="true" />
+              {{ t('components.layout.VillageExit.label') }}
+            </UiButton>
+            <UiButton
+              :variant="end.won ? 'outline' : 'plain'"
+              native-type="button"
+              :class="{ raid__second: end.won }"
+              @click="retry"
+            >
+              {{ t(`${k}.restart`) }}
+            </UiButton>
+          </template>
+        </VillageFNotice>
       </div>
     </div>
-    <div v-show="!end" class="raid__controls">
-      <UiButton variant="outline" tone="neutral" native-type="button" class="min-h-12" @click="game?.retry()">
-        {{ t(`${k}.restart`) }}
-      </UiButton>
+    <!-- Au clavier, pas de croix : toute la place va à la cour. -->
+    <div v-if="coarse" v-show="!end && !intro" class="raid__controls">
       <div class="raid__pad">
-        <span />
-        <button type="button" :aria-label="t(`${k}.up`)" @pointerdown="move(0, -1)" @click="onKey($event, () => move(0, -1))">
-          ↑
-        </button>
-        <span />
-        <button type="button" :aria-label="t(`${k}.left`)" @pointerdown="move(-1, 0)" @click="onKey($event, () => move(-1, 0))">
-          ←
-        </button>
-        <button type="button" :aria-label="t(`${k}.down`)" @pointerdown="move(0, 1)" @click="onKey($event, () => move(0, 1))">
-          ↓
-        </button>
-        <button type="button" :aria-label="t(`${k}.right`)" @pointerdown="move(1, 0)" @click="onKey($event, () => move(1, 0))">
-          →
+        <button
+          v-for="[name, dx, dz, sign] in PAD"
+          :key="name"
+          type="button"
+          :style="{ gridArea: name }"
+          :aria-label="t(`${k}.${name}`)"
+          @pointerdown="move(dx, dz)"
+          @click="onKey($event, () => move(dx, dz))"
+        >
+          {{ sign }}
         </button>
       </div>
     </div>
@@ -299,6 +388,7 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
+  border: 3px solid #15131c;
   border-radius: 9999px;
   background: #35d07f;
   color: #06281a;
@@ -307,10 +397,6 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
 }
 .raid__exit[hidden] {
   display: none;
-}
-.raid__leave {
-  background: #f4f1ea;
-  color: #1b1b2f;
 }
 .raid__bag {
   position: absolute;
@@ -405,41 +491,76 @@ kbd {
   color: #221a00;
 }
 .raid__end {
+  container-type: size;
   position: absolute;
   inset: 0;
   z-index: 2;
+  display: grid;
+  place-items: center;
+  background: rgb(10 10 30 / 0.55);
+}
+/* Les rondes continuent derrière la consigne : on peut déjà les étudier. */
+.raid__end--intro {
+  background: rgb(10 10 30 / 0.35);
+}
+.raid__rules {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+  text-align: left;
+}
+.raid__rules li {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  gap: 0.625rem;
+}
+.raid__rules svg {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.raid__why {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  background: rgb(10 10 30 / 0.82);
-  text-align: center;
+  gap: 0 0.875rem;
+  font-weight: 600;
+  opacity: 0.8;
 }
-.raid__end--lose {
-  background: rgb(60 0 15 / 0.82);
+.raid__why .is-on {
+  color: #b45309;
+  opacity: 1;
 }
-.raid__title {
-  font-size: 2rem;
-  font-weight: 900;
+.raid__end .raid__second {
+  border: 2px solid #15131c;
+  color: #15131c;
 }
-.raid__stars {
-  color: #fbbf24;
-  font-size: 2rem;
-  letter-spacing: 0.25rem;
+.raid__again {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -0.25rem -0.25rem -0.25rem 0;
+  border: 0;
+  border-radius: 0.625rem;
+  background: rgb(128 128 150 / 0.18);
+  color: inherit;
+  font-size: 1.125rem;
+  cursor: pointer;
 }
 .raid__controls {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0 0.25rem;
+  justify-content: center;
 }
 .raid__pad {
   display: grid;
-  grid-template-columns: repeat(3, 3.25rem);
-  grid-template-rows: repeat(2, 2.75rem);
+  grid-template:
+    '. up .' 2.75rem
+    'left down right' 2.75rem / 4rem 4rem 4rem;
   gap: 0.25rem;
 }
 .raid__pad button {
@@ -451,10 +572,23 @@ kbd {
   font-weight: 700;
   cursor: pointer;
 }
-/* fenêtre basse : la cour d'abord */
+/* fenêtre basse : la cour d'abord, les flèches sur une ligne */
 @container (max-height: 28rem) {
+  .raid__controls {
+    justify-content: stretch;
+  }
   .raid__pad {
-    grid-template-rows: repeat(2, 2.5rem);
+    width: 100%;
+    grid-template: 'left down up right' 2.75rem / 1fr 1fr 1fr 1fr;
+  }
+}
+@container (max-height: 21rem) {
+  .raid__rules {
+    gap: 0.125rem;
+  }
+  .raid__rules svg {
+    width: 1.875rem;
+    height: 1.875rem;
   }
 }
 .raid :deep(.shake) {

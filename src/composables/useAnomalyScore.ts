@@ -11,10 +11,16 @@ import { isLowPowerDevice } from '~/utils/lowPower'
  */
 export const SCORE_FOLLOWS_SETTINGS: InjectionKey<boolean> = Symbol('score-follows-settings')
 
+/** Part du volume de la musique gardée sous une scène qui suit les réglages. */
+const UNDER_SCENE = 0.45
+/** Durée de l'accord du titre : il est dans une autre tonalité que la musique. */
+const TITLE_SECONDS = 3
+
 /**
  * Son de la cinématique de l'anomalie. Il est obligatoire : il joue à son propre
  * volume, même musique et effets coupés, sans lire ni changer les réglages du
- * joueur. La musique du jeu est mise en pause pendant la séquence. Sans contexte
+ * joueur. La musique du jeu est mise en pause pendant la séquence ; avec
+ * `SCORE_FOLLOWS_SETTINGS`, elle reste dessous, en sourdine. Sans contexte
  * audio (SSR, tests) les méthodes sont des no-op.
  *
  * Le contexte de Howler n'existe qu'après le premier son chargé : à défaut on
@@ -44,6 +50,7 @@ export function useAnomalyScore(options: { precompute?: boolean } = {}): Anomaly
   let held = false
   let watchdog: ReturnType<typeof setInterval> | undefined
   let paused = false
+  let titleTimer: ReturnType<typeof setTimeout> | undefined
 
   // Un changement de zone ou de dialogue peut lancer un autre morceau par-dessus.
   watch(() => audio.currentMusic, () => {
@@ -108,8 +115,13 @@ export function useAnomalyScore(options: { precompute?: boolean } = {}): Anomaly
     wake()
     watchFreeze()
     release = keepAudioAwake()
-    audio.pauseMusic()
-    paused = true
+    if (follows) {
+      audio.duckMusic(UNDER_SCENE)
+    }
+    else {
+      audio.pauseMusic()
+      paused = true
+    }
     score = createAnomalyScore(
       ctx,
       destination,
@@ -131,6 +143,8 @@ export function useAnomalyScore(options: { precompute?: boolean } = {}): Anomaly
     if (out) {
       const last = out
       out = null
+      clearTimeout(titleTimer)
+      audio.duckMusic(1, Math.max(fade, 0.4))
       setTimeout(() => last.disconnect(), fade * 1000 + 600)
     }
     if (paused) {
@@ -144,6 +158,16 @@ export function useAnomalyScore(options: { precompute?: boolean } = {}): Anomaly
     }
   }
 
+  /** Le titre tombe : la musique s'efface le temps de son accord. */
+  function boom() {
+    score?.boom()
+    if (!out)
+      return
+    audio.duckMusic(0, 0.15)
+    clearTimeout(titleTimer)
+    titleTimer = setTimeout(() => audio.duckMusic(UNDER_SCENE, 1.2), TITLE_SECONDS * 1000)
+  }
+
   return {
     start,
     hold,
@@ -153,7 +177,7 @@ export function useAnomalyScore(options: { precompute?: boolean } = {}): Anomaly
     duck: seconds => score?.duck(seconds),
     cut: () => score?.cut(),
     music: (...args) => score?.music(...args),
-    boom: () => score?.boom(),
+    boom,
     riser: beats => score?.riser(beats),
     tone: (...args) => score?.tone(...args),
     kick: (vol, at) => score?.kick(vol, at),

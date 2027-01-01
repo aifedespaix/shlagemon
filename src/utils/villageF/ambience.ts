@@ -143,10 +143,13 @@ function brownNoise(ctx: BaseAudioContext): AudioBuffer {
   return buffer
 }
 
+/** L'ambiance reste sous les bruitages et la musique. */
+const BACKGROUND = 0.4
+
 export function startAmbience(ctx: BaseAudioContext, destination: AudioNode, volume: number, place: VfPlace) {
   const out = ctx.createGain()
   out.gain.value = 0
-  out.gain.setTargetAtTime(volume, ctx.currentTime, 0.3)
+  out.gain.setTargetAtTime(volume * BACKGROUND, ctx.currentTime, 0.3)
   out.connect(destination)
   const sources: AudioScheduledSourceNode[] = []
   const timers = new Set<ReturnType<typeof setTimeout>>()
@@ -206,7 +209,7 @@ export function startAmbience(ctx: BaseAudioContext, destination: AudioNode, vol
 
   return {
     setVolume(value: number) {
-      out.gain.setTargetAtTime(value, ctx.currentTime, 0.1)
+      out.gain.setTargetAtTime(value * BACKGROUND, ctx.currentTime, 0.1)
     },
     /** S'éteint en fondu, puis libère tout. */
     stop() {

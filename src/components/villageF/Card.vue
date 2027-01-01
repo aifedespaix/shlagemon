@@ -57,7 +57,9 @@ const star = computed(() => {
       <dl>
         <div class="wide">
           <dt>{{ t(`${k}.name`) }}</dt>
-          <dd>{{ traveller.mon.name }}</dd>
+          <dd class="who">
+            {{ traveller.mon.name }}
+          </dd>
         </div>
         <div :class="{ mark: marked('type') }">
           <dt>{{ t(`${k}.type`) }}</dt>
@@ -394,5 +396,11 @@ dd {
 }
 :global(html.reduce-motion .card .stamp) {
   animation: none !important;
+}
+/* Un nom long se resserre plutôt que de laisser une lettre seule. */
+dd.who {
+  letter-spacing: -0.035em;
+  overflow-wrap: normal;
+  hyphens: auto;
 }
 </style>

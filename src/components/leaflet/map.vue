@@ -9,7 +9,7 @@ import { computed, onBeforeUnmount, onMounted, ref, toRef, unref, watch } from '
 import { useLeafletMap } from '~/composables/leaflet/useLeafletMap'
 import { useMapMarkers } from '~/composables/leaflet/useMapMarkers'
 import { buildNextStepPath, buildVillagePath, buildZigzagPath, roundPath, useMapPaths } from '~/composables/leaflet/useMapPaths'
-import { VF_POSITION } from '~/data/villageF'
+import { VF_BEACH_LAT, VF_POSITION } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -30,8 +30,6 @@ const emit = defineEmits<{
   /** Touch: a zone was tapped once (info to show), or `null` when the player taps elsewhere. */
   (e: 'preview', preview: { id: ZoneId, html: string, locked: boolean } | null): void
 }>()
-
-/** L'île du Village F, à l'est de la carte. */
 
 const anomaly = useAnomalyStore()
 const travel = useZoneTravelStore()
@@ -268,6 +266,37 @@ onMounted(() => {
     captionId = null
   }
 
+  /** La plage d'embarquement : du port jusqu'ici, c'est encore la terre ferme. */
+  const onLand = (point: PathPoint) => point[0] > VF_BEACH_LAT
+  const landings = new WeakMap<TravelPart, TravelPart[]>()
+  /** Une traversée commence (ou finit) à pied, entre le port et la plage. */
+  function fromBeach(part: TravelPart): TravelPart[] {
+    if (part.kind !== 'sea')
+      return [part]
+    let parts = landings.get(part)
+    if (!parts) {
+      const [a, b] = part.points
+      const f = (VF_BEACH_LAT - a[0]) / (b[0] - a[0])
+      const beach: PathPoint = [VF_BEACH_LAT, a[1] + (b[1] - a[1]) * f]
+      parts = [
+        {
+          kind: onLand(a)
+            ? 'wild'
+            : 'sea',
+          points: [a, beach],
+        },
+        {
+          kind: onLand(a)
+            ? 'sea'
+            : 'wild',
+          points: [beach, b],
+        },
+      ]
+      landings.set(part, parts)
+    }
+    return parts
+  }
+
   travel.registerMap({
     map,
     center: (point: PathPoint) => map.panTo(point, { animate: false }),
@@ -276,7 +305,7 @@ onMounted(() => {
     })),
     trace: (parts: TravelPart[], walked: number) => {
       let done = 0
-      parts.forEach((part, i) => {
+      parts.flatMap(fromBeach).forEach((part, i) => {
         const len = pathLength(part.points)
         const local = Math.min(1, Math.max(0, (walked - done) / (len || 1)))
         done += len
@@ -300,7 +329,8 @@ onMounted(() => {
       })
       walker.bringToFront()
     },
-    walker: (point: PathPoint | null, atSea = false, west = false) => {
+    walker: (point: PathPoint | null, crossing = false, west = false) => {
+      const atSea = crossing && !!point && !onLand(point)
       if (!point || atSea)
         walker.remove()
       if (!point || !atSea)

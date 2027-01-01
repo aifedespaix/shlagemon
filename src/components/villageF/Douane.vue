@@ -97,6 +97,8 @@ function later(ms: number, run: () => void) {
   pending.push(setTimeout(run, ms))
 }
 onBeforeUnmount(hush)
+// Carte ou dialogue par-dessus : le voyageur se tait.
+watch(inject('vf-paused', ref(false)), hold => hold && hush())
 
 function speak(text: string, delay: number) {
   hush()
@@ -176,6 +178,7 @@ function ask(id: AskId) {
 }
 
 function checkDex() {
+  hush()
   talk.value = talk.value === 'dex'
     ? (seen.value.at(-1) ?? 'hello')
     : 'dex'
@@ -283,11 +286,13 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
             {{ t(`${k}.${fired ? 'fired' : 'kept'}`) }}
           </p>
           <div class="notice__actions">
-            <UiButton variant="outline" native-type="button" class="notice__again min-h-11" @click="start">
-              {{ t(`${k}.restart`) }}
+            <!-- Comme ailleurs au village : réussi, on rentre ; viré, on retente. -->
+            <UiButton :variant="fired ? 'outline' : 'plain'" native-type="button" class="min-h-11" :class="{ notice__again: fired }" data-test="vf-douane-back" @click="emit('back')">
+              <span class="i-carbon:arrow-left" aria-hidden="true" />
+              {{ t('components.layout.VillageExit.label') }}
             </UiButton>
-            <UiButton variant="plain" native-type="button" class="min-h-11" data-test="vf-douane-back" @click="emit('back')">
-              {{ t(`${k}.back`) }}
+            <UiButton :variant="fired ? 'plain' : 'outline'" native-type="button" class="min-h-11" :class="{ notice__again: !fired }" @click="start">
+              {{ t(`${k}.restart`) }}
             </UiButton>
           </div>
         </template>

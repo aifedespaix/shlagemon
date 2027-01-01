@@ -3,7 +3,8 @@ import type { VfMissionId } from '~/data/villageF'
 import type { VfPlace } from '~/utils/villageF/ambience'
 import { SCORE_FOLLOWS_SETTINGS } from '~/composables/useAnomalyScore'
 import { getCharacterTrack } from '~/data/music'
-import { VF_BOTTLE_WINS, VF_MISSIONS } from '~/data/villageF'
+import { VF_BOTTLE_WINS, VF_MISSIONS, VF_POSITION } from '~/data/villageF'
+import { isMotionReduced } from '~/utils/motion'
 
 /**
  * « Village F » : l'île de la Résistance Shlag. C'est un lieu à part entière
@@ -30,9 +31,19 @@ const view = ref<View>({
         ? 'landing'
         : 'hub',
 })
+/** La carte s'ouvre là où l'on est, puis glisse jusqu'à l'île qu'on vient de capter. */
 function seeMap() {
   panel.reset()
-  layout.openMap()
+  if (!layout.openMap())
+    return
+  setTimeout(() => {
+    const map = travel.api?.map
+    if (!layout.mapOpen || travel.active || !map?.getSize().x)
+      return
+    map.panTo([...VF_POSITION], isMotionReduced()
+      ? { animate: false }
+      : { duration: 1.1, easeLinearity: 0.3 })
+  }, 500)
 }
 const back = () => (view.value = { name: 'hub' })
 
@@ -150,7 +161,7 @@ function aim(event: PointerEvent) {
             <VillageFRadio v-if="vf.bottle >= VF_BOTTLE_WINS" mission="signal" @back="vf.signal ? seeMap() : leave()" />
             <div v-else class="relative flex flex-1 items-center justify-center overflow-hidden rounded-xl">
               <VillageFBeach />
-              <p class="relative m-4 max-w-sm rounded-xl bg-white px-4 py-3 text-center text-gray-900 font-semibold dark:bg-gray-900 dark:text-white">
+              <p class="relative m-4 max-w-sm self-start rounded-xl bg-white px-4 py-3 text-center text-gray-900 font-semibold dark:bg-gray-900 dark:text-white">
                 {{ t('components.panel.VillageF.silence') }}
               </p>
             </div>
