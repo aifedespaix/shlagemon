@@ -1,15 +1,34 @@
 minimumReleaseAgeExcludePrune: true
+
 trustPolicy: no-downgrade
+# Versions publiées à la main par leurs auteurs, alors que d'autres versions du paquet
+# ont une preuve de provenance : pnpm les prend à tort pour un détournement.
+trustPolicyExclude:
+  - '@oxc-resolver/binding-darwin-arm64@4.2.0'
+  - '@oxc-resolver/binding-darwin-x64@4.2.0'
+  - '@oxc-resolver/binding-linux-arm64-gnu@4.2.0'
+  - '@oxc-resolver/binding-linux-x64-gnu@4.2.0'
+  - '@oxc-resolver/binding-win32-arm64-msvc@4.2.0'
+  - '@oxc-resolver/binding-win32-x64-msvc@4.2.0'
+  - '@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1'
+  - chokidar@4.0.3
+  - semver@6.3.1
+  - undici-types@6.21.0
+# Réglages ici, et non dans .npmrc ou package.json : pnpm 11 et plus ne les y lit plus.
+shamefullyHoist: true
 shellEmulator: true
 packages: []
 
-ignoredBuiltDependencies:
-  - vue-demi
+overrides:
+  unplugin: 'catalog:build'
+  vite: 'catalog:build'
+  vite-plugin-inspect: 'catalog:build'
 
-onlyBuiltDependencies:
-  - cypress
-  - esbuild
-  - simple-git-hooks
+allowBuilds:
+  cypress: true
+  esbuild: true
+  simple-git-hooks: true
+  vue-demi: false
 
 catalogs:
   build:
