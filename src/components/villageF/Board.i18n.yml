@@ -1,0 +1,34 @@
+fr:
+  story:
+    paume: 'Bavardella a pris l’arène, Proute gueule sur la place et les affiches poussent sur tous les murs. Le village ? Il a « choisi », paraît-il.'
+    boule: 'Les fachos tiennent la cour de Sux-Mais-Bouls et comptent tout ce qui passe, y compris les boules. Personne n’entre sans brassard.'
+  todo: Ta mission
+  step:
+    radio: Écoute leur radio
+    ground: '{zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures'
+    raid: Infiltre la cour (le raid)
+  bonus: 'En option : la douane et le mur rendent le raid plus facile.'
+  after: Après le raid
+  reward:
+    clean: Plus un fasciste ni une affiche au village
+    arena: Le professeur Merdant reprend l’arène
+    shop: 'Boutique du village : -20 %, pour de bon'
+    flag: Ton fanion monte au mât du Village F
+  ok: Compris
+en:
+  story:
+    paume: 'Bavardella took the arena, Proute is yelling in the square and posters sprout on every wall. The village “chose” this, apparently.'
+    boule: 'The fascists hold the yard of Sux-Mais-Bouls and count everything that goes by, balls included. Nobody gets in without an armband.'
+  todo: Your mission
+  step:
+    radio: Listen to their radio
+    ground: '{zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches'
+    raid: Sneak into the yard (the raid)
+  bonus: 'Optional: the border and the wall make the raid easier.'
+  after: After the raid
+  reward:
+    clean: Not one fascist or poster left in the village
+    arena: Professor Merdant gets the arena back
+    shop: 'Village shop: 20% off, for good'
+    flag: Your flag goes up in Village F
+  ok: Got it

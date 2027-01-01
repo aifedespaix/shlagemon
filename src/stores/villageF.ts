@@ -30,6 +30,8 @@ export const useVillageFStore = defineStore('villageF', () => {
   const bottle = ref(0)
   const signal = ref(false)
   const landed = ref(false)
+  /** Missions dont l'affiche s'est déjà ouverte toute seule. */
+  const briefed = ref<Partial<Record<VfMissionId, boolean>>>({})
   /** La traversée en bateau ne se joue qu'une fois. */
   const sailed = ref(false)
   // Une partie d'avant la découverte, déjà passée par la radio, connaît l'île.
@@ -97,6 +99,7 @@ export const useVillageFStore = defineStore('villageF', () => {
     signal.value = false
     landed.value = false
     sailed.value = false
+    briefed.value = {}
   }
 
   return {
@@ -104,6 +107,7 @@ export const useVillageFStore = defineStore('villageF', () => {
     signal,
     landed,
     sailed,
+    briefed,
     found,
     arrived,
     tags,

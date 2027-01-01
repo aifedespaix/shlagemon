@@ -588,6 +588,7 @@ declare global {
   const useVillageExitStore: typeof import('./stores/villageExit').useVillageExitStore
   const useVillageFStore: typeof import('./stores/villageF').useVillageFStore
   const useVillageFWaves: typeof import('./composables/useVillageFWaves').useVillageFWaves
+  const useVillageOccupation: typeof import('./composables/useVillageOccupation').useVillageOccupation
   const useVillageProgress: typeof import('./composables/useVillageProgress').useVillageProgress
   const useVirtualList: typeof import('@vueuse/core').useVirtualList
   const useWakeLock: typeof import('@vueuse/core').useWakeLock
@@ -1454,6 +1455,7 @@ declare module 'vue' {
     readonly useVillageExitStore: UnwrapRef<typeof import('./stores/villageExit')['useVillageExitStore']>
     readonly useVillageFStore: UnwrapRef<typeof import('./stores/villageF')['useVillageFStore']>
     readonly useVillageFWaves: UnwrapRef<typeof import('./composables/useVillageFWaves')['useVillageFWaves']>
+    readonly useVillageOccupation: UnwrapRef<typeof import('./composables/useVillageOccupation')['useVillageOccupation']>
     readonly useVillageProgress: UnwrapRef<typeof import('./composables/useVillageProgress')['useVillageProgress']>
     readonly useVirtualList: UnwrapRef<typeof import('@vueuse/core')['useVirtualList']>
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>

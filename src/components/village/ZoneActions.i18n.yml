@@ -7,6 +7,7 @@ fr:
   eggSpecies: 'Voir les Shlagémons possibles dans {egg}'
   arena: Arène
   arenaHint: Affronter le champion pour un badge
+  arenaOccupiedHint: 'Occupée : {name} t’attend'
   challenge: Défi d'arène
   challengeHint: Adversaires renforcés, boîtes à gagner ({n}/3)
   dojo: Dojo
@@ -51,6 +52,7 @@ en:
   eggSpecies: 'See the Shlagemons that can hatch from {egg}'
   arena: Arena
   arenaHint: Face the champion for a badge
+  arenaOccupiedHint: 'Occupied: {name} is waiting'
   challenge: Arena challenge
   challengeHint: Stronger opponents, loot boxes to win ({n}/3)
   dojo: Dojo

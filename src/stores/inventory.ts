@@ -113,7 +113,7 @@ export const useInventoryStore = defineStore('inventory', () => {
       return false
     if (item.unique && owns(id))
       return false
-    const cost = (item.price ?? 0) * qty
+    const cost = useVillageOccupation().priceOf(item) * qty
     if (item.currency === 'shlagidiamond') {
       if (game.shlagidiamond < cost)
         return false

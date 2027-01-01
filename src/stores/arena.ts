@@ -1,5 +1,6 @@
 import type { Arena, BaseShlagemon, DexShlagemon } from '~/type'
 import { defineStore } from 'pinia'
+import { occupations } from '~/data/villageOccupation'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { challengeProfile } from '~/utils/arenaChallenge'
 import { cloneDexShlagemon } from '~/utils/clone'
@@ -47,6 +48,16 @@ export const useArenaStore = defineStore('arena', () => {
     else
       dex.resumeEffects()
   }, { flush: 'sync' })
+
+  /** Le fasciste qui tient cette arène tant que son village est occupé. */
+  const occupier = computed(() => {
+    const occupation = Object.values(occupations).find(o => o.arena === arenaData.value?.id)
+    if (!occupation || !useAnomalyStore().active || useVillageFStore().raid[occupation.mission])
+      return undefined
+    return occupation.keeper
+  })
+  /** Qui tient l'arène : le professeur, ou l'occupant. */
+  const keeper = computed(() => occupier.value ?? arenaData.value?.character)
 
   /** Remet le Shlagémon principal d'avant l'arène, s'il existe encore. */
   function restoreMain() {
@@ -221,6 +232,8 @@ export const useArenaStore = defineStore('arena', () => {
   }
 
   return {
+    occupier,
+    keeper,
     team,
     enemyTeam,
     lineup,

@@ -22,6 +22,7 @@ const { width } = useElementSize(root)
 const wide = computed(() => width.value >= 720)
 
 const data = computed(() => arena.arenaData)
+const keeper = computed(() => arena.keeper!)
 const progress = useZoneProgressStore()
 const zone = useZoneStore()
 const isChallenge = computed(() => arena.challenge > 0)
@@ -81,11 +82,14 @@ function start() {
       <section class="main">
         <div class="leader">
           <div class="avatar">
-            <CharacterImage :id="data.character.id" :alt="data.character.name" :icon="data.character.icon" class="object-contain" />
+            <CharacterImage :id="keeper.id" :alt="keeper.name" :icon="keeper.icon" class="object-contain" />
           </div>
           <div class="bubble">
-            <strong>{{ data.character.name }}</strong>
-            <p v-if="isChallenge">
+            <strong>{{ keeper.name }}</strong>
+            <p v-if="arena.occupier">
+              {{ t(`data.villageOccupation.arena.${isChallenge ? 'challenge' : firstVisit ? 'intro' : 'back'}`, { levelCap: data.badge.levelCap }) }}
+            </p>
+            <p v-else-if="isChallenge">
               {{ t('components.arena.Hub.challengeIntro') }}
             </p>
             <p v-else>

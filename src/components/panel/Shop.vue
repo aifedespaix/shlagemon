@@ -5,6 +5,7 @@ const panel = useMainPanelStore()
 const game = useGameStore()
 const { t } = useI18n()
 const { fmt } = useNumberFormat()
+const { freed, priceOf } = useVillageOccupation()
 
 const {
   selectedItem,
@@ -79,6 +80,12 @@ function balanceFor(currency: string | undefined) {
   }
 }
 
+/** Les articles au prix du village : remise une fois libéré. */
+const pricedItems = computed(() => visibleItems.value.map(item => ({
+  ...item,
+  price: priceOf(item),
+})))
+
 function canAfford(item: { price?: number, currency?: string }) {
   return balanceFor(item.currency) >= (item.price ?? 0)
 }
@@ -113,6 +120,10 @@ function closeShop() {
         @category="pickCategory"
       />
 
+      <p v-if="freed" class="px-2 pb-1 text-center text-xs text-green-700 font-bold dark:text-green-400">
+        {{ t('components.panel.Shop.freed') }}
+      </p>
+
       <!-- Liste d'articles : une colonne, grosses cartes tactiles -->
       <p v-if="!visibleItems.length" class="px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
         {{ t('components.panel.Shop.empty') }}
@@ -123,7 +134,7 @@ function closeShop() {
         md="grid grid-cols-2 auto-rows-min"
       >
         <ShopItemCard
-          v-for="item in visibleItems"
+          v-for="item in pricedItems"
           :key="item.id"
           :item="item"
           :affordable="canAfford(item)"

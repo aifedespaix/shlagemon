@@ -1672,6 +1672,7 @@ components:
         priceDesc: Prix décroissant
         name: Nom
       hideLowerShort: Masquer les inférieures
+      freed: 'Village libéré : -20 % sur tout'
     Village:
       exit: Quitter le Village
       back: Retour à {zone}
@@ -3357,6 +3358,7 @@ components:
       palombiereHint: Le poste de tri d’Éric Zemmerde
       rematch: Revanche contre {label}
       rematchHint: Une équipe à ton niveau et à ta rareté
+      arenaOccupiedHint: 'Occupée : {name} t’attend'
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -8091,6 +8093,24 @@ components:
         radio: Écoute d’abord leur radio. On ne débarque pas au pif.
         boat: 'Pas encore. À {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
         freed: Ce village est déjà repris. Plus rien à préparer.
+      board: L’affiche du village
+    Board:
+      story:
+        paume: Bavardella a pris l’arène, Proute gueule sur la place et les affiches poussent sur tous les murs. Le village ? Il a « choisi », paraît-il.
+        boule: Les fachos tiennent la cour de Sux-Mais-Bouls et comptent tout ce qui passe, y compris les boules. Personne n’entre sans brassard.
+      todo: Ta mission
+      step:
+        radio: Écoute leur radio
+        ground: '{zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures'
+        raid: Infiltre la cour (le raid)
+      bonus: 'En option : la douane et le mur rendent le raid plus facile.'
+      after: Après le raid
+      reward:
+        clean: Plus un fasciste ni une affiche au village
+        arena: Le professeur Merdant reprend l’arène
+        shop: 'Boutique du village : -20 %, pour de bon'
+        flag: Ton fanion monte au mât du Village F
+      ok: Compris
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -14278,6 +14298,30 @@ data:
     decor-lavalamp: 'Chambre : lampe à lave'
     decor-slot: 'Chambre : bandit manchot'
     decor-jacuzzi: 'Chambre : jacuzzi'
+  villageOccupation:
+    banner: Village occupé
+    free: Libérer
+    poster:
+      clean:
+        title: Une Paume propre, c’est une Paume sans toi
+        sign: 'Signé : la team (Marine a validé)'
+      chief:
+        title: Le chef a toujours raison
+        sign: Surtout quand il se trompe
+      level:
+        title: Les bas niveaux, dehors
+        sign: Le chef est niveau 4
+      before:
+        title: C’était mieux avant
+        sign: Avant quoi ? On y travaille
+    thug:
+      pascal-proute: On est en direct ! Un dresseur sans brassard ! Coupez-lui le micro. Et la pub !
+      thais-descufion: Rentre à la maison, une vraie Paume reste au foyer. Ma formation est à 97 € par mois.
+      eric-zemmerde: Ton Shlagédex est un faux. Il manque des pages. Les miennes.
+    arena:
+      intro: Salut la team ! Regardez le touriste et ses bêtes de gouttière. Si tu gagnes, tu captureras jusqu’au niveau {levelCap}. Tu gagneras pas, Marine l’a dit.
+      back: Encore toi ? Je filme, la team adore les losers. Jusqu’au niveau {levelCap}, tu dis ? Abonne-toi d’abord.
+      challenge: Un défi ? J’ai un programme pour ça. Il est en cours de chargement. En attendant, t’es nul.
 layouts:
   NotFound:
     not-found: Page introuvable

@@ -2,6 +2,7 @@
 import type { SavageZoneId } from '~/type'
 import { getArenaByZoneId } from '~/data/arenas'
 import { getMiniGame } from '~/data/minigames'
+import { OCCUPATION_POSTERS } from '~/data/villageOccupation'
 import { miniGameEgg } from '~/utils/villagePlaces'
 
 const zone = useZoneStore()
@@ -13,6 +14,7 @@ const arena = useArenaStore()
 const dialog = useDialogStore()
 const player = usePlayerStore()
 const { t } = useI18n()
+const { occupation } = useVillageOccupation()
 
 const hasKing = computed(() =>
   zone.current.type === 'sauvage'
@@ -267,7 +269,7 @@ function openLaboratory() {
         tone="red"
         icon="i-mdi:sword-cross"
         :label="arenaCompleted ? t('components.village.ZoneActions.challenge') : t('components.village.ZoneActions.arena')"
-        :hint="arenaCompleted ? t('components.village.ZoneActions.challengeHint', { n: Math.min(3, progress.getChallengeCleared(zone.current.id)) }) : t('components.village.ZoneActions.arenaHint')"
+        :hint="occupation ? t('components.village.ZoneActions.arenaOccupiedHint', { name: occupation.keeper.name }) : arenaCompleted ? t('components.village.ZoneActions.challengeHint', { n: Math.min(3, progress.getChallengeCleared(zone.current.id)) }) : t('components.village.ZoneActions.arenaHint')"
         :disabled="arena.inBattle"
         @click="openArena"
       />
@@ -410,6 +412,10 @@ function openLaboratory() {
         :disabled="arena.inBattle"
         @click="openLaboratory"
       />
+    </div>
+    <!-- Un mur d'affiches, collé sous les lieux du village occupé. -->
+    <div v-if="occupation" class="grid grid-cols-3 gap-2 px-1 py-2" aria-hidden="true">
+      <VillagePoster v-for="poster in OCCUPATION_POSTERS.slice(1)" :key="poster" :poster="poster" />
     </div>
     <EggMonsModal />
   </div>

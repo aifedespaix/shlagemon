@@ -6,6 +6,7 @@ fr:
   notEnough: Pas assez de fonds pour cette quantité
   categories: Catégories
   exit: Quitter la boutique
+  freed: 'Village libéré : -20 % sur tout'
   bought: 'Vous avez acheté {qty} × {item} pour {cost} {currency}'
   search: Rechercher un article
   sortLabel: Trier
@@ -24,6 +25,7 @@ fr:
     activable: Activable
     battle: Combat
 en:
+  freed: 'Village freed: 20% off everything'
   title: Shop
   details: Details
   buy: 'Buy x{qty} for'

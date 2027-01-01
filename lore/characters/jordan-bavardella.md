@@ -42,6 +42,10 @@ chiffre exact.
   les types et la composition contre l'arène.
 - Groupe du comptoir : ragots sur ses vidéos et son absence à Bruxelles.
 
+- Village Paumé du cul occupé (anomalie, avant le raid) : il tient l'arène à la
+  place du professeur, se filme et insulte le joueur (« la team adore les
+  losers »). Textes : `src/data/villageOccupation.i18n.yml`.
+
 ## 6. Relations
 
 - Marine Lahaine : sa patronne, elle écrit ses réponses.

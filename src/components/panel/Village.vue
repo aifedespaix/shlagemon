@@ -16,6 +16,9 @@ const interfaceStore = useInterfaceStore()
 const { t } = useI18n()
 const ui = useUIStore()
 const { showVillagesOnMap } = storeToRefs(interfaceStore)
+const { occupation } = useVillageOccupation()
+/** Le fasciste qui parle, touché dans le bandeau ou sur la carte. */
+const speaker = ref('')
 
 const mapRef = ref<InstanceType<typeof VillageMap> | null>(null)
 const activePoiId = ref<string | null>(null)
@@ -46,6 +49,7 @@ function goNext() {
 
 watch(() => zone.current.id, () => {
   activePoiId.value = null
+  speaker.value = ''
 })
 
 const hasKing = computed(() =>
@@ -163,6 +167,7 @@ function leaveVillage() {
     <!-- Desktop: same header as the fight. Mobile: the zone bar at the bottom, like in the fight. -->
     <ZoneHeader v-if="!ui.isMobile" />
     <QuestTracker />
+    <VillageOccupationBanner v-if="occupation" v-model:speaker="speaker" :occupation="occupation" />
     <div
       v-if="showVillagesOnMap"
       class="relative w-full flex-1 overflow-hidden"
@@ -174,7 +179,9 @@ function leaveVillage() {
         :village="zone.current as VillageZone"
         :active-poi-id="activePoiId"
         class="w-full flex-1"
+        :occupation="occupation"
         @select="onPoi"
+        @thug="speaker = $event"
       />
     </div>
     <div v-else class="tiny-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
