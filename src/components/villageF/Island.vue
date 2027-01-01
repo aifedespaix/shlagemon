@@ -35,7 +35,7 @@ type PlaceId = 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier'
 
 const townName = (id: VfMissionId) => t(zonesData.find(z => z.id === VF_MISSIONS.find(m => m.id === id)!.village)!.name)
 /** Les villages repris, dans l'ordre de la carte : leurs fanions sont au mât. */
-const freed = computed(() => VF_MISSIONS.filter(m => vf.raid[m.id]).map(m => m.id as string))
+const freed = computed(() => VF_MISSIONS.filter(m => vf.free(m.id)).map(m => m.id as string))
 const mission = computed(() => {
   const id = target.value
   return {
@@ -44,6 +44,7 @@ const mission = computed(() => {
     heard: !!vf.radio[id],
     ready: vf.ready(id),
     stars: vf.raid[id] ?? 0,
+    free: vf.free(id),
     guards: vfGuards(id),
     guardsNow: vfGuards(id, vf.customs[id] ?? 0),
     tags: vf.tags[id] ?? 0,
@@ -53,8 +54,8 @@ const zoneName = computed(() => t(zonesData.find(z => z.id === mission.value.zon
 
 /** Ce qu'il reste à faire pour le village choisi. */
 const step = computed<'radio' | 'ground' | 'wall' | 'douane' | 'boat' | 'next' | 'done'>(() => {
-  if (mission.value.stars) {
-    return vf.allFreed
+  if (mission.value.free) {
+    return vf.freedCount === VF_MISSIONS.length
       ? 'done'
       : 'next'
   }
@@ -100,7 +101,7 @@ watch([target, paused, warMap], () => {
     vf.warSeen = true
     warMap.value = true
   }
-  else if (!vf.briefed[target.value] && !vf.raid[target.value]) {
+  else if (!vf.briefed[target.value] && !vf.free(target.value)) {
     board.value = true
   }
 }, { immediate: true })
@@ -129,7 +130,7 @@ watch([target, step], () => (refusal.value = ''))
 
 const places = computed(() => {
   const m = mission.value
-  const prep = !m.heard || !!m.stars
+  const prep = !m.heard || m.free
   return ([
     {
       id: 'radio',
@@ -166,9 +167,9 @@ const places = computed(() => {
     },
     {
       id: 'boat',
-      locked: !m.ready && !m.stars,
-      done: !!m.stars,
-      note: m.stars
+      locked: !m.ready && !m.free,
+      done: m.free,
+      note: m.free
         ? '★'.repeat(m.stars) + '☆'.repeat(3 - m.stars)
         : '',
     },
@@ -286,8 +287,8 @@ function act() {
 <template>
   <div class="island">
     <div class="towns">
-      <button type="button" class="town town--on town--war" :class="{ 'town--free': mission.stars }" data-test="vf-war" @click="warMap = true">
-        <span :class="mission.stars ? 'i-mdi:check-circle' : 'i-mdi:flag'" aria-hidden="true" />
+      <button type="button" class="town town--on town--war" :class="{ 'town--free': mission.free }" data-test="vf-war" @click="warMap = true">
+        <span :class="mission.free ? 'i-mdi:check-circle' : 'i-mdi:flag'" aria-hidden="true" />
         <span class="town__name">{{ townName(target) }}</span>
         <span class="town__count">
           <span class="i-mdi:map" aria-hidden="true" />

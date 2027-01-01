@@ -415,6 +415,7 @@ declare module 'vue' {
     QuestPanel: typeof import('./components/quest/Panel.vue')['default']
     QuestPlaces: typeof import('./components/quest/Places.vue')['default']
     QuestProgress: typeof import('./components/quest/Progress.vue')['default']
+    QuestRetake: typeof import('./components/quest/Retake.vue')['default']
     QuestRewardChips: typeof import('./components/quest/RewardChips.vue')['default']
     QuestSeriesCard: typeof import('./components/quest/SeriesCard.vue')['default']
     QuestStep: typeof import('./components/quest/Step.vue')['default']

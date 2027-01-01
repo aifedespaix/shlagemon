@@ -5,6 +5,7 @@ fr:
   stars: '{n} étoiles sur 3'
   state:
     held: Occupé
+    fallen: Retombé
     going: En cours
     freed: Libéré
 en:
@@ -14,5 +15,6 @@ en:
   stars: '{n} stars out of 3'
   state:
     held: Occupied
+    fallen: Fell back
     going: Under way
     freed: Free

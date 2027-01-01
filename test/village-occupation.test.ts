@@ -1,7 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { useVillageOccupation } from '~/composables/useVillageOccupation'
-import { VF_MISSIONS, VF_YARDS, vfWildZone } from '~/data/villageF'
+import { VF_MISSIONS, VF_YARDS, vfWildZone, vfYard } from '~/data/villageF'
 import { occupations } from '~/data/villageOccupation'
 import { zonesData } from '~/data/zones'
 import { useAnomalyStore } from '~/stores/anomaly'
@@ -62,5 +62,44 @@ describe('les sept villages', () => {
     expect(liberationFactor('dojo')).toBe(1)
     useVillageFStore().winRaid('clito', 1)
     expect(liberationFactor('dojo')).toBe(0.75)
+  })
+})
+
+describe('les villages retombent', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+  const day = (n: number) => new Date(2027, 0, n, 12).getTime()
+
+  it('un par jour, même jeu fermé, et le raid suffit à reprendre', () => {
+    useAnomalyStore().activate()
+    const vf = useVillageFStore()
+    for (const { id } of VF_MISSIONS)
+      vf.winRaid(id, 2)
+    expect(vf.relapse(day(1))).toEqual([])
+    expect(vf.relapse(day(1))).toEqual([])
+    const back = vf.relapse(day(6))
+    expect(back).toHaveLength(5)
+    expect(new Set(back).size).toBe(5)
+    expect(vf.freedCount).toBe(2)
+    expect(vf.allFreed).toBe(true)
+    expect(vf.ready(back[0])).toBe(true)
+    vf.winRaid(back[0], 1)
+    expect(vf.free(back[0])).toBe(true)
+    expect(vf.raid[back[0]]).toBe(2)
+    expect(vf.falls[back[0]]).toBe(1)
+  })
+
+  it('coupe le bonus pendant l’occupation et garde une cour gagnable', { timeout: 60_000 }, () => {
+    useAnomalyStore().activate()
+    const vf = useVillageFStore()
+    vf.winRaid('clito', 1)
+    vf.relapse(day(1))
+    vf.relapse(day(2))
+    expect(liberationFactor('dojo')).toBe(1)
+    for (const { id } of VF_MISSIONS) {
+      for (let falls = 1; falls <= 10; falls++) {
+        const { level, seed } = vfYard(id, falls)
+        expect(generate(level, seed), `${id} ${falls}`).toBeTruthy()
+      }
+    }
   })
 })

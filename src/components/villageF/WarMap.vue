@@ -18,7 +18,9 @@ const vf = useVillageFStore()
 
 const rows = computed(() => VF_MISSIONS.map(({ id, village }) => {
   const occupation = occupations[village]!
-  const stars = vf.raid[id] ?? 0
+  const stars = vf.free(id)
+    ? vf.raid[id]!
+    : 0
   const steps = vfMissionSteps(id)
   const done = steps.filter(s => s.done).length
   return {
@@ -27,11 +29,13 @@ const rows = computed(() => VF_MISSIONS.map(({ id, village }) => {
     chief: occupation.chief,
     reward: occupation.reward,
     name: t(zonesData.find(z => z.id === village)!.name),
-    state: stars
+    state: vf.free(id)
       ? 'freed'
-      : done
-        ? 'going'
-        : 'held',
+      : vf.fallen[id]
+        ? 'fallen'
+        : done
+          ? 'going'
+          : 'held',
     progress: t(`${k}.steps`, { n: done, max: steps.length }),
   }
 }))
@@ -57,7 +61,7 @@ const rows = computed(() => VF_MISSIONS.map(({ id, village }) => {
             @click="emit('pick', row.id)"
           >
             <span class="row__face">
-              <span v-if="row.stars" class="i-mdi:flag text-xl text-green-700" aria-hidden="true" />
+              <span v-if="row.state === 'freed'" class="i-mdi:flag text-xl text-green-700" aria-hidden="true" />
               <CharacterImage v-else :id="row.chief.id" :icon="row.chief.icon" alt="" />
             </span>
             <span class="min-w-0 flex flex-1 flex-col">
@@ -66,7 +70,7 @@ const rows = computed(() => VF_MISSIONS.map(({ id, village }) => {
             </span>
             <span class="flex flex-none flex-col items-end text-xs font-bold">
               <span class="row__state">{{ t(`${k}.state.${row.state}`) }}</span>
-              <span v-if="row.stars" class="text-amber-600" :aria-label="t(`${k}.stars`, { n: row.stars })">{{ '★'.repeat(row.stars) }}{{ '☆'.repeat(3 - row.stars) }}</span>
+              <span v-if="row.state === 'freed'" class="text-amber-600" :aria-label="t(`${k}.stars`, { n: row.stars })">{{ '★'.repeat(row.stars) }}{{ '☆'.repeat(3 - row.stars) }}</span>
               <span v-else class="opacity-60">{{ row.progress }}</span>
             </span>
           </button>
@@ -109,6 +113,11 @@ const rows = computed(() => VF_MISSIONS.map(({ id, village }) => {
   border-radius: 9999px;
   background: #fff7e6;
 }
+.row--fallen {
+  border-style: dashed;
+  border-color: #dc2626;
+}
+.row--fallen .row__state,
 .row--held .row__state {
   color: #dc2626;
 }

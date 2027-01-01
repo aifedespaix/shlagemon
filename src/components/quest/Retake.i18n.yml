@@ -1,0 +1,8 @@
+fr:
+  title: 'Reprendre {town}'
+  reward: 'Un raid, une boîte rare'
+  fell: '{towns} est repassé chez les fascistes. | Repassés chez les fascistes : {towns}.'
+en:
+  title: 'Retake {town}'
+  reward: 'One raid, one rare box'
+  fell: '{towns} fell back to the fascists. | Fallen back to the fascists: {towns}.'

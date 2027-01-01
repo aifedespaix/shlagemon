@@ -1,4 +1,5 @@
 fr:
+  fallen: 'Ils sont revenus dans la nuit, avec les mêmes affiches. Un raid suffit à les remettre dehors, et la reprise rapporte une boîte rare.'
   story:
     veaux: Proute fait son émission depuis l’auberge et Mamie Roupille dort avec un casque. Les veaux refusent le brassard.
     caca: Madame Lahaine contrôle les papiers au poulailler. Les œufs sont en garde à vue.
@@ -23,6 +24,7 @@ fr:
     flag: Ton fanion monte au mât du Village F
   ok: Compris
 en:
+  fallen: 'They came back overnight, with the same posters. One raid throws them out again, and the retake pays a rare box.'
   story:
     veaux: Proute broadcasts from the inn and Granny Roupille sleeps in a helmet. The calves refuse the armband.
     caca: Madame Lahaine checks papers at the hen house. The eggs are in custody.

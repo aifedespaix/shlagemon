@@ -2,6 +2,7 @@ import type { VfMissionId } from '~/data/villageF'
 import { defineStore } from 'pinia'
 import { VF_BOTTLE_WINS, VF_GUARDS_SWING, VF_MISSIONS, VF_TAGS_MAX, vfNeeds, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
+import { dayKey } from '~/utils/dayKey'
 
 type PerMission = Partial<Record<VfMissionId, number>>
 
@@ -54,6 +55,12 @@ export const useVillageFStore = defineStore('villageF', () => {
   const warSeen = ref(false)
   /** La fête des sept villages libres a eu lieu. */
   const ended = ref(false)
+  /** Villages libérés puis repris par les fachos. */
+  const fallen = ref<Partial<Record<VfMissionId, boolean>>>({})
+  /** Combien de fois chaque village est retombé : la cour change à chaque fois. */
+  const falls = ref<PerMission>({})
+  /** Jour déjà compté pour les retombées. */
+  const relapseDay = ref('')
   /** Village demandé depuis sa propre rue (jamais sauvegardé). */
   const focus = ref<VfMissionId>()
   /** La traversée en bateau ne se joue qu'une fois. */
@@ -63,8 +70,33 @@ export const useVillageFStore = defineStore('villageF', () => {
   const found = computed(() => signal.value || played.value)
   const arrived = computed(() => landed.value || played.value)
 
-  const freedCount = computed(() => VF_MISSIONS.filter(m => raid.value[m.id]).length)
-  const allFreed = computed(() => freedCount.value === VF_MISSIONS.length)
+  /** Libre en ce moment : libéré un jour, et pas retombé depuis. */
+  const free = (id: VfMissionId) => raid.value[id] !== undefined && !fallen.value[id]
+  const freedCount = computed(() => VF_MISSIONS.filter(m => free(m.id)).length)
+  /** Les sept ont été libérés au moins une fois : la fin est acquise. */
+  const allFreed = computed(() => VF_MISSIONS.every(m => raid.value[m.id] !== undefined))
+
+  /**
+   * Chaque jour passé depuis le dernier compte, même jeu fermé, un village libre
+   * retombe. Renvoie ceux qui viennent de retomber.
+   */
+  function relapse(now = Date.now(), random = Math.random): VfMissionId[] {
+    const today = dayKey(now)
+    const last = relapseDay.value
+    relapseDay.value = today
+    if (!last || !useAnomalyStore().active)
+      return []
+    const days = Math.round((Date.parse(today) - Date.parse(last)) / 86_400_000)
+    const held = VF_MISSIONS.map(m => m.id).filter(free)
+    const back: VfMissionId[] = []
+    for (let i = 0; i < days && held.length; i++)
+      back.push(...held.splice(Math.floor(random() * held.length), 1))
+    for (const id of back) {
+      fallen.value = { ...fallen.value, [id]: true }
+      falls.value = { ...falls.value, [id]: (falls.value[id] ?? 0) + 1 }
+    }
+    return back
+  }
 
   function keepBest(target: Ref<PerMission>, id: VfMissionId, stars: number) {
     target.value = {
@@ -73,7 +105,14 @@ export const useVillageFStore = defineStore('villageF', () => {
     }
   }
   const captureRadio = (id: VfMissionId, stars: number) => keepBest(radio, id, stars)
-  const winRaid = (id: VfMissionId, stars: number) => keepBest(raid, id, stars)
+  function winRaid(id: VfMissionId, stars: number) {
+    keepBest(raid, id, stars)
+    if (!fallen.value[id])
+      return
+    fallen.value = { ...fallen.value, [id]: false }
+    // La reprise du jour rapporte sa boîte, une fois par retombée.
+    useLootBoxStore().grant('rare', 'village', `vf:retake:${id}:${falls.value[id]}`)
+  }
 
   const winCustoms = (id: VfMissionId, bonus: number) =>
     keepBest(customs, id, Math.max(-VF_GUARDS_SWING, Math.min(VF_GUARDS_SWING, bonus)))
@@ -108,6 +147,9 @@ export const useVillageFStore = defineStore('villageF', () => {
 
   /** La première chose qui manque avant l'infiltration, ou `undefined` si tout est prêt. */
   function missing(id: VfMissionId): 'radio' | 'ground' | 'wall' | 'douane' | undefined {
+    // Reprendre un village retombé : le raid suffit.
+    if (fallen.value[id])
+      return
     const need = vfNeeds(id)
     if (!radio.value[id])
       return 'radio'
@@ -138,6 +180,9 @@ export const useVillageFStore = defineStore('villageF', () => {
     briefed.value = {}
     warSeen.value = false
     ended.value = false
+    fallen.value = {}
+    falls.value = {}
+    relapseDay.value = ''
   }
 
   return {
@@ -149,6 +194,11 @@ export const useVillageFStore = defineStore('villageF', () => {
     warSeen,
     ended,
     focus,
+    fallen,
+    falls,
+    relapseDay,
+    relapse,
+    free,
     allFreed,
     missing,
     found,

@@ -80,6 +80,12 @@ export const VF_YARDS: Record<VfMissionId, { level: number, seed: number }> = {
   giga: { level: 9, seed: 23 },
 }
 
+/** La cour du jour : à chaque reprise d'un village retombé, elle est redessinée. */
+export function vfYard(id: VfMissionId, falls = 0) {
+  const { level, seed } = VF_YARDS[id]
+  return { level, seed: seed + falls * 31 }
+}
+
 /** La douane retire ou ajoute au plus trois gardes. */
 export const VF_GUARDS_SWING = GUARDS_SWING
 

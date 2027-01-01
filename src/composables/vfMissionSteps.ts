@@ -12,12 +12,17 @@ export interface VfStep {
 export function vfMissionSteps(mission: VfMissionId): VfStep[] {
   const vf = useVillageFStore()
   const need = vfNeeds(mission)
-  const freed = !!vf.raid[mission]
+  const freed = vf.free(mission)
   function step(id: VfStep['id'], value: number, max = 1): VfStep {
     const n = freed
       ? max
       : Math.min(value, max)
     return { id, done: n >= max, n, max }
+  }
+  if (vf.fallen[mission]) {
+    return [
+      step('raid', 0),
+    ]
   }
   return [
     step('radio', Number(!!vf.radio[mission])),

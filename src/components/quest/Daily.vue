@@ -75,6 +75,7 @@ const rows = computed(() => (daily.value?.quests ?? []).map((q, index) => ({
         </div>
       </li>
     </ul>
+    <QuestRetake />
     <div class="border-t border-slate-200 pt-1.5 dark:border-slate-700">
       <div class="text-xs">
         {{ t(`${k}.bonus`) }}

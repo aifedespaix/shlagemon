@@ -52,7 +52,7 @@ export const useArenaStore = defineStore('arena', () => {
   /** Le fasciste qui tient cette arène tant que son village est occupé. */
   const occupier = computed(() => {
     const occupation = Object.values(occupations).find(o => o.arena === arenaData.value?.id)
-    if (!occupation || !useAnomalyStore().active || useVillageFStore().raid[occupation.mission])
+    if (!occupation || !useAnomalyStore().active || useVillageFStore().free(occupation.mission))
       return undefined
     return occupation.chief
   })

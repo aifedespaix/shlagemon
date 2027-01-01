@@ -13,6 +13,7 @@ const open = defineModel<boolean>({ required: true })
 
 const k = 'components.villageF.Board'
 const { t } = useI18n()
+const vf = useVillageFStore()
 
 const village = computed(() => VF_MISSIONS.find(m => m.id === props.mission)!.village)
 const town = computed(() => t(zonesData.find(z => z.id === village.value)!.name))
@@ -28,7 +29,7 @@ const current = computed(() => steps.value.find(s => !s.done)?.id)
 <template>
   <UiModal v-model="open" :title="town" size="sm" guard-taps>
     <div class="flex flex-col gap-3 text-sm leading-snug" data-test="vf-board-body">
-      <p>{{ t(`${k}.story.${props.mission}`) }}</p>
+      <p>{{ t(vf.fallen[props.mission] ? `${k}.fallen` : `${k}.story.${props.mission}`) }}</p>
 
       <section>
         <h3 class="mb-1 text-xs font-bold uppercase opacity-60">

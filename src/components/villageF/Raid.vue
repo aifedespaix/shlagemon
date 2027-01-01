@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
 import { Howler } from 'howler'
-import { VF_TAG_SLOWDOWN, VF_YARDS } from '~/data/villageF'
+import { VF_TAG_SLOWDOWN, vfYard } from '~/data/villageF'
 import { mountRaid } from '~/utils/villageF/raid/game'
 import { createRaidSound } from '~/utils/villageF/raid/sound'
 
@@ -34,7 +34,7 @@ const end = ref<End | null>(null)
 const message = ref<{ key: string, n?: number } | null>(null)
 const failed = ref(false)
 /** La consigne, le temps de regarder les rondes ; une zone déjà libérée s'en passe. */
-const intro = ref(!store.raid[props.mission])
+const intro = ref(!store.free(props.mission))
 const town = computed(() => t(`components.panel.VillageF.tab.${props.mission}`))
 /** On voit le héros franchir la porte avant que la pancarte ne tombe. */
 const WIN_MS = 550
@@ -68,7 +68,7 @@ function start() {
     : null
   try {
     game = mountRaid(root.value!, {
-      ...VF_YARDS[props.mission],
+      ...vfYard(props.mission, store.falls[props.mission]),
       // chaque mur tagué ralentit la détection
       vigilance: 1 - (store.tags[props.mission] ?? 0) * VF_TAG_SLOWDOWN,
       // la douane retire ou ajoute des rondes

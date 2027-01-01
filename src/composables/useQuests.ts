@@ -357,11 +357,22 @@ export const useQuests = createSharedComposable(() => {
     }
   }
 
+  /** Les villages qui repassent au camp des fascistes, un par jour. */
+  function relapseVillages(now: number) {
+    const back = useVillageFStore().relapse(now)
+    if (!back.length)
+      return
+    const { t } = i18n.global
+    const towns = back.map(id => t(`components.panel.VillageF.tab.${id}`)).join(', ')
+    toast(t('components.quest.Retake.fell', { towns }, back.length), { category: 'achievement', level: 1 })
+  }
+
   /**
    * Nouveau tirage au changement de jour. Une horloge reculée ne redonne rien ;
    * les récompenses oubliées la veille sont distribuées avant.
    */
   function refreshDaily(now = Date.now()) {
+    relapseVillages(now)
     const today = dayKey(now)
     if (!dex.shlagemons.length || (store.daily && store.daily.day >= today))
       return

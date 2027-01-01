@@ -10,10 +10,10 @@ export function useVillageOccupation() {
   const here = computed(() => anomaly.active
     ? occupations[zone.current.id as keyof typeof occupations]
     : undefined)
-  const occupation = computed(() => here.value && !villageF.raid[here.value.mission]
+  const occupation = computed(() => here.value && !villageF.free(here.value.mission)
     ? here.value
     : undefined)
-  const freed = computed(() => !!here.value && !!villageF.raid[here.value.mission])
+  const freed = computed(() => !!here.value && villageF.free(here.value.mission))
 
   /** Le prix en boutique : un village libéré fait une remise sur les Shlagidolars. */
   function priceOf(item: { price?: number, currency?: string }) {

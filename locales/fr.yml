@@ -6274,6 +6274,10 @@ components:
     Progress:
       waitLevel: Compte dès que les zones de niveau {level} sont ouvertes.
       kingAt: 'À aller voir : {zone}.'
+    Retake:
+      title: Reprendre {town}
+      reward: Un raid, une boîte rare
+      fell: '{towns} est repassé chez les fascistes. | Repassés chez les fascistes : {towns}.'
   stats:
     Adventure:
       playtime: Temps de jeu
@@ -8195,6 +8199,7 @@ components:
         shop: 'Boutique du village : -20 %, pour de bon'
         flag: Ton fanion monte au mât du Village F
       ok: Compris
+      fallen: Ils sont revenus dans la nuit, avec les mêmes affiches. Un raid suffit à les remettre dehors, et la reprise rapporte une boîte rare.
     WarMap:
       title: Carte de guerre
       freed: '{n} sur {max} libérés'
@@ -8204,6 +8209,7 @@ components:
         held: Occupé
         going: En cours
         freed: Libéré
+        fallen: Retombé
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
