@@ -2403,7 +2403,7 @@ components:
     VillageF:
       title: Village F
       radio: La radio
-      raid: Infiltration
+      raid: Le raid
       leave: Quitter l’île
       back: Village
       freed: '{n} zone(s) reprise(s) sur {total}'
@@ -2427,6 +2427,7 @@ components:
       guardsChange: 'Gardes : {before} → {after}'
       tags: Tags
       silence: La radio ne crache que de la friture. Il te manque la fréquence.
+      quit: Quitter
   settings:
     AccessibilityTab:
       autoHide:
@@ -7191,8 +7192,8 @@ components:
     Radio:
       canvas: 'Ondes radio : glisser à l’horizontale pour la longueur, à la verticale pour la hauteur'
       pad: ↔ longueur · ↕ hauteur
-      time: Temps d’émission restant
-      decoded: Message décodé
+      time: Émission
+      decoded: Décodé
       restart: Recommencer
       back: Retour au QG
       ad: '« Matelas Souverain : dormez entre vous. »'
@@ -7223,6 +7224,9 @@ components:
       map: Voir la carte
       leave: Quitter
       wonSignal: L’île est sur la carte
+      length: Longueur
+      height: Hauteur
+      left: '{n} s'
     Raid:
       detection: Détection
       info: '{n} gardes'
@@ -7777,6 +7781,9 @@ components:
           - Refouler la soupe solidaire… Proute va vous envoyer des fleurs.
           - Bravo. Trois cents bols restent dehors.
       post: Douane du Village F
+      dexClose: Fermer le Dex
+      zoom: Agrandir la carte
+      zoomOut: Réduire la carte
     Tags:
       title: Les tags
       wall: Mur {n}/{total}
@@ -7989,6 +7996,7 @@ components:
       villages:
         kicker: La carte, tachée de confiture
         text: « Ils tiennent Paume et Boule. Ils ont des miradors. Nous, on a une louche. Enfin, plusieurs. »
+      hq: QG
     Gallery:
       title: Mes affiches
       empty: Tes affiches taguées s’enregistrent ici toutes seules.
@@ -8007,30 +8015,31 @@ components:
       back: Retour
     Island:
       towns: Village à reprendre
-      guards: '{n} gardes'
-      guardsChange: 'Gardes : {before} → {after}'
-      tags: 'Murs : {n}/{max}'
+      guards: '{n} gardes au raid'
+      guardsChange: 'Raid : {before} → {after} gardes'
+      tags: 'Gardes ralentis : {n}/{max}'
       progress: Étape {n} sur {max}
       place:
         radio: La radio
         douane: La douane
         wall: Le mur
         room: Ma chambre
-        boat: La barque
+        boat: Le raid
+        pier: Rentrer
       step:
         radio: Écouter
         ground: Terrain
-        boat: Infiltrer
+        boat: Raid
       line:
         radio: Ils causent sur les ondes. Commence par les écouter.
         ground: 'Fais-toi la main à {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
-        boat: La barque est prête. Douane et mur, c’est si tu veux moins de gardes.
+        boat: Le canot est prêt. Douane et mur, c’est si tu veux moins de gardes.
         next: Village repris. Il en reste un, et il pue pareil.
         done: Les deux villages sont libres. Petit déj pour tout le monde.
       go:
         radio: Écouter la radio
         ground: Y aller
-        boat: Infiltrer
+        boat: Lancer le raid
         next: Voir l’autre village
       refuse:
         radio: Écoute d’abord leur radio. On ne débarque pas au pif.

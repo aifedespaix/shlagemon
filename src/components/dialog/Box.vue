@@ -2,7 +2,7 @@
 import type { ButtonTone, ButtonType, ButtonVariantName } from '~/type/button'
 import type { Character } from '~/type/character'
 import type { DialogNode, DialogResponse } from '~/type/dialog'
-import { getCharacterTrack, getZoneTrack } from '~/data/music'
+import { getCharacterTrack } from '~/data/music'
 
 /**
  * Props for {@link DialogBox}. Handles dialog tree and music behavior.
@@ -12,7 +12,7 @@ const { dialogTree, character, orientation, exitTrack, keepMusicOnExit, playChar
     dialogTree: DialogNode[]
     character: Character
     orientation?: 'row' | 'col'
-    /** Track to play when the dialog closes. If omitted, the zone track is used. */
+    /** Track to play when the dialog closes. If omitted, the music of the screen behind is used. */
     exitTrack?: string
     /**
      * If true, the currently playing music continues when the dialog closes.
@@ -66,7 +66,7 @@ function responseStyle(type: ButtonType | undefined): { variant: ButtonVariantNa
 const currentNode = ref<DialogNode | undefined>()
 const typingDone = ref(false)
 const audio = useAudioStore()
-const zone = useZoneStore()
+const ui = useUIStore()
 
 /** Character speaking the current line: the node's speaker, or the main character. */
 const speaker = computed<Character>(() => currentNode.value?.speaker ?? character)
@@ -106,7 +106,7 @@ watch(currentNode, (node) => {
 onUnmounted(() => {
   if (keepMusicOnExit)
     return
-  const next = exitTrack || getZoneTrack(zone.current.id, zone.current.type)
+  const next = exitTrack || ui.sceneTrack()
   if (next)
     audio.fadeToMusic(next)
 })

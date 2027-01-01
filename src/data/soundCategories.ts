@@ -4,6 +4,7 @@ import type { LabSfxKind } from '~/utils/laboratorySfx'
 import type { PcSfxKind } from '~/utils/pcSfx'
 import type { ShopSfxKind } from '~/utils/shopSfx'
 import type { SynthSfxKind } from '~/utils/synthSfx'
+import type { VfSfxKind } from '~/utils/villageF/sfx'
 
 /**
  * Every sound effect belongs to one category, which the player can mute on its
@@ -134,7 +135,7 @@ export function fileSfxCategory(id: SfxId): SoundCategory {
   return 'dialogs'
 }
 
-export const SYNTH_SFX_CATEGORY: Record<SynthSfxKind | HitSfxKind | PcSfxKind | ShopSfxKind, SoundCategory> = {
+export const SYNTH_SFX_CATEGORY: Record<SynthSfxKind | HitSfxKind | PcSfxKind | ShopSfxKind | VfSfxKind, SoundCategory> = {
   click: 'clicks',
   playerAttack: 'combat',
   playerStrong: 'combat',
@@ -285,6 +286,27 @@ export const SYNTH_SFX_CATEGORY: Record<SynthSfxKind | HitSfxKind | PcSfxKind | 
   lbUpgrade: 'spaceWorkshop',
   lbLaunch: 'spaceWorkshop',
   lbReturn: 'spaceWorkshop',
+  vfTap: 'village',
+  vfDeny: 'village',
+  vfWalkUp: 'village',
+  vfTalk: 'village',
+  vfStampYes: 'village',
+  vfStampNo: 'village',
+  vfBarrier: 'village',
+  vfShiftEnd: 'village',
+  vfFired: 'village',
+  vfFlag: 'village',
+  vfPlaceIn: 'navigation',
+  vfPlaceOut: 'navigation',
+  vfDock: 'navigation',
+  vfLock: 'village',
+  vfLost: 'village',
+  vfTick: 'village',
+  vfStick: 'village',
+  vfPeel: 'village',
+  vfWallDone1: 'village',
+  vfWallDone2: 'village',
+  vfWallDone3: 'village',
 }
 
 export const LAB_SFX_CATEGORY: Record<LabSfxKind, SoundCategory> = {

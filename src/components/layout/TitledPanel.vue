@@ -23,6 +23,8 @@ interface Props {
    * Defaults to `true`.
    */
   showExit?: boolean
+  /** Le panneau reste ouvert à la sortie (un lieu rend la place à un autre) : il ne glisse pas. */
+  steady?: boolean
   /** Libellé visible du bouton de sortie (défaut « Quitter »). */
   exitLabel?: string
   /** Icône du bouton de retour de l'en-tête PC. */
@@ -50,22 +52,27 @@ const exitInFooter = computed(() => hasExit.value && isMobile.value)
 const exitInHeader = computed(() => hasExit.value && !isMobile.value)
 const hasHeader = computed(() => hasExit.value || !!props.title || !!slots.title)
 const leaving = ref(false)
-const villageExit = props.village
-  ? useVillageExitStore()
-  : null
-if (villageExit) {
-  const exit = () => emit('exit')
-  villageExit.exit = exit
-  onBeforeUnmount(() => {
-    if (villageExit.exit === exit)
-      villageExit.exit = null
-  })
+/** Suit `village` : le Village F garde le même panneau de la place du village à ses lieux. */
+const villageExit = shallowRef<ReturnType<typeof useVillageExitStore> | null>(null)
+const quit = () => emit('exit')
+function forgetExit() {
+  if (villageExit.value?.exit === quit)
+    villageExit.value.exit = null
+  villageExit.value = null
 }
+watch(() => props.village, (village) => {
+  forgetExit()
+  if (village) {
+    villageExit.value = useVillageExitStore()
+    villageExit.value.exit = quit
+  }
+}, { immediate: true })
+onBeforeUnmount(forgetExit)
 const confirmOpen = computed({
-  get: () => !!villageExit?.pending,
+  get: () => !!villageExit.value?.pending,
   set: (open) => {
     if (!open)
-      villageExit?.cancel()
+      villageExit.value?.cancel()
   },
 })
 
@@ -79,8 +86,8 @@ function prefersReducedMotion() {
 }
 
 function onExit() {
-  if (villageExit)
-    villageExit.request(leave)
+  if (villageExit.value)
+    villageExit.value.request(leave)
   else
     leave()
 }
@@ -91,7 +98,7 @@ function leave() {
     return
   }
   vibrate(HAPTIC.tick)
-  if (prefersReducedMotion()) {
+  if (props.steady || prefersReducedMotion()) {
     emit('exit')
     return
   }

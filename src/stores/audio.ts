@@ -7,6 +7,8 @@ import type { LabSfxKind, LabSfxOptions } from '~/utils/laboratorySfx'
 import type { PcSfxKind } from '~/utils/pcSfx'
 import type { ShopSfxKind } from '~/utils/shopSfx'
 import type { SynthSfxKind } from '~/utils/synthSfx'
+import type { VfPlace } from '~/utils/villageF/ambience'
+import type { VfSfxKind } from '~/utils/villageF/sfx'
 import { Howl, Howler } from 'howler'
 import { defineStore, skipHydrate } from 'pinia'
 import { preloadSfx } from '~/data/sfx'
@@ -17,6 +19,8 @@ import { playLabSfx as playLab, startLabAmbient } from '~/utils/laboratorySfx'
 import { isPcSfx, playPcSfx } from '~/utils/pcSfx'
 import { isShopSfx, playShopSfx } from '~/utils/shopSfx'
 import { isLootSfx, playSynthSfx as playSynth } from '~/utils/synthSfx'
+import { startAmbience } from '~/utils/villageF/ambience'
+import { isVfSfx, playVfSfx } from '~/utils/villageF/sfx'
 
 function getTrackSrc(howl: Howl): string | undefined {
   return (howl as unknown as { _src?: string })._src
@@ -39,6 +43,9 @@ export const useAudioStore = defineStore('audio', () => {
   const { musicVolume, sfxVolume, isMusicEnabled, isSfxEnabled, mutedCategories } = toRefs(settings)
   const isServer = import.meta.env.SSR
   const currentMusic = ref<Howl | null>(null)
+  /** Part du volume choisi laissée à la musique, quand un écran a besoin qu'on entende autre chose. */
+  let duck = 1
+  const musicLevel = () => musicVolume.value * duck
   const sfxMap: Record<SfxId, Howl> = isServer
     ? ({} as Record<SfxId, Howl>)
     : preloadSfx()
@@ -111,7 +118,7 @@ export const useAudioStore = defineStore('audio', () => {
     }
     const music = new Howl({
       src: [src],
-      volume: musicVolume.value,
+      volume: musicLevel(),
       loop,
       onplayerror: () => {
         music.once('unlock', () => music.play())
@@ -143,9 +150,28 @@ export const useAudioStore = defineStore('audio', () => {
     currentMusic.value?.pause()
   }
 
+  /** Une piste déjà en lecture n'est pas relancée : Howler en jouerait une seconde par-dessus. */
   function resumeMusic() {
-    if (!import.meta.env.VITEST && isMusicEnabled.value)
-      currentMusic.value?.play()
+    const music = currentMusic.value
+    if (!import.meta.env.VITEST && isMusicEnabled.value && music && !music.playing())
+      music.play()
+  }
+
+  /**
+   * Baisse la musique en fondu sans toucher au réglage du joueur ; `1` la rend
+   * à son volume. Le facteur vaut aussi pour les morceaux suivants.
+   */
+  function duckMusic(factor: number, seconds = 0.4) {
+    if (duck === factor)
+      return
+    duck = factor
+    const music = currentMusic.value
+    if (isServer || import.meta.env.VITEST || !music)
+      return
+    if (music.playing())
+      music.fade(music.volume(), musicLevel(), seconds * 1000)
+    else
+      music.volume(musicLevel())
   }
 
   let fadeTimer: ReturnType<typeof useTimeoutFn> | null = null
@@ -187,7 +213,12 @@ export const useAudioStore = defineStore('audio', () => {
     if (isMusicEnabled.value) {
       next.volume(0)
       next.play()
-      next.fade(0, musicVolume.value, 1000)
+      next.fade(0, musicLevel(), 1000)
+      // Le volume a pu changer pendant le fondu.
+      next.once('fade', () => {
+        if (currentMusic.value === next)
+          next.volume(musicLevel())
+      })
       old.fade(old.volume(), 0, 1000)
       fadingOut = old
       fadeTimer = useTimeoutFn(() => {
@@ -302,7 +333,7 @@ export const useAudioStore = defineStore('audio', () => {
    * sound-effect volume and mute settings. Uses Howler's audio context so it
    * shares the same unlock and master volume as the other effects.
    */
-  function playSynthSfx(kind: SynthSfxKind | HitSfxKind | PcSfxKind | ShopSfxKind, category: SoundCategory | null = SYNTH_SFX_CATEGORY[kind]) {
+  function playSynthSfx(kind: SynthSfxKind | HitSfxKind | PcSfxKind | ShopSfxKind | VfSfxKind, category: SoundCategory | null = SYNTH_SFX_CATEGORY[kind]) {
     if (isServer || import.meta.env.VITEST || !isSfxEnabled.value || (category && !allows(category)))
       return
     const ctx = Howler.ctx
@@ -318,6 +349,8 @@ export const useAudioStore = defineStore('audio', () => {
         playPcSfx(ctx, destination, kind, volume)
       else if (isShopSfx(kind))
         playShopSfx(ctx, destination, kind, volume)
+      else if (isVfSfx(kind))
+        playVfSfx(ctx, destination, kind, volume)
       else if (isHitSfx(kind))
         playHitSfx(ctx, destination, kind, volume)
       else
@@ -371,6 +404,30 @@ export const useAudioStore = defineStore('audio', () => {
     stopLabAmbient?.()
     stopLabAmbient = null
   }
+
+  let vfAmbience: ReturnType<typeof startAmbience> | null = null
+  let vfPlace: VfPlace | null = null
+
+  /** Son d'ambiance d'un lieu du Village F : un seul à la fois, `null` le coupe. */
+  function setVfAmbience(place: VfPlace | null) {
+    if (place === vfPlace && (vfAmbience || !place))
+      return
+    vfAmbience?.stop()
+    vfAmbience = null
+    vfPlace = place
+    const ctx = Howler.ctx
+    if (!place || isServer || import.meta.env.VITEST || !allows('village') || !ctx || !Howler.masterGain)
+      return
+    vfAmbience = startAmbience(ctx, Howler.masterGain, sfxVolume.value, place)
+  }
+
+  // Coupée puis rallumée dans les réglages, l'ambiance suit sans quitter le lieu.
+  watch(() => allows('village'), () => {
+    const place = vfPlace
+    setVfAmbience(null)
+    setVfAmbience(place)
+  })
+  watch(sfxVolume, v => vfAmbience?.setVolume(v))
 
   let labScore: LabScore | null = null
 
@@ -447,7 +504,7 @@ export const useAudioStore = defineStore('audio', () => {
 
   watch(musicVolume, (v) => {
     if (currentMusic.value)
-      currentMusic.value.volume(v)
+      currentMusic.value.volume(v * duck)
   })
 
   watch(sfxVolume, (v) => {
@@ -468,7 +525,7 @@ export const useAudioStore = defineStore('audio', () => {
     if (!currentMusic.value)
       return
     if (enabled)
-      currentMusic.value.play()
+      resumeMusic()
     else
       currentMusic.value.pause()
   })
@@ -507,6 +564,8 @@ export const useAudioStore = defineStore('audio', () => {
     stopLabAmbience,
     pauseMusic,
     resumeMusic,
+    duckMusic,
+    setVfAmbience,
     stopSfx,
     playBuySfx,
     playTypingSfx,

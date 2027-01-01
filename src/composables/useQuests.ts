@@ -738,6 +738,9 @@ export const useQuests = createSharedComposable(() => {
       openPlace(target.poi)
       return
     }
+    // L'île est posée sur la zone : y retourner sans changer de zone, c'est quitter l'île.
+    if (action.zoneId === zone.currentId && panel.current === 'villageF')
+      panel.reset()
     useKingShortcutStore().goTo(action.zoneId, {
       king,
       rematch: target.kind === 'zone' && target.rematch,

@@ -34,6 +34,7 @@ const emit = defineEmits<{
 /** L'île du Village F, à l'est de la carte. */
 
 const anomaly = useAnomalyStore()
+const travel = useZoneTravelStore()
 const { t } = useI18n()
 const legendOpen = ref(false)
 const { mapRef, map: leafletMap } = useLeafletMap()
@@ -72,7 +73,7 @@ let previewOf: (id: ZoneId) => { id: ZoneId, html: string, locked: boolean } | n
 function selectZone(id: ZoneId) {
   emit('select', id)
   // A trip starts from where the map is now: the director glides the camera.
-  if (!useZoneTravelStore().active)
+  if (!travel.active)
     centerOn(id)
 }
 
@@ -171,7 +172,6 @@ onMounted(() => {
     el.querySelector('.vf-marker__name')!.textContent = t('components.leaflet.map.villageF')
   }, { immediate: true })
   // During a trip the highlight follows the walk, not the zone already changed.
-  const travel = useZoneTravelStore()
   watch(currentId, (id) => {
     if (!travel.active)
       markers.highlightActive(id)
@@ -247,9 +247,9 @@ onMounted(() => {
     zIndexOffset: 1000,
     icon: new DivIcon({
       className: 'travel-boat',
-      iconSize: [56, 48],
-      iconAnchor: [28, 36],
-      html: '<svg viewBox="0 0 56 48" aria-hidden="true"><g class="travel-boat__hull" stroke="#15131c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M27 34V6" fill="none"/><path d="M29 8l18 10-18 9z" fill="#c2102c"/><path d="M7 31h42l-7 11H14z" fill="#8a5a34"/></g><path class="travel-boat__wave" d="M2 43q6-5 13 0t13 0 13 0 13 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+      iconSize: [96, 84],
+      iconAnchor: [48, 70],
+      html: '<svg viewBox="0 0 56 48" aria-hidden="true"><g class="travel-boat__hull" stroke="#15131c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M25 32V3" fill="none"/><path d="M25 5L8 26h17z" fill="#f4f1ea"/><path d="M25 3q15 9 16 23H25z" fill="#c2102c"/><path d="M6 31h36q7 0 11-5-2 12-10 16H13q-6-4-7-11z" fill="#8a5a34"/><path d="M10 36h36" fill="none" stroke="#5e3b18"/></g><path class="travel-boat__wave" d="M2 43q6-5 13 0t13 0 13 0 13 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
     }),
   })
   const ring = new CircleMarker([0, 0], {
@@ -300,7 +300,7 @@ onMounted(() => {
       })
       walker.bringToFront()
     },
-    walker: (point: PathPoint | null, atSea = false) => {
+    walker: (point: PathPoint | null, atSea = false, west = false) => {
       if (!point || atSea)
         walker.remove()
       if (!point || !atSea)
@@ -312,6 +312,7 @@ onMounted(() => {
         boat.setLatLng(point)
         if (!map.hasLayer(boat))
           boat.addTo(map)
+        boat.getElement()?.classList.toggle('travel-boat--west', west)
         return
       }
       walker.setLatLng(point)
@@ -377,9 +378,9 @@ onMounted(() => {
 
 <template>
   <div class="relative h-full w-full">
-    <LeafletCenterMapButton :map="leafletMap" :get-target="getTarget" />
+    <LeafletCenterMapButton v-if="!travel.crossing" :map="leafletMap" :get-target="getTarget" />
     <WeatherChip class="map-weather" />
-    <div class="map-legend">
+    <div v-if="!travel.crossing" class="map-legend">
       <div v-if="legendOpen" id="map-legend-card" class="map-legend__card" role="note">
         <b>{{ t('components.leaflet.map.legend.title') }}</b>
         <span class="map-legend__row"><i class="map-legend__ring" style="--c: #9a97a8" />{{ t('components.leaflet.map.legend.none') }}</span>
@@ -437,6 +438,9 @@ onMounted(() => {
 .travel-boat {
   background: none;
   border: 0;
+}
+.travel-boat--west > svg {
+  transform: scaleX(-1);
 }
 .travel-boat__hull {
   transform-origin: 28px 40px;

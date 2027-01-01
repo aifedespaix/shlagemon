@@ -1,10 +1,11 @@
 fr:
   title: Village F
   radio: La radio
-  raid: Infiltration
+  raid: Le raid
   tags: Tags
   douane: Douane
   silence: La radio ne crache que de la friture. Il te manque la fréquence.
+  quit: Quitter
   leave: Quitter l’île
   back: Village
   tab:
@@ -13,10 +14,11 @@ fr:
 en:
   title: Village F
   radio: The radio
-  raid: Infiltration
+  raid: The raid
   tags: Tags
   douane: Border
   silence: The radio only spits static. You are missing the frequency.
+  quit: Leave
   leave: Leave the island
   back: Village
   tab:

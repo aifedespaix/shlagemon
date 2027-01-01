@@ -350,6 +350,14 @@ export function mountTag(els, opts) {
     const w0 = stage.clientWidth; const h0 = stage.clientHeight
     if (!w0 || !h0 || !target || (w0 === width && h0 === height))
       return
+    // même affiche, fenêtre changée (téléphone tourné, colonne repliée) : la peinture suit
+    const kept = width
+      ? {
+          box,
+          dpr,
+          layers: [art, paint].map((c) => { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; k.getContext('2d').drawImage(c, 0, 0); return k }),
+        }
+      : null
     dpr = Math.min(devicePixelRatio, 2); width = w0; height = h0
     for (const c of [wall, art, paint, guide, mask]) { c.width = width * dpr; c.height = height * dpr }
     const w = Math.min(width - 16, (height - 16) * 0.68)
@@ -359,7 +367,17 @@ export function mountTag(els, opts) {
       x: (width - w) / 2,
       y: 8,
     }
-    reset(); placeCan(width - 64, height - 110)
+    placeCan(width - 64, height - 110)
+    if (!kept)
+      return reset()
+    const k = box.w / kept.box.w
+    for (const [i, ctx] of [A, P].entries()) {
+      const c = kept.layers[i]; const size = k * dpr / kept.dpr
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.drawImage(c, (box.x - kept.box.x * k) * dpr, (box.y - kept.box.y * k) * dpr, c.width * size, c.height * size)
+    }
+    spraying = null; held = null; sound(false); drips = []; dens.clear(); checkT = 0
+    drawWall(); drawGuide(); notify()
   }
   const placeCan = (x, y) => can.style.transform = `translate(${x}px,${y}px)`
   function spray(x, y, amount) {
@@ -524,7 +542,7 @@ export function mountTag(els, opts) {
   }, { passive: false, signal: events.signal })
   let last = performance.now()
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now
     if (spraying && paintLeft > 0 && !lifting) {
       const R = CAPS[cap][0]; const n = Math.max(1, Math.ceil(Math.hypot(spraying.x - spraying.lx, spraying.y - spraying.ly) / (R * 0.3)))
       for (let i = 1; i <= n; i++) spray(spraying.lx + (spraying.x - spraying.lx) * i / n, spraying.ly + (spraying.y - spraying.ly) * i / n, dt * 60 / n)
@@ -592,6 +610,8 @@ export function mountTag(els, opts) {
     },
     reset,
     refill,
+    /** Un autre écran passe devant : la bombe se tait. */
+    hush: stop,
     /** L'affiche telle qu'elle est, en JPEG léger pour la galerie. */
     snapshot() {
       const k = Math.min(1, 720 / Math.max(wall.width, wall.height))
@@ -609,8 +629,12 @@ export function mountTag(els, opts) {
       timers.forEach(clearTimeout)
       events.abort()
       observer.disconnect()
-      source?.stop()
-      hiss?.disconnect()
+      if (hiss) {
+        // un fondu très court : couper net claque dans le haut-parleur
+        const end = audio.ctx.currentTime + 0.12
+        hiss.gain.cancelScheduledValues(0); hiss.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.02)
+        source.stop(end); setTimeout(() => hiss.disconnect(), 200)
+      }
     },
   }
 }

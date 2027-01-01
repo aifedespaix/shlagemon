@@ -17,6 +17,7 @@ const k = 'components.villageF.Radio'
 const { t } = useI18n()
 const store = useVillageFStore()
 const audio = useAudioStore()
+const paused = inject('vf-paused', ref(false))
 
 /** Difficulté de chaque émission. */
 const SETUPS: Record<VfMissionId | 'signal', { time: number, drift: number, decoys: number, faint: boolean, jam: boolean, pitch: number }> = {
@@ -58,6 +59,8 @@ const tape = ref('')
 const status = ref('')
 const tone = ref<'far' | 'near' | 'good' | 'ad'>('far')
 const held = ref(false)
+/** Position des deux boutons : longueur et hauteur de l'onde visée. */
+const dial = ref<Wave>([0.5, 0.5])
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v))
 const between = (a: number, b: number) => a + Math.random() * (b - a)
@@ -110,6 +113,7 @@ function start() {
   left.value = setup.time
   aim = [0.5, 0.5]
   me = [0.5, 0.5]
+  dial.value = aim
   base = place([aim])
   station = [...base]
   decoys = []
@@ -119,10 +123,20 @@ function start() {
   startSound()
 }
 
+/** La musique s'efface pendant l'écoute : la voix et le souffle guident le réglage. */
+watch([phase, paused], ([now, hold]) => {
+  const listening = now === 'play' && !hold
+  audio.duckMusic(listening ? 0.2 : 1)
+  if (!listening)
+    stopSound()
+  else if (!sound)
+    startSound()
+})
+
 function finish(ok: boolean) {
   phase.value = ok ? 'won' : 'lost'
   stopSound()
-  audio.playSynthSfx(ok ? 'capCatch' : 'capFail')
+  audio.playSynthSfx(ok ? 'vfLock' : 'vfLost')
   if (!ok)
     return
   const ratio = left.value / setup.time
@@ -216,11 +230,14 @@ function scramble(quality: number) {
 }
 
 useRafFn(({ delta }) => {
-  if (phase.value !== 'play')
+  if (phase.value !== 'play' || paused.value)
     return
   const dt = Math.min(0.05, delta / 1000)
   time += dt
+  const second = Math.ceil(left.value)
   left.value -= dt
+  if (left.value > 0 && left.value < 10 && Math.ceil(left.value) < second)
+    audio.playSynthSfx('vfTick')
   const drift = setup.drift / 130
   station = [
     clamp(base[0] + drift * Math.sin(time * 0.33) + drift * 0.3 * Math.sin(time * 0.9)),
@@ -290,6 +307,7 @@ function tune(dl: number, dh: number) {
     clamp(aim[0] + dl),
     clamp(aim[1] + dh),
   ]
+  dial.value = aim
 }
 
 /* Glisser n'importe où ; à la souris, pointeur caché et verrouillé tant qu'on clique. */
@@ -329,6 +347,43 @@ function drag(e: PointerEvent) {
   grab = { x: e.clientX, y: e.clientY }
 }
 
+/* Les deux boutons du poste : on les tourne au doigt, à la souris ou au clavier. */
+const KNOBS = ['length', 'height'] as const
+type Knob = typeof KNOBS[number]
+function turn(knob: Knob, by: number) {
+  return knob === 'length'
+    ? tune(by, 0)
+    : tune(0, by)
+}
+let twist: { knob: Knob, x: number, y: number } | null = null
+function knobDown(knob: Knob, e: PointerEvent) {
+  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+  twist = { knob, x: e.clientX, y: e.clientY }
+}
+function knobMove(e: PointerEvent) {
+  if (!twist)
+    return
+  turn(twist.knob, (e.clientX - twist.x - (e.clientY - twist.y)) / 220)
+  twist = { knob: twist.knob, x: e.clientX, y: e.clientY }
+}
+function knobKey(knob: Knob, e: KeyboardEvent) {
+  const by = {
+    ArrowLeft: -0.02,
+    ArrowDown: -0.02,
+    ArrowRight: 0.02,
+    ArrowUp: 0.02,
+  }[e.key]
+  if (!by)
+    return
+  e.preventDefault()
+  e.stopPropagation()
+  turn(knob, by)
+}
+function again() {
+  audio.playSynthSfx('vfTap')
+  start()
+}
+
 function wheel(e: WheelEvent) {
   const step = -Math.sign(e.deltaY) * 0.02
   if (e.shiftKey)
@@ -345,88 +400,201 @@ useEventListener('keydown', (e: KeyboardEvent) => {
     ArrowDown: [0, -0.02],
   }
   const step = steps[e.key]
-  if (step && phase.value === 'play') {
+  if (step && !paused.value && phase.value === 'play') {
     e.preventDefault()
     tune(...step)
   }
 })
 useEventListener('blur', release)
 
-onMounted(start)
+onMounted(() => {
+  start()
+  audio.duckMusic(0.2)
+})
 onBeforeUnmount(() => {
   release()
   stopSound()
+  audio.duckMusic(1)
 })
 </script>
 
 <template>
-  <div class="relative h-full min-h-0 w-full flex flex-col gap-2 p-2">
-    <div class="screen relative min-h-0 flex-1 overflow-hidden rounded-2xl">
-      <canvas
-        ref="canvas"
-        class="absolute inset-0 h-full w-full touch-none"
-        :class="held ? 'cursor-none' : 'cursor-grab'"
-        :aria-label="t(`${k}.canvas`)"
-        @pointerdown="down"
-        @pointermove="drag"
-        @pointerup="release"
-        @pointercancel="release"
-        @wheel.prevent="wheel"
-      />
-      <b class="status" :class="`is-${tone}`" aria-live="polite">{{ status }}</b>
-      <span class="pad">{{ t(`${k}.pad`) }}</span>
-    </div>
-    <div class="h-2 flex-none overflow-hidden rounded-full bg-gray-500/30" role="meter" :aria-label="t(`${k}.time`)" :aria-valuenow="Math.round(left)">
-      <div class="h-full bg-amber-400" :style="{ width: `${Math.max(0, left / setup.time) * 100}%` }" />
-    </div>
-    <p class="tape m-0 flex-none">
-      <span>{{ decoded }}</span><span class="opacity-40">{{ tape }}</span>
-    </p>
-    <div class="h-2 flex-none overflow-hidden rounded-full bg-gray-500/30" role="meter" :aria-label="t(`${k}.decoded`)" :aria-valuenow="Math.round(done * 100)">
-      <div class="h-full bg-emerald-400" :style="{ width: `${done * 100}%` }" />
-    </div>
-    <UiButton class="flex-none self-center" variant="ghost" tone="neutral" size="sm" @click="start">
-      <div class="i-carbon:restart" aria-hidden="true" />
-      <span>{{ t(`${k}.restart`) }}</span>
-    </UiButton>
-
-    <div v-if="phase !== 'play'" class="result" role="status">
-      <b class="text-2xl">{{ t(`${k}.${phase === 'won' && mission === 'signal' ? 'wonSignal' : phase}`) }}</b>
-      <template v-if="phase === 'won'">
-        <span class="text-3xl text-amber-300" :aria-label="t(`${k}.stars`, { n: stars })">{{ '★'.repeat(stars) }}{{ '☆'.repeat(3 - stars) }}</span>
-        <p class="m-0 max-w-sm">
-          {{ message }}
+  <div class="desk" :class="{ 'desk--room': mission !== 'signal' }">
+    <VillageFBeach v-if="mission === 'signal'" />
+    <div class="radio">
+      <svg class="radio__antenna" viewBox="0 0 120 40" aria-hidden="true">
+        <path d="M14 40L96 6" />
+        <circle cx="98" cy="5" r="5" />
+      </svg>
+      <div class="radio__face">
+        <div class="screen">
+          <canvas
+            ref="canvas"
+            class="absolute inset-0 h-full w-full touch-none"
+            :class="held ? 'cursor-none' : 'cursor-grab'"
+            :aria-label="t(`${k}.canvas`)"
+            @pointerdown="down"
+            @pointermove="drag"
+            @pointerup="release"
+            @pointercancel="release"
+            @wheel.prevent="wheel"
+          />
+          <b class="status" :class="`is-${tone}`" aria-live="polite">{{ status }}</b>
+        </div>
+        <p class="tape">
+          <span><span>{{ decoded }}</span><span class="opacity-40">{{ tape }}</span></span>
         </p>
-        <b class="text-emerald-300">{{ t(`${k}.unlocked.${mission}`) }}</b>
-      </template>
-      <p v-else class="m-0">
-        {{ t(`${k}.lostText`, { n: Math.round(done * 100) }) }}
-      </p>
-      <div class="flex flex-wrap justify-center gap-2">
-        <UiButton variant="tonal" tone="neutral" @click="start">
-          {{ t(`${k}.restart`) }}
-        </UiButton>
-        <UiButton @click="emit('back')">
-          {{ t(`${k}.${mission !== 'signal' ? 'back' : phase === 'won' ? 'map' : 'leave'}`) }}
-        </UiButton>
+        <div class="speaker" aria-hidden="true">
+          <i class="speaker__led" :class="`is-${tone}`" />
+        </div>
+        <div v-for="(knob, i) in KNOBS" :key="knob" class="knob" :class="`knob--${knob}`">
+          <div
+            role="slider"
+            tabindex="0"
+            class="knob__dial"
+            :aria-label="t(`${k}.${knob}`)"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            :aria-valuenow="Math.round(dial[i] * 100)"
+            :style="{ transform: `rotate(${dial[i] * 270 - 135}deg)` }"
+            :data-test="`vf-radio-${knob}`"
+            @pointerdown="knobDown(knob, $event)"
+            @pointermove="knobMove"
+            @pointerup="twist = null"
+            @pointercancel="twist = null"
+            @keydown="knobKey(knob, $event)"
+          />
+          <span>{{ t(`${k}.${knob}`) }}</span>
+        </div>
+        <div class="gauges">
+          <div class="gauge">
+            <span>{{ t(`${k}.time`) }}</span><b>{{ t(`${k}.left`, { n: Math.max(0, Math.ceil(left)) }) }}</b>
+            <div role="meter" :aria-label="t(`${k}.time`)" aria-valuemin="0" :aria-valuemax="setup.time" :aria-valuenow="Math.round(left)">
+              <i :class="{ 'is-short': left < 10 }" :style="{ width: `${Math.max(0, left / setup.time) * 100}%` }" />
+            </div>
+          </div>
+          <div class="gauge gauge--done">
+            <span>{{ t(`${k}.decoded`) }}</span><b>{{ Math.round(done * 100) }} %</b>
+            <div role="meter" :aria-label="t(`${k}.decoded`)" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="Math.round(done * 100)">
+              <i :style="{ width: `${done * 100}%` }" />
+            </div>
+          </div>
+          <button v-tooltip="t(`${k}.restart`)" type="button" class="again" :aria-label="t(`${k}.restart`)" @click="again">
+            <span class="i-carbon:restart" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div v-if="phase !== 'play'" class="result" role="status">
+          <b class="text-xl leading-tight">{{ t(`${k}.${phase === 'won' && mission === 'signal' ? 'wonSignal' : phase}`) }}</b>
+          <template v-if="phase === 'won'">
+            <span class="text-2xl text-amber-300 leading-none" :aria-label="t(`${k}.stars`, { n: stars })">{{ '★'.repeat(stars) }}{{ '☆'.repeat(3 - stars) }}</span>
+            <p class="m-0 max-w-sm text-sm leading-snug">
+              {{ message }}
+            </p>
+            <b class="text-sm text-emerald-300">{{ t(`${k}.unlocked.${mission}`) }}</b>
+          </template>
+          <p v-else class="m-0">
+            {{ t(`${k}.lostText`, { n: Math.round(done * 100) }) }}
+          </p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <UiButton variant="plain" native-type="button" class="radio__again" @click="again">
+              {{ t(`${k}.restart`) }}
+            </UiButton>
+            <UiButton variant="plain" native-type="button" data-test="vf-radio-back" @click="emit('back')">
+              {{ t(`${k}.${mission !== 'signal' ? 'back' : phase === 'won' ? 'map' : 'leave'}`) }}
+            </UiButton>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+.desk {
+  container-type: size;
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+/* La cabane du village : des planches. */
+.desk--room {
+  background: repeating-linear-gradient(90deg, #d8bf92 0 4.5rem, #c3a676 4.5rem 4.625rem);
+}
+:global(html.dark .desk--room) {
+  background: repeating-linear-gradient(90deg, #352a33 0 4.5rem, #251d26 4.5rem 4.625rem);
+}
+.radio {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: 58rem;
+  max-height: 36rem;
+  flex-direction: column;
+  padding: 0.25rem;
+}
+.radio__antenna {
+  display: none;
+  flex: none;
+  width: 7.5rem;
+  height: 2.5rem;
+  margin: 0 0 -2px 1.5rem;
+  stroke: #15131c;
+  stroke-width: 5;
+  fill: #e11d48;
+}
+/* L'écran est noir dans les deux thèmes : ce bouton ne suit pas le thème clair. */
+.radio__again {
+  background: #f4f1ea;
+  color: #1b1b2f;
+}
+:global(html.dark .radio__antenna) {
+  stroke: #8d86a8;
+}
+.radio__antenna circle {
+  stroke-width: 2.5;
+}
+.radio__face {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template:
+    'screen screen screen' minmax(0, 1fr)
+    'tape tape tape' auto
+    'length speaker height' auto
+    'gauges gauges gauges' auto / auto minmax(0, 1fr) auto;
+  gap: 0.375rem 0.75rem;
+  min-height: 0;
+  padding: 0.5rem;
+  border: 3px solid #15131c;
+  border-radius: 1.125rem;
+  background: #b4532f;
+  color: #fff6e0;
+}
 .screen {
+  position: relative;
+  grid-area: screen;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid #15131c;
+  border-radius: 0.75rem;
   background: #021013;
-  border: 2px solid #1c6b6b;
-  min-height: 9rem;
 }
 .status {
   position: absolute;
-  left: 0.75rem;
-  top: 0.5rem;
+  top: 0.375rem;
+  left: 0.5rem;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 0.375rem;
+  background: rgb(2 16 19 / 0.85);
   pointer-events: none;
   color: #ff7a8c;
-  text-shadow: 0 0 8px #000;
 }
 .status.is-near {
   color: #fbbf24;
@@ -437,25 +605,138 @@ onBeforeUnmount(() => {
 .status.is-ad {
   color: #f472d0;
 }
-.pad {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.4rem;
-  font-size: 0.75rem;
-  color: #8fd0c8;
-  pointer-events: none;
-}
+/* Le message s'imprime : les dernières lignes restent en vue, jamais coupées. */
 .tape {
+  display: flex;
+  grid-area: tape;
+  align-items: flex-end;
+  height: 2.5rem;
+  margin: 0;
+  overflow: hidden;
+  border: 0.25rem solid #f4efe2;
+  border-width: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
   background: #f4efe2;
   color: #1b1b1b;
-  border-radius: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  height: 5rem;
-  overflow: hidden;
   font:
-    700 0.85rem/1.4 ui-monospace,
+    700 0.75rem/1rem ui-monospace,
     monospace;
   overflow-wrap: anywhere;
+}
+.speaker {
+  position: relative;
+  grid-area: speaker;
+  min-height: 2.75rem;
+  border-radius: 0.625rem;
+  background: radial-gradient(circle, #2a1610 0.14rem, transparent 0.16rem) 0 0 / 0.625rem 0.625rem #d9774a;
+}
+.speaker__led {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid #15131c;
+  border-radius: 50%;
+  background: #7f1d1d;
+}
+.speaker__led.is-near {
+  background: #fbbf24;
+}
+.speaker__led.is-good {
+  background: #4ade80;
+}
+.speaker__led.is-ad {
+  background: #f472d0;
+}
+.knob {
+  display: flex;
+  min-width: 3.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.knob--length {
+  grid-area: length;
+}
+.knob--height {
+  grid-area: height;
+}
+.knob__dial {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid #15131c;
+  border-radius: 50%;
+  background: #f4efe2;
+  cursor: grab;
+  touch-action: none;
+}
+.knob__dial::after {
+  content: '';
+  position: absolute;
+  top: 0.125rem;
+  left: calc(50% - 0.1875rem);
+  width: 0.375rem;
+  height: 0.875rem;
+  border-radius: 0.1875rem;
+  background: #b4532f;
+}
+.knob__dial:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.gauges {
+  display: flex;
+  grid-area: gauges;
+  align-items: center;
+  gap: 0.75rem;
+}
+.gauge {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1875rem;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.gauge b {
+  font-variant-numeric: tabular-nums;
+}
+.gauge div {
+  grid-column: 1 / -1;
+  height: 0.625rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #5e2413;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  background: #fbbf24;
+}
+.gauge i.is-short {
+  background: #ff5a4d;
+}
+.gauge--done i {
+  background: #4ade80;
+}
+.again {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid #15131c;
+  border-radius: 0.625rem;
+  background: #f4efe2;
+  color: #1b1b1b;
+  font-size: 1.125rem;
+  cursor: pointer;
 }
 .result {
   position: absolute;
@@ -464,11 +745,47 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  text-align: center;
-  padding: 1rem;
-  background: rgb(3 14 17 / 0.95);
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.9375rem;
+  background: rgb(3 14 17 / 0.96);
   color: #fff;
-  border-radius: 1rem;
+  text-align: center;
+}
+@container (min-height: 27rem) {
+  .radio__antenna {
+    display: block;
+  }
+  .radio__face {
+    gap: 0.625rem 0.75rem;
+    padding: 0.75rem;
+  }
+  .tape {
+    height: 4.5rem;
+  }
+  .speaker {
+    min-height: 4.5rem;
+  }
+  .knob__dial {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+}
+/* En largeur, le haut-parleur d'un côté et les boutons de l'autre. */
+@container (min-width: 40rem) {
+  .radio__face {
+    grid-template:
+      'speaker screen length' minmax(0, 1fr)
+      'speaker screen height' minmax(0, 1fr)
+      'speaker tape tape' auto
+      'gauges gauges gauges' auto / 10rem minmax(0, 1fr) 6rem;
+  }
+  .speaker {
+    background-size: 1rem 1rem;
+  }
+  .knob__dial {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
 }
 </style>

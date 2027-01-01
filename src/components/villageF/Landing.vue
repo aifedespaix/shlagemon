@@ -16,6 +16,8 @@ const score = useAnomalyScore({ precompute: false })
 const reduced = useReducedMotion()
 const dex = useShlagedexStore()
 const mounted = useMounted()
+/** Chaque décor est dessiné deux fois : debout et couché. */
+const landscape = useMediaQuery('(min-aspect-ratio: 1/1)')
 
 const SCENES = [
   'sea',
@@ -39,13 +41,18 @@ function shake() {
   })
 }
 
-let finished = false
+/** Le dernier tableau se referme en iris, et l'île apparaît derrière. */
+const closing = ref(false)
+let closeTimer: ReturnType<typeof setTimeout> | undefined
 function finish() {
-  if (finished)
+  if (closing.value)
     return
-  finished = true
+  closing.value = true
   score.stop(0.6)
-  emit('done')
+  if (reduced.value)
+    emit('done')
+  else
+    closeTimer = setTimeout(emit, 420, 'done')
 }
 function next() {
   if (step.value === SCENES.length - 1)
@@ -63,7 +70,7 @@ provideAnomalyStage({
   paused: computed(() => false),
   score,
   reduced,
-  landscape: computed(() => false),
+  landscape,
   replay: false,
   crew: computed(() => mon.value
     ? [
@@ -103,6 +110,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   clearTimeout(shakeTimer)
+  clearTimeout(closeTimer)
   score.stop(0.3)
 })
 </script>
@@ -124,6 +132,9 @@ onBeforeUnmount(() => {
           {{ t(`${k}.${scene === 'title' ? 'enter' : 'next'}`) }}
         </button>
       </VillageFLandingScene>
+      <!-- D'un tableau à l'autre, un volet balaie l'écran. -->
+      <i :key="`wipe-${step}`" class="wipe" data-motion-only aria-hidden="true" />
+      <i v-if="closing" class="iris" data-motion-only aria-hidden="true" />
       <button type="button" class="corner" :aria-label="t(`${k}.skip`)" data-test="vf-landing-skip" @click="finish">
         <span class="i-carbon-skip-forward-filled" aria-hidden="true" />
       </button>
@@ -132,6 +143,41 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.wipe {
+  position: absolute;
+  inset: 0 -12%;
+  z-index: 200;
+  border-left: 14px solid var(--yellow);
+  background: #15131c;
+  pointer-events: none;
+  animation: wipe 0.34s cubic-bezier(0.5, 0, 0.75, 0.5) both;
+}
+.iris {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  z-index: 400;
+  width: 130vmax;
+  height: 130vmax;
+  border-radius: 50%;
+  box-shadow: 0 0 0 150vmax #15131c;
+  transform: translate(-50%, -50%);
+  animation: iris 0.4s cubic-bezier(0.5, 0, 0.8, 0.5) forwards;
+}
+@keyframes wipe {
+  from {
+    transform: translateX(0) skewX(-6deg);
+  }
+  to {
+    transform: translateX(125%) skewX(-6deg);
+  }
+}
+@keyframes iris {
+  to {
+    width: 0;
+    height: 0;
+  }
+}
 .corner {
   position: absolute;
   top: calc(10px + env(safe-area-inset-top));

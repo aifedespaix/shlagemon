@@ -12,6 +12,7 @@ import { zonesData } from '~/data/zones'
 const { t } = useI18n()
 const zone = useZoneStore()
 const layout = useLayoutStore()
+const mainPanel = useMainPanelStore()
 const travel = useZoneTravelStore()
 const accessibility = useAccessibilityStore()
 const reducedMotion = useReducedMotion()
@@ -126,6 +127,9 @@ function onSelect(id: ZoneId) {
     return
   preview.value = null
   const from = currentZoneId.value
+  // Depuis l'île, choisir la zone où l'on était : on y retourne.
+  if (id === from && mainPanel.current === 'villageF')
+    mainPanel.reset()
   if (id !== from)
     zone.setZone(id)
   // Same trace as with the arrows, over the whole distance: the map stays open until the walk is over.
@@ -169,18 +173,16 @@ watch(currentZoneId, (id) => {
     mapRef.value?.centerOn(id)
 })
 
-const fromName = computed(() => {
-  const z = zonesData.find(zn => zn.id === travel.fromId)
+function stopName(id: typeof travel.toId) {
+  if (id === 'village-f')
+    return t('components.leaflet.map.villageF')
+  const z = zonesData.find(zn => zn.id === id)
   return z
     ? t(z.name)
     : ''
-})
-const toName = computed(() => {
-  const z = zonesData.find(zn => zn.id === travel.toId)
-  return z
-    ? t(z.name)
-    : ''
-})
+}
+const fromName = computed(() => stopName(travel.fromId))
+const toName = computed(() => stopName(travel.toId))
 const stops = computed(() => Math.max(0, travel.route.length - 1))
 
 // Each opening shows the current zone in the middle, once the map has a size.
@@ -197,7 +199,7 @@ useResizeObserver(root, ([entry]) => {
 <template>
   <div class="min-h-0 w-full flex flex-1 flex-col">
     <!-- Desktop: the same zone bar as in the scene stays at the top (no panel title), its map button lit. -->
-    <ZoneHeader v-if="!ui.isMobile" />
+    <ZoneHeader v-if="!ui.isMobile && !travel.crossing" />
     <div
       ref="root"
       class="zone-map relative w-full flex-1 overflow-hidden"
@@ -329,7 +331,7 @@ useResizeObserver(root, ([entry]) => {
           <span v-if="stops > 1" class="travel-count">{{ stops }}</span>
           <span class="sr-only">{{ t('components.panel.Map.travelling', { from: fromName, to: toName }) }}</span>
         </div>
-        <span class="travel-note travel-paused">
+        <span v-if="!travel.crossing" class="travel-note travel-paused">
           <span class="i-carbon:pause-filled" aria-hidden="true" />
           {{ t('components.panel.Map.paused') }}
         </span>

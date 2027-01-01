@@ -54,6 +54,7 @@ declare global {
   const PSY_PITY_SPECIES_ID: typeof import('./stores/egg').PSY_PITY_SPECIES_ID
   const PSY_PITY_THRESHOLD: typeof import('./stores/egg').PSY_PITY_THRESHOLD
   const ROWS: typeof import('./composables/useConnectFour').ROWS
+  const SCORE_FOLLOWS_SETTINGS: typeof import('./composables/useAnomalyScore').SCORE_FOLLOWS_SETTINGS
   const SHOP_SEARCH_MIN_ITEMS: typeof import('./composables/useShopTabs').SHOP_SEARCH_MIN_ITEMS
   const SIZE: typeof import('./composables/useTicTacToe').SIZE
   const STAT_POTION_IDS: typeof import('./stores/autoPotion').STAT_POTION_IDS
@@ -586,6 +587,7 @@ declare global {
   const useVillageExitGuard: typeof import('./composables/useVillageExitGuard').useVillageExitGuard
   const useVillageExitStore: typeof import('./stores/villageExit').useVillageExitStore
   const useVillageFStore: typeof import('./stores/villageF').useVillageFStore
+  const useVillageFWaves: typeof import('./composables/useVillageFWaves').useVillageFWaves
   const useVillageProgress: typeof import('./composables/useVillageProgress').useVillageProgress
   const useVirtualList: typeof import('@vueuse/core').useVirtualList
   const useWakeLock: typeof import('@vueuse/core').useWakeLock
@@ -918,6 +920,7 @@ declare module 'vue' {
     readonly PSY_PITY_SPECIES_ID: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_SPECIES_ID']>
     readonly PSY_PITY_THRESHOLD: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_THRESHOLD']>
     readonly ROWS: UnwrapRef<typeof import('./composables/useConnectFour')['ROWS']>
+    readonly SCORE_FOLLOWS_SETTINGS: UnwrapRef<typeof import('./composables/useAnomalyScore')['SCORE_FOLLOWS_SETTINGS']>
     readonly SHOP_SEARCH_MIN_ITEMS: UnwrapRef<typeof import('./composables/useShopTabs')['SHOP_SEARCH_MIN_ITEMS']>
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
     readonly STAT_POTION_IDS: UnwrapRef<typeof import('./stores/autoPotion')['STAT_POTION_IDS']>
@@ -1450,6 +1453,7 @@ declare module 'vue' {
     readonly useVillageExitGuard: UnwrapRef<typeof import('./composables/useVillageExitGuard')['useVillageExitGuard']>
     readonly useVillageExitStore: UnwrapRef<typeof import('./stores/villageExit')['useVillageExitStore']>
     readonly useVillageFStore: UnwrapRef<typeof import('./stores/villageF')['useVillageFStore']>
+    readonly useVillageFWaves: UnwrapRef<typeof import('./composables/useVillageFWaves')['useVillageFWaves']>
     readonly useVillageProgress: UnwrapRef<typeof import('./composables/useVillageProgress')['useVillageProgress']>
     readonly useVirtualList: UnwrapRef<typeof import('@vueuse/core')['useVirtualList']>
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>

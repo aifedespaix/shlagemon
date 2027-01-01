@@ -1,15 +1,26 @@
+<script lang="ts">
+/** Ce que l'île retient d'une visite à l'autre : le lieu d'où l'on revient, et les fanions déjà hissés. */
+</script>
+
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
 import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_TAGS_MAX, VF_WINS_NEEDED, vfGuards, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
+import '../finale/finale.css'
 
 /**
- * Le Village F vu d'en haut : cinq lieux où aller, le village à libérer en haut,
- * et en bas une seule chose à faire ensuite, dite par Ondejeune.
+ * Le Village F vu d'en haut : cinq lieux où aller, un ponton pour rentrer, le
+ * village à libérer en haut, et en bas une seule chose à faire ensuite, dite par
+ * Ondejeune. Le Shlagémon du joueur se tient là où il faut aller.
  */
 const emit = defineEmits<{
   open: [view: { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId } | { name: 'room' }]
+  /** Le ponton : on rentre comme par « Quitter l'île ». */
+  leave: []
 }>()
+let cameFrom = ''
+let flown: Set<string> | null = null
+
 const target = defineModel<VfMissionId>('target', { required: true })
 
 const k = 'components.villageF.Island'
@@ -17,11 +28,15 @@ const vf = useVillageFStore()
 const quests = useQuests()
 const { t } = useI18n()
 
-type PlaceId = 'radio' | 'douane' | 'wall' | 'room' | 'boat'
+const audio = useAudioStore()
+const hero = computed(() => useShlagedexStore().activeShlagemon)
+
+type PlaceId = 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier'
 
 const towns = computed(() => VF_MISSIONS.map(({ id, village }) => ({
   id,
   name: t(zonesData.find(z => z.id === village)!.name),
+  short: t(`components.panel.VillageF.tab.${id}`),
   stars: vf.raid[id] ?? 0,
 })))
 
@@ -64,13 +79,17 @@ const stepIndex = computed(() => {
 
 /** Refus d'un lieu : Ondejeune le dit à la place de l'objectif, quelques secondes. */
 const refusal = ref('')
+const shaken = ref<PlaceId | ''>('')
 const { start: forget, stop: keep } = useTimeoutFn(() => (refusal.value = ''), 3500, { immediate: false })
-function refuse(text: string) {
+function refuse(id: PlaceId, text: string) {
   keep()
   refusal.value = text
+  shaken.value = ''
+  void nextTick(() => (shaken.value = id))
+  audio.playSynthSfx('vfDeny')
   forget()
 }
-watch(target, () => (refusal.value = ''))
+watch([target, step], () => (refusal.value = ''))
 
 const places = computed(() => {
   const m = mission.value
@@ -86,18 +105,22 @@ const places = computed(() => {
       id: 'douane',
       locked: prep,
       done: false,
-      note: m.guardsNow === m.guards
-        ? t(`${k}.guards`, { n: m.guards })
-        : t(`${k}.guardsChange`, { before: m.guards, after: m.guardsNow }),
+      note: prep
+        ? ''
+        : m.guardsNow === m.guards
+          ? t(`${k}.guards`, { n: m.guards })
+          : t(`${k}.guardsChange`, { before: m.guards, after: m.guardsNow }),
     },
     {
       id: 'wall',
       locked: prep,
       done: m.tags >= VF_TAGS_MAX,
-      note: t(`${k}.tags`, {
-        n: Math.min(m.tags, VF_TAGS_MAX),
-        max: VF_TAGS_MAX,
-      }),
+      note: prep
+        ? ''
+        : t(`${k}.tags`, {
+            n: Math.min(m.tags, VF_TAGS_MAX),
+            max: VF_TAGS_MAX,
+          }),
     },
     {
       id: 'room',
@@ -113,20 +136,53 @@ const places = computed(() => {
         ? '★'.repeat(m.stars) + '☆'.repeat(3 - m.stars)
         : '',
     },
+    {
+      id: 'pier',
+      locked: false,
+      done: false,
+      note: '',
+    },
   ] as { id: PlaceId, locked: boolean, done: boolean, note: string }[]).map(p => ({
     ...p,
     next: (step.value === 'radio' && p.id === 'radio') || (step.value === 'boat' && p.id === 'boat'),
   }))
 })
 
+/** Le lieu d'où l'on revient fait signe en rouvrant l'île. */
+const from = ref(cameFrom)
+
+/** Là où se tient le Shlagémon du joueur : il marche quand l'étape change. */
+const stand = computed(() => step.value === 'ground'
+  ? 'pier'
+  : step.value === 'boat' || step.value === 'radio'
+    ? step.value
+    : 'home')
+
+/** Un village repris depuis la dernière visite : son fanion monte au mât. */
+const freed = computed(() => towns.value.filter(town => town.stars).map(town => town.id as string))
+const hoist = ref(false)
+onMounted(() => {
+  cameFrom = ''
+  hoist.value = !!flown && freed.value.some(id => !flown!.has(id))
+  if (hoist.value)
+    audio.playSynthSfx('vfFlag')
+  flown = new Set(freed.value)
+})
+
+function pick(id: VfMissionId) {
+  if (target.value !== id)
+    audio.playSynthSfx('vfTap')
+  target.value = id
+}
+
 function visit(id: PlaceId, locked: boolean) {
   const m = mission.value
   if (locked) {
     if (!m.heard) {
-      refuse(t(`${k}.refuse.radio`))
+      refuse(id, t(`${k}.refuse.radio`))
     }
     else if (id === 'boat') {
-      refuse(t(`${k}.refuse.boat`, {
+      refuse(id, t(`${k}.refuse.boat`, {
         wins: m.wins,
         winsMax: VF_WINS_NEEDED,
         caps: m.captures,
@@ -135,10 +191,15 @@ function visit(id: PlaceId, locked: boolean) {
       }))
     }
     else {
-      refuse(t(`${k}.refuse.freed`))
+      refuse(id, t(`${k}.refuse.freed`))
     }
     return
   }
+  if (id === 'pier') {
+    emit('leave')
+    return
+  }
+  cameFrom = id
   if (id === 'room') {
     emit('open', { name: 'room' })
   }
@@ -156,14 +217,20 @@ function visit(id: PlaceId, locked: boolean) {
 
 function act() {
   const m = mission.value
-  if (step.value === 'ground')
+  if (step.value === 'ground') {
     quests.go({ kind: 'zone', zone: m.zone })
-  else if (step.value === 'next')
+  }
+  else if (step.value === 'next') {
     target.value = towns.value.find(town => !town.stars)!.id
-  else if (step.value === 'radio')
+  }
+  else if (step.value === 'radio') {
+    cameFrom = 'radio'
     emit('open', { name: 'radio', mission: m.id })
-  else
+  }
+  else {
+    cameFrom = 'boat'
     emit('open', { name: 'raid', mission: m.id })
+  }
 }
 </script>
 
@@ -177,28 +244,50 @@ function act() {
         class="town"
         :class="{ 'town--on': town.id === target, 'town--free': town.stars }"
         :aria-pressed="town.id === target"
+        :aria-label="town.name"
         :data-test="`vf-town-${town.id}`"
-        @click="target = town.id"
+        @click="pick(town.id)"
       >
         <span :class="town.stars ? 'i-mdi:check-circle' : 'i-mdi:flag'" aria-hidden="true" />
-        <span class="min-w-0 truncate">{{ town.name }}</span>
+        <span class="town__name">{{ town.name }}</span>
+        <span class="town__short">{{ town.short }}</span>
       </button>
     </div>
 
     <div class="land">
       <div class="map">
-        <svg class="map__ground" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path class="map__shore" d="M8 6Q30-1 52 5T90 8q9 14 5 36t1 40q-6 17-30 13T30 96q-24 2-25-18T6 44Q1 18 8 6z" />
-          <path class="map__grass" d="M11 10Q30 4 52 9t35 3q7 12 3 32t1 37q-5 12-26 9t-35 1q-19 1-20-15T10 44Q6 20 11 10z" />
-          <path class="map__path map__path--tall" d="M26 20Q74 12 74 30T26 52Q70 50 74 60T48 82" />
-          <path class="map__path map__path--wide" d="M14 42Q24 78 32 66T50 38Q62 30 69 66T86 44" />
+        <svg v-for="shape in ['tall', 'wide'] as const" :key="shape" class="map__ground" :class="`map__ground--${shape}`" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <template v-if="shape === 'tall'">
+            <path class="map__foam" d="M9 7Q30 1 52 5T91 9Q98 22 95 40T95 64Q93 73 80 74T59 79Q56 88 44 88T14 90Q4 82 6 64T5 34Q2 16 9 7z" />
+            <path class="map__shore" d="M9 7Q30 1 52 5T91 9Q98 22 95 40T95 64Q93 73 80 74T59 79Q56 88 44 88T14 90Q4 82 6 64T5 34Q2 16 9 7z" />
+            <path class="map__grass" d="M12 11Q31 5 52 9T88 13Q94 24 91 40T91 62Q89 69 78 70T55 76Q52 83 42 83T17 85Q9 79 10 64T9 34Q7 18 12 11z" />
+            <path class="map__patch" d="M14 60q10-5 20 1t-2 9-18-10zM56 14q14-4 26 1t-8 7-18-8zM60 46q8-3 14 1t-6 5-8-6z" />
+            <path class="map__path" d="M25 82Q20 66 26 56Q18 38 26 29Q50 12 70 34Q86 46 74 64M34 56Q54 54 68 63" />
+          </template>
+          <template v-else>
+            <path class="map__foam" d="M6 12Q28 2 50 7T90 10Q97 18 95 34T84 50Q77 58 78 72T66 93Q48 97 34 93Q21 90 20 78T8 62Q3 50 5 36T6 12z" />
+            <path class="map__shore" d="M6 12Q28 2 50 7T90 10Q97 18 95 34T84 50Q77 58 78 72T66 93Q48 97 34 93Q21 90 20 78T8 62Q3 50 5 36T6 12z" />
+            <path class="map__grass" d="M8 16Q28 7 50 12T88 15Q94 21 92 33T82 46Q74 55 75 70T64 88Q48 91 35 88Q24 85 23 74T11 58Q6 48 7 36T8 16z" />
+            <path class="map__patch" d="M24 24q8-5 14 0t-4 8-10-8zM42 74q8-4 14 1t-5 7-9-8zM66 18q9-4 16 1t-6 7-10-8z" />
+            <path class="map__path" d="M12 72Q12 54 15 46Q20 62 30 80Q40 60 45 42Q58 44 62 78Q74 84 82 76M22 44Q34 38 40 42" />
+          </template>
         </svg>
+
+        <VillageFDecor kind="pine" class="deco pine-a" />
+        <VillageFDecor kind="pine" class="deco pine-b" />
+        <VillageFDecor kind="pine" class="deco pine-c" />
+        <VillageFDecor kind="rock" class="deco rock-a" />
+        <VillageFDecor kind="rock" class="deco rock-b" />
+        <VillageFDecor kind="linen" class="deco linen" />
+        <VillageFDecor kind="mast" class="deco mast" :flags="freed.length" :hoist="hoist" />
+        <VillageFDecor :kind="step === 'done' ? 'table' : 'pot'" class="deco camp" :class="{ 'camp--party': step === 'done' }" />
+
         <button
           v-for="p in places"
           :key="p.id"
           type="button"
           class="spot"
-          :class="[`spot--${p.id}`, { 'spot--locked': p.locked, 'spot--next': p.next }]"
+          :class="[`spot--${p.id}`, { 'spot--locked': p.locked, 'spot--next': p.next, 'spot--shaken': shaken === p.id, 'spot--left': from === p.id }]"
           :aria-disabled="p.locked"
           :data-test="`vf-place-${p.id}`"
           @click="visit(p.id, p.locked)"
@@ -208,26 +297,34 @@ function act() {
           <span class="spot__sign">
             <span v-if="p.locked" class="i-mdi:lock" aria-hidden="true" />
             <span v-else-if="p.done" class="i-mdi:check-bold" aria-hidden="true" />
+            <span v-else-if="p.id === 'pier'" class="i-mdi:arrow-left" aria-hidden="true" />
             {{ t(`${k}.place.${p.id}`) }}
           </span>
           <span v-if="p.note" class="spot__note">{{ p.note }}</span>
         </button>
+
+        <div v-if="hero" class="hero" :class="`hero--${stand}`" aria-hidden="true">
+          <ShlagemonImage :id="hero.base.id" :key="stand" alt="" :shiny="hero.isShiny" :ultra="!!hero.isUltra" class="hero__img" />
+        </div>
+        <div v-if="hoist" class="confetti" aria-hidden="true">
+          <i v-for="i in 14" :key="i" :style="{ '--a': `${i * 25.7}deg`, '--c': ['#ffd23f', '#e1122f', '#2fbf71', '#6a4fb0'][i % 4] }" />
+        </div>
       </div>
     </div>
 
-    <div class="goal">
-      <img class="goal__face" src="/characters/ondejeune/ondejeune-w512.webp" alt="" aria-hidden="true">
+    <div class="goal" :class="{ 'goal--no': refusal }">
+      <img class="goal__face" src="/characters/ondejeune/ondejeune-w512.webp" alt="Ondejeune">
       <div class="goal__body" aria-live="polite">
-        <p class="goal__line">
+        <p :key="refusal || step" class="goal__line">
           {{ refusal || t(`${k}.line.${step}`, { zone: zoneName, wins: mission.wins, winsMax: VF_WINS_NEEDED, caps: mission.captures, capsMax: VF_CAPTURES_NEEDED }) }}
         </p>
-        <ol class="goal__steps" :aria-label="t(`${k}.progress`, { n: Math.min(stepIndex + 1, STEPS.length), max: STEPS.length })">
+        <ol v-if="step !== 'done'" class="goal__steps" :aria-label="t(`${k}.progress`, { n: Math.min(stepIndex + 1, STEPS.length), max: STEPS.length })">
           <li v-for="(s, i) in STEPS" :key="s" :class="{ done: i < stepIndex, now: i === stepIndex }">
-            {{ t(`${k}.step.${s}`) }}
+            <span v-if="i < stepIndex" class="i-mdi:check-bold" aria-hidden="true" />{{ t(`${k}.step.${s}`) }}
           </li>
         </ol>
       </div>
-      <UiButton v-if="step !== 'done'" class="goal__go" :tone="step === 'boat' ? 'boss' : 'brand'" native-type="button" data-test="vf-go" @click="act">
+      <UiButton v-if="step !== 'done'" class="goal__go min-h-11" variant="plain" :tone="step === 'boat' ? 'boss' : 'brand'" native-type="button" data-test="vf-go" @click="act">
         {{ t(`${k}.go.${step}`) }}
       </UiButton>
     </div>
@@ -236,13 +333,18 @@ function act() {
 
 <style scoped>
 .island {
-  --sea: #6fb7d6;
-  --sand: #f0d99a;
+  --ink: #15131c;
+  --paper: #fbf9f4;
+  --sea: #5fb0d3;
+  --foam: #c9ecf7;
+  --sand: #f3dc9d;
   --grass: #93c465;
-  --track: #f5e6bd;
+  --patch: #7fb454;
+  --track: #fbeec6;
+  container: island / size;
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 0.5rem;
   min-height: 0;
   flex: 1;
   width: 100%;
@@ -251,10 +353,12 @@ function act() {
   padding: 0 0.25rem 0.25rem;
 }
 :global(html.dark .island) {
-  --sea: #14304a;
-  --sand: #7d6a45;
-  --grass: #33563a;
-  --track: #8f8260;
+  --sea: #1b4263;
+  --foam: #3f7597;
+  --sand: #a08a5c;
+  --grass: #47764d;
+  --patch: #3c6743;
+  --track: #c9bb8c;
 }
 .towns {
   display: flex;
@@ -267,39 +371,45 @@ function act() {
   gap: 0.375rem;
   min-width: 0;
   flex: 1;
-  min-height: 2.5rem;
-  padding: 0 0.5rem;
-  border: 0;
-  border-bottom: 4px solid transparent;
-  background: rgb(127 127 127 / 0.12);
-  border-radius: 0.5rem;
+  height: 2.5rem;
+  padding: 0 0.375rem;
+  border: 3px solid var(--ink);
+  border-radius: 0.625rem;
+  background: #d9d4cc;
+  color: var(--ink);
   font-size: 0.8125rem;
-  font-weight: 700;
-  color: inherit;
+  font-weight: 800;
   cursor: pointer;
 }
 .town > span:first-child {
   flex: none;
-  color: #e11d48;
+  color: #c2102c;
+  font-size: 1.125rem;
 }
 .town--free > span:first-child {
-  color: #16a34a;
+  color: #15803d;
 }
 .town--on {
-  border-bottom-color: #e11d48;
-  background: rgb(225 29 72 / 0.14);
+  background: #ffd23f;
 }
-.town--on.town--free {
-  border-bottom-color: #16a34a;
-  background: rgb(22 163 74 / 0.14);
+.town__name,
+.town__short {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.town__short {
+  display: none;
 }
 .land {
-  container-type: size;
+  container: land / size;
   position: relative;
   min-height: 0;
   flex: 1;
   overflow: hidden;
-  border-radius: 0.75rem;
+  border: 3px solid var(--ink);
+  border-radius: 0.875rem;
   background: var(--sea);
 }
 .map,
@@ -309,37 +419,62 @@ function act() {
   width: 100%;
   height: 100%;
 }
+.map__ground--wide {
+  display: none;
+}
+.map__foam {
+  fill: none;
+  stroke: var(--foam);
+  stroke-width: 18;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
 .map__shore {
   fill: var(--sand);
+  stroke: var(--ink);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
 }
 .map__grass {
   fill: var(--grass);
+}
+.map__patch {
+  fill: var(--patch);
 }
 .map__path {
   fill: none;
   stroke: var(--track);
   stroke-width: 7;
   stroke-linecap: round;
-  stroke-dasharray: 2 12;
+  stroke-dasharray: 1 12;
   vector-effect: non-scaling-stroke;
 }
-.map__path--wide {
-  display: none;
+
+/* ---- Places, portrait ---- */
+.spot,
+.deco,
+.hero,
+.confetti {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+.deco {
+  width: var(--w);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 .spot {
-  --w: min(38cqw, 27cqh, 11rem);
-  position: absolute;
+  --w: min(36cqw, 25cqh, 11rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   width: var(--w);
-  left: var(--x);
-  top: var(--y);
   transform: translate(-50%, -55%);
   border: 0;
   background: none;
   padding: 0;
-  color: #15131c;
+  color: var(--ink);
   cursor: pointer;
   transition: transform 0.12s ease;
 }
@@ -357,59 +492,214 @@ function act() {
   }
 }
 .spot--radio {
-  --x: 26%;
-  --y: 20%;
+  --x: 25%;
+  --y: 19%;
 }
 .spot--wall {
   --x: 74%;
-  --y: 29%;
+  --y: 25%;
 }
 .spot--douane {
   --x: 26%;
-  --y: 52%;
+  --y: 47%;
 }
 .spot--room {
   --x: 74%;
-  --y: 60%;
+  --y: 55%;
 }
 .spot--boat {
-  --x: 48%;
-  --y: 83%;
+  --x: 78%;
+  --y: 86%;
 }
-@container (min-aspect-ratio: 1/1) {
-  .map__path--tall {
+.spot--pier {
+  --x: 26%;
+  --y: 86%;
+}
+.pine-a {
+  --x: 50%;
+  --y: 12%;
+  --w: min(11cqw, 9cqh);
+}
+.pine-b {
+  --x: 89%;
+  --y: 42%;
+  --w: min(10cqw, 8cqh);
+}
+.pine-c {
+  --x: 12%;
+  --y: 67%;
+  --w: min(12cqw, 10cqh);
+}
+.rock-a {
+  --x: 95%;
+  --y: 72%;
+  --w: min(8cqw, 7cqh);
+}
+.rock-b {
+  --x: 50%;
+  --y: 93%;
+  --w: min(7cqw, 6cqh);
+}
+.linen {
+  --x: 31%;
+  --y: 69%;
+  --w: min(24cqw, 22cqh);
+}
+.mast {
+  --x: 51%;
+  --y: 37%;
+  --w: min(13cqw, 11cqh);
+}
+.camp {
+  --x: 52%;
+  --y: 67%;
+  --w: min(13cqw, 12cqh);
+}
+.camp--party {
+  --w: min(24cqw, 21cqh);
+}
+.confetti {
+  --x: 51%;
+  --y: 30%;
+}
+.hero {
+  --w: min(16cqw, 13cqh);
+  width: var(--w);
+  aspect-ratio: 1;
+  translate: -50% -60%;
+  pointer-events: none;
+  transition:
+    left 0.6s ease-in-out,
+    top 0.6s ease-in-out;
+}
+.hero__img {
+  width: 100%;
+  height: 100%;
+  animation: waddle 0.3s ease-in-out 2;
+}
+.hero--radio {
+  --x: 47%;
+  --y: 24%;
+}
+.hero--pier {
+  --x: 46%;
+  --y: 81%;
+}
+.hero--boat {
+  --x: 56%;
+  --y: 77%;
+}
+.hero--home {
+  --x: 52%;
+  --y: 56%;
+}
+
+/* ---- Places, paysage ---- */
+@container land (min-aspect-ratio: 1/1) {
+  .map__ground--tall {
     display: none;
   }
-  .map__path--wide {
+  .map__ground--wide {
     display: block;
   }
   .spot {
-    --w: min(18cqw, 36cqh, 11rem);
+    --w: min(18cqw, 33cqh, 11rem);
   }
   .spot--radio {
-    --x: 14%;
-    --y: 40%;
+    --x: 15%;
+    --y: 33%;
   }
   .spot--douane {
     --x: 32%;
-    --y: 70%;
+    --y: 69%;
   }
   .spot--wall {
-    --x: 50%;
-    --y: 34%;
+    --x: 43%;
+    --y: 30%;
   }
   .spot--room {
-    --x: 68%;
-    --y: 68%;
+    --x: 62%;
+    --y: 67%;
   }
   .spot--boat {
-    --x: 85%;
-    --y: 42%;
+    --x: 87%;
+    --y: 75%;
+  }
+  .spot--pier {
+    --x: 10%;
+    --y: 82%;
+  }
+  .pine-a {
+    --x: 60%;
+    --y: 22%;
+    --w: 11cqh;
+  }
+  .pine-b {
+    --x: 91%;
+    --y: 34%;
+    --w: 13cqh;
+  }
+  .pine-c {
+    --x: 72%;
+    --y: 46%;
+    --w: 10cqh;
+  }
+  .rock-a {
+    --x: 97%;
+    --y: 55%;
+    --w: 8cqh;
+  }
+  .rock-b {
+    --x: 21%;
+    --y: 94%;
+    --w: 8cqh;
+  }
+  .linen {
+    --x: 80%;
+    --y: 21%;
+    --w: 24cqh;
+  }
+  .mast {
+    --x: 67%;
+    --y: 30%;
+    --w: 16cqh;
+  }
+  .camp {
+    --x: 47%;
+    --y: 75%;
+    --w: 14cqh;
+  }
+  .camp--party {
+    --w: 25cqh;
+  }
+  .confetti {
+    --x: 68%;
+    --y: 20%;
+  }
+  .hero {
+    --w: 17cqh;
+  }
+  .hero--radio {
+    --x: 27%;
+    --y: 40%;
+  }
+  .hero--pier {
+    --x: 20%;
+    --y: 68%;
+  }
+  .hero--boat {
+    --x: 76%;
+    --y: 68%;
+  }
+  .hero--home {
+    --x: 52%;
+    --y: 54%;
   }
 }
+
+/* ---- États d'un lieu ---- */
 .spot--locked :deep(.place-art) {
-  filter: grayscale(1);
-  opacity: 0.55;
+  filter: grayscale(1) brightness(1.1) contrast(0.7);
 }
 .spot__sign {
   display: flex;
@@ -417,13 +707,16 @@ function act() {
   gap: 0.25rem;
   margin-top: -0.25rem;
   padding: 0.125rem 0.5rem;
-  border: 2px solid #15131c;
-  border-radius: 0.375rem;
-  background: #fbf9f4;
-  font-size: 0.75rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 0.4375rem;
+  background: var(--paper);
+  font-size: 0.8125rem;
   font-weight: 800;
   line-height: 1.2;
   white-space: nowrap;
+}
+.spot--locked .spot__sign {
+  background: #d9d4cc;
 }
 .spot--next .spot__sign {
   background: #ffd23f;
@@ -432,40 +725,57 @@ function act() {
   margin-top: 0.125rem;
   padding: 0 0.375rem;
   border-radius: 0.25rem;
-  background: rgb(21 19 28 / 0.78);
-  color: #fbf9f4;
+  background: var(--ink);
+  color: var(--paper);
   font-size: 0.6875rem;
-  line-height: 1.35;
+  font-weight: 700;
+  line-height: 1.4;
   white-space: nowrap;
 }
 .spot__pin {
   position: absolute;
-  top: -1.4rem;
+  top: -1.5rem;
+  z-index: 1;
+  color: #e1122f;
   font-size: 2rem;
-  color: #e11d48;
-  filter: drop-shadow(0 2px 0 #fbf9f4);
-  animation: pin 0.9s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 0 var(--ink));
+  animation: pin 0.3s ease-out 6 alternate;
 }
-@keyframes pin {
-  to {
-    transform: translateY(-0.4rem);
-  }
+.spot--shaken {
+  animation: refuse 0.28s linear;
 }
-:global(html.reduce-motion .spot__pin) {
-  animation: none;
+.spot--left .spot__sign {
+  animation: hello 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s;
 }
+
+.confetti i {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  background: var(--c);
+  opacity: 0;
+  animation: burst 1s cubic-bezier(0.1, 0.7, 0.4, 1) 1s;
+}
+
+/* ---- Ce qu'il reste à faire, dit par Ondejeune ---- */
 .goal {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  border-radius: 0.75rem;
-  background: rgb(127 127 127 / 0.12);
+  gap: 0.5rem 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border: 3px solid var(--ink);
+  border-radius: 0.875rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.goal--no {
+  background: #ffe1e1;
 }
 .goal__face {
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2.5px solid var(--ink);
   border-radius: 999px;
   object-fit: cover;
   object-position: top;
@@ -476,8 +786,10 @@ function act() {
 }
 .goal__line {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
   line-height: 1.25;
+  animation: say 0.2s ease-out;
 }
 .goal__steps {
   display: flex;
@@ -487,22 +799,27 @@ function act() {
   list-style: none;
 }
 .goal__steps li {
+  display: flex;
   flex: 1;
+  align-items: center;
+  gap: 0.125rem;
   padding-top: 0.125rem;
-  border-top: 4px solid rgb(127 127 127 / 0.3);
-  font-size: 0.6875rem;
-  opacity: 0.7;
+  border-top: 5px solid #cfc9bf;
+  color: #625d6b;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 .goal__steps li.done {
   border-top-color: #16a34a;
+  color: #15803d;
 }
 .goal__steps li.now {
-  border-top-color: #e11d48;
-  font-weight: 800;
-  opacity: 1;
+  border-top-color: #e1122f;
+  color: var(--ink);
+  font-weight: 900;
 }
-/* Petit écran : l'action passe sous le texte, sur toute la largeur. */
-@media (max-width: 30rem) {
+/* Étroit : l'action passe sous le texte, sur toute la largeur. */
+@container island (max-width: 30rem) {
   .goal {
     grid-template-columns: auto minmax(0, 1fr);
   }
@@ -511,20 +828,105 @@ function act() {
     width: 100%;
   }
 }
-@media (max-height: 36rem) {
-  .goal {
-    padding: 0.25rem;
-  }
-  .goal__face,
-  .goal__steps {
+@container island (max-width: 25rem) {
+  .town__name {
     display: none;
   }
+  .town__short {
+    display: block;
+  }
+}
+@container land (max-height: 16rem) {
+  .spot__note {
+    display: none;
+  }
+}
+@container island (max-height: 26rem) {
   .goal {
     grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0.25rem 0.375rem;
+  }
+  .goal__face,
+  .goal__steps,
+  .spot__note,
+  .linen,
+  .rock-b,
+  .camp,
+  .spot--pier,
+  .pine-a,
+  .pine-c {
+    display: none;
+  }
+  .goal__line {
+    font-size: 0.8125rem;
+    line-height: 1.15;
   }
   .goal__go {
     grid-column: auto;
     width: auto;
   }
+  .spot {
+    --w: min(19cqw, 36cqh);
+  }
+  .spot__sign {
+    padding: 0 0.3125rem;
+    font-size: 0.6875rem;
+  }
+  .hero {
+    --w: 15cqh;
+  }
+  .spot__pin {
+    top: -0.875rem;
+    font-size: 1.5rem;
+  }
+}
+
+@keyframes pin {
+  to {
+    transform: translateY(-0.5rem);
+  }
+}
+@keyframes refuse {
+  20%,
+  60% {
+    translate: -5px 0;
+  }
+  40%,
+  80% {
+    translate: 5px 0;
+  }
+}
+@keyframes hello {
+  40% {
+    transform: scale(1.25) rotate(-4deg);
+  }
+}
+@keyframes waddle {
+  50% {
+    transform: translateY(-14%) rotate(5deg);
+  }
+}
+@keyframes burst {
+  from {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-90px) rotate(240deg);
+  }
+}
+@keyframes say {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+}
+:global(html.reduce-motion .island *) {
+  animation: none !important;
+  transition: none !important;
 }
 </style>

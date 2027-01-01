@@ -1,11 +1,11 @@
 <script setup lang="ts">
 /** Dessin d'un lieu du Village F, dans le style plat des cinématiques. */
-defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' }>()
+defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier' }>()
 </script>
 
 <template>
   <svg viewBox="0 0 100 76" class="place-art" aria-hidden="true">
-    <ellipse cx="50" cy="69" rx="44" ry="6" fill="rgb(0 0 0 / 0.18)" />
+    <ellipse v-if="kind !== 'boat' && kind !== 'pier'" cx="50" cy="69" rx="44" ry="6" fill="rgb(0 0 0 / 0.18)" />
     <g stroke="#15131c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
       <template v-if="kind === 'radio'">
         <path d="M16 68V40h48v28z" fill="#e9dcb8" />
@@ -18,7 +18,9 @@ defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' }>()
       </template>
       <template v-else-if="kind === 'douane'">
         <path d="M10 68V30h34v38z" fill="#5b8fb9" />
-        <path d="M6 31h42l-4-13H10z" fill="#f4f1ea" />
+        <path d="M6 31h42l-4-13H10z" fill="#fbf9f4" />
+        <path d="M17 18l-3 13M27 18v13M37 18l3 13" fill="none" stroke="#e1122f" stroke-width="4.5" stroke-linecap="butt" />
+        <path d="M6 31h42l-4-13H10z" fill="none" />
         <rect x="17" y="38" width="20" height="14" fill="#1d2b3a" />
         <path d="M44 52h48v8H44z" fill="#f4f1ea" />
         <path d="M54 52l-5 8M70 52l-5 8M86 52l-5 8" stroke="#c2413b" stroke-width="6" fill="none" />
@@ -42,12 +44,29 @@ defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' }>()
         <path d="M70 26V14h9v19" fill="#c2413b" />
         <path class="smoke" d="M75 9q6-4 1-8" fill="none" stroke="#f4f1ea" />
       </template>
+      <!-- Le raid : un canot noir, de nuit, une lampe sourde à l'avant. -->
+      <template v-else-if="kind === 'boat'">
+        <path d="M70 30l-16-24h40z" fill="#ffd23f" opacity="0.35" stroke="none" transform="rotate(68 74 26)" />
+        <path d="M40 44L24 16" stroke="#8a5a34" stroke-width="5" />
+        <path d="M28 24l-10-16 9-5 7 17z" fill="#8a5a34" />
+        <path d="M4 42q46 12 92-2l-12 24q-34 6-66 0z" fill="#2a2733" />
+        <path d="M12 52q38 9 78-1" fill="none" stroke="#57505f" />
+        <path d="M74 42V26" fill="none" />
+        <path d="M68 14h12v14H68z" fill="#ffd23f" />
+        <path d="M66 14h16M68 28h12M70 14q4-7 8 0" fill="none" />
+        <path d="M0 68q8-6 16 0t16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#dff1ff" />
+      </template>
+      <!-- Le ponton, et la barque qui ramène à terre. -->
       <template v-else>
-        <path d="M46 52V8" fill="none" />
-        <path d="M48 10l30 14-30 12z" fill="#c2102c" />
-        <path d="M8 50h84l-14 18H22z" fill="#8a5a34" />
-        <path d="M14 58h72" fill="none" stroke="rgb(0 0 0 / 0.3)" />
-        <path d="M2 68q8-6 16 0t16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#dff1ff" />
+        <path d="M16 46v24M40 46v24" stroke="#6b4a2b" stroke-width="6" />
+        <path d="M4 38h46v10H4z" fill="#c98f55" />
+        <path d="M16 38v10M28 38v10M40 38v10" fill="none" />
+        <path d="M74 50V6" fill="none" />
+        <path d="M76 8l20 16-20 12z" fill="#fbf9f4" />
+        <path d="M72 12L58 34h14z" fill="#e1122f" />
+        <path d="M52 50h46l-8 16H60z" fill="#8a5a34" />
+        <path d="M44 42q6 8 12 9" fill="none" stroke-width="2" />
+        <path d="M2 70q8-6 16 0t16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#dff1ff" />
       </template>
     </g>
   </svg>
@@ -60,11 +79,12 @@ defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' }>()
   height: auto;
   overflow: visible;
 }
+/* deux signes de vie, lents, et rien d'autre ne bouge */
 .wave {
-  animation: wave 1.8s ease-in-out infinite;
+  animation: wave 2.4s ease-in-out infinite;
 }
 .smoke {
-  animation: smoke 2.6s ease-in-out infinite;
+  animation: smoke 3.2s ease-in-out infinite;
 }
 @keyframes wave {
   50% {

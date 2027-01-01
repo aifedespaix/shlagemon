@@ -19,6 +19,8 @@ const k = 'components.villageF.Raid'
 const { t } = useI18n()
 const store = useVillageFStore()
 const audio = useAudioStore()
+const keyboard = useKeyboardCaptureStore()
+const paused = inject('vf-paused', ref(false))
 const dex = useShlagedexStore()
 const coarse = useMediaQuery('(pointer: coarse)')
 
@@ -45,14 +47,19 @@ const text = computed(() => {
   return t(`${k}.msg.${m.key}`, { n: m.n })
 })
 
+/**
+ * La cour a sa propre musique, celle du village se tait dessous. Une fois la
+ * partie finie et son jingle passé, le village revient en sourdine.
+ */
+const own = ref(true)
+const calm = useTimeoutFn(() => (own.value = false), 1200, { immediate: false })
+
 function start() {
   const sound = Howler.ctx && Howler.masterGain
     ? createRaidSound(Howler.ctx, Howler.masterGain, audio.allows('village')
         ? audio.sfxVolume
         : 0, audio.isMusicEnabled ? audio.musicVolume : 0)
     : null
-  if (audio.isMusicEnabled)
-    audio.pauseMusic()
   try {
     game = mountRaid(root.value!, {
       ...VF_YARDS[props.mission],
@@ -74,6 +81,11 @@ function start() {
       onStrike: (value: boolean) => (canStrike.value = value),
       onEnd: (value: End | null) => {
         end.value = value
+        calm.stop()
+        if (value)
+          calm.start()
+        else
+          own.value = true
         if (value?.won)
           store.winRaid(props.mission, value.stars!)
       },
@@ -88,9 +100,29 @@ function start() {
 }
 
 onMounted(start)
+watch([paused, own, failed], ([hold, mine, broken]) => {
+  game?.pause(hold)
+  // Un dialogue ou la carte devant : la musique de cet écran-là s'entend en entier.
+  audio.duckMusic(hold || broken
+    ? 1
+    : mine ? 0 : 0.5)
+  // Les touches de marche (Z, Q, S, D) ne doivent pas replier les panneaux du jeu.
+  if (hold || broken)
+    keyboard.stop()
+  else
+    keyboard.start()
+}, { immediate: true })
+// En capture : Échap qui ferme la carte ne doit pas quitter aussi le raid derrière elle.
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (event.key !== 'Escape' || paused.value || failed.value || document.querySelector('dialog[open]'))
+    return
+  event.preventDefault()
+  emit('back')
+}, { capture: true })
 onBeforeUnmount(() => {
   game?.dispose()
-  audio.resumeMusic()
+  keyboard.stop()
+  audio.duckMusic(1)
 })
 
 const move = (dx: number, dz: number) => game?.move(dx, dz)
@@ -112,8 +144,11 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
     <div data-r="stage" class="raid__stage" :class="{ 'raid__stage--danger': danger }">
       <canvas data-r="canvas" :aria-label="t(`${k}.canvas`)" />
       <p class="raid__msg" aria-live="polite">
-        {{ failed ? t(`${k}.noWebgl`) : text }}
+        <span v-if="failed || text">{{ failed ? t(`${k}.noWebgl`) : text }}</span>
       </p>
+      <div data-r="exit" class="raid__exit" hidden aria-hidden="true">
+        <span class="i-mdi:arrow-right-bold" />
+      </div>
       <div class="raid__bag" aria-live="polite">
         <span v-for="b in bag" :key="b.kind" :style="{ borderColor: b.color }">{{ t(`${k}.bonus.${b.kind}`) }} {{ b.left }} s</span>
       </div>
@@ -132,17 +167,15 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
           <span>{{ end.sweep ? `★ ${t(`${k}.sweep`)}` : `☆ ${t(`${k}.someDown`, { n: end.down, total: end.total })}` }}</span>
         </template>
         <span v-else>{{ t(`${k}.caught.${end.reason}`) }}</span>
-        <div class="flex gap-2">
-          <UiButton size="lg" :variant="end.won ? 'outline' : 'plain'" native-type="button" @click="game?.retry()">
+        <div class="flex flex-row-reverse flex-wrap justify-center gap-2">
+          <UiButton size="lg" variant="plain" native-type="button" @click="game?.retry()">
             {{ t(`${k}.restart`) }}
           </UiButton>
-          <UiButton v-if="end.won" size="lg" native-type="button" data-test="vf-raid-back" @click="emit('back')">
-            {{ t(`${k}.back`) }}
-          </UiButton>
+          <LayoutVillageExit large class="raid__leave" data-test="vf-raid-back" @click="emit('back')" />
         </div>
       </div>
     </div>
-    <div class="raid__controls">
+    <div v-show="!end" class="raid__controls">
       <UiButton variant="outline" tone="neutral" native-type="button" class="min-h-12" @click="game?.retry()">
         {{ t(`${k}.restart`) }}
       </UiButton>
@@ -181,6 +214,7 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.25rem 0.5rem 0;
   font-size: 0.75rem;
 }
 .raid__detect {
@@ -246,12 +280,41 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
   margin: 0;
   text-align: center;
   font-size: 0.875rem;
-  text-shadow: 0 1px 3px #000;
+  font-weight: 600;
+  line-height: 1.3;
   pointer-events: none;
+}
+.raid__msg span {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.625rem;
+  background: rgb(10 10 30 / 0.88);
+}
+.raid__exit {
+  position: absolute;
+  top: -1.25rem;
+  left: -1.25rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: #35d07f;
+  color: #06281a;
+  font-size: 1.625rem;
+  pointer-events: none;
+}
+.raid__exit[hidden] {
+  display: none;
+}
+.raid__leave {
+  background: #f4f1ea;
+  color: #1b1b2f;
 }
 .raid__bag {
   position: absolute;
-  top: 3rem;
+  top: 4.25rem;
   right: 0.5rem;
   display: flex;
   flex-direction: column;
@@ -371,6 +434,7 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  padding: 0 0.25rem;
 }
 .raid__pad {
   display: grid;

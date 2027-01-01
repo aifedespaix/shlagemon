@@ -1,8 +1,10 @@
 fr:
   canvas: 'Ondes radio : glisser à l’horizontale pour la longueur, à la verticale pour la hauteur'
-  pad: ↔ longueur · ↕ hauteur
-  time: Temps d’émission restant
-  decoded: Message décodé
+  length: Longueur
+  height: Hauteur
+  time: Émission
+  left: '{n} s'
+  decoded: Décodé
   map: Voir la carte
   leave: Quitter
   restart: Recommencer
@@ -35,9 +37,11 @@ fr:
     boule3: PROUTE ARRIVE À BOULE EN CAMIONNETTE. PRÉVOIR UNE FOULE. OU DES CARTONS DE FOULE.
 en:
   canvas: 'Radio waves: drag sideways for length, up and down for height'
-  pad: ↔ length · ↕ height
-  time: Broadcast time left
-  decoded: Message decoded
+  length: Length
+  height: Height
+  time: On air
+  left: '{n} s'
+  decoded: Decoded
   map: See the map
   leave: Leave
   restart: Restart

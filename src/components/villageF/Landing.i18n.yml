@@ -5,6 +5,7 @@ fr:
   enter: Entrer au QG
   name: Village F
   sign: QG SECRET
+  hq: QG
   stamps:
     fascist: Facho ?
     tourist: Touriste ?
@@ -35,6 +36,7 @@ en:
   enter: Enter the HQ
   name: Village F
   sign: SECRET HQ
+  hq: HQ
   stamps:
     fascist: Fascist?
     tourist: Tourist?

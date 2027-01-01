@@ -42,6 +42,7 @@ const visit = useZoneVisitStore()
 const zoneStore = useZoneStore()
 const ui = useUIStore()
 const travel = useZoneTravelStore()
+const waves = useVillageFWaves()
 // Les adaptations automatiques du Multi-EXP tournent même sans Shlagédex ouvert.
 useMultiExpAutoStore()
 const notifications = useNotificationsStore()
@@ -50,7 +51,7 @@ const committed = useViewTransitionState<LayoutScene>(() => layout.layoutScene, 
   // Same scene and activity: only the tools around it changed, the scene is resized.
   from.breakpoint === to.breakpoint && from.scene === to.scene && from.activity === to.activity
     ? 'resize'
-    : 'switch', () => travel.active || Date.now() - travel.arrivalAt < 300)
+    : 'switch', () => travel.active || waves.phase.value !== 'idle' || Date.now() - travel.arrivalAt < 300)
 const isMobile = computed(() => committed.value.breakpoint === 'mobile')
 
 /*
@@ -893,6 +894,8 @@ onMounted(quests.start)
     >
       <PanelActivity :kind="committed.activity" class="flex-1" />
     </UiPanelWrapper>
+
+    <VillageFWaves v-if="placementOf('scene')" :style="{ gridArea: placementOf('scene')?.area }" />
 
     <LayoutFightStrip
       v-if="placementOf('strip')"

@@ -103,6 +103,46 @@ export function stepDuration(parts: TravelPart[], scale: number, chained: boolea
   return base * scale * (chained ? 0.72 : 1)
 }
 
+/** Temps passé en mer entre la côte et l'île, et marche la plus longue jusqu'au port. */
+export const SEA_MS = 4200
+const TO_PORT_MAX_MS = 1800
+
+/**
+ * Trajet avec traversée : la marche et la mer ont chacune leur durée, pour que
+ * le bateau se savoure autant d'où qu'on parte.
+ */
+export function crossing(parts: TravelPart[], scale: number) {
+  const lengths = parts.map(p => pathLength(p.points))
+  const total = lengths.reduce((sum, n) => sum + n, 0) || 1
+  const land = parts.reduce((sum, p, i) => p.kind === 'sea'
+    ? sum
+    : sum + lengths[i], 0)
+  const walkMs = Math.min(TO_PORT_MAX_MS, land * MS_PER_UNIT) * scale
+  const durations = parts.map((p, i) => p.kind === 'sea'
+    ? SEA_MS * scale
+    : walkMs * lengths[i] / (land || 1))
+  return {
+    ms: durations.reduce((sum, n) => sum + n, 0),
+    /** Étape en cours et part (0 à 1) du chemin parcourue à l'instant `t`. */
+    at(t: number): { part: TravelPart, f: number } {
+      let time = Math.max(0, t)
+      let walked = 0
+      for (let i = 0; i < parts.length; i++) {
+        if (time < durations[i] || i === parts.length - 1) {
+          const local = Math.min(1, time / (durations[i] || 1))
+          const eased = parts[i].kind === 'sea'
+            ? walkProgress(local)
+            : local
+          return { part: parts[i], f: (walked + lengths[i] * eased) / total }
+        }
+        time -= durations[i]
+        walked += lengths[i]
+      }
+      return { part: parts[parts.length - 1], f: 1 }
+    },
+  }
+}
+
 /**
  * Progress (0 to 1) of a walk at constant speed, with a short ramp up and down
  * (`rampIn` / `rampOut`, fractions of the walk) so it neither jerks nor drags.

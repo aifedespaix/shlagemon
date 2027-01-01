@@ -20,6 +20,12 @@ vi.mock('../src/stores/audio', () => ({
   }),
 }))
 
+vi.mock('../src/stores/ui', () => ({
+  useUIStore: () => ({
+    sceneTrack: () => '/zone.ogg',
+  }),
+}))
+
 vi.mock('../src/stores/zone', () => ({
   useZoneStore: () => ({
     current: { id: 'zone', type: 'sauvage' },

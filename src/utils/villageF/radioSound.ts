@@ -84,9 +84,12 @@ export function createRadioSound(ctx: AudioContext, destination: AudioNode, volu
         : 0, 0.4))
     },
     stop() {
-      source.stop()
-      oscillators.forEach(o => o.stop())
-      out.disconnect()
+      // Un fondu très court : couper net claque dans le haut-parleur.
+      set(out.gain, 0, 0.02)
+      const end = ctx.currentTime + 0.12
+      source.stop(end)
+      oscillators.forEach(o => o.stop(end))
+      setTimeout(() => out.disconnect(), 200)
     },
   }
 }

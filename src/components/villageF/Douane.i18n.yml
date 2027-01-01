@@ -15,6 +15,9 @@ fr:
   seal: Sceau
   photo: 'Photo de {name}'
   dex: Consulter le Dex
+  dexClose: Fermer le Dex
+  zoom: Agrandir la carte
+  zoomOut: Réduire la carte
   dexTitle: 'Dex · {name}'
   dexType: 'Type : {type}'
   dexLevel: 'Niveau relevé : {n}'
@@ -526,6 +529,9 @@ en:
   seal: Seal
   photo: 'Photo of {name}'
   dex: Check the Dex
+  dexClose: Close the Dex
+  zoom: Enlarge the card
+  zoomOut: Shrink the card
   dexTitle: 'Dex · {name}'
   dexType: 'Type: {type}'
   dexLevel: 'Recorded level: {n}'

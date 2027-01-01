@@ -198,7 +198,7 @@ export function mountRaid(root, opts) {
   }
 
   const { level, vigilance = 1, extra = 0 } = opts
-  let seed = opts.seed; let lv; let world; let hero; let crates; let guards; let lights; let blocks; let pos; let from; let hopAt; let time; let alert; let state; let items; let fxUntil = {}; let balls; let alerted = false; let spotted = false; let over_at = 0; let culprit = null; let raf = 0; let shownDetect = -1; let shownBag = ''; let shownStrike = null
+  let seed = opts.seed; let lv; let world; let hero; let crates; let guards; let lights; let blocks; let pos; let from; let hopAt; let time; let alert; let state; let items; let fxUntil = {}; let balls; let alerted = false; let spotted = false; let over_at = 0; let culprit = null; let raf = 0; let started = false; let startAt = 0; let paused = false; let overTimer = 0; let shownDetect = -1; let shownBag = ''; let shownStrike = null
   const heroTex = new THREE.TextureLoader().load(opts.sprite)
   heroTex.colorSpace = THREE.SRGBColorSpace
   const events = new AbortController(); const on = { signal: events.signal }
@@ -299,6 +299,7 @@ export function mountRaid(root, opts) {
     if (k !== 'cape') { canvas.classList.remove('flash'); void canvas.offsetWidth; canvas.classList.add('flash') }
   }
   function reset() {
+    clearTimeout(overTimer); started = false; startAt = 0
     pos = { ...lv.start }; from = { ...pos }; hopAt = -1; time = 0; alert = 0; state = 'play'; alerted = false; spotted = false; culprit = null; fxUntil = {}
     items.forEach((i) => { i.taken = false; i.g.visible = true })
     crates.forEach((c, i) => { Object.assign(c, lv.crates[i]); c.m.position.set(X(c.x), 0, c.z) })
@@ -307,7 +308,7 @@ export function mountRaid(root, opts) {
     opts.onEnd(null)
     guards.forEach((o) => { o.saw = false })
     opts.onMessage('start')
-    if (Son && !Son.playing)
+    if (Son && !paused && !Son.playing)
       Son.music(level - 1)
   }
   const timers = []
@@ -342,6 +343,8 @@ export function mountRaid(root, opts) {
     })
   }
   function strike() {
+    if (paused)
+      return
     const o = backstab()
     if (!o)
       return
@@ -353,7 +356,7 @@ export function mountRaid(root, opts) {
     opts.onMessage(left ? 'down' : 'allDown', { n: left })
   }
   function move(dx, dz) {
-    if (state !== 'play' || time - hopAt < STEP * 0.8)
+    if (paused || state !== 'play' || time - hopAt < STEP * 0.8)
       return
     const x = pos.x + dx; const z = pos.z + dz
     if (x < 0 || x >= lv.W || z < 0 || z >= lv.H || wallAt(x, z) || fenced(lv, x, pos.z, z))
@@ -404,6 +407,8 @@ export function mountRaid(root, opts) {
       if (adapt())
         later(() => opts.onMessage('stuck'))
     }
+    // tant qu'on n'a pas bougé, personne ne cherche personne
+    if (!started) { started = true; startAt = time }
     Son?.play('step')
     from = { ...pos }; pos = { x, z }; hopAt = time; opts.onMessage(null)
     if (dx)
@@ -416,10 +421,7 @@ export function mountRaid(root, opts) {
     opts.onMessage(null)
     if (who)
       who.bubble.material.map = BANG
-    timers.push(setTimeout(() => {
-      if (state === 'caught')
-        opts.onEnd({ won: false, reason })
-    }, 900))
+    overTimer = setTimeout(() => opts.onEnd({ won: false, reason }), 900)
   }
 
   function drawCone(o, at, hot) {
@@ -470,7 +472,7 @@ export function mountRaid(root, opts) {
 
   let last = performance.now()
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now
     if (state === 'play')
       time += dt
     blocks = [
@@ -524,7 +526,7 @@ export function mountRaid(root, opts) {
         continue
       }
       o.cone.visible = true; o.smell.visible = o.m.kind === 'chien'
-      const at = o.at = guardAt(o.g, time, lv.R); const hot = !active('flash') && !ghost && seenBy(hx, hz, at, blocks)
+      const at = o.at = guardAt(o.g, time, lv.R); const hot = started && !active('flash') && !ghost && seenBy(hx, hz, at, blocks)
       seen ||= hot
       if (hot && !o.saw && state === 'play') {
         o.bubble.material.map = HUH; Son?.play(o.m.kind === 'chien'
@@ -556,7 +558,7 @@ export function mountRaid(root, opts) {
       drawCone(o, at, hot)
     }
     lights.forEach((s, i) => {
-      const l = lightAt(lv, i, time); const off = active('iem'); const hot = !off && !ghost && lit(hx, hz, lv, l, blocks); glare ||= hot; s.disc.visible = s.beam.visible = !off; if (!off)
+      const l = lightAt(lv, i, time); const off = active('iem'); const hot = started && !off && !ghost && lit(hx, hz, lv, l, blocks); glare ||= hot; s.disc.visible = s.beam.visible = !off; if (!off)
         drawSpot(s, l, hot)
     })
     bagUI()
@@ -582,7 +584,7 @@ export function mountRaid(root, opts) {
         const down = guards.filter(o => o.ko).length; const ghost = !spotted; const sweep = down === guards.length
         opts.onEnd({
           won: true,
-          time: Math.round(time),
+          time: Math.round(time - startAt),
           ghost,
           sweep,
           down,
@@ -616,10 +618,24 @@ export function mountRaid(root, opts) {
     }
     const can = !!backstab()
     if (can !== shownStrike) { shownStrike = can; opts.onStrike(can) }
+    pointExit()
     if (held && performance.now() - heldAt > 260)
       move(...held)
     renderer.render(scene, camera)
     raf = requestAnimationFrame(frame)
+  }
+  // la porte verte hors du cadre : une flèche au bord de l'écran la montre
+  const arrow = $('exit'); const door = new THREE.Vector3()
+  function pointExit() {
+    const { clientWidth: w, clientHeight: h } = $('stage')
+    door.set(X(lv.exit.x), 0.5, 0).project(camera)
+    const away = door.z < 1 && Math.abs(door.x) < 0.94 && Math.abs(door.y) < 0.9
+    arrow.hidden = away || state !== 'play'
+    if (arrow.hidden)
+      return
+    const x = (door.x + 1) / 2 * w; const y = (1 - door.y) / 2 * h
+    const px = Math.max(30, Math.min(w - 30, x)); const py = Math.max(74, Math.min(h - 30, y))
+    arrow.style.transform = `translate(${px}px,${py}px) rotate(${Math.atan2(y - py, x - px)}rad)`
   }
   let dist = 12
   function resize() {
@@ -648,7 +664,7 @@ export function mountRaid(root, opts) {
       a: [-1, 0],
       d: [1, 0],
     }[e.key]
-    if (d) { e.preventDefault(); move(...d) }
+    if (d && !paused) { e.preventDefault(); move(...d) }
   }, on)
   // glisser-maintenir : on pose le pouce n'importe où, on tire dans une direction, il marche tant qu'on tient
   let down; let held = null; let heldAt = 0
@@ -685,9 +701,9 @@ export function mountRaid(root, opts) {
       return showStick()
     held = next; showStick(); heldAt = performance.now(); move(...held)
   })
-  const release = () => { down = held = null; stick.hidden = true }
+  function release() { down = held = null; stick.hidden = true }
   canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release)
-  addEventListener('keydown', (e) => { if (e.code === 'Space' || e.code === 'KeyE') { e.preventDefault(); strike() } }, on)
+  addEventListener('keydown', (e) => { if (!paused && (e.code === 'Space' || e.code === 'KeyE')) { e.preventDefault(); strike() } }, on)
   const observer = new ResizeObserver(() => resize())
   build(); resize(); observer.observe($('stage'))
   camera.position.set(0, dist * 0.75, lv.H - 5.4 + dist * 0.66)
@@ -697,9 +713,20 @@ export function mountRaid(root, opts) {
     move,
     strike,
     retry: reset,
+    /** Un autre écran passe devant : la cour se fige et se tait, puis reprend où elle en était. */
+    pause(on) {
+      if (on === paused)
+        return
+      paused = on
+      cancelAnimationFrame(raf)
+      if (on) { release(); Son?.stop(); return }
+      last = performance.now(); raf = requestAnimationFrame(frame)
+      if (state === 'play')
+        Son?.music(level - 1)
+    },
     dispose() {
       cancelAnimationFrame(raf)
-      timers.forEach(clearTimeout)
+      timers.forEach(clearTimeout); clearTimeout(overTimer)
       events.abort()
       observer.disconnect()
       Son?.close()

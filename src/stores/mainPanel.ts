@@ -70,7 +70,7 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     { immediate: true },
   )
 
-  const transitionSfx = {
+  const transitionSfx: Partial<Record<MainPanel, { enter: SfxId, leave: SfxId }>> = {
     shop: { enter: 'shop-enter', leave: 'shop-leave' },
     miniGame: { enter: 'mini-game-enter', leave: 'mini-game-leave' },
     poulailler: { enter: 'mini-game-enter', leave: 'mini-game-leave' },
@@ -86,8 +86,7 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     palombiere: { enter: 'shop-enter', leave: 'shop-leave' },
     nightclub: { enter: 'shop-enter', leave: 'shop-leave' },
     workbench: { enter: 'shop-enter', leave: 'shop-leave' },
-    villageF: { enter: 'shop-enter', leave: 'shop-leave' },
-  } as const satisfies Partial<Record<MainPanel, { enter: SfxId, leave: SfxId }>>
+  }
 
   watch(current, (value, oldValue) => {
     if (value !== 'battle' && value !== 'trainerBattle')
@@ -97,10 +96,6 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     if (enter)
       audio.playSfx(enter.enter)
 
-    // Le Village F est une île : la première fois, on y va en bateau, sur la carte.
-    if (oldValue && value === 'villageF')
-      sail()
-
     if (oldValue) {
       const leave = transitionSfx[oldValue]
       if (leave)
@@ -108,13 +103,16 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     }
   })
 
-  /** Plays the sea crossing, only once: later visits are immediate. */
+  /** Le Village F est une île : on y va en bateau sur la carte la première fois, puis d'une vague. */
   function sail() {
     const villageF = useVillageFStore()
     const travel = useZoneTravelStore()
     const off = useAccessibilityStore().zoneTravelMode === 'off'
-    if (off || travel.active || !villageF.found || villageF.sailed || !useLayoutStore().canOpenMap)
+    if (off || travel.active || !villageF.found || villageF.sailed || !useLayoutStore().canOpenMap) {
+      useVillageFWaves().reveal()
+      audio.playSynthSfx('vfDock')
       return
+    }
     villageF.sailed = true
     travel.step(zone.currentId, 'village-f')
   }
@@ -222,7 +220,10 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
   function showVillageF() {
     if (arena.inBattle || !useAnomalyStore().active)
       return
+    if (current.value === 'villageF')
+      return
     current.value = 'villageF'
+    sail()
   }
 
   function showArena() {
@@ -299,10 +300,11 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
         || store.current === 'palombiere'
         || store.current === 'nightclub'
         || store.current === 'workbench'
-        || store.current === 'villageF'
       ) {
         store.reset()
       }
+      if (store.current === 'villageF' && !(useAnomalyStore().active && useVillageFStore().found))
+        store.reset()
       if (store.current === 'laboratory' && zoneStore.current.id !== 'laboratory')
         store.reset()
       if (store.current === 'miniGame' && !miniGameStore.currentId)

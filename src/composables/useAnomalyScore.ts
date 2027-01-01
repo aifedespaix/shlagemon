@@ -1,8 +1,15 @@
+import type { InjectionKey } from 'vue'
 import type { AnomalyScore } from '~/utils/anomalyScore'
 import { Howler } from 'howler'
 import { createAnomalyScore } from '~/utils/anomalyScore'
 import { keepAudioAwake } from '~/utils/audioAwake'
 import { isLowPowerDevice } from '~/utils/lowPower'
+
+/**
+ * Fourni par un écran dont les petites scènes suivent les réglages de son du
+ * joueur, au lieu d'être entendues quoi qu'il ait coupé.
+ */
+export const SCORE_FOLLOWS_SETTINGS: InjectionKey<boolean> = Symbol('score-follows-settings')
 
 /**
  * Son de la cinématique de l'anomalie. Il est obligatoire : il joue à son propre
@@ -21,6 +28,15 @@ export function useAnomalyScore(options: { precompute?: boolean } = {}): Anomaly
   wake: () => void
 } {
   const audio = useAudioStore()
+  const follows = inject(SCORE_FOLLOWS_SETTINGS, false)
+  const level = () => audio.allows('village')
+    ? audio.sfxVolume
+    : 0
+  let out: GainNode | null = null
+  watch(level, (value) => {
+    if (out)
+      out.gain.value = value
+  })
   let score: AnomalyScore | null = null
   let ownCtx: AudioContext | null = null
   let current: AudioContext | null = null
@@ -81,6 +97,12 @@ export function useAnomalyScore(options: { precompute?: boolean } = {}): Anomaly
       ctx = ownCtx
       destination = ctx.destination
     }
+    if (follows) {
+      out = ctx.createGain()
+      out.gain.value = level()
+      out.connect(destination)
+      destination = out
+    }
     current = ctx
     ctx.addEventListener('statechange', wake)
     wake()
@@ -106,6 +128,11 @@ export function useAnomalyScore(options: { precompute?: boolean } = {}): Anomaly
     release = null
     score?.stop(fade)
     score = null
+    if (out) {
+      const last = out
+      out = null
+      setTimeout(() => last.disconnect(), fade * 1000 + 600)
+    }
     if (paused) {
       paused = false
       setTimeout(() => audio.resumeMusic(), fade * 1000)

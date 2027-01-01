@@ -1,29 +1,30 @@
 fr:
   towns: Village à reprendre
-  guards: '{n} gardes'
-  guardsChange: 'Gardes : {before} → {after}'
-  tags: 'Murs : {n}/{max}'
+  guards: '{n} gardes au raid'
+  guardsChange: 'Raid : {before} → {after} gardes'
+  tags: 'Gardes ralentis : {n}/{max}'
   progress: Étape {n} sur {max}
   place:
     radio: La radio
     douane: La douane
     wall: Le mur
     room: Ma chambre
-    boat: La barque
+    boat: Le raid
+    pier: Rentrer
   step:
     radio: Écouter
     ground: Terrain
-    boat: Infiltrer
+    boat: Raid
   line:
     radio: Ils causent sur les ondes. Commence par les écouter.
     ground: 'Fais-toi la main à {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
-    boat: La barque est prête. Douane et mur, c’est si tu veux moins de gardes.
+    boat: Le canot est prêt. Douane et mur, c’est si tu veux moins de gardes.
     next: Village repris. Il en reste un, et il pue pareil.
     done: Les deux villages sont libres. Petit déj pour tout le monde.
   go:
     radio: Écouter la radio
     ground: Y aller
-    boat: Infiltrer
+    boat: Lancer le raid
     next: Voir l’autre village
   refuse:
     radio: Écoute d’abord leur radio. On ne débarque pas au pif.
@@ -31,30 +32,31 @@ fr:
     freed: Ce village est déjà repris. Plus rien à préparer.
 en:
   towns: Village to take back
-  guards: '{n} guards'
-  guardsChange: 'Guards: {before} → {after}'
-  tags: 'Walls: {n}/{max}'
+  guards: '{n} guards on the raid'
+  guardsChange: 'Raid: {before} → {after} guards'
+  tags: 'Guards slowed: {n}/{max}'
   progress: Step {n} of {max}
   place:
     radio: The radio
     douane: The border
     wall: The wall
     room: My room
-    boat: The boat
+    boat: The raid
+    pier: Go home
   step:
     radio: Listen
     ground: Groundwork
-    boat: Sneak in
+    boat: Raid
   line:
     radio: They are chatting on air. Start by listening to them.
     ground: 'Warm up at {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
-    boat: The boat is ready. Border and wall are there if you want fewer guards.
+    boat: The dinghy is ready. Border and wall are there if you want fewer guards.
     next: Village taken back. One left, and it stinks the same.
     done: Both villages are free. Breakfast for everyone.
   go:
     radio: Listen to the radio
     ground: Go there
-    boat: Sneak in
+    boat: Start the raid
     next: See the other village
   refuse:
     radio: Listen to their radio first. Nobody lands blind.

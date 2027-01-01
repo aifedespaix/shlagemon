@@ -6,7 +6,7 @@ const props = defineProps<{ scene: 'sea' | 'shore' | 'guard' | 'mon' | 'villages
 
 const k = 'components.villageF.Landing'
 const { t } = useI18n()
-const { score, shake, at, speak, crew, heroName } = useAnomalyScene()
+const { score, shake, at, speak, crew, heroName, landscape } = useAnomalyScene()
 
 const hero = computed(() => crew.value[0])
 const speaker = computed(() => ['guard', 'mon', 'villages'].includes(props.scene)
@@ -15,6 +15,18 @@ const speaker = computed(() => ['guard', 'mon', 'villages'].includes(props.scene
     ? 'Caillou'
     : undefined)
 const line = computed(() => t(`${k}.${props.scene}.text`, { name: heroName.value }))
+const TOWNS = [
+  {
+    id: 'paume',
+    x: 56,
+    y: 26,
+  },
+  {
+    id: 'boule',
+    x: 184,
+    y: 42,
+  },
+] as const
 const STAMPS = ['fascist', 'tourist', 'inspector'] as const
 
 onMounted(() => {
@@ -40,6 +52,7 @@ onMounted(() => {
     for (const beat of [1.6, 2.4, 3.2]) at(beat, () => score.snare(0.3))
   }
   else if (props.scene === 'mon') {
+    at(1.2, () => score.kick(0.3))
     at(2.4, () => {
       score.clap(0.4)
       speak(line.value, 2.6, 70)
@@ -58,41 +71,7 @@ onMounted(() => {
 <template>
   <FinaleFrame :speaker="speaker" class="landing-scene" :class="`scene-${scene}`">
     <template #backdrop>
-      <svg class="backdrop" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <template v-if="scene === 'sea'">
-          <rect width="400" height="300" fill="#151a3a" />
-          <circle cx="300" cy="70" r="26" fill="#f4f1ea" />
-          <circle v-for="n in 18" :key="n" :cx="(n * 97) % 400" :cy="(n * 41) % 130" r="1.4" fill="#f4f1ea" />
-          <path d="M175 190q25-55 70-48 20-42 52-6 46 0 62 54z" fill="#1d2b2a" />
-          <path d="M235 168h7v9h-7zm34-18h7v9h-7zm30 26h7v9h-7z" fill="#ffd23f" />
-          <rect y="188" width="400" height="112" fill="#16324f" />
-          <path class="swell swell--far" d="M-80 204q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#3d6c93" stroke-width="3" />
-          <path class="swell" d="M-80 240q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#5b8fb9" stroke-width="4" />
-        </template>
-        <template v-else-if="scene === 'villages'">
-          <rect width="400" height="300" fill="#e9dcb8" />
-          <circle cx="320" cy="60" r="44" fill="#d8c590" />
-          <path d="M0 210q100-50 200 0t200-10v100H0z" fill="#c8b279" />
-          <path d="M70 232q70-60 130-10t130-30" fill="none" stroke="#7a5a2c" stroke-width="4" stroke-dasharray="10 9" />
-        </template>
-        <template v-else-if="scene === 'title'">
-          <rect width="400" height="300" fill="#9d0b22" />
-          <g class="rays" fill="#c2102c">
-            <path v-for="n in 12" :key="n" d="M200 170L180-160h40z" :transform="`rotate(${n * 30} 200 170)`" />
-          </g>
-          <rect y="232" width="400" height="68" fill="#2c2438" />
-        </template>
-        <template v-else>
-          <rect width="400" height="300" :fill="scene === 'shore' ? '#7fb4c9' : '#e9a15a'" />
-          <path d="M0 190V128l40-28 40 28v30l30-44 50 44v32zm245 0v-70l50-38 50 38v20l30-18 25 18v50z" fill="#3b3150" />
-          <path d="M30 140h18v18H30zm270-12h24v18h-24zm-170 22h16v16h-16z" fill="#ffd23f" />
-          <path d="M0 88q100 24 200 4t200 8" fill="none" stroke="#2c2438" stroke-width="2" />
-          <path class="linen" d="M70 101h22v28H70zm40 2h18v20h-18z" fill="#f4f1ea" />
-          <path d="M330 100q16-10 26 0-10 10-26 0l-9-7v14z" fill="#c8d3da" />
-          <rect y="188" width="400" height="112" fill="#6b5d50" />
-          <path d="M20 215h16m70 30h22m100-24h14m90 40h20m-260 20h12" stroke="#8c7c6b" stroke-width="8" stroke-linecap="round" />
-        </template>
-      </svg>
+      <VillageFLandingBackdrop :scene="scene" :wide="landscape" />
     </template>
 
     <template #top>
@@ -102,15 +81,23 @@ onMounted(() => {
     </template>
 
     <!-- La traversée : ton Shlagémon trône, la barque fait le reste. -->
-    <div v-if="scene === 'sea'" class="cast">
+    <div v-if="scene === 'sea'" class="cast cast--sea">
       <div class="boat">
         <ShlagemonImage v-if="hero" :id="hero.id" :shiny="hero.shiny" :ultra="hero.ultra" class="rider" />
         <svg viewBox="0 0 200 60" aria-hidden="true">
-          <path d="M8 8h184l-30 46H40z" fill="#8a5a2b" stroke="#000" stroke-width="4" />
+          <path d="M8 8h184l-30 46H40z" fill="#8a5a2b" stroke="#000" stroke-width="4" stroke-linejoin="round" />
           <path d="M16 20h168M24 34h152" stroke="#5e3b18" stroke-width="3" />
-          <path class="oar" d="M120 12l66 44" stroke="#d9b98a" stroke-width="8" stroke-linecap="round" />
+          <g class="oar">
+            <path d="M118 8l56 48" stroke="#000" stroke-width="12" stroke-linecap="round" />
+            <path d="M118 8l56 48" stroke="#d9b98a" stroke-width="7" stroke-linecap="round" />
+            <path d="M166 42l26 18-12 14-24-20z" fill="#d9b98a" stroke="#000" stroke-width="3" stroke-linejoin="round" />
+          </g>
         </svg>
       </div>
+      <!-- la vague passe devant la coque : la barque est dans l'eau -->
+      <svg class="front" viewBox="0 0 400 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <path class="swell" d="M-80 14q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V80H-80z" fill="#16324f" stroke="#9cc9e6" stroke-width="4" />
+      </svg>
     </div>
 
     <div v-else-if="scene === 'shore'" class="cast">
@@ -133,12 +120,23 @@ onMounted(() => {
       <div class="ondejeune" :class="{ 'ondejeune--in': scene === 'guard' }">
         <CharacterImage id="ondejeune" alt="Ondejeune" />
         <svg class="ladle" :class="{ 'ladle--down': scene === 'mon' }" viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M16 92L70 30" stroke="#000" stroke-width="13" stroke-linecap="round" />
-          <path d="M16 92L70 30" stroke="#c6ccd4" stroke-width="7" stroke-linecap="round" />
-          <circle cx="76" cy="23" r="17" fill="#c6ccd4" stroke="#000" stroke-width="3" />
+          <path d="M14 92L66 34" stroke="#000" stroke-width="12" stroke-linecap="round" />
+          <path d="M14 92L66 34" stroke="#c6ccd4" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M54 24q-4 26 16 30t30-16z" fill="#c6ccd4" stroke="#000" stroke-width="3.5" stroke-linejoin="round" />
+          <ellipse cx="77" cy="30" rx="24" ry="8" transform="rotate(17 77 30)" fill="#8f97a3" stroke="#000" stroke-width="3.5" />
         </svg>
       </div>
-      <ShlagemonImage v-if="scene === 'mon' && hero" :id="hero.id" :shiny="hero.shiny" :ultra="hero.ultra" class="guest anomaly-pop" />
+      <!-- Il tend sa tartine : c'est son passeport. -->
+      <div v-if="scene === 'mon' && hero" class="guest anomaly-pop">
+        <ShlagemonImage :id="hero.id" :shiny="hero.shiny" :ultra="hero.ultra" class="h-full w-full" />
+        <svg class="toast" viewBox="0 0 90 60" aria-hidden="true">
+          <g stroke="#000" stroke-width="3.5" stroke-linejoin="round">
+            <path d="M8 30q-4-20 22-20h36q22 0 16 20v16q0 8-8 8H16q-8 0-8-8z" fill="#c98a43" />
+            <path d="M16 30q0-12 16-12h32q14 0 11 14v10H16z" fill="#f7dfae" stroke="none" />
+            <path d="M20 30q10-10 22-6t26 2q6 8-4 12t-20 2-20 2-4-12z" fill="#c2102c" stroke-width="2.5" />
+          </g>
+        </svg>
+      </div>
       <div v-if="scene === 'guard'" class="stamps">
         <b v-for="(s, i) in STAMPS" :key="s" class="stamp anomaly-heavy anomaly-slam" :style="{ animationDelay: `${1 + i * 0.5}s` }">
           {{ t(`${k}.stamps.${s}`) }}
@@ -149,17 +147,30 @@ onMounted(() => {
       </b>
     </div>
 
+    <!-- La carte sur la table : le QG, la mer, et les deux villages tenus. -->
     <div v-else-if="scene === 'villages'" class="cast cast--towns">
-      <div v-for="(town, i) in ['paume', 'boule']" :key="town" class="town anomaly-pop" :style="{ animationDelay: `${0.3 + i * 0.5}s` }">
-        <svg viewBox="0 0 100 110" aria-hidden="true">
-          <path d="M8 104V66l18-14 18 14v38zm44 0V72l20-16 20 16v32z" fill="#3b3150" stroke="#000" stroke-width="3" />
-          <path d="M40 104l8-70m16 70l-8-70M43 80h18M45 60h14" stroke="#000" stroke-width="4" fill="none" />
-          <path d="M36 20h32v18H36z" fill="#5b4a2c" stroke="#000" stroke-width="3" />
-          <circle class="eye" cx="52" cy="29" r="5" fill="#ffd23f" />
-          <path d="M32 20l20-12 20 12z" fill="#000" />
-        </svg>
-        <b class="anomaly-heavy">{{ t(`components.panel.VillageF.tab.${town}`) }}</b>
-      </div>
+      <svg class="chart" viewBox="0 0 300 260" aria-hidden="true">
+        <path d="M10 22l70-10 74 12 68-12 68 10v212l-68 10-68-12-74 12-70-10z" fill="#f6ead0" stroke="#000" stroke-width="4" stroke-linejoin="round" />
+        <path d="M80 12v226M154 24v206M222 12v226" stroke="#d8c590" stroke-width="3" />
+        <path d="M98 196q-8-22 14-22t26 14 4 22-28 6-16-20zM232 50q16-6 20 8t-14 12-6-20z" fill="#c2102c" opacity="0.55" />
+        <path class="route" pathLength="1" d="M52 158Q36 168 84 140" />
+        <path class="route route--late" pathLength="1" d="M84 196Q170 224 220 156" />
+        <g stroke="#000" stroke-width="3.5" stroke-linejoin="round">
+          <path d="M24 204q4-20 32-20t34 20q-32 14-66 0z" fill="#93c465" />
+          <path d="M52 196v-34M52 163h24l-6 8 6 8H52" fill="#6a4fb0" />
+        </g>
+        <text class="label" x="58" y="229" text-anchor="middle">{{ t(`${k}.hq`) }}</text>
+        <g v-for="(town, i) in TOWNS" :key="town.id" class="town" :style="{ '--d': `${0.6 + i * 0.7}s` }">
+          <g :transform="`translate(${town.x} ${town.y})`" stroke="#000" stroke-width="3">
+            <path d="M8 84V56l16-12 16 12v28zm40 0V60l16-12 16 12v24z" fill="#3b3150" />
+            <path d="M36 84l8-58m14 58l-8-58M39 62h16" fill="none" stroke-width="4" />
+            <path d="M32 12h30v17H32z" fill="#5b4a2c" />
+            <circle class="eye" cx="44" cy="21" r="4.5" fill="#ffd23f" />
+            <path d="M28 12l19-11 19 11z" fill="#e1122f" />
+          </g>
+          <text class="label" :x="town.x + 44" :y="town.y + 104" text-anchor="middle">{{ t(`components.panel.VillageF.tab.${town.id}`) }}</text>
+        </g>
+      </svg>
       <CharacterImage id="ondejeune" alt="Ondejeune" class="town-guide" />
     </div>
 
@@ -184,12 +195,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.backdrop {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
 .tag-kicker {
   padding: 2px 10px;
   border-radius: 6px;
@@ -211,6 +216,21 @@ onMounted(() => {
   align-items: center;
   width: min(70cqw, 56cqh);
   animation: bob 1.8s ease-in-out infinite alternate;
+}
+.cast--sea {
+  align-items: flex-end;
+}
+.cast--sea .boat {
+  margin-bottom: 1cqh;
+}
+/* toute la largeur de l'écran, devant la coque */
+.front {
+  position: absolute;
+  bottom: -5cqh;
+  left: 50%;
+  width: 100cqw;
+  height: 8cqh;
+  transform: translateX(-50%);
 }
 .boat svg {
   position: relative;
@@ -268,19 +288,29 @@ onMounted(() => {
   object-fit: contain;
   object-position: bottom;
 }
+/* le manche part de sa main droite */
 .ladle {
   position: absolute;
-  right: -14%;
-  bottom: 30%;
-  width: 52%;
-  animation: threaten 0.45s ease-in-out infinite alternate;
-  transform-origin: 16% 92%;
+  bottom: 8.7cqh;
+  left: calc(50% + 1.8cqh);
+  width: 16cqh;
+  overflow: visible;
+  animation: threaten 0.45s ease-in-out 6 alternate;
+  transform-origin: 14% 92%;
 }
 .ladle--down {
   animation: none;
-  transform: rotate(68deg);
+  transform: rotate(98deg);
+}
+.toast {
+  position: absolute;
+  bottom: 34%;
+  left: -24%;
+  width: 46%;
+  animation: offer 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 0.8s both;
 }
 .guest {
+  position: relative;
   width: min(38cqw, 30cqh);
   aspect-ratio: 1;
   filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.45));
@@ -314,23 +344,43 @@ onMounted(() => {
 }
 .cast--towns {
   align-items: center;
-  gap: 3cqw;
+}
+.chart {
+  height: 100%;
+  max-width: 82%;
+  rotate: -2deg;
+}
+.label {
+  fill: #141218;
+  font:
+    400 17px 'Shlag Poster',
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: #f6ead0;
+  stroke-width: 5px;
+}
+.route {
+  fill: none;
+  stroke: #e1122f;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.06 0.05;
+  animation: appear 0.3s ease-out 0.4s both;
+}
+.route--late {
+  animation-delay: 1.1s;
 }
 .town {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: min(30cqw, 30cqh);
-  color: #141218;
-  font-size: clamp(14px, 4cqmin, 28px);
-}
-.town svg {
-  width: 100%;
+  animation: plant 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) both;
 }
 .town-guide {
+  flex: none;
   align-self: flex-end;
-  width: min(28cqw, 26cqh);
-  height: 70%;
+  width: min(30cqw, 26cqh);
+  height: 74%;
+  margin-left: -9cqw;
 }
 .eye {
   animation: watch 1.2s ease-in-out infinite alternate;
@@ -362,15 +412,22 @@ onMounted(() => {
 .swell {
   animation: swell 2.5s linear infinite;
 }
-.swell--far {
-  animation-duration: 5s;
+@keyframes offer {
+  from {
+    opacity: 0;
+    transform: translateX(70%) rotate(20deg) scale(0.5);
+  }
 }
-.linen {
-  animation: linen 2s ease-in-out infinite alternate;
+@keyframes plant {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
 }
-.rays {
-  animation: spin 40s linear infinite;
-  transform-origin: 200px 170px;
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 @keyframes bob {
   to {
@@ -409,19 +466,16 @@ onMounted(() => {
     transform: rotate(-12deg);
   }
 }
-@keyframes linen {
-  to {
-    transform: translateY(2px) skewX(3deg);
-  }
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 @keyframes watch {
   to {
     transform: translateX(8px);
+  }
+}
+/* Paysage : la carte laisse la place à Ondejeune. */
+@container (min-aspect-ratio: 1/1) {
+  .town-guide {
+    height: 90%;
+    margin-left: 0;
   }
 }
 /* Sans animation, chaque tableau reste dans son état final. */

@@ -4,7 +4,7 @@ import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
 import { VF_POSITION } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
-import { easeInOut, MAP_TRIP_MAX_MS, pathLength, pointAt, stepDuration, travelParts, walkProgress } from '~/utils/zoneTravel'
+import { crossing, easeInOut, MAP_TRIP_MAX_MS, pathLength, pointAt, stepDuration, travelParts, walkProgress } from '~/utils/zoneTravel'
 
 type Phase = 'wait' | 'slide' | 'in' | 'focusFrom' | 'step' | 'focusTo' | 'out'
 
@@ -17,9 +17,8 @@ const SLIDE_MAX_MS = 420
 
 /** Delay between two footsteps of the trip. */
 const STEP_MS = 260
-/** Delay between two strokes of the oars, and shortest crossing. */
+/** Delay between two strokes of the oars. */
 const STROKE_MS = 620
-const SEA_MIN_MS = 4200
 
 /**
  * Plays the trip between zones on the real map: fade in, current zone
@@ -85,6 +84,8 @@ export function useZoneTravelDirector(): void {
     let lastStepAt = 0
     let stepCount = 0
     let sailed = false
+    /** Découpage d'une étape qui passe par la mer. */
+    let sea: ReturnType<typeof crossing> | null = null
 
     /** Map markers only know the zones: nothing to light up for the island. */
     const zoneOnly = (id: TripStop): ZoneId | null => id === 'village-f'
@@ -110,6 +111,10 @@ export function useZoneTravelDirector(): void {
       const api = travel.api
       api?.clear()
       api?.dim(false)
+      if (travel.crossing) {
+        audio.setVfAmbience(null)
+        audio.playSynthSfx('vfDock')
+      }
       if ((openedHere || fromMap) && layout.mapOpen)
         layout.closeMap()
       api?.active(zone.currentId)
@@ -158,8 +163,13 @@ export function useZoneTravelDirector(): void {
         ? MAP_TRIP_MAX_MS
         : undefined)
       // La traversée se savoure : c'est la première, et il n'y en a pas d'autre.
-      if (current.some(part => part.kind === 'sea'))
-        currentDur = Math.max(currentDur, SEA_MIN_MS * scale)
+      sea = current.some(part => part.kind === 'sea')
+        ? crossing(current, scale)
+        : null
+      if (sea) {
+        // Animations réduites : on est tout de suite arrivé.
+        currentDur = reduced ? 0 : sea.ms
+      }
       sailed = false
       walkedParts.push(...current)
       lastStepAt = now - STEP_MS
@@ -250,23 +260,22 @@ export function useZoneTravelDirector(): void {
           break
         case 'step': {
           // Constant pace; ramps only at the very start and end of the trip, not between chained steps.
-          const f = walkProgress(t / (currentDur || 1), done === 0
+          const leg = sea?.at(currentDur ? t : Infinity)
+          const f = leg?.f ?? walkProgress(t / (currentDur || 1), done === 0
             ? 0.12
             : 0, done < travel.route.length - 2
             ? 0
             : 0.12)
-          // Footsteps while the trace walks (not for the last stretch of the ease).
-          let walked = currentLen * f
-          const atSea = current.find((part) => {
-            walked -= pathLength(part.points)
-            return walked <= 0
-          })?.kind === 'sea'
+          const atSea = leg?.part.kind === 'sea'
           // La corne une fois au départ du port, puis les rames.
           if (atSea && !sailed) {
             sailed = true
             lastStepAt = now
-            audio.playSynthSfx('boatHorn')
+            audio.playSynthSfx(reduced ? 'boatStroke' : 'boatHorn')
+            if (!reduced)
+              audio.setVfAmbience('sea')
           }
+          // Footsteps while the trace walks (not for the last stretch of the ease).
           const stepMs = (atSea ? STROKE_MS : STEP_MS) * (fast ? 0.7 : 1)
           if (!reduced && t < currentDur - stepMs * 0.5 && now - lastStepAt >= stepMs) {
             lastStepAt = now
@@ -281,7 +290,8 @@ export function useZoneTravelDirector(): void {
           if (pts.length) {
             const point = pointAt(pts, f)
             api?.center(point)
-            api?.walker(point, atSea)
+            const way = leg?.part.points
+            api?.walker(point, atSea, atSea && !!way && way[way.length - 1][1] < way[0][1])
           }
           if (t >= currentDur) {
             walkedBefore += currentLen

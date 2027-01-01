@@ -19,6 +19,7 @@ const k = 'components.villageF.Tags'
 const { t, tm, rt, locale } = useI18n()
 const store = useVillageFStore()
 const audio = useAudioStore()
+const paused = inject('vf-paused', ref(false))
 const gallery = useTagGallery()
 const galleryOpen = ref(false)
 /** Une affiche par mur ouvert : les pochoirs ajoutés la mettent à jour. */
@@ -170,10 +171,14 @@ onMounted(() => {
         message.value = t(`${k}.ready`)
       state.value = value
     },
-    onEmpty: () => (message.value = t(`${k}.empty`)),
+    onEmpty: () => {
+      message.value = t(`${k}.empty`)
+      audio.playSynthSfx('vfDeny')
+    },
   })
   void loadWall()
 })
+watch(paused, on => on && engine?.hush())
 onBeforeUnmount(() => engine?.dispose())
 watch(locale, () => void loadWall())
 
@@ -181,7 +186,7 @@ async function choose(next: Cut) {
   cut.value = next
   result.value = null
   message.value = hint()
-  audio.playSynthSfx('click')
+  audio.playSynthSfx('vfTap')
   await engine?.choose(next)
 }
 
@@ -198,17 +203,28 @@ function finished(stars: number) {
   result.value = { stars, gained }
   if (engine)
     void gallery.save(shotId, engine.snapshot())
-  audio.playSynthSfx(gained.length ? 'lootRare' : 'capCatch')
+  audio.playSynthSfx(gained.length
+    ? 'lootRare'
+    : stars > 2
+      ? 'vfWallDone3'
+      : stars > 1
+        ? 'vfWallDone2'
+        : 'vfWallDone1')
 }
 
 /** Un seul gros bouton : poser, puis retirer (ou signer). */
 function main() {
   if (state.value.phase === 'place') {
     engine?.stick()
+    audio.playSynthSfx('vfStick')
     message.value = t(`${k}.hintPaint`)
   }
   else if (!engine?.finish(finished)) {
     message.value = t(`${k}.missing`)
+    audio.playSynthSfx('vfDeny')
+  }
+  else if (!cut.value.free) {
+    audio.playSynthSfx('vfPeel')
   }
 }
 const mainLabel = computed(() => {
@@ -235,11 +251,13 @@ const verdict = computed(() => {
 })
 
 function restart() {
+  audio.playSynthSfx('vfTap')
   result.value = null
   message.value = hint()
   engine?.reset()
 }
 function nextWall() {
+  audio.playSynthSfx('vfPlaceIn')
   index.value = (index.value + 1) % VF_WALLS.length
   void loadWall()
 }
@@ -251,10 +269,12 @@ function another() {
 
 function pickColor(value: string) {
   color.value = value
+  audio.playSynthSfx('vfTap')
   engine?.color(value)
 }
 function pickCap(value: number) {
   cap.value = value
+  audio.playSynthSfx('vfTap')
   engine?.cap(value)
 }
 
@@ -270,7 +290,10 @@ const perPage = computed(() => Math.max(3, Math.floor((trayWidth.value - 96) / 6
 const pages = computed(() => Math.ceil(items.value.length / perPage.value))
 const shown = computed(() => items.value.slice(page.value * perPage.value, (page.value + 1) * perPage.value))
 watch(pages, n => (page.value = Math.min(page.value, n - 1)))
-const turn = (step: number) => (page.value = (page.value + step + pages.value) % pages.value)
+function turn(step: number) {
+  page.value = (page.value + step + pages.value) % pages.value
+  audio.playSynthSfx('vfTap')
+}
 
 function tap(item: Cut) {
   if (item.need > total.value) {
@@ -278,6 +301,7 @@ function tap(item: Cut) {
       n: item.need - total.value,
       name: cutName(item),
     })
+    audio.playSynthSfx('vfDeny')
   }
   else {
     void choose(item)

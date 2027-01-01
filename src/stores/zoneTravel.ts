@@ -16,8 +16,8 @@ export interface TravelMapApi {
   dim: (on: boolean) => void
   /** Colors the first `walked` map units of the stretches, end to end. */
   trace: (parts: TravelPart[], walked: number) => void
-  /** Walker on the path, or `null` to hide it. */
-  walker: (point: PathPoint | null, atSea?: boolean) => void
+  /** Walker on the path, or `null` to hide it. At sea it is a boat, `west` turns its bow left. */
+  walker: (point: PathPoint | null, atSea?: boolean, west?: boolean) => void
   /** Highlights a zone: pulsing ring and its name, `null` to clear. */
   focus: (id: ZoneId | null, progress?: number) => void
   /** Marks a zone as the active one. */
@@ -48,6 +48,9 @@ export const useZoneTravelStore = defineStore('zoneTravel', () => {
 
   const fromId = computed(() => route.value[0] ?? null)
   const toId = computed(() => route.value[route.value.length - 1] ?? null)
+
+  /** Une traversée vers ou depuis l'île : aucune zone ni aucun combat en jeu. */
+  const crossing = computed(() => route.value.includes('village-f'))
 
   function registerMap(value: TravelMapApi | null) {
     api.value = value
@@ -107,6 +110,7 @@ export const useZoneTravelStore = defineStore('zoneTravel', () => {
     api,
     fromId,
     toId,
+    crossing,
     registerMap,
     step,
     markArrival,

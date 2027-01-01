@@ -47,8 +47,32 @@ export const useUIStore = defineStore('ui', () => {
     palombiere: PALOMBIERE_MUSIC,
     villageF: getVillageTrack('village-f'),
   }
+  /** Musique d'un lieu précis d'un panneau (la chambre du Village F) : elle passe avant la sienne. */
+  const placeMusic = ref<string | null>(null)
+
+  /** Music of the screen shown, `undefined` when there is none to play (menu, trip). */
+  function sceneTrack(): string | undefined {
+    // Menu or trip in progress: the zone is not "entered" yet, so its music waits.
+    if (app.outOfGame || travel.active)
+      return undefined
+    const panel = mainPanel.current
+    const directTrack = (panel === 'villageF' && placeMusic.value) || panelMusics[panel]
+    if (directTrack)
+      return directTrack
+    if (panel === 'battle')
+      return getZoneBattleTrack(zone.current.id)
+    if (panel === 'trainerBattle')
+      return getCharacterTrack(trainerBattle.current?.character.id)
+    if (panel === 'arena') {
+      return getArenaTrack(arena.inBattle
+        ? arena.arenaData?.id
+        : 'preparation')
+    }
+    return getZoneTrack(zone.current.id, zone.current.type)
+  }
+
   // Explicit tuple typing keeps arguments in sync when adding new sources
-  watch<[MainPanel, ZoneId, string | undefined, ZoneType, boolean, boolean, boolean], true>(
+  watch<[MainPanel, ZoneId, string | undefined, ZoneType, boolean, boolean, boolean, string | null], true>(
     () => [
       mainPanel.current,
       zone.current.id,
@@ -57,55 +81,27 @@ export const useUIStore = defineStore('ui', () => {
       arena.inBattle,
       travel.active,
       app.outOfGame,
+      placeMusic.value,
     ],
-    ([panel, zoneId, trainerCharId, zoneType, inArenaBattle, travelling, menu]) => {
-      // Menu or trip in progress: the zone is not "entered" yet, so its music waits.
+    ([panel, zoneId, trainerCharId, , , travelling, menu]) => {
       if (menu || travelling) {
         audio.fadeOutMusic()
         return
       }
-      const directTrack = panelMusics[panel]
-      if (directTrack) {
-        audio.fadeToMusic(directTrack)
-        return
-      }
-
-      if (panel === 'battle') {
-        const track = getZoneBattleTrack(zoneId)
-        if (track)
-          audio.fadeToMusic(track)
-        else
-          console.warn(`Missing music for battle zone ${zoneId}`)
-      }
-      else if (panel === 'trainerBattle') {
-        const track = getCharacterTrack(trainerCharId)
-        if (track)
-          audio.fadeToMusic(track)
-        else if (trainerCharId)
-          console.warn(`Missing music for character ${trainerCharId}`)
-      }
-      else if (panel === 'arena') {
-        const track = inArenaBattle
-          ? getArenaTrack(arena.arenaData?.id)
-          : getArenaTrack('preparation')
-        if (track)
-          audio.fadeToMusic(track)
-        else if (arena.arenaData?.id)
-          console.warn(`Missing music for arena ${arena.arenaData.id}`)
-      }
-      else {
-        const track = getZoneTrack(zoneId, zoneType)
-        if (track)
-          audio.fadeToMusic(track)
-        else
-          console.warn(`Missing music for zone ${zoneId}`)
-      }
+      const track = sceneTrack()
+      if (track)
+        audio.fadeToMusic(track)
+      // A trainer or an arena not chosen yet has no music: nothing is missing.
+      else if ((panel !== 'trainerBattle' || trainerCharId) && (panel !== 'arena' || arena.arenaData?.id))
+        console.warn(`Missing music for ${panel} (${trainerCharId ?? zoneId})`)
     },
     { immediate: true },
   )
 
   return {
     isMobile,
+    placeMusic,
+    sceneTrack,
     displayDex,
     displayZonePanel,
     displayGamePanel,
