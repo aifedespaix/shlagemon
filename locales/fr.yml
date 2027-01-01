@@ -7776,6 +7776,7 @@ components:
           - Moi ?! J’ai des autocollants plein le sac !
           - Refouler la soupe solidaire… Proute va vous envoyer des fleurs.
           - Bravo. Trois cents bols restent dehors.
+      post: Douane du Village F
     Tags:
       title: Les tags
       wall: Mur {n}/{total}

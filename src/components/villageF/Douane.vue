@@ -215,7 +215,7 @@ const star = computed(() => {
   <div ref="frame" class="douane">
     <div v-if="step !== 'play'" class="douane__screen">
       <template v-if="step === 'intro'">
-        <span class="i-mdi:card-account-details-star-outline text-5xl" aria-hidden="true" />
+        <span class="i-mdi:boom-gate-outline text-5xl" aria-hidden="true" />
         <p class="m-0 max-w-sm">
           {{ t(`${k}.intro`) }}
         </p>
@@ -252,7 +252,7 @@ const star = computed(() => {
       </template>
     </div>
 
-    <div v-else-if="traveller" ref="sheet" class="douane__sheet" :style="{ zoom }">
+    <div v-else-if="traveller" ref="sheet" class="douane__sheet" :style="{ transform: zoom < 1 ? `scale(${zoom})` : undefined }">
       <header class="douane__head">
         <span class="min-w-0 flex-1 truncate">{{ t(`${k}.traveller`, { n: n + 1, total: SHIFT, score }) }}</span>
         <UiButton variant="ghost" tone="neutral" size="sm" native-type="button" :aria-label="t(`${k}.restart`)" @click="start">
@@ -262,6 +262,63 @@ const star = computed(() => {
           <i v-for="i in MAX_ERRORS" :key="i" :class="{ off: i > MAX_ERRORS - errors }" />
         </span>
       </header>
+
+      <div class="post" :class="verdict ? (verdict.refused ? 'post--no' : 'post--yes') : ''">
+        <svg class="post__decor" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <rect width="400" height="200" class="post__sky" />
+          <circle cx="205" cy="38" r="17" fill="#f4f1ea" />
+          <path d="M0 130q60-48 130-14t130-22 140 20v86H0z" class="post__hill" />
+          <rect y="150" width="400" height="50" class="post__road" />
+          <path d="M0 176h400" stroke="#f4f1ea" stroke-width="3" stroke-dasharray="18 16" />
+          <g stroke="#15131c" stroke-width="3" stroke-linejoin="round">
+            <path d="M8 172V62h82v110z" fill="#5b8fb9" />
+            <path d="M0 64h98L86 40H12z" fill="#f4f1ea" />
+            <rect x="22" y="80" width="54" height="36" fill="#1d2b3a" />
+            <path d="M22 122h54" fill="none" stroke-width="7" />
+            <path d="M318 172V96h16v76z" fill="#d8d2c0" />
+            <g class="post__arm">
+              <path d="M326 108H196v14h130z" fill="#f4f1ea" />
+              <path d="M214 109l-8 12M244 109l-8 12M274 109l-8 12M304 109l-8 12" stroke="#c2102c" stroke-width="8" />
+            </g>
+            <circle cx="326" cy="114" r="9" fill="#ffd23f" />
+            <rect x="352" y="74" width="24" height="50" rx="6" fill="#26222f" />
+            <circle cx="364" cy="88" r="7" class="post__red" />
+            <circle cx="364" cy="110" r="7" class="post__green" />
+            <path d="M364 124v48" fill="none" />
+          </g>
+        </svg>
+        <span class="post__sign">{{ t(`${k}.post`) }}</span>
+        <div :key="n" class="post__queue">
+          <img
+            :key="`${talk}-${verdict?.refused}`"
+            class="post__mon"
+            :class="{ 'post__mon--talk': !verdict && talk !== 'dex' }"
+            :src="`/shlagemons/${traveller.mon.id}/${traveller.mon.id}.webp`"
+            :alt="traveller.mon.name"
+          >
+        </div>
+        <div v-if="talk === 'dex'" class="dex">
+          <img :src="`/shlagemons/${traveller.mon.id}/${traveller.mon.id}.webp`" :alt="t(`${k}.photo`, { name: traveller.mon.name })">
+          <div class="min-w-0 flex-1">
+            <b>{{ t(`${k}.dexTitle`, { name: traveller.mon.name }) }}</b>
+            <div>{{ t(`${k}.dexType`, { type: t(dexType.name) }) }}</div>
+            <div>{{ t(`${k}.dexLevel`, { n: traveller.dexLevel }) }}</div>
+          </div>
+          <svg class="sig" viewBox="0 0 100 28" :aria-label="t(`${k}.signature`)">
+            <path :d="traveller.dexSignature" />
+          </svg>
+        </div>
+        <div v-else :key="`${n}-${talk}-${!!verdict}`" class="bubble" aria-live="polite">
+          <template v-if="verdict">
+            <small>{{ feedback }}</small>
+            <b>« {{ say(verdict.after) }} »</b>
+          </template>
+          <template v-else>
+            <small>{{ talk === 'hello' ? traveller.mon.name : askLabel(talk) }}</small>
+            « {{ say(talk === 'hello' ? traveller.hello : traveller.answers[talk]!) }} »
+          </template>
+        </div>
+      </div>
 
       <div class="card">
         <div class="card__band">
@@ -324,28 +381,6 @@ const star = computed(() => {
       </div>
 
       <div class="side">
-        <div v-if="talk === 'dex'" class="dex">
-          <img :src="`/shlagemons/${traveller.mon.id}/${traveller.mon.id}.webp`" :alt="t(`${k}.photo`, { name: traveller.mon.name })">
-          <div class="min-w-0 flex-1">
-            <b>{{ t(`${k}.dexTitle`, { name: traveller.mon.name }) }}</b>
-            <div>{{ t(`${k}.dexType`, { type: t(dexType.name) }) }}</div>
-            <div>{{ t(`${k}.dexLevel`, { n: traveller.dexLevel }) }}</div>
-          </div>
-          <svg class="sig" viewBox="0 0 100 28" :aria-label="t(`${k}.signature`)">
-            <path :d="traveller.dexSignature" />
-          </svg>
-        </div>
-        <div v-else class="bubble" aria-live="polite">
-          <template v-if="verdict">
-            <small>{{ feedback }}</small>
-            <b>« {{ say(verdict.after) }} »</b>
-          </template>
-          <template v-else>
-            <small>{{ talk === 'hello' ? traveller.mon.name : askLabel(talk) }}</small>
-            « {{ say(talk === 'hello' ? traveller.hello : traveller.answers[talk]!) }} »
-          </template>
-        </div>
-
         <template v-if="!verdict">
           <UiButton variant="outline" block native-type="button" class="min-h-10" :aria-pressed="talk === 'dex'" data-test="vf-douane-dex" @click="checkDex">
             <span class="i-mdi:book-open-variant" aria-hidden="true" />
@@ -411,6 +446,7 @@ const star = computed(() => {
   width: 100%;
   max-width: 24rem;
   margin: 0 auto;
+  transform-origin: 50% 0;
 }
 .side {
   display: flex;
@@ -565,14 +601,136 @@ dd {
   outline-offset: 1px;
 }
 
+/* Le poste : guérite, barrière, feu, et le voyageur devant le guichet. */
+.post {
+  --sky: #f3b26b;
+  --hill: #7a8f5a;
+  --road: #55505f;
+  position: relative;
+  overflow: hidden;
+  height: 12rem;
+  border-radius: 0.875rem;
+}
+:global(html.dark .post) {
+  --sky: #232a52;
+  --hill: #23402f;
+  --road: #2b2833;
+}
+.post__decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.post__sky {
+  fill: var(--sky);
+}
+.post__hill {
+  fill: var(--hill);
+}
+.post__road {
+  fill: var(--road);
+}
+.post__arm {
+  transform-origin: 326px 115px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.post--yes .post__arm {
+  transform: rotate(68deg);
+}
+.post__red {
+  fill: #5a2530;
+}
+.post__green {
+  fill: #1f4a32;
+}
+.post--no .post__red {
+  fill: #ff4d5e;
+}
+.post--yes .post__green {
+  fill: #3ee88a;
+}
+.post__sign {
+  position: absolute;
+  top: 0.375rem;
+  left: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border: 2px solid #15131c;
+  border-radius: 0.25rem;
+  background: #ffd23f;
+  color: #15131c;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.post__queue {
+  position: absolute;
+  bottom: 0.25rem;
+  left: 22%;
+  height: 58%;
+  aspect-ratio: 1;
+  animation: arrive 0.5s ease-out;
+}
+.post__mon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+.post__mon--talk {
+  animation:
+    talk 0.28s ease-in-out 4,
+    breathe 2.4s ease-in-out 1.12s infinite;
+}
+.post--no .post__mon {
+  animation: sent-back 0.6s ease-in 0.35s forwards;
+}
+.post--yes .post__mon {
+  animation: let-in 0.8s ease-in 0.35s forwards;
+}
+@keyframes arrive {
+  from {
+    transform: translateX(-9rem) rotate(-8deg);
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.035);
+  }
+}
+@keyframes talk {
+  50% {
+    transform: translateY(-7%) rotate(3deg);
+  }
+}
+@keyframes sent-back {
+  to {
+    transform: translateX(-140%) rotate(-25deg);
+    opacity: 0;
+  }
+}
+@keyframes let-in {
+  to {
+    transform: translateX(170%) scale(0.75);
+    opacity: 0;
+  }
+}
 .bubble,
 .dex {
-  min-height: 4.25rem;
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+  width: min(56%, 17rem);
   padding: 0.375rem 0.625rem;
-  border: 2px solid rgb(128 128 150 / 0.35);
+  border: 2px solid #15131c;
   border-radius: 0.875rem;
-  font-size: 0.875rem;
-  line-height: 1.3;
+  background: #fbf9f4;
+  color: #15131c;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  animation: pop 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .bubble small {
   display: block;
@@ -580,21 +738,28 @@ dd {
   font-weight: 700;
   opacity: 0.65;
 }
+@keyframes pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
 .dex {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.375rem;
   border-color: #0284c7;
+  border-width: 3px;
   font-size: 0.75rem;
 }
 .dex img {
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 3rem;
+  height: 3rem;
   object-fit: contain;
 }
 .dex .sig {
-  width: 6.5rem;
-  flex: none;
+  width: 100%;
   stroke: currentcolor;
 }
 .asks {
@@ -670,11 +835,24 @@ dd {
     max-width: 48rem;
     padding: 0 0.25rem;
   }
-  .douane__head {
+  .douane__head,
+  .post {
     grid-column: 1 / -1;
   }
 }
-:global(html.reduce-motion .card__stamp) {
+@container (max-height: 34rem) {
+  .post {
+    height: 8rem;
+  }
+}
+:global(html.reduce-motion .card__stamp),
+:global(html.reduce-motion .bubble),
+:global(html.reduce-motion .dex),
+:global(html.reduce-motion .post__queue),
+:global(html.reduce-motion .post__mon) {
   animation: none !important;
+}
+:global(html.reduce-motion .post__arm) {
+  transition: none !important;
 }
 </style>

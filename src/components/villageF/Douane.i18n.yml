@@ -1,4 +1,5 @@
 fr:
+  post: Douane du Village F
   title: La Douane
   traveller: 'Voyageur {n} sur {total} · {score} bien jugé(s)'
   lives: '{n} erreur(s) permise(s)'
@@ -509,6 +510,7 @@ fr:
       - Refouler la soupe solidaire… Proute va vous envoyer des fleurs.
       - Bravo. Trois cents bols restent dehors.
 en:
+  post: Village F border
   title: Border control
   traveller: 'Traveller {n} of {total} · {score} judged right'
   lives: '{n} mistake(s) allowed'

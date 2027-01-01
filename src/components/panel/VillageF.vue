@@ -28,6 +28,14 @@ function seeMap() {
   layout.openMap()
 }
 const back = () => (view.value = { name: 'hub' })
+// Entrer dans un lieu et en sortir s'entend, comme dans les autres villages.
+const audio = useAudioStore()
+watch(() => view.value.name, (name, old) => {
+  if (name === 'hub' && old !== 'landing')
+    audio.playSfx('shop-leave')
+  else if (old === 'hub')
+    audio.playSfx('shop-enter')
+})
 useBackLayer(back, () => !['hub', 'signal', 'landing'].includes(view.value.name))
 useBackLayer(() => panel.reset(), () => view.value.name === 'hub')
 
@@ -59,18 +67,50 @@ function exit() {
   >
     <!-- En mer : rien ne commence avant d'avoir accosté. -->
     <div v-if="travel.active" class="flex-1" />
-    <RoomView v-else-if="view.name === 'room'" />
-    <template v-else-if="view.name === 'signal'">
-      <VillageFRadio v-if="vf.bottle >= VF_BOTTLE_WINS" mission="signal" @back="seeMap" />
-      <p v-else class="m-auto max-w-sm text-center">
-        {{ t('components.panel.VillageF.silence') }}
-      </p>
-    </template>
-    <VillageFLanding v-else-if="view.name === 'landing'" @done="vf.landed = true; back()" />
-    <VillageFRadio v-else-if="view.name === 'radio'" :mission="view.mission" @back="back" />
-    <VillageFDouane v-else-if="view.name === 'douane'" :mission="view.mission" @back="back" />
-    <VillageFTags v-else-if="view.name === 'tags'" :mission="view.mission" />
-    <VillageFRaid v-else-if="view.name === 'raid'" :mission="view.mission" @back="back" />
-    <VillageFIsland v-else v-model:target="target" @open="view = $event" />
+    <!-- Chaque lieu glisse par-dessus le village, et le village revient en sortant. -->
+    <Transition v-else :name="view.name === 'hub' ? 'vf-out' : 'vf-in'" mode="out-in">
+      <div :key="view.name" class="min-h-0 w-full flex flex-1 flex-col gap-2 overflow-hidden">
+        <RoomView v-if="view.name === 'room'" />
+        <template v-else-if="view.name === 'signal'">
+          <VillageFRadio v-if="vf.bottle >= VF_BOTTLE_WINS" mission="signal" @back="seeMap" />
+          <p v-else class="m-auto max-w-sm text-center">
+            {{ t('components.panel.VillageF.silence') }}
+          </p>
+        </template>
+        <VillageFLanding v-else-if="view.name === 'landing'" @done="vf.landed = true; back()" />
+        <VillageFRadio v-else-if="view.name === 'radio'" :mission="view.mission" @back="back" />
+        <VillageFDouane v-else-if="view.name === 'douane'" :mission="view.mission" @back="back" />
+        <VillageFTags v-else-if="view.name === 'tags'" :mission="view.mission" />
+        <VillageFRaid v-else-if="view.name === 'raid'" :mission="view.mission" @back="back" />
+        <VillageFIsland v-else v-model:target="target" @open="view = $event" />
+      </div>
+    </Transition>
   </LayoutTitledPanel>
 </template>
+
+<style scoped>
+.vf-in-enter-active,
+.vf-in-leave-active,
+.vf-out-enter-active,
+.vf-out-leave-active {
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease;
+}
+.vf-in-enter-from,
+.vf-out-leave-to {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+.vf-in-leave-to,
+.vf-out-enter-from {
+  opacity: 0;
+  transform: scale(0.96);
+}
+:global(html.reduce-motion .vf-in-enter-active),
+:global(html.reduce-motion .vf-in-leave-active),
+:global(html.reduce-motion .vf-out-enter-active),
+:global(html.reduce-motion .vf-out-leave-active) {
+  transition: none;
+}
+</style>
