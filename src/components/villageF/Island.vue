@@ -258,11 +258,11 @@ function act() {
       <div class="map">
         <svg v-for="shape in ['tall', 'wide'] as const" :key="shape" class="map__ground" :class="`map__ground--${shape}`" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <template v-if="shape === 'tall'">
-            <path class="map__foam" d="M9 7Q30 1 52 5T91 9Q98 22 95 40T95 64Q93 73 80 74T59 79Q56 88 44 88T14 90Q4 82 6 64T5 34Q2 16 9 7z" />
-            <path class="map__shore" d="M9 7Q30 1 52 5T91 9Q98 22 95 40T95 64Q93 73 80 74T59 79Q56 88 44 88T14 90Q4 82 6 64T5 34Q2 16 9 7z" />
-            <path class="map__grass" d="M12 11Q31 5 52 9T88 13Q94 24 91 40T91 62Q89 69 78 70T55 76Q52 83 42 83T17 85Q9 79 10 64T9 34Q7 18 12 11z" />
+            <path class="map__foam" d="M9 7Q30 1 52 5T91 9Q98 22 95 40T95 64Q93 73 80 74T59 77Q50 80 38 79T13 77Q4 73 6 62T5 34Q2 16 9 7z" />
+            <path class="map__shore" d="M9 7Q30 1 52 5T91 9Q98 22 95 40T95 64Q93 73 80 74T59 77Q50 80 38 79T13 77Q4 73 6 62T5 34Q2 16 9 7z" />
+            <path class="map__grass" d="M12 11Q31 5 52 9T88 13Q94 24 91 40T91 62Q89 69 78 70T55 73Q48 76 38 75T16 73Q9 70 10 60T9 34Q7 18 12 11z" />
             <path class="map__patch" d="M14 60q10-5 20 1t-2 9-18-10zM56 14q14-4 26 1t-8 7-18-8zM60 46q8-3 14 1t-6 5-8-6z" />
-            <path class="map__path" d="M25 82Q20 66 26 56Q18 38 26 29Q50 12 70 34Q86 46 74 64M34 56Q54 54 68 63" />
+            <path class="map__path" d="M25 77Q20 66 26 56Q18 38 26 29Q50 12 70 34Q86 46 74 64M34 56Q54 54 68 63" />
           </template>
           <template v-else>
             <path class="map__foam" d="M6 12Q28 2 50 7T90 10Q97 18 95 34T84 50Q77 58 78 72T66 93Q48 97 34 93Q21 90 20 78T8 62Q3 50 5 36T6 12z" />
@@ -582,8 +582,8 @@ function act() {
   --y: 24%;
 }
 .hero--pier {
-  --x: 46%;
-  --y: 81%;
+  --x: 42%;
+  --y: 72%;
 }
 .hero--boat {
   --x: 56%;

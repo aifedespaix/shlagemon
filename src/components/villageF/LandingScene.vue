@@ -96,7 +96,9 @@ onMounted(() => {
       </div>
       <!-- la vague passe devant la coque : la barque est dans l'eau -->
       <svg class="front" viewBox="0 0 400 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <path class="swell" d="M-80 14q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V80H-80z" fill="#16324f" stroke="#9cc9e6" stroke-width="4" />
+        <path class="swell" d="M-80 14q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V400H-80z" fill="#16324f" stroke="#9cc9e6" stroke-width="4" />
+        <path d="M-100 68q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#2c5780" stroke-width="3" />
+        <path d="M-80 124q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#2c5780" stroke-width="3" />
       </svg>
     </div>
 
@@ -221,7 +223,7 @@ onMounted(() => {
   align-items: flex-end;
 }
 .cast--sea .boat {
-  margin-bottom: 1cqh;
+  margin-bottom: -2.5cqh;
 }
 /* toute la largeur de l'écran, devant la coque */
 .front {
@@ -229,7 +231,8 @@ onMounted(() => {
   bottom: -5cqh;
   left: 50%;
   width: 100cqw;
-  height: 8cqh;
+  height: 11cqh;
+  overflow: visible;
   transform: translateX(-50%);
 }
 .boat svg {
