@@ -63,6 +63,8 @@ declare global {
   const TAP_GUARD_QUIET_MS: typeof import('./composables/useTapGuard').TAP_GUARD_QUIET_MS
   const TAP_HINT_CLICKS: typeof import('./stores/battleFeedback').TAP_HINT_CLICKS
   const THROW_COOLDOWN: typeof import('./stores/throwables').THROW_COOLDOWN
+  const VF_DRAWINGS_MAX: typeof import('./stores/villageF').VF_DRAWINGS_MAX
+  const VF_DRAWING_CHARS: typeof import('./stores/villageF').VF_DRAWING_CHARS
   const WORD_SECONDS: typeof import('./composables/useAnomalyStage').WORD_SECONDS
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
@@ -865,6 +867,9 @@ declare global {
   export type { VillageExitGuard } from './stores/villageExit'
   import('./stores/villageExit')
   // @ts-ignore
+  export type { VfDrawing } from './stores/villageF'
+  import('./stores/villageF')
+  // @ts-ignore
   export type { CraftOutcome } from './stores/workbench'
   import('./stores/workbench')
   // @ts-ignore
@@ -930,6 +935,8 @@ declare module 'vue' {
     readonly TAP_GUARD_QUIET_MS: UnwrapRef<typeof import('./composables/useTapGuard')['TAP_GUARD_QUIET_MS']>
     readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
     readonly THROW_COOLDOWN: UnwrapRef<typeof import('./stores/throwables')['THROW_COOLDOWN']>
+    readonly VF_DRAWINGS_MAX: UnwrapRef<typeof import('./stores/villageF')['VF_DRAWINGS_MAX']>
+    readonly VF_DRAWING_CHARS: UnwrapRef<typeof import('./stores/villageF')['VF_DRAWING_CHARS']>
     readonly WORD_SECONDS: UnwrapRef<typeof import('./composables/useAnomalyStage')['WORD_SECONDS']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
