@@ -247,7 +247,7 @@ onMounted(() => {
       className: 'travel-boat',
       iconSize: [96, 84],
       iconAnchor: [48, 70],
-      html: '<svg viewBox="0 0 56 48" aria-hidden="true"><g class="travel-boat__hull" stroke="#15131c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M25 32V3" fill="none"/><path d="M25 5L8 26h17z" fill="#f4f1ea"/><path d="M25 3q15 9 16 23H25z" fill="#c2102c"/><path d="M6 31h36q7 0 11-5-2 12-10 16H13q-6-4-7-11z" fill="#8a5a34"/><path d="M10 36h36" fill="none" stroke="#5e3b18"/></g><path class="travel-boat__wave" d="M2 43q6-5 13 0t13 0 13 0 13 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+      html: '<svg viewBox="0 0 56 48" aria-hidden="true"><svg width="56" height="37" viewBox="0 0 56 37"><g class="travel-boat__hull" stroke="#15131c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M25 32V3" fill="none"/><path d="M25 5L8 26h17z" fill="#f4f1ea"/><path d="M25 3q15 9 16 23H25z" fill="#c2102c"/><path d="M6 31h36q7 0 11-5-2 12-10 16H13q-6-4-7-11z" fill="#8a5a34"/><path d="M10 36h36" fill="none" stroke="#5e3b18"/></g></svg><path class="travel-boat__wave" d="M2 37q6-5 13 0t13 0 13 0 13 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
     }),
   })
   const ring = new CircleMarker([0, 0], {
