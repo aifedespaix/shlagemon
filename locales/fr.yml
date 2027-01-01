@@ -6637,7 +6637,7 @@ components:
       save: Valider le nom
       shelf: Étagère à trophées
       empty: Tes succès viendront remplir l’étagère.
-      hint: Glisse les meubles. Touche-en un pour le retourner ou le ranger.
+      hint: Glisse les meubles. Touche-les pour t’en servir.
       changeName: Nom
       flip: Retourner
       store: Ranger
@@ -6655,6 +6655,23 @@ components:
         lavalamp: Lampe à lave
         slot: Bandit manchot
         jacuzzi: Jacuzzi
+      use:
+        window: Tu changes le temps dehors. Presque.
+        bed: Zzz… pas de réveil, pas de regrets.
+        bedUp: Tu te lèves. Un effort colossal.
+        pizza: Miam. Une pizza millésimée.
+        pizzaGone: Finie. Une autre repousse sous le lit.
+        plant: Aïe. Ça pique.
+        poster: Le poster te regarde. Il a tout vu.
+        discoOn: La fête ! Enfin, la fête tout seul.
+        discoOff: Fin de soirée. Les voisins disent merci.
+        toilet: Chasse tirée. Un moment royal.
+        lavalampOn: La cire monte. Le moral aussi.
+        lavalampOff: Extinction des feux pour la cire.
+        slot: Perdu. La maison gagne, et c’est ta maison.
+        slotWin: Jackpot ! Tu gagnes… absolument rien.
+        jacuzziOn: Des bulles. Personne ne demande d’où elles viennent.
+        jacuzziOff: Le canard fait la gueule.
     View:
       open: Ma chambre
       title: Ma chambre
@@ -6702,6 +6719,8 @@ components:
         lavalamp: Lampe à lave
         slot: Bandit manchot
         jacuzzi: Jacuzzi
+      fold: Ranger le tiroir
+      unfold: Ouvrir le tiroir
   workbench:
     Melt:
       potions: Trois pareilles, un cran au-dessus

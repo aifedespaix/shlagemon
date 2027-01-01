@@ -6630,7 +6630,7 @@ components:
       save: Save the name
       shelf: Trophy shelf
       empty: Your achievements will fill the shelf.
-      hint: Drag furniture around. Tap one to flip or store it.
+      hint: Drag the furniture. Tap it to use it.
       changeName: Name
       flip: Flip
       store: Store
@@ -6648,6 +6648,23 @@ components:
         lavalamp: Lava lamp
         slot: Slot machine
         jacuzzi: Hot tub
+      use:
+        window: You change the weather outside. Almost.
+        bed: Zzz… no alarm, no regrets.
+        bedUp: You get up. A huge effort.
+        pizza: Yum. Vintage pizza.
+        pizzaGone: Finished. Another one grows under the bed.
+        plant: Ouch. It pricks.
+        poster: The poster is watching you. It saw everything.
+        discoOn: Party! Well, party for one.
+        discoOff: Party over. The neighbours say thanks.
+        toilet: Flush. A royal moment.
+        lavalampOn: The wax rises. So does your mood.
+        lavalampOff: Lights out for the wax.
+        slot: Lost. The house wins, and it is your house.
+        slotWin: Jackpot! You win… nothing at all.
+        jacuzziOn: Bubbles. Nobody asks where they come from.
+        jacuzziOff: The duck is sulking.
     View:
       open: My bedroom
       title: My bedroom
@@ -6695,6 +6712,8 @@ components:
         lavalamp: Lava lamp
         slot: Slot machine
         jacuzzi: Hot tub
+      fold: Put the drawer away
+      unfold: Open the drawer
   workbench:
     Melt:
       potions: Three of a kind, one grade up

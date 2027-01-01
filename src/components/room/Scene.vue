@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { RoomItem, RoomSpot } from '~/data/roomSpots'
 import type { AchievementCategory, AchievementDifficulty } from '~/utils/achievementMeta'
+import type { SynthSfxKind } from '~/utils/synthSfx'
 import { roomFrameColors, roomWalls } from '~/data/room'
 import { ROOM_FIXTURES, roomItems } from '~/data/roomSpots'
 
@@ -93,6 +94,53 @@ const placed = computed(() => shown.value.map((item) => {
   }
 }))
 
+/** Ce que fait chaque meuble quand on s'en sert : rien de tout ça ne se sauvegarde. */
+const on = reactive<Record<string, boolean>>({ lavalamp: true })
+const taps = reactive<Record<string, number>>({})
+const reels = ref(['7', '7', '7'])
+const SYMBOLS = ['7', '★', '$', '♣']
+const PIZZA_BITES = 3
+
+const SOUNDS: Record<string, SynthSfxKind> = {
+  window: 'click',
+  bed: 'lootCard',
+  pizza: 'lootTick',
+  plant: 'whistleShort',
+  poster: 'cardFlip',
+  disco: 'lootSparkle',
+  toilet: 'lootAll',
+  lavalamp: 'click',
+  slot: 'lootTally',
+  jacuzzi: 'cry0',
+}
+
+function use(id: string) {
+  const sound = SOUNDS[id]
+  if (!sound)
+    return emit('note', '')
+  taps[id] = (taps[id] ?? 0) + 1
+  on[id] = !on[id]
+  let line = id
+  let kind = sound
+  if (id === 'bed' && !on.bed)
+    line = 'bedUp'
+  if (id === 'disco' || id === 'lavalamp' || id === 'jacuzzi')
+    line = `${id}${on[id] ? 'On' : 'Off'}`
+  if (id === 'pizza' && taps.pizza % (PIZZA_BITES + 1) === 0) {
+    line = 'pizzaGone'
+    kind = 'drinkBurp'
+  }
+  if (id === 'slot') {
+    reels.value = reels.value.map(() => SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)])
+    if (new Set(reels.value).size === 1) {
+      line = 'slotWin'
+      kind = 'lootCollect'
+    }
+  }
+  audio.playSynthSfx(kind, 'village')
+  emit('note', t(`components.room.Scene.use.${line}`))
+}
+
 const dragging = ref<string | null>(null)
 let grab: { x: number, y: number, fromX: number, fromY: number, moved: boolean } | null = null
 
@@ -140,11 +188,11 @@ function onUp(event: PointerEvent, item: RoomItem) {
   }
   // La capture du pointeur ramène la cible au meuble : on cherche sous le doigt.
   const trophy = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-trophy]')
+  selected.value = item.id
   if (trophy)
     emit('note', trophy.dataset.trophy!)
-  selected.value = selected.value === item.id && !trophy
-    ? null
-    : item.id
+  else
+    use(item.id)
 }
 
 const STEP = 0.04
@@ -157,9 +205,8 @@ function onKey(event: KeyboardEvent, id: string) {
   }
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault()
-    selected.value = selected.value === id
-      ? null
-      : id
+    selected.value = id
+    use(id)
     return
   }
   const d = delta[event.key]
@@ -179,6 +226,7 @@ const name = (id: string) => t(`components.room.Scene.items.${id}`)
   <div ref="scene" class="scene" :style="wallStyle" @pointerdown.self="selected = null">
     <div v-if="room.wall === 'damp'" class="stains" aria-hidden="true" />
     <div class="floor" :style="{ top: `${floorTop}px` }" @pointerdown="selected = null" />
+    <div v-if="on.disco && room.decors.includes('disco')" class="party" aria-hidden="true" />
     <div
       v-for="{ item, spot, style } in width ? placed : []"
       :key="item.id"
@@ -211,7 +259,16 @@ const name = (id: string) => t(`components.room.Scene.items.${id}`)
             </span>
           </li>
         </ul>
-        <RoomFurniture v-else :id="item.id" class="h-full w-full" />
+        <!-- La clé qui change rejoue la secousse à chaque toucher. -->
+        <div v-else :key="taps[item.id] ?? 0" class="h-full w-full" :class="taps[item.id] ? `react react--${item.id}` : ''">
+          <RoomFurniture
+            :id="item.id"
+            class="h-full w-full"
+            :on="!!on[item.id]"
+            :bites="item.id === 'pizza' ? (taps.pizza ?? 0) % (PIZZA_BITES + 1) : 0"
+            :reels="reels"
+          />
+        </div>
       </div>
     </div>
   </div>
@@ -348,10 +405,70 @@ const name = (id: string) => t(`components.room.Scene.items.${id}`)
 .art--flip .sign {
   transform: none;
 }
+.party {
+  position: absolute;
+  inset: 0;
+  z-index: 1500;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(circle at 20% 30%, rgb(244 114 182 / 0.55), transparent 35%),
+    radial-gradient(circle at 75% 25%, rgb(96 165 250 / 0.55), transparent 35%),
+    radial-gradient(circle at 50% 80%, rgb(250 204 21 / 0.55), transparent 40%),
+    radial-gradient(circle at 90% 70%, rgb(52 211 153 / 0.5), transparent 30%);
+  animation: party 2.4s steps(4) infinite;
+}
+@keyframes party {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+.react {
+  animation: wiggle 0.4s ease-out;
+  transform-origin: 50% 100%;
+}
+.react--toilet {
+  animation: shake 0.6s linear;
+}
+.react--poster {
+  animation: wiggle 0.6s ease-out;
+  transform-origin: 50% 0;
+}
+@keyframes wiggle {
+  25% {
+    transform: rotate(-6deg) scale(1.04, 0.96);
+  }
+  55% {
+    transform: rotate(4deg);
+  }
+  80% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes shake {
+  10%,
+  40%,
+  70% {
+    transform: translateX(-4%);
+  }
+  25%,
+  55%,
+  85% {
+    transform: translateX(4%);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .art {
     transition: none;
   }
+  .react,
+  .party {
+    animation: none;
+  }
+}
+:global(html.reduce-motion .react),
+:global(html.reduce-motion .party) {
+  animation: none;
 }
 :global(html.reduce-motion .art) {
   transition: none;
