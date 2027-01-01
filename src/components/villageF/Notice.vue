@@ -23,7 +23,7 @@ defineProps<{
 </template>
 
 <style scoped>
-/* Du papier : clair dans les deux thèmes. */
+/* Une pancarte : papier le jour, carton sombre en thème sombre. */
 .notice {
   display: flex;
   flex-direction: column;
@@ -85,6 +85,20 @@ defineProps<{
   flex: 1;
   min-width: 0;
   min-height: 2.75rem;
+}
+:global(html.dark .notice) {
+  border-color: #e9e2d0;
+  background: #1c1a26;
+  color: #f4efe2;
+}
+:global(html.dark .notice .notice__title--yes) {
+  color: #4ade80;
+}
+:global(html.dark .notice .notice__title--no) {
+  color: #f87171;
+}
+:global(html.dark .notice .notice__stars) {
+  color: #fbbf24;
 }
 @keyframes hang {
   from {

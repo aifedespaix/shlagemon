@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
 import type { PosterWall, Stencil } from '~/data/villageFTags'
+import type { TagCut as Cut } from '~/utils/villageF/tag/cuts'
 import { Howler } from 'howler'
 import { VF_TAG_SLOWDOWN, VF_TAGS_MAX } from '~/data/villageF'
 import { VF_STENCILS, VF_WALLS } from '~/data/villageFTags'
+import { TAG_FONTS } from '~/utils/villageF/tag/cuts'
 import { mountTag } from '~/utils/villageF/tag/engine'
 
 /**
@@ -12,7 +14,6 @@ import { mountTag } from '~/utils/villageF/tag/engine'
  */
 const props = defineProps<{ mission: VfMissionId }>()
 
-interface Cut { id: string, d?: string, size: number, line?: number, text?: string[], font?: string, free?: boolean, strike?: string, insert?: { at: string, letter: string }, need: number }
 interface State { phase: 'place' | 'paint' | 'done', ready: boolean, percent: number, zoom: number, paint: number, shaking: boolean }
 
 const k = 'components.villageF.Tags'
@@ -25,14 +26,6 @@ const galleryOpen = ref(false)
 /** Une affiche par mur ouvert : les pochoirs ajoutés la mettent à jour. */
 let shotId = ''
 
-const STYLES = [
-  'Pochoir',
-  'Marqueur',
-  'Bombe',
-  'Coulure',
-  'Graff',
-  'Bulles',
-] as const
 const COLORS = [
   ['black', '#0b0b0f'],
   ['red', '#f43f5e'],
@@ -60,8 +53,14 @@ function toCut(s: Stencil): Cut {
   }
 }
 function cutName(cut: Cut) {
-  return cut.free
-    ? t(`${k}.free`)
+  if (cut.free)
+    return t(`${k}.free`)
+  if (cut.strike || cut.insert)
+    return t(`${k}.twists.${cut.id}.name`)
+  if (cut.id === 'mine')
+    return cut.text!.join(' ')
+  return cut.id.startsWith('draw-')
+    ? t(`${k}.drawing`)
     : t(`${k}.names.${cut.id}`)
 }
 
@@ -129,6 +128,9 @@ function poster() {
   }
 }
 
+/** Le dernier pochoir enlevé : un appui le remet. */
+const last = shallowRef<Cut | null>(null)
+
 function hint() {
   return t(`${k}.${cut.value.free
     ? 'hintFree'
@@ -139,6 +141,7 @@ function hint() {
 
 async function loadWall() {
   result.value = null
+  last.value = null
   shotId = `${wall.value.id}-${Date.now()}`
   cut.value = wall.value.twist
     ? twist(wall.value)
@@ -162,7 +165,7 @@ onMounted(() => {
     can: can.value!,
   }, {
     color: color.value,
-    fonts: STYLES,
+    fonts: TAG_FONTS,
     audio: volume > 0 && Howler.ctx && Howler.masterGain
       ? { ctx: Howler.ctx, destination: Howler.masterGain, volume }
       : null,
@@ -183,6 +186,8 @@ onBeforeUnmount(() => engine?.dispose())
 watch(locale, () => void loadWall())
 
 async function choose(next: Cut) {
+  if (!cut.value.free)
+    last.value = cut.value
   cut.value = next
   result.value = null
   message.value = hint()
@@ -278,69 +283,23 @@ function pickCap(value: number) {
   engine?.cap(value)
 }
 
-// Le plateau tient sur une ligne : on tourne les pages au lieu de faire défiler.
-const tray = ref<HTMLElement>()
-const { width: trayWidth } = useElementSize(tray)
-const page = ref(0)
-const items = computed<Cut[]>(() => [
-  FREE,
-  ...VF_STENCILS.map(toCut),
-])
-const perPage = computed(() => Math.max(3, Math.floor((trayWidth.value - 96) / 62) - 1))
-const pages = computed(() => Math.ceil(items.value.length / perPage.value))
-const shown = computed(() => items.value.slice(page.value * perPage.value, (page.value + 1) * perPage.value))
-watch(pages, n => (page.value = Math.min(page.value, n - 1)))
-function turn(step: number) {
-  page.value = (page.value + step + pages.value) % pages.value
-  audio.playSynthSfx('vfTap')
-}
-
-function tap(item: Cut) {
-  if (item.need > total.value) {
-    message.value = t(`${k}.locked`, {
-      n: item.need - total.value,
-      name: cutName(item),
-    })
-    audio.playSynthSfx('vfDeny')
+const picking = ref(false)
+const all = computed<Cut[]>(() => VF_STENCILS.map(toCut))
+/** Sur une affiche à détourner, son seul pochoir se remet toujours. */
+const back = computed(() => wall.value.twist
+  ? twist(wall.value)
+  : last.value)
+function takeOff() {
+  if (cut.value.free) {
+    if (back.value)
+      void choose(back.value)
   }
   else {
-    void choose(item)
+    void choose(FREE)
   }
 }
-
-const writing = ref(false)
-const text = ref('')
-const style = ref<typeof STYLES[number]>('Bombe')
-/** Deux ou trois lignes équilibrées, sans couper les mots. */
-function wrap(value: string) {
-  const parts = value.trim().split(/\s+/)
-  const count = Math.min(3, Math.max(1, Math.ceil(value.length / 10)))
-  const lines = ['']
-  for (const word of parts) {
-    const line = lines.at(-1)!
-    if (line && `${line} ${word}`.length > value.length / count + 2 && lines.length < count) {
-      lines.push(word)
-    }
-    else {
-      lines[lines.length - 1] = line
-        ? `${line} ${word}`
-        : word
-    }
-  }
-  return lines
-}
-function cutText() {
-  const value = text.value.trim().toUpperCase()
-  if (!value)
-    return
-  writing.value = false
-  void choose({
-    id: 'mine',
-    size: 0.9,
-    need: 0,
-    text: wrap(value),
-    font: style.value,
-  })
+function nextCap() {
+  pickCap((cap.value + 1) % 3)
 }
 </script>
 
@@ -415,67 +374,40 @@ function cutText() {
       </UiButton>
     </div>
 
-    <div v-show="!result" ref="tray" class="tags__tray">
-      <template v-if="state.phase === 'place' && !wall.twist">
-        <button type="button" class="tags__turn" :aria-label="t(`${k}.previous`)" @click="turn(-1)">
-          ‹
-        </button>
-        <button type="button" class="tags__tile" data-test="vf-tags-mine" @click="writing = true">
-          <b class="tags__abc">Abc</b>
-          <small>{{ t(`${k}.mine`) }}</small>
+    <div v-show="!result" class="tags__tray">
+      <div class="tags__row">
+        <button type="button" class="tags__pick" :disabled="wall.twist" data-test="vf-tags-pick" @click="picking = true">
+          <span class="tags__thumb"><VillageFStencilArt :cut="cut" /></span>
+          <span class="min-w-0 flex-1 text-left">
+            <small>{{ t(`${k}.stencil`) }}</small>
+            <b>{{ cut.free ? t(`${k}.none`) : cutName(cut) }}</b>
+          </span>
+          <span v-if="!wall.twist" class="i-carbon:chevron-up shrink-0" aria-hidden="true" />
         </button>
         <button
-          v-for="item in shown"
-          :key="item.id"
-          v-tooltip="cutName(item)"
           type="button"
-          class="tags__tile"
-          :class="{ 'tags__tile--shut': item.need > total }"
-          :aria-pressed="cut.id === item.id"
-          :aria-label="cutName(item)"
-          @click="tap(item)"
+          class="tags__toggle"
+          :disabled="cut.free && !back"
+          :aria-label="cut.free ? (back ? t(`${k}.putBackLabel`, { name: cutName(back) }) : t(`${k}.putBack`)) : t(`${k}.takeOffLabel`, { name: cutName(cut) })"
+          data-test="vf-tags-toggle"
+          @click="takeOff"
         >
-          <svg v-if="item.free" viewBox="0 0 100 100" class="line" aria-hidden="true"><path d="M10 74C24 20 38 20 46 50S70 86 90 24" /></svg>
-          <b v-else-if="item.text" class="tags__word">{{ item.text.join(' ') }}</b>
-          <svg v-else viewBox="0 0 100 100" :class="item.line ? 'line' : 'fill'" aria-hidden="true"><path :d="item.d" /></svg>
-          <em v-if="item.need > total">★ {{ item.need }}</em>
+          <span :class="cut.free ? 'i-carbon:redo' : 'i-carbon:close'" aria-hidden="true" />
+          {{ cut.free ? t(`${k}.putBack`) : t(`${k}.takeOff`) }}
         </button>
-        <button type="button" class="tags__turn" :aria-label="t(`${k}.following`)" @click="turn(1)">
-          ›
+        <button type="button" class="tags__cap" :aria-label="t(`${k}.cap`, { name: rt((tm(`${k}.caps`) as string[])[cap]) })" @click="nextCap">
+          <i :style="{ width: `${0.4 + cap * 0.35}rem`, height: `${0.4 + cap * 0.35}rem` }" aria-hidden="true" />
+          {{ rt((tm(`${k}.caps`) as string[])[cap]) }}
         </button>
-      </template>
-      <div v-else-if="state.phase === 'paint'" class="tags__tools">
-        <div class="tags__row">
-          <button v-for="[name, value] in COLORS" :key="name" type="button" class="tags__color" :style="{ background: value }" :aria-label="t(`${k}.color`, { name: t(`${k}.colors.${name}`) })" :aria-pressed="color === value" @click="pickColor(value)" />
-        </div>
-        <div class="tags__row">
-          <button v-for="i in 3" :key="i" type="button" class="tags__cap" :aria-pressed="cap === i - 1" @click="pickCap(i - 1)">
-            {{ t(`${k}.cap`, { name: rt((tm(`${k}.caps`) as string[])[i - 1]) }) }}
-          </button>
-        </div>
+      </div>
+      <div class="tags__row">
+        <button v-for="[name, value] in COLORS" :key="name" type="button" class="tags__color" :style="{ background: value }" :aria-label="t(`${k}.color`, { name: t(`${k}.colors.${name}`) })" :aria-pressed="color === value" @click="pickColor(value)" />
       </div>
     </div>
 
     <VillageFGallery v-model="galleryOpen" />
 
-    <UiModal v-model="writing" size="sm" :title="t(`${k}.mine`)">
-      <form class="flex flex-col gap-2" @submit.prevent="cutText">
-        <input v-model="text" maxlength="28" class="min-h-11 w-full border-2 rounded-lg bg-transparent px-3 text-lg font-bold" :placeholder="t(`${k}.text`)" :aria-label="t(`${k}.text`)">
-        <div class="grid grid-cols-2 gap-2">
-          <button v-for="f in STYLES" :key="f" type="button" class="tags__font" :style="{ fontFamily: `'${f}'` }" :aria-pressed="style === f" :aria-label="t(`${k}.font`, { name: f })" @click="style = f">
-            {{ text || f }}
-          </button>
-        </div>
-        <div class="flex justify-end gap-2">
-          <UiButton variant="outline" tone="neutral" native-type="button" @click="writing = false">
-            {{ t(`${k}.cancel`) }}
-          </UiButton>
-          <UiButton native-type="submit" :disabled="!text.trim()">
-            {{ t(`${k}.cut`) }}
-          </UiButton>
-        </div>
-      </form>
-    </UiModal>
+    <VillageFStencilPicker v-model="picking" :stencils="all" :current="cut" :total="total" :name="cutName" @pick="choose" />
   </div>
 </template>
 
@@ -673,95 +605,84 @@ function cutText() {
   display: block;
   height: 100%;
 }
-/* plateau et réglages ont la même hauteur : l'affiche ne bouge pas */
+/* Deux rangées : le pochoir, puis les couleurs. */
 .tags__tray {
   display: flex;
-  align-items: stretch;
-  justify-content: center;
+  flex-direction: column;
   gap: 0.25rem;
+  width: 100%;
+  max-width: 32rem;
   height: 5.25rem;
-  overflow: hidden;
+  align-self: center;
 }
-.tags__turn,
-.tags__tile,
-.tags__cap,
-.tags__font {
+.tags__row {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+  min-height: 0;
+}
+.tags__pick,
+.tags__toggle,
+.tags__cap {
+  display: flex;
+  align-items: center;
   border: 2px solid rgb(128 128 150 / 0.35);
   border-radius: 0.75rem;
   background: rgb(128 128 150 / 0.1);
   color: inherit;
   cursor: pointer;
 }
-.tags__turn {
-  width: 2.5rem;
-  flex: none;
-  font-size: 1.5rem;
-}
-.tags__tile {
-  position: relative;
-  display: flex;
+.tags__pick {
   flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   min-width: 0;
-  max-width: 5.5rem;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+}
+.tags__pick:disabled {
+  cursor: default;
+}
+.tags__thumb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
   overflow: hidden;
-  padding: 0.25rem;
 }
-.tags__tile[aria-pressed='true'],
-.tags__cap[aria-pressed='true'],
-.tags__font[aria-pressed='true'] {
-  border-color: #8b5cf6;
-  background: rgb(139 92 246 / 0.2);
+.tags__pick small,
+.tags__pick b {
+  display: block;
+  overflow: hidden;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.tags__tile svg {
-  width: 2.75rem;
-  height: 2.75rem;
-  overflow: visible;
-  fill: currentcolor;
-  fill-rule: evenodd;
-}
-.tags__tile svg.line {
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.tags__tile--shut > :not(em) {
-  opacity: 0.3;
-}
-.tags__tile em {
-  position: absolute;
-  bottom: 0.125rem;
-  font-size: 0.75rem;
-  font-style: normal;
-  font-weight: 800;
-}
-.tags__word {
-  font-size: 0.6875rem;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-.tags__abc {
-  font-family: 'Marqueur', system-ui;
-  font-size: 1.375rem;
-}
-.tags__tile small {
+.tags__pick small {
   font-size: 0.625rem;
+  opacity: 0.7;
 }
-.tags__tools {
-  display: flex;
-  width: 100%;
-  max-width: 32rem;
+.tags__pick b {
+  font-size: 0.8125rem;
+}
+.tags__toggle,
+.tags__cap {
+  flex: none;
   flex-direction: column;
-  gap: 0.25rem;
+  justify-content: center;
+  gap: 0.125rem;
+  min-width: 3.75rem;
+  padding: 0 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
 }
-.tags__row {
-  display: flex;
-  flex: 1;
-  gap: 0.25rem;
+.tags__toggle:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.tags__cap i {
+  display: block;
+  border-radius: 9999px;
+  background: currentcolor;
 }
 .tags__color {
   flex: 1;
@@ -772,18 +693,6 @@ function cutText() {
 .tags__color[aria-pressed='true'] {
   border-color: #8b5cf6;
   box-shadow: inset 0 0 0 2px #fff;
-}
-.tags__cap {
-  flex: 1;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-.tags__font {
-  height: 3.5rem;
-  overflow: hidden;
-  font-size: 1.25rem;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 .tags__bar > :deep(button) {
   min-height: 2.5rem;
@@ -824,13 +733,6 @@ function cutText() {
     color: #fff;
     pointer-events: auto;
   }
-  .tags__color,
-  .tags__cap {
-    min-height: 2.5rem;
-  }
-  .tags__tools {
-    gap: 0.125rem;
-  }
   .tags__msg {
     z-index: 1;
     max-width: 96%;
@@ -848,9 +750,6 @@ function cutText() {
   }
   .tags__end {
     height: 8.125rem;
-  }
-  .tags__tile small {
-    display: none;
   }
 }
 :global(html.reduce-motion .tags__flash),

@@ -535,8 +535,19 @@ kbd {
   opacity: 1;
 }
 .raid__end .raid__second {
-  border: 2px solid #15131c;
+  border: 2px solid currentcolor;
   color: #15131c;
+}
+:global(html.dark .raid__end .raid__why .is-on) {
+  color: #fbbf24;
+}
+:global(html.dark .raid__end .raid__second) {
+  color: #f4efe2;
+}
+/* Les dessins des consignes sont tracés à l'encre : ils gardent leur papier. */
+:global(html.dark .raid__rules svg) {
+  border-radius: 0.5rem;
+  background: #fffaf0;
 }
 .raid__again {
   display: grid;

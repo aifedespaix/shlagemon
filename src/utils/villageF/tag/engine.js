@@ -340,6 +340,8 @@ export function mountTag(els, opts) {
     const key = Object.values(state).join()
     if (key !== sent) { sent = key; opts.onState(state) }
   }
+  // où était posé chaque pochoir sur ce mur : on le remet au même endroit
+  let places = new Map()
   function reset() {
     done = false; holes = []; blink = 0; cover = 0; paintLeft = 1; drips = []; dens.clear(); spraying = null
     placing = !!obj && !obj.free
@@ -573,16 +575,26 @@ export function mountTag(els, opts) {
       ])
       if (dead)
         return
-      width = 0; resize()
+      places = new Map(); width = 0; resize()
     },
-    /** Choisit le pochoir à poser ; la peinture déjà sur le mur reste. */
+    /** Change de pochoir à tout moment ; la peinture déjà passée reste telle qu'elle est découpée. */
     async choose(stencil) {
       if (stencil.font)
         await document.fonts.load(`40px "${stencil.font}"`, stencil.text.join(' ')).catch(() => {})
-      if (dead)
+      if (dead || lifting)
         return
+      spraying = null; held = null; sound(false)
+      if (!done && !placing)
+        commit()
+      if (obj && !obj.free)
+        places.set(obj.id, { spot, zoom, angle })
       obj = stencil; done = false; holes = []; blink = 0; cover = 0; paintLeft = 1; placing = !stencil.free
-      home(); drawGuide(); notify()
+      home()
+      const at = places.get(stencil.id)
+      if (at) {
+        ({ spot, zoom, angle } = at)
+      }
+      drawGuide(); notify()
     },
     /** Le carton est posé : on peut peindre. */
     stick() { placing = false; drawGuide(); notify() },
