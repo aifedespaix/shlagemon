@@ -388,7 +388,15 @@ export function createCustoms(mons: readonly DexMon[], sizes: Sizes, random: Ran
     },
     level: (p) => {
       p.level = Math.max(1, p.dexLevel - 3 - int(20))
-      p.tells.push({ key: 'tell.level' })
+      p.tells.push({
+        key: 'tell.level',
+        params: {
+          tv: {
+            key: 'tv',
+            i: int(3),
+          },
+        },
+      })
       p.marks.push('level')
     },
     face: (p) => {

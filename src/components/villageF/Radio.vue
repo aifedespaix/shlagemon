@@ -813,4 +813,15 @@ onBeforeUnmount(() => {
     height: 4.5rem;
   }
 }
+:global(html.dark .desk .tape),
+:global(html.dark .desk .again),
+:global(html.dark .desk .printed),
+:global(html.dark .result .printed) {
+  border-color: #4a465a;
+  background: #262333;
+  color: #f4efe2;
+}
+:global(html.dark .desk .knob__dial) {
+  background: #b9b2a2;
+}
 </style>

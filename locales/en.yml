@@ -7328,7 +7328,7 @@ components:
       signature: Signature
       seal: Seal
       photo: Photo of {name}
-      dex: Check the Dex
+      dex: Compare with the Dex
       dexTitle: Dex · {name}
       dexType: 'Type: {type}'
       dexLevel: 'Recorded level: {n}'
@@ -7379,7 +7379,7 @@ components:
         points: The star on the seal does not have five points.
         mrz: The bottom strip misspells the name.
         born: '"{town}" does not exist. The villages: {towns}.'
-        level: 'The level went down compared with the Dex: impossible.'
+        level: 'Its level went down since the Dex: it has surely been watching {tv}.'
         face: The photo is mirrored compared with the Dex.
         color: The photo does not have the same colours as in the Dex.
         leap: '29/02/2028: 2028 is a leap year, the date exists.'
@@ -7827,6 +7827,10 @@ components:
       dexClose: Close the Dex
       zoom: Enlarge the card
       zoomOut: Shrink the card
+      tv:
+        - BF Crap TV
+        - C Crap
+        - i-Télédumb
     Tags:
       title: Tagging
       wall: Wall {n}/{total}

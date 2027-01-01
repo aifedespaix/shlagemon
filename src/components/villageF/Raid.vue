@@ -547,7 +547,7 @@ kbd {
 /* Les dessins des consignes sont tracés à l'encre : ils gardent leur papier. */
 :global(html.dark .raid__rules svg) {
   border-radius: 0.5rem;
-  background: #fffaf0;
+  background: #cfc7b4;
 }
 .raid__again {
   display: grid;

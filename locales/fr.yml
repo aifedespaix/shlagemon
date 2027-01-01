@@ -7335,7 +7335,7 @@ components:
       signature: Signature
       seal: Sceau
       photo: Photo de {name}
-      dex: Consulter le Dex
+      dex: Comparer avec le Dex
       dexTitle: Dex · {name}
       dexType: 'Type : {type}'
       dexLevel: 'Niveau relevé : {n}'
@@ -7386,7 +7386,7 @@ components:
         points: L’étoile du sceau n’a pas cinq branches.
         mrz: La bande du bas épelle mal son nom.
         born: '« {town} » n’existe pas. Les villages : {towns}.'
-        level: 'Son niveau a baissé par rapport au Dex : impossible.'
+        level: 'Son niveau a baissé depuis le Dex : il regarde forcément {tv}.'
         face: La photo est inversée par rapport à celle du Dex.
         color: La photo n’a pas les mêmes couleurs que celle du Dex.
         leap: '29/02/2028 : 2028 est bissextile, la date existe.'
@@ -7834,6 +7834,10 @@ components:
       dexClose: Fermer le Dex
       zoom: Agrandir la carte
       zoomOut: Réduire la carte
+      tv:
+        - BF Merde TV
+        - C Merde
+        - i-Télébile
     Tags:
       title: Les tags
       wall: Mur {n}/{total}

@@ -198,4 +198,10 @@ onBeforeUnmount(() => {
   outline: 3px solid var(--yellow);
   outline-offset: 2px;
 }
+/* Thème sombre : la réplique quitte son papier blanc. */
+:global(html.dark .landing .bubble) {
+  border-color: #e9e2d0;
+  background: #1c1a26;
+  color: #f4efe2;
+}
 </style>

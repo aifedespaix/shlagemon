@@ -99,7 +99,7 @@ const star = computed(() => {
 </template>
 
 <style scoped>
-/* La carte reste une carte : claire dans les deux thèmes. */
+/* Une carte d'identité ; assombrie en thème sombre (à la fin du bloc). */
 .card {
   --accent: #1d4ed8;
   --photo: 5.25rem;
@@ -402,5 +402,43 @@ dd.who {
   letter-spacing: -0.035em;
   overflow-wrap: normal;
   hyphens: auto;
+}
+:global(html.dark .douane .card) {
+  --accent: #2b4fc4;
+  background: #1d2236;
+  color: #e8ecff;
+}
+:global(html.dark .douane .card.card--dex) {
+  --accent: #a11236;
+  background: #2b1d22;
+  color: #ffeaea;
+}
+/* Le titre de chaque ligne se lit sur le fond sombre. */
+:global(html.dark .douane .card dt) {
+  color: #93b4ff;
+}
+:global(html.dark .douane .card.card--dex dt) {
+  color: #ff8fa3;
+}
+:global(html.dark .douane .card .shot) {
+  background: #39416a;
+}
+:global(html.dark .douane .card.card--dex .shot) {
+  background: #5a3a2a;
+}
+:global(html.dark .douane .card .sig) {
+  stroke: #e8ecff;
+}
+:global(html.dark .douane .card .mrz) {
+  background: #11141f;
+}
+:global(html.dark .douane .card .stamp) {
+  background: rgb(15 18 30 / 0.9);
+}
+:global(html.dark .douane .card .stamp--no) {
+  color: #f87171;
+}
+:global(html.dark .douane .card .stamp--yes) {
+  color: #4ade80;
 }
 </style>

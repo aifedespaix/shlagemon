@@ -951,4 +951,54 @@ function act() {
   animation: none !important;
   transition: none !important;
 }
+/* Thème sombre : les barres, les pancartes et la consigne s'assombrissent aussi. */
+:global(html.dark .island .town),
+:global(html.dark .island .spot__sign),
+:global(html.dark .island .goal) {
+  --ink: #e9e2d0;
+  --paper: #1c1a26;
+  color: #f4efe2;
+}
+:global(html.dark .island .town) {
+  background: #262333;
+}
+:global(html.dark .island .town--on) {
+  border-color: #ffd23f;
+  background: #43370f;
+  color: #ffe48a;
+}
+:global(html.dark .island .town > span:first-child) {
+  color: #ff6b7d;
+}
+:global(html.dark .island .town--free > span:first-child) {
+  color: #4ade80;
+}
+:global(html.dark .island .spot--locked .spot__sign) {
+  background: #3a3844;
+  color: #c9c5d6;
+}
+:global(html.dark .island .spot--next .spot__sign) {
+  border-color: #ffd23f;
+  background: #43370f;
+  color: #ffe48a;
+}
+:global(html.dark .island .spot__note) {
+  background: #1c1a26;
+  color: #f4efe2;
+}
+:global(html.dark .island .goal--no) {
+  background: #43202a;
+}
+:global(html.dark .island .goal__steps li) {
+  border-top-color: #4a465a;
+  color: #b9b4c6;
+}
+:global(html.dark .island .goal__steps li.done) {
+  border-top-color: #22c55e;
+  color: #4ade80;
+}
+:global(html.dark .island .goal__steps li.now) {
+  border-top-color: #ff4d6a;
+  color: #f4efe2;
+}
 </style>
