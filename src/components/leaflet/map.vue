@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Polyline } from 'leaflet'
+import type { LeafletMouseEvent, Polyline } from 'leaflet'
 import type { Zone, ZoneId } from '~/type'
 import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
@@ -31,6 +31,8 @@ const emit = defineEmits<{
   (e: 'preview', preview: { id: ZoneId, html: string, locked: boolean } | null): void
   /** The Village F island was tapped (it is not a zone of the world). */
   (e: 'island'): void
+  /** Double click, right click or long press on the island: travel at once. */
+  (e: 'islandGo'): void
 }>()
 
 const anomaly = useAnomalyStore()
@@ -156,6 +158,11 @@ onMounted(() => {
     }),
   })
   vfMarker.on('click', () => emit('island'))
+  // Mêmes raccourcis que les autres lieux : on y va sans passer par la fiche.
+  vfMarker.on('dblclick contextmenu', (e) => {
+    (e as LeafletMouseEvent).originalEvent.preventDefault()
+    emit('islandGo')
+  })
   const vfRoute: Polyline[] = []
   const pier = new CircleMarker([...VF_PORT], {
     radius: 5,

@@ -36,6 +36,8 @@ function showIsland() {
   islandCard.value = true
 }
 function goIsland() {
+  if (travel.active)
+    return
   islandCard.value = false
   layout.closeMap()
   useQuests().go({ kind: 'villageF' })
@@ -240,7 +242,7 @@ useResizeObserver(root, ([entry]) => {
       class="zone-map relative w-full flex-1 overflow-hidden"
       :style="travel.active ? { opacity: travel.fade } : undefined"
     >
-      <LeafletMap ref="mapRef" @select="onSelect" @preview="preview = $event; islandCard = false" @island="showIsland" />
+      <LeafletMap ref="mapRef" @select="onSelect" @preview="preview = $event; islandCard = false" @island="showIsland" @island-go="goIsland" />
       <!-- One click shows the zone; this button goes there (double click / right click / long press skip it). -->
       <div
         v-if="preview && !travel.active"
