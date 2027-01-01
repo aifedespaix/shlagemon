@@ -619,6 +619,7 @@ declare global {
   const useZoneTravelDirector: typeof import('./composables/useZoneTravelDirector').useZoneTravelDirector
   const useZoneTravelStore: typeof import('./stores/zoneTravel').useZoneTravelStore
   const useZoneVisitStore: typeof import('./stores/zoneVisit').useZoneVisitStore
+  const vfMissionSteps: typeof import('./composables/vfMissionSteps').vfMissionSteps
   const watch: typeof import('vue').watch
   const watchArray: typeof import('@vueuse/core').watchArray
   const watchAtMost: typeof import('@vueuse/core').watchAtMost
@@ -728,6 +729,9 @@ declare global {
   // @ts-ignore
   export type { OwnedEntry } from './composables/useWornItems'
   import('./composables/useWornItems')
+  // @ts-ignore
+  export type { VfStep } from './composables/vfMissionSteps'
+  import('./composables/vfMissionSteps')
   // @ts-ignore
   export type { Achievement, AchievementEvent } from './stores/achievements'
   import('./stores/achievements')
@@ -1491,6 +1495,7 @@ declare module 'vue' {
     readonly useZoneTravelDirector: UnwrapRef<typeof import('./composables/useZoneTravelDirector')['useZoneTravelDirector']>
     readonly useZoneTravelStore: UnwrapRef<typeof import('./stores/zoneTravel')['useZoneTravelStore']>
     readonly useZoneVisitStore: UnwrapRef<typeof import('./stores/zoneVisit')['useZoneVisitStore']>
+    readonly vfMissionSteps: UnwrapRef<typeof import('./composables/vfMissionSteps')['vfMissionSteps']>
     readonly watch: UnwrapRef<typeof import('vue')['watch']>
     readonly watchArray: UnwrapRef<typeof import('@vueuse/core')['watchArray']>
     readonly watchAtMost: UnwrapRef<typeof import('@vueuse/core')['watchAtMost']>

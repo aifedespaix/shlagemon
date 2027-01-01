@@ -16,7 +16,13 @@ const arena = useArenaStore()
 
 // Le slogan change à chaque visite.
 const slogan = OCCUPATION_POSTERS[Math.floor(Math.random() * OCCUPATION_POSTERS.length)]
-const faces = computed(() => props.occupation.thugs)
+const faces = computed(() => [props.occupation.chief, ...props.occupation.thugs])
+const town = computed(() => t(`components.panel.VillageF.tab.${props.occupation.mission}`))
+/** Le raid s'ouvrira sur ce village-ci. */
+function liberate() {
+  villageF.focus = props.occupation.mission
+  panel.showVillageF()
+}
 const speaking = computed(() => faces.value.find(f => f.id === speaker.value))
 const { start, stop } = useTimeoutFn(() => (speaker.value = ''), 6000, { immediate: false })
 watch(speaker, (id) => {
@@ -47,7 +53,7 @@ function talk(id: string) {
           :aria-pressed="speaker === f.id"
           @click="talk(f.id)"
         >
-          <CharacterImage :id="f.id" alt="" />
+          <CharacterImage :id="f.id" :icon="f.icon" alt="" />
         </button>
       </div>
       <UiButton
@@ -59,7 +65,7 @@ function talk(id: string) {
         class="min-h-11 flex-none"
         :disabled="arena.inBattle"
         data-test="village-free"
-        @click="panel.showVillageF()"
+        @click="liberate"
       >
         {{ t('data.villageOccupation.free') }}
       </UiButton>
@@ -69,7 +75,7 @@ function talk(id: string) {
       <span v-if="speaking">
         <b>{{ speaking.name }} :</b> {{ t(`data.villageOccupation.thug.${speaking.id}`) }}
       </span>
-      <span v-else class="occupied__slogan">{{ t(`data.villageOccupation.poster.${slogan}.title`) }}</span>
+      <span v-else class="occupied__slogan">{{ t(`data.villageOccupation.poster.${slogan}.title`, { town }) }}</span>
     </p>
   </div>
 </template>

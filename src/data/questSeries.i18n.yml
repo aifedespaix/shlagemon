@@ -12,6 +12,115 @@ fr:
         title: Débarquer sur l’île
         line: '« Ça émet à l’est. Vas-y. Moi, je brille un peu, ça fait désordre. Et rapporte-moi la liste des… Pardon. Reviens entier. »'
         hint: 'Touche le drapeau du Village F, à l’est de la carte.'
+  vfveaux:
+    title: Libérer les Veaux
+    reward: Les Veaux respire. Les affiches des fachos servent de litière.
+    outro: 'Professeur Merdant : « Les Veaux : c’est libre. J’ai tout noté, surtout mon propre courage. »'
+    steps:
+      '1':
+        title: Capter leur émission
+        line: '« Les fachos de Veaux ont leur radio. Écoute-la, j’ai les oreilles sensibles. »'
+        hint: Village F › La radio.
+      '2':
+        title: Recruter
+        line: « 5 recrues de plus. Même idiotes. Surtout motivées. »
+        hint: 5 Shlagémons capturés dans la zone voisine.
+      '3':
+        title: Reprendre les Veaux
+        line: '« Entre sans bruit, sors avec le village. Je garde la porte, de très loin. »'
+        hint: Village F › Le raid.
+  vfcaca:
+    title: Libérer Fiente
+    reward: Fiente respire. Les affiches des fachos servent de litière.
+    outro: 'Professeur Merdant : « Fiente : c’est libre. J’ai tout noté, surtout mon propre courage. »'
+    steps:
+      '1':
+        title: Capter leur émission
+        line: '« Les fachos de Fiente ont leur radio. Écoute-la, j’ai les oreilles sensibles. »'
+        hint: Village F › La radio.
+      '2':
+        title: Faire ses armes
+        line: « 10 combats à côté du village. Qu’on sache que tu cognes. »
+        hint: 10 combats gagnés dans la zone voisine.
+      '3':
+        title: Refaire la déco
+        line: « Leurs murs sont tristes. Tagues-en 2. »
+        hint: 'Village F › Le mur : 2 murs tagués.'
+      '4':
+        title: Reprendre Fiente
+        line: '« Entre sans bruit, sors avec le village. Je garde la porte, de très loin. »'
+        hint: Village F › Le raid.
+  vfcassos:
+    title: Libérer les Cassos
+    reward: Les Cassos respire. Les affiches des fachos servent de litière.
+    outro: 'Professeur Merdant : « Les Cassos : c’est libre. J’ai tout noté, surtout mon propre courage. »'
+    steps:
+      '1':
+        title: Capter leur émission
+        line: '« Les fachos de Cassos ont leur radio. Écoute-la, j’ai les oreilles sensibles. »'
+        hint: Village F › La radio.
+      '2':
+        title: Faire ses armes
+        line: « 10 combats à côté du village. Qu’on sache que tu cognes. »
+        hint: 10 combats gagnés dans la zone voisine.
+      '3':
+        title: Tenir la douane
+        line: « Les contacts passent par la douane. Les mouchards aussi. Trie. »
+        hint: 'Village F › La douane : finis un service.'
+      '4':
+        title: Reprendre les Cassos
+        line: '« Entre sans bruit, sors avec le village. Je garde la porte, de très loin. »'
+        hint: Village F › Le raid.
+  vfclito:
+    title: Libérer Clito Land
+    reward: Clito Land respire. Les affiches des fachos servent de litière.
+    outro: 'Professeur Merdant : « Clito Land : c’est libre. J’ai tout noté, surtout mon propre courage. »'
+    steps:
+      '1':
+        title: Capter leur émission
+        line: '« Les fachos de Clito Land ont leur radio. Écoute-la, j’ai les oreilles sensibles. »'
+        hint: Village F › La radio.
+      '2':
+        title: Recruter
+        line: « 5 recrues de plus. Même idiotes. Surtout motivées. »
+        hint: 5 Shlagémons capturés dans la zone voisine.
+      '3':
+        title: Refaire la déco
+        line: « Leurs murs sont tristes. Tagues-en 3. »
+        hint: 'Village F › Le mur : 3 murs tagués.'
+      '4':
+        title: Reprendre Clito Land
+        line: '« Entre sans bruit, sors avec le village. Je garde la porte, de très loin. »'
+        hint: Village F › Le raid.
+  vfgiga:
+    title: Libérer la Citadelle
+    reward: La Citadelle respire. Les affiches des fachos servent de litière.
+    outro: 'Professeur Merdant : « La Citadelle : c’est libre. J’ai tout noté, surtout mon propre courage. »'
+    steps:
+      '1':
+        title: Capter leur émission
+        line: '« Les fachos de Citadelle ont leur radio. Écoute-la, j’ai les oreilles sensibles. »'
+        hint: Village F › La radio.
+      '2':
+        title: Faire ses armes
+        line: « 20 combats à côté du village. Qu’on sache que tu cognes. »
+        hint: 20 combats gagnés dans la zone voisine.
+      '3':
+        title: Recruter
+        line: « 3 recrues de plus. Même idiotes. Surtout motivées. »
+        hint: 3 Shlagémons capturés dans la zone voisine.
+      '4':
+        title: Refaire la déco
+        line: « Leurs murs sont tristes. Tagues-en 2. »
+        hint: 'Village F › Le mur : 2 murs tagués.'
+      '5':
+        title: Tenir la douane
+        line: « Les contacts passent par la douane. Les mouchards aussi. Trie. »
+        hint: 'Village F › La douane : finis un service.'
+      '6':
+        title: Reprendre la Citadelle
+        line: '« Entre sans bruit, sors avec le village. Je garde la porte, de très loin. »'
+        hint: Village F › Le raid.
   vfpaume:
     title: Libérer Paume
     reward: Paume respire. Les affiches des fachos servent de litière.
@@ -798,6 +907,115 @@ en:
         title: Land on the island
         line: '''It''s broadcasting from the east. Off you go. I''m a bit glowy, it looks untidy. And bring me a list of… Sorry. Come back in one piece.'''
         hint: 'Tap the Village F flag, east on the map.'
+  vfveaux:
+    title: Free the Veaux
+    reward: The Veaux can breathe. The fascist posters now line the litter boxes.
+    outro: 'Professor Merdant: “The Veaux is free. I wrote it all down, mostly my own bravery.”'
+    steps:
+      '1':
+        title: Pick up their broadcast
+        line: '“The fascists of Veaux have a radio. Listen to it, my ears are sensitive.”'
+        hint: Village F › Radio.
+      '2':
+        title: Recruit
+        line: “5 more recruits. Idiots welcome. Motivated ones preferred.”
+        hint: Catch 5 Shlagémons in the area next to it.
+      '3':
+        title: Take back the Veaux
+        line: '“Go in quietly, come out with the village. I will guard the door, from very far away.”'
+        hint: Village F › The raid.
+  vfcaca:
+    title: Free Fiente
+    reward: Fiente can breathe. The fascist posters now line the litter boxes.
+    outro: 'Professor Merdant: “Fiente is free. I wrote it all down, mostly my own bravery.”'
+    steps:
+      '1':
+        title: Pick up their broadcast
+        line: '“The fascists of Fiente have a radio. Listen to it, my ears are sensitive.”'
+        hint: Village F › Radio.
+      '2':
+        title: Get some practice
+        line: “10 fights next to the village. Let them know you hit.”
+        hint: Win 10 fights in the area next to it.
+      '3':
+        title: Redecorate
+        line: “Their walls look sad. Tag 2 of them.”
+        hint: 'Village F › The wall: tag 2 walls.'
+      '4':
+        title: Take back Fiente
+        line: '“Go in quietly, come out with the village. I will guard the door, from very far away.”'
+        hint: Village F › The raid.
+  vfcassos:
+    title: Free Cassos
+    reward: Cassos can breathe. The fascist posters now line the litter boxes.
+    outro: 'Professor Merdant: “Cassos is free. I wrote it all down, mostly my own bravery.”'
+    steps:
+      '1':
+        title: Pick up their broadcast
+        line: '“The fascists of Cassos have a radio. Listen to it, my ears are sensitive.”'
+        hint: Village F › Radio.
+      '2':
+        title: Get some practice
+        line: “10 fights next to the village. Let them know you hit.”
+        hint: Win 10 fights in the area next to it.
+      '3':
+        title: Man the border
+        line: “Contacts come through the border. So do snitches. Sort them.”
+        hint: 'Village F › Border: finish a shift.'
+      '4':
+        title: Take back Cassos
+        line: '“Go in quietly, come out with the village. I will guard the door, from very far away.”'
+        hint: Village F › The raid.
+  vfclito:
+    title: Free Clito Land
+    reward: Clito Land can breathe. The fascist posters now line the litter boxes.
+    outro: 'Professor Merdant: “Clito Land is free. I wrote it all down, mostly my own bravery.”'
+    steps:
+      '1':
+        title: Pick up their broadcast
+        line: '“The fascists of Clito Land have a radio. Listen to it, my ears are sensitive.”'
+        hint: Village F › Radio.
+      '2':
+        title: Recruit
+        line: “5 more recruits. Idiots welcome. Motivated ones preferred.”
+        hint: Catch 5 Shlagémons in the area next to it.
+      '3':
+        title: Redecorate
+        line: “Their walls look sad. Tag 3 of them.”
+        hint: 'Village F › The wall: tag 3 walls.'
+      '4':
+        title: Take back Clito Land
+        line: '“Go in quietly, come out with the village. I will guard the door, from very far away.”'
+        hint: Village F › The raid.
+  vfgiga:
+    title: Free the Citadel
+    reward: The Citadel can breathe. The fascist posters now line the litter boxes.
+    outro: 'Professor Merdant: “The Citadel is free. I wrote it all down, mostly my own bravery.”'
+    steps:
+      '1':
+        title: Pick up their broadcast
+        line: '“The fascists of Citadelle have a radio. Listen to it, my ears are sensitive.”'
+        hint: Village F › Radio.
+      '2':
+        title: Get some practice
+        line: “20 fights next to the village. Let them know you hit.”
+        hint: Win 20 fights in the area next to it.
+      '3':
+        title: Recruit
+        line: “3 more recruits. Idiots welcome. Motivated ones preferred.”
+        hint: Catch 3 Shlagémons in the area next to it.
+      '4':
+        title: Redecorate
+        line: “Their walls look sad. Tag 2 of them.”
+        hint: 'Village F › The wall: tag 2 walls.'
+      '5':
+        title: Man the border
+        line: “Contacts come through the border. So do snitches. Sort them.”
+        hint: 'Village F › Border: finish a shift.'
+      '6':
+        title: Take back the Citadel
+        line: '“Go in quietly, come out with the village. I will guard the door, from very far away.”'
+        hint: Village F › The raid.
   vfpaume:
     title: Free Paume
     reward: Paume can breathe. The fascist posters now line the litter boxes.

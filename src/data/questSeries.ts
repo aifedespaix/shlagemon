@@ -5,7 +5,7 @@ import { appeaux } from './appeaux'
 import { fetishSock } from './items/wearables/fetishSock'
 import { tierceTicket } from './items/wearables/tierceTicket'
 import { walkieTalkie } from './items/wearables/walkieTalkie'
-import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfWildZone } from './villageF'
+import { VF_MISSIONS, vfNeeds, vfWildZone } from './villageF'
 import { zonesData } from './zones'
 
 /**
@@ -92,29 +92,49 @@ const island: QuestSeries = {
 /** Une zone à reprendre : l'émission, les objectifs sur la carte, puis l'infiltration. */
 function mission(id: VfMissionId): QuestSeries {
   const zone = vfWildZone(id, zonesData)
+  const need = vfNeeds(id)
+  const steps: [string, number, QuestTarget?][] = [
+    [
+      `vfradio:${id}`,
+      1,
+      { kind: 'villageF' },
+    ],
+  ]
+  if (need.wins) {
+    steps.push([
+      `vfwins:${id}`,
+      need.wins,
+      { kind: 'zone', zone },
+    ])
+  }
+  if (need.captures) {
+    steps.push([
+      `vfcaps:${id}`,
+      need.captures,
+      { kind: 'zone', zone },
+    ])
+  }
+  if (need.tags) {
+    steps.push([
+      `vftags:${id}`,
+      need.tags,
+      { kind: 'villageF' },
+    ])
+  }
+  if (need.customs) {
+    steps.push([
+      `vfcustoms:${id}`,
+      1,
+      { kind: 'villageF' },
+    ])
+  }
+  steps.push([
+    `vfraid:${id}`,
+    1,
+    { kind: 'villageF' },
+  ])
   return {
-    ...series(`vf${id}`, 'prof-merdant', 1, [
-      [
-        `vfradio:${id}`,
-        1,
-        { kind: 'villageF' },
-      ],
-      [
-        `vfwins:${id}`,
-        VF_WINS_NEEDED,
-        { kind: 'zone', zone },
-      ],
-      [
-        `vfcaps:${id}`,
-        VF_CAPTURES_NEEDED,
-        { kind: 'zone', zone },
-      ],
-      [
-        `vfraid:${id}`,
-        1,
-        { kind: 'villageF' },
-      ],
-    ], 'i-mdi:flag'),
+    ...series(`vf${id}`, 'prof-merdant', 1, steps, 'i-mdi:flag'),
     anomaly: true,
     island: true,
   }

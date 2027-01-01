@@ -1,6 +1,6 @@
 import type { VfMissionId } from '~/data/villageF'
 import { defineStore } from 'pinia'
-import { VF_BOTTLE_WINS, VF_CAPTURES_NEEDED, VF_GUARDS_SWING, VF_MISSIONS, VF_TAGS_MAX, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
+import { VF_BOTTLE_WINS, VF_GUARDS_SWING, VF_MISSIONS, VF_TAGS_MAX, vfNeeds, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 
 type PerMission = Partial<Record<VfMissionId, number>>
@@ -50,6 +50,12 @@ export const useVillageFStore = defineStore('villageF', () => {
   const landed = ref(false)
   /** Missions dont l'affiche s'est déjà ouverte toute seule. */
   const briefed = ref<Partial<Record<VfMissionId, boolean>>>({})
+  /** La carte de guerre s'est déjà ouverte toute seule. */
+  const warSeen = ref(false)
+  /** La fête des sept villages libres a eu lieu. */
+  const ended = ref(false)
+  /** Village demandé depuis sa propre rue (jamais sauvegardé). */
+  const focus = ref<VfMissionId>()
   /** La traversée en bateau ne se joue qu'une fois. */
   const sailed = ref(false)
   // Une partie d'avant la découverte, déjà passée par la radio, connaît l'île.
@@ -57,7 +63,8 @@ export const useVillageFStore = defineStore('villageF', () => {
   const found = computed(() => signal.value || played.value)
   const arrived = computed(() => landed.value || played.value)
 
-  const freedCount = computed(() => Object.keys(raid.value).length)
+  const freedCount = computed(() => VF_MISSIONS.filter(m => raid.value[m.id]).length)
+  const allFreed = computed(() => freedCount.value === VF_MISSIONS.length)
 
   function keepBest(target: Ref<PerMission>, id: VfMissionId, stars: number) {
     target.value = {
@@ -83,8 +90,9 @@ export const useVillageFStore = defineStore('villageF', () => {
   }
 
   /** Un combat ou une capture ne compte que pour une mission captée et pas encore libérée. */
-  function count(target: Ref<PerMission>, max: number, zoneId: string) {
+  function count(target: Ref<PerMission>, need: 'wins' | 'captures', zoneId: string) {
     for (const { id } of VF_MISSIONS) {
+      const max = vfNeeds(id)[need] ?? 0
       const value = target.value[id] ?? 0
       if (radio.value[id] && !raid.value[id] && value < max && vfWildZone(id, zonesData) === zoneId)
         target.value = { ...target.value, [id]: value + 1 }
@@ -94,16 +102,25 @@ export const useVillageFStore = defineStore('villageF', () => {
     // Compté en silence : au bon moment, Merdant vient annoncer la bouteille.
     if (useAnomalyStore().active && bottle.value < VF_BOTTLE_WINS)
       bottle.value++
-    count(wins, VF_WINS_NEEDED, zoneId)
+    count(wins, 'wins', zoneId)
   }
-  const trackCapture = (zoneId: string) => count(captures, VF_CAPTURES_NEEDED, zoneId)
+  const trackCapture = (zoneId: string) => count(captures, 'captures', zoneId)
+
+  /** La première chose qui manque avant l'infiltration, ou `undefined` si tout est prêt. */
+  function missing(id: VfMissionId): 'radio' | 'ground' | 'wall' | 'douane' | undefined {
+    const need = vfNeeds(id)
+    if (!radio.value[id])
+      return 'radio'
+    if ((wins.value[id] ?? 0) < (need.wins ?? 0) || (captures.value[id] ?? 0) < (need.captures ?? 0))
+      return 'ground'
+    if ((tags.value[id] ?? 0) < (need.tags ?? 0))
+      return 'wall'
+    if (need.customs && customs.value[id] === undefined)
+      return 'douane'
+  }
 
   /** La mission est prête pour l'infiltration. */
-  function ready(id: VfMissionId) {
-    return !!radio.value[id]
-      && (wins.value[id] ?? 0) >= VF_WINS_NEEDED
-      && (captures.value[id] ?? 0) >= VF_CAPTURES_NEEDED
-  }
+  const ready = (id: VfMissionId) => !missing(id)
 
   function reset() {
     radio.value = {}
@@ -119,6 +136,8 @@ export const useVillageFStore = defineStore('villageF', () => {
     landed.value = false
     sailed.value = false
     briefed.value = {}
+    warSeen.value = false
+    ended.value = false
   }
 
   return {
@@ -127,6 +146,11 @@ export const useVillageFStore = defineStore('villageF', () => {
     landed,
     sailed,
     briefed,
+    warSeen,
+    ended,
+    focus,
+    allFreed,
+    missing,
     found,
     arrived,
     tags,
@@ -151,5 +175,7 @@ export const useVillageFStore = defineStore('villageF', () => {
     reset,
   }
 }, {
-  persist: true,
+  persist: {
+    omit: ['focus'],
+  },
 })

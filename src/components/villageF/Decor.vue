@@ -39,8 +39,15 @@ defineProps<{
         <path d="M14 106h32" stroke-width="6" />
         <path d="M28 104V6h4v98z" fill="#d8d2c0" />
         <path d="M32 8h24l-6 8 6 8H32z" fill="#6a4fb0" />
-        <path v-if="(flags ?? 0) > 0" class="flag" :class="{ 'flag--up': hoist && flags === 1 }" d="M28 32H6l6 8-6 8h22z" fill="#2fbf71" />
-        <path v-if="(flags ?? 0) > 1" class="flag" :class="{ 'flag--up': hoist && flags === 2 }" d="M32 50h24l-6 8 6 8H32z" fill="#2fbf71" />
+        <!-- Un fanion par village, de part et d'autre du mât. -->
+        <path
+          v-for="i in Math.min(flags ?? 0, 7)"
+          :key="i"
+          class="flag"
+          :class="{ 'flag--up': hoist && flags === i }"
+          :d="i % 2 ? `M28 ${15 + i * 11}H8l5 5-5 5h20z` : `M32 ${15 + i * 11}h20l-5 5 5 5H32z`"
+          fill="#2fbf71"
+        />
       </template>
       <template v-else>
         <path d="M18 72l8-26M102 72l-8-26" stroke-width="5" />

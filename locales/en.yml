@@ -2437,6 +2437,11 @@ components:
       tab:
         paume: Paumé
         boule: Sux-Mais-Bouls
+        veaux: Veaux du Gland
+        caca: Fiente-sur-Mer
+        cassos: Cassos
+        clito: Clito Land
+        giga: Giga-Schlag
       douane: Border
       prepare: Prepare
       guards: '{n} guards'
@@ -7250,6 +7255,11 @@ components:
         paume: Take back Paume
         boule: Take back Boule
         signal: Someone answers, in the east.
+        veaux: Take back the Veaux
+        caca: Take back Fiente-sur-Mer
+        cassos: Take back Cassos village
+        clito: Take back Clito Land
+        giga: Take back the Citadel
       message:
         paume1: MEETING TONIGHT AT PAUME VILLAGE HALL. BRING YOUR CAPS. BRING FRIENDS, THERE ARE ALREADY FOUR OF YOU.
         paume2: THE BOSS SLEEPS AT PAUME VILLAGE HALL. ONE GUARD. HE IS SCARED OF THE DARK. DON'T SAY THAT ON THE RADIO.
@@ -7258,6 +7268,21 @@ components:
         boule2: THE VAN STAYS IN BOULE TONIGHT. WE FEAR FOR THE PERMS.
         boule3: PROUTE ARRIVES IN BOULE BY VAN. PLAN A CROWD. OR CARDBOARD CROWDS.
         signal: THIS IS THE SHLAG RESISTANCE. IF YOU CAN HEAR ME, COME FROM THE EAST. BRING FOOD.
+        veaux1: PROUTE IS BROADCASTING FROM THE VEAUX INN. HE DEMANDS A BED. ON AIR.
+        veaux2: THE VEAUX ARE OURS. EXCEPT THE CALVES. THEY REFUSE THE ARMBAND.
+        veaux3: MEETING AT THE VEAUX THRIFT STORE. BRING OLD FURNITURE AND OLD IDEAS.
+        caca1: MADAME LAHAINE IS INSPECTING THE FIENTE HEN HOUSE. SHE WANTS THE EGGS’ PAPERS.
+        caca2: IN FIENTE-SUR-MER, ANY EGG FROM ELSEWHERE WILL BE SEEN OFF.
+        caca3: WE HOLD FIENTE HARBOUR. THE TIDE MAY NOT RISE WITHOUT A CARD.
+        cassos1: MR MUSCLE BOUGHT THE CASSOS CLUB. MUSIC IS NOW A BLUE TICK.
+        cassos2: THE CASSOS DAYCARE NOW ONLY BREEDS VERIFIED SHLAGÉMONS.
+        cassos3: ROCKET LAUNCH TONIGHT AT CASSOS. EVACUATE. NOT EVERYONE, IT SEATS TWO.
+        clito1: TOP G HOLDS THE CLITO LAND DOJO. MINDSET CLASS AT 49.99. THE DOOR COSTS EXTRA.
+        clito2: THE CHIEF HAS BEEN LOOKING FOR CLITO LAND FOR THREE DAYS. SOMEONE SHOW HIM THE MAP.
+        clito3: ALL BROTHERS TO THE DOJO. BRING YOUR BANK CARD PASSWORDS.
+        giga1: THE CITADEL CANNOT BE TAKEN. THE BACK DOOR DOES NOT SHUT, DO NOT REPEAT IT.
+        giga2: THE CHIEF SPEAKS AT THE CITADEL. MILLIONS OF PEOPLE. ELEVEN, ON COUNTING.
+        giga3: THE GREAT WALL IS GOING WELL. THE RESISTANCE IS ASKED TO PAY FOR IT.
       map: See the map
       leave: Leave
       wonSignal: The island is on the map
@@ -8104,30 +8129,56 @@ components:
         radio: Listen
         ground: Groundwork
         boat: Raid
+        wall: Wall
+        douane: Border
       line:
         radio: They are chatting on air. Start by listening to them.
-        ground: 'Warm up at {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
-        boat: The dinghy is ready. Border and wall are there if you want fewer guards.
-        next: Village taken back. One left, and it stinks the same.
-        done: Both villages are free. Breakfast for everyone.
+        ground: 'Warm up at {zone}: {ground}.'
+        boat: The dinghy is ready. Whenever you like.
+        next: Village taken back. {left} more to get out of there.
+        done: All seven villages are free. Breakfast for everyone.
+        wall: 'Their walls look sad: {n}/{max} tagged.'
+        douane: The contacts are waiting at the border. Work a shift.
       go:
         radio: Listen to the radio
         ground: Go there
         boat: Start the raid
-        next: See the other village
+        next: War map
+        wall: To the wall
+        douane: To the border
       refuse:
         radio: Listen to their radio first. Nobody lands blind.
-        boat: 'Not yet. At {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
+        boat:
+          ground: 'Not yet. At {zone}: {ground}.'
+          wall: 'Not yet. At the wall: {n}/{max} tagged.'
+          douane: Not yet. Work a shift at the border first.
       board: Village notice board
+      count:
+        wins: '{n}/{max} fights'
+        captures: '{n}/{max} catches'
+        freed: '{n}/{max}'
+      finale:
+        title: All seven are free
+        text: No more armbands, posters or chiefs. Merdant is crying, Ondejeune brought toast and the villages owe you a legendary chest.
+        ok: Start the party
     Board:
       story:
         paume: Bavardella took the arena, Proute is yelling in the square and posters sprout on every wall. The village “chose” this, apparently.
         boule: The fascists hold the yard of Sux-Mais-Bouls and count everything that goes by, balls included. Nobody gets in without an armband.
+        veaux: Proute broadcasts from the inn and Granny Roupille sleeps in a helmet. The calves refuse the armband.
+        caca: Madame Lahaine checks papers at the hen house. The eggs are in custody.
+        cassos: Étron Muscle bought the village. The nightclub is called X and entry is 8 dollars.
+        clito: Androu Tarte sells courses in the dojo and nobody can find the way out.
+        giga: Trompe locked himself in the Citadel with a half-built wall. The last big one.
       todo: Your mission
       step:
         radio: Listen to their radio
         ground: '{zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches'
         raid: Sneak into the yard (the raid)
+        wins: '{zone}: {n}/{max} fights'
+        captures: '{zone}: {n}/{max} catches'
+        tags: 'The wall: {n}/{max} walls tagged'
+        customs: Finish a shift at the border
       bonus: 'Optional: the border and the wall make the raid easier.'
       after: After the raid
       reward:
@@ -8136,6 +8187,15 @@ components:
         shop: 'Village shop: 20% off, for good'
         flag: Your flag goes up in Village F
       ok: Got it
+    WarMap:
+      title: War map
+      freed: '{n} of {max} freed'
+      steps: '{n}/{max} steps'
+      stars: '{n} stars out of 3'
+      state:
+        held: Occupied
+        going: Under way
+        freed: Free
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -13379,6 +13439,115 @@ data:
           title: Land on the island
           line: "'It's broadcasting from the east. Off you go. I'm a bit glowy, it looks untidy. And bring me a list of… Sorry. Come back in one piece.'"
           hint: Tap the Village F flag, east on the map.
+    vfveaux:
+      title: Free the Veaux
+      reward: The Veaux can breathe. The fascist posters now line the litter boxes.
+      outro: 'Professor Merdant: “The Veaux is free. I wrote it all down, mostly my own bravery.”'
+      steps:
+        '1':
+          title: Pick up their broadcast
+          line: “The fascists of Veaux have a radio. Listen to it, my ears are sensitive.”
+          hint: Village F › Radio.
+        '2':
+          title: Recruit
+          line: “5 more recruits. Idiots welcome. Motivated ones preferred.”
+          hint: Catch 5 Shlagémons in the area next to it.
+        '3':
+          title: Take back the Veaux
+          line: “Go in quietly, come out with the village. I will guard the door, from very far away.”
+          hint: Village F › The raid.
+    vfcaca:
+      title: Free Fiente
+      reward: Fiente can breathe. The fascist posters now line the litter boxes.
+      outro: 'Professor Merdant: “Fiente is free. I wrote it all down, mostly my own bravery.”'
+      steps:
+        '1':
+          title: Pick up their broadcast
+          line: “The fascists of Fiente have a radio. Listen to it, my ears are sensitive.”
+          hint: Village F › Radio.
+        '2':
+          title: Get some practice
+          line: “10 fights next to the village. Let them know you hit.”
+          hint: Win 10 fights in the area next to it.
+        '3':
+          title: Redecorate
+          line: “Their walls look sad. Tag 2 of them.”
+          hint: 'Village F › The wall: tag 2 walls.'
+        '4':
+          title: Take back Fiente
+          line: “Go in quietly, come out with the village. I will guard the door, from very far away.”
+          hint: Village F › The raid.
+    vfcassos:
+      title: Free Cassos
+      reward: Cassos can breathe. The fascist posters now line the litter boxes.
+      outro: 'Professor Merdant: “Cassos is free. I wrote it all down, mostly my own bravery.”'
+      steps:
+        '1':
+          title: Pick up their broadcast
+          line: “The fascists of Cassos have a radio. Listen to it, my ears are sensitive.”
+          hint: Village F › Radio.
+        '2':
+          title: Get some practice
+          line: “10 fights next to the village. Let them know you hit.”
+          hint: Win 10 fights in the area next to it.
+        '3':
+          title: Man the border
+          line: “Contacts come through the border. So do snitches. Sort them.”
+          hint: 'Village F › Border: finish a shift.'
+        '4':
+          title: Take back Cassos
+          line: “Go in quietly, come out with the village. I will guard the door, from very far away.”
+          hint: Village F › The raid.
+    vfclito:
+      title: Free Clito Land
+      reward: Clito Land can breathe. The fascist posters now line the litter boxes.
+      outro: 'Professor Merdant: “Clito Land is free. I wrote it all down, mostly my own bravery.”'
+      steps:
+        '1':
+          title: Pick up their broadcast
+          line: “The fascists of Clito Land have a radio. Listen to it, my ears are sensitive.”
+          hint: Village F › Radio.
+        '2':
+          title: Recruit
+          line: “5 more recruits. Idiots welcome. Motivated ones preferred.”
+          hint: Catch 5 Shlagémons in the area next to it.
+        '3':
+          title: Redecorate
+          line: “Their walls look sad. Tag 3 of them.”
+          hint: 'Village F › The wall: tag 3 walls.'
+        '4':
+          title: Take back Clito Land
+          line: “Go in quietly, come out with the village. I will guard the door, from very far away.”
+          hint: Village F › The raid.
+    vfgiga:
+      title: Free the Citadel
+      reward: The Citadel can breathe. The fascist posters now line the litter boxes.
+      outro: 'Professor Merdant: “The Citadel is free. I wrote it all down, mostly my own bravery.”'
+      steps:
+        '1':
+          title: Pick up their broadcast
+          line: “The fascists of Citadelle have a radio. Listen to it, my ears are sensitive.”
+          hint: Village F › Radio.
+        '2':
+          title: Get some practice
+          line: “20 fights next to the village. Let them know you hit.”
+          hint: Win 20 fights in the area next to it.
+        '3':
+          title: Recruit
+          line: “3 more recruits. Idiots welcome. Motivated ones preferred.”
+          hint: Catch 3 Shlagémons in the area next to it.
+        '4':
+          title: Redecorate
+          line: “Their walls look sad. Tag 2 of them.”
+          hint: 'Village F › The wall: tag 2 walls.'
+        '5':
+          title: Man the border
+          line: “Contacts come through the border. So do snitches. Sort them.”
+          hint: 'Village F › Border: finish a shift.'
+        '6':
+          title: Take back the Citadel
+          line: “Go in quietly, come out with the village. I will guard the door, from very far away.”
+          hint: Village F › The raid.
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -14333,8 +14502,8 @@ data:
     free: Free it
     poster:
       clean:
-        title: A clean Paume is a Paume without you
-        sign: 'Signed: the team (Marine approved)'
+        title: A clean {town} is {town} without you
+        sign: 'Signed: the team of real ones'
       chief:
         title: The chief is always right
         sign: Especially when he is wrong
@@ -14346,12 +14515,47 @@ data:
         sign: Before what? We are working on it
     thug:
       pascal-proute: We are live! A trainer without an armband! Cut their mic. And now, adverts!
-      thais-descufion: Go home, a real Paume stays by the stove. My course is 97 € a month.
+      thais-descufion: A real woman stays home. I say it from the street, my course is 97 € a month.
       eric-zemmerde: Your Shlagédex is a forgery. There are pages missing. Mine.
+      nadine-moranus: I have nothing against trainers. One of my friends is one. Very well integrated. Still, out.
+      marine-lahaine: I am not throwing you out, I am seeing you off. With common sense. And my cat.
+      francois-filou: I am beyond reproach. This suit was lent to me. So were the other twelve.
+      jordan-bavardella: People want answers. There you go. Subscribe.
+      jk-ralwing: They want to silence me, darling. I keep telling my twelve million readers.
+      vincent-volore: I bought the radio, the paper and the poster wall. You have an opinion? It is mine.
+      alice-cordonbleu: I protect all women. Well, except the list. It is a long list.
+      etron-muscle: This village is called X now. The blue tick to breathe is 8 dollars.
+      androu-tarte: Top G does not back down, bro. My lawyer is waiting. My course is 49.99.
+      donald-trompe: Tremendous village. The best. Nobody occupies it better than me. You, fake news.
+      vladimir-putain: This is not an occupation, it is a referendum. Stay away from the windows.
     arena:
       intro: Hey team! Look at this tourist and their alley critters. Win and you could catch up to level {levelCap}. You will not win, Marine said so.
       back: You again? I am filming, the team loves losers. Up to level {levelCap}, you say? Subscribe first.
       challenge: A challenge? I have a plan for that. It is still loading. Meanwhile, you are rubbish.
+      eric-zemmerde:
+        intro: Halt. This arena is mine, I proved it in twelve volumes. Win and you catch up to level {levelCap}. It is false, but it is a fact.
+        back: You again? The great replacement of trainers. Up to level {levelCap}? You misread me.
+        challenge: A challenge? Napoleon turned it down in 1492. I wrote it.
+      jordan-bavardella:
+        intro: Hey team! Look at this tourist and their alley critters. Win and you could catch up to level {levelCap}. You will not win, Marine said so.
+        back: You again? I am filming, the team loves losers. Up to level {levelCap}, you say? Subscribe first.
+        challenge: A challenge? I have a plan for that. It is still loading. Meanwhile, you are rubbish.
+      etron-muscle:
+        intro: I bought the arena. It is called X. Win and you catch up to level {levelCap}, subscription not included.
+        back: You again? I can ban you in one click. Level {levelCap} max, 420% more disruptive.
+        challenge: A challenge? We will do it on Mars. Next year.
+      androu-tarte:
+        intro: Welcome to my gym, bro. See the Matrix? That is you. Win and you catch up to level {levelCap}.
+        back: 'Still here? Loser mindset. Level {levelCap} can be bought: 49.99 a month.'
+        challenge: A challenge? Top G accepts. My lawyer will confirm.
+    reward:
+      dollars: +10% Shlagidollars from your wins
+      xp: +10% XP from your wins
+      shop: 'Village shop: 20% off'
+      eggs: Eggs hatch 25% faster
+      breeding: Breeding costs 25% less
+      dojo: The dojo costs 25% less
+      shlagpur: +10% pure Schlags from your wins
 layouts:
   NotFound:
     not-found: Page not found

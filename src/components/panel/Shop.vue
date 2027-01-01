@@ -5,7 +5,7 @@ const panel = useMainPanelStore()
 const game = useGameStore()
 const { t } = useI18n()
 const { fmt } = useNumberFormat()
-const { freed, priceOf } = useVillageOccupation()
+const { discounted, priceOf } = useVillageOccupation()
 
 const {
   selectedItem,
@@ -120,7 +120,7 @@ function closeShop() {
         @category="pickCategory"
       />
 
-      <p v-if="freed" class="px-2 pb-1 text-center text-xs text-green-700 font-bold dark:text-green-400">
+      <p v-if="discounted" class="px-2 pb-1 text-center text-xs text-green-700 font-bold dark:text-green-400">
         {{ t('components.panel.Shop.freed') }}
       </p>
 

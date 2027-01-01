@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
-import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_TAGS_MAX, VF_WINS_NEEDED, vfGuards, vfWildZone } from '~/data/villageF'
+import { VF_MISSIONS, VF_TAGS_MAX, vfGuards, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import '../finale/finale.css'
 
@@ -33,21 +33,15 @@ const hero = computed(() => useShlagedexStore().activeShlagemon)
 
 type PlaceId = 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier'
 
-const towns = computed(() => VF_MISSIONS.map(({ id, village }) => ({
-  id,
-  name: t(zonesData.find(z => z.id === village)!.name),
-  short: t(`components.panel.VillageF.tab.${id}`),
-  stars: vf.raid[id] ?? 0,
-})))
-
+const townName = (id: VfMissionId) => t(zonesData.find(z => z.id === VF_MISSIONS.find(m => m.id === id)!.village)!.name)
+/** Les villages repris, dans l'ordre de la carte : leurs fanions sont au mât. */
+const freed = computed(() => VF_MISSIONS.filter(m => vf.raid[m.id]).map(m => m.id as string))
 const mission = computed(() => {
   const id = target.value
   return {
     id,
     zone: vfWildZone(id, zonesData),
     heard: !!vf.radio[id],
-    wins: vf.wins[id] ?? 0,
-    captures: vf.captures[id] ?? 0,
     ready: vf.ready(id),
     stars: vf.raid[id] ?? 0,
     guards: vfGuards(id),
@@ -58,31 +52,61 @@ const mission = computed(() => {
 const zoneName = computed(() => t(zonesData.find(z => z.id === mission.value.zone)!.name))
 
 /** Ce qu'il reste à faire pour le village choisi. */
-const step = computed<'radio' | 'ground' | 'boat' | 'next' | 'done'>(() => {
-  const m = mission.value
-  if (m.stars) {
-    return towns.value.some(town => !town.stars)
-      ? 'next'
-      : 'done'
+const step = computed<'radio' | 'ground' | 'wall' | 'douane' | 'boat' | 'next' | 'done'>(() => {
+  if (mission.value.stars) {
+    return vf.allFreed
+      ? 'done'
+      : 'next'
   }
-  if (!m.heard)
-    return 'radio'
-  return m.ready ? 'boat' : 'ground'
+  return vf.missing(target.value) ?? 'boat'
 })
-const STEPS = ['radio', 'ground', 'boat'] as const
+/** Les étapes de ce village-ci, pour la frise. */
+const STEPS = computed(() => [
+  ...new Set(vfMissionSteps(target.value).map(s => s.id === 'wins' || s.id === 'captures'
+    ? 'ground'
+    : s.id === 'tags'
+      ? 'wall'
+      : s.id === 'customs'
+        ? 'douane'
+        : s.id === 'raid'
+          ? 'boat'
+          : 'radio')),
+])
 const stepIndex = computed(() => {
-  const i = STEPS.indexOf(step.value as typeof STEPS[number])
+  const i = STEPS.value.indexOf(step.value as typeof STEPS.value[number])
   return i < 0
-    ? STEPS.length
+    ? STEPS.value.length
     : i
 })
+/** « 3/10 combats, 1/3 captures » : ce que demande le terrain. */
+const groundText = computed(() => vfMissionSteps(target.value)
+  .filter(s => s.id === 'wins' || s.id === 'captures')
+  .map(s => t(`${k}.count.${s.id}`, { n: s.n, max: s.max }))
+  .join(', '))
+const wallNeed = computed(() => vfMissionSteps(target.value).find(s => s.id === 'tags'))
 
+/** La carte de guerre : elle s'ouvre seule à la première visite de l'île. */
+const warMap = ref(false)
 /** L'affiche du village : elle s'ouvre seule la première fois qu'on le vise. */
 const board = ref(false)
 const paused = inject('vf-paused', ref(false))
-watch([target, paused], () => {
-  if (!vf.briefed[target.value] && !vf.raid[target.value] && !paused.value)
+/** La vraie fin : les sept villages sont libres. */
+const finale = ref(false)
+watch([target, paused, warMap], () => {
+  if (paused.value || warMap.value || finale.value || (vf.allFreed && !vf.ended))
+    return
+  if (!vf.warSeen) {
+    // Notée dès l'ouverture : choisir un village ne doit pas la rouvrir.
+    vf.warSeen = true
+    warMap.value = true
+  }
+  else if (!vf.briefed[target.value] && !vf.raid[target.value]) {
     board.value = true
+  }
+}, { immediate: true })
+watch(() => [vf.allFreed, paused.value], () => {
+  if (vf.allFreed && !vf.ended && !paused.value)
+    finale.value = true
 }, { immediate: true })
 watch(board, (open) => {
   if (!open)
@@ -157,7 +181,7 @@ const places = computed(() => {
     },
   ] as { id: PlaceId, locked: boolean, done: boolean, note: string }[]).map(p => ({
     ...p,
-    next: (step.value === 'radio' && p.id === 'radio') || (step.value === 'boat' && p.id === 'boat'),
+    next: step.value === p.id,
   }))
 })
 
@@ -172,7 +196,6 @@ const stand = computed(() => step.value === 'ground'
     : 'home')
 
 /** Un village repris depuis la dernière visite : son fanion monte au mât. */
-const freed = computed(() => towns.value.filter(town => town.stars).map(town => town.id as string))
 const hoist = ref(false)
 onMounted(() => {
   cameFrom = ''
@@ -183,9 +206,15 @@ onMounted(() => {
 })
 
 function pick(id: VfMissionId) {
-  if (target.value !== id)
-    audio.playSynthSfx('vfTap')
+  audio.playSynthSfx('vfTap')
   target.value = id
+  warMap.value = false
+}
+
+function endParty() {
+  vf.ended = true
+  finale.value = false
+  useLootBoxStore().grant('legendary', 'village', 'vf:liberation')
 }
 
 function visit(id: PlaceId, locked: boolean) {
@@ -195,12 +224,11 @@ function visit(id: PlaceId, locked: boolean) {
       refuse(id, t(`${k}.refuse.radio`))
     }
     else {
-      refuse(id, t(`${k}.refuse.boat`, {
-        wins: m.wins,
-        winsMax: VF_WINS_NEEDED,
-        caps: m.captures,
-        capsMax: VF_CAPTURES_NEEDED,
+      refuse(id, t(`${k}.refuse.boat.${step.value}`, {
+        ground: groundText.value,
         zone: zoneName.value,
+        n: wallNeed.value?.n,
+        max: wallNeed.value?.max,
       }))
     }
     return
@@ -231,7 +259,16 @@ function act() {
     quests.go({ kind: 'zone', zone: m.zone })
   }
   else if (step.value === 'next') {
-    target.value = towns.value.find(town => !town.stars)!.id
+    warMap.value = true
+  }
+  else if (step.value === 'wall' || step.value === 'douane') {
+    cameFrom = step.value
+    emit('open', {
+      name: step.value === 'wall'
+        ? 'tags'
+        : 'douane',
+      mission: m.id,
+    })
   }
   else if (step.value === 'radio') {
     cameFrom = 'radio'
@@ -246,21 +283,14 @@ function act() {
 
 <template>
   <div class="island">
-    <div class="towns" role="group" :aria-label="t(`${k}.towns`)">
-      <button
-        v-for="town in towns"
-        :key="town.id"
-        type="button"
-        class="town"
-        :class="{ 'town--on': town.id === target, 'town--free': town.stars }"
-        :aria-pressed="town.id === target"
-        :aria-label="town.name"
-        :data-test="`vf-town-${town.id}`"
-        @click="pick(town.id)"
-      >
-        <span :class="town.stars ? 'i-mdi:check-circle' : 'i-mdi:flag'" aria-hidden="true" />
-        <span class="town__name">{{ town.name }}</span>
-        <span class="town__short">{{ town.short }}</span>
+    <div class="towns">
+      <button type="button" class="town town--on town--war" :class="{ 'town--free': mission.stars }" data-test="vf-war" @click="warMap = true">
+        <span :class="mission.stars ? 'i-mdi:check-circle' : 'i-mdi:flag'" aria-hidden="true" />
+        <span class="town__name">{{ townName(target) }}</span>
+        <span class="town__count">
+          <span class="i-mdi:map" aria-hidden="true" />
+          {{ t(`${k}.count.freed`, { n: vf.freedCount, max: VF_MISSIONS.length }) }}
+        </span>
       </button>
       <button v-tooltip="t(`${k}.board`)" type="button" class="town town--board" :aria-label="t(`${k}.board`)" data-test="vf-board" @click="board = true">
         <span class="i-mdi:bulletin-board" aria-hidden="true" />
@@ -329,7 +359,7 @@ function act() {
       <img class="goal__face" src="/characters/ondejeune/ondejeune-w512.webp" alt="Ondejeune">
       <div class="goal__body" aria-live="polite">
         <p :key="refusal || step" class="goal__line">
-          {{ refusal || t(`${k}.line.${step}`, { zone: zoneName, wins: mission.wins, winsMax: VF_WINS_NEEDED, caps: mission.captures, capsMax: VF_CAPTURES_NEEDED }) }}
+          {{ refusal || t(`${k}.line.${step}`, { zone: zoneName, ground: groundText, n: wallNeed?.n, max: wallNeed?.max, left: VF_MISSIONS.length - vf.freedCount }) }}
         </p>
         <ol v-if="step !== 'done'" class="goal__steps" :aria-label="t(`${k}.progress`, { n: Math.min(stepIndex + 1, STEPS.length), max: STEPS.length })">
           <li v-for="(s, i) in STEPS" :key="s" :class="{ done: i < stepIndex, now: i === stepIndex }">
@@ -342,6 +372,17 @@ function act() {
       </UiButton>
     </div>
     <VillageFBoard v-model="board" :mission="target" />
+    <VillageFWarMap v-model="warMap" :target="target" @pick="pick" />
+    <UiModal :model-value="finale" :title="t(`${k}.finale.title`)" size="sm" guard-taps @close="endParty">
+      <p class="text-sm leading-snug" data-test="vf-finale">
+        {{ t(`${k}.finale.text`) }}
+      </p>
+      <template #footer>
+        <UiButton variant="plain" class="min-h-11 w-full" native-type="button" @click="endParty">
+          {{ t(`${k}.finale.ok`) }}
+        </UiButton>
+      </template>
+    </UiModal>
   </div>
 </template>
 
@@ -412,15 +453,22 @@ function act() {
 .town--on {
   background: #ffd23f;
 }
-.town__name,
-.town__short {
+.town--war {
+  justify-content: flex-start;
+  padding: 0 0.625rem;
+}
+.town__count {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+.town__name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.town__short {
-  display: none;
 }
 .land {
   container: land / size;
@@ -846,14 +894,6 @@ function act() {
   .goal__go {
     grid-column: 1 / -1;
     width: 100%;
-  }
-}
-@container island (max-width: 25rem) {
-  .town__name {
-    display: none;
-  }
-  .town__short {
-    display: block;
   }
 }
 @container land (max-height: 16rem) {
