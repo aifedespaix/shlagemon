@@ -223,7 +223,13 @@ onMounted(() => {
   align-items: flex-end;
 }
 .cast--sea .boat {
-  margin-bottom: -2.5cqh;
+  margin-bottom: -5.5cqh;
+}
+/* Debout, la vague monte plus haut sur la coque : la barque se relève d'autant. */
+@media (orientation: portrait) {
+  .cast--sea .boat {
+    margin-bottom: 1.5cqh;
+  }
 }
 /* toute la largeur de l'écran, devant la coque */
 .front {
