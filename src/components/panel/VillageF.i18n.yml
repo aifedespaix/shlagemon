@@ -9,8 +9,13 @@ fr:
   leave: Quitter l’île
   back: Village
   tab:
-    paume: Paumé
+    veaux: Veaux du Gland
     boule: Sux-Mais-Bouls
+    paume: Paumé
+    caca: Fiente-sur-Mer
+    cassos: Cassos
+    clito: Clito Land
+    giga: Giga-Schlag
 en:
   title: Village F
   radio: The radio
@@ -22,5 +27,10 @@ en:
   leave: Leave the island
   back: Village
   tab:
-    paume: Paumé
+    veaux: Veaux du Gland
     boule: Sux-Mais-Bouls
+    paume: Paumé
+    caca: Fiente-sur-Mer
+    cassos: Cassos
+    clito: Clito Land
+    giga: Giga-Schlag

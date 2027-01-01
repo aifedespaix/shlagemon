@@ -1,10 +1,18 @@
 fr:
+  reward:
+    dollars: '+10 % de Shlagidolars sur tes victoires'
+    xp: '+10 % d’XP sur tes victoires'
+    shop: 'Boutique du village : -20 %'
+    eggs: 'Les œufs éclosent 25 % plus vite'
+    breeding: 'L’élevage coûte 25 % moins cher'
+    dojo: 'Le dojo coûte 25 % moins cher'
+    shlagpur: '+10 % de Schlags purs sur tes victoires'
   banner: Village occupé
   free: Libérer
   poster:
     clean:
-      title: Une Paume propre, c’est une Paume sans toi
-      sign: 'Signé : la team (Marine a validé)'
+      title: '{town} propre, c’est {town} sans toi'
+      sign: 'Signé : la team des vrais'
     chief:
       title: Le chef a toujours raison
       sign: Surtout quand il se trompe
@@ -16,19 +24,51 @@ fr:
       sign: Avant quoi ? On y travaille
   thug:
     pascal-proute: On est en direct ! Un dresseur sans brassard ! Coupez-lui le micro. Et la pub !
-    thais-descufion: 'Rentre à la maison, une vraie Paume reste au foyer. Ma formation est à 97 € par mois.'
+    thais-descufion: 'Une vraie femme reste au foyer. Je le dis depuis la rue, ma formation est à 97 € par mois.'
     eric-zemmerde: Ton Shlagédex est un faux. Il manque des pages. Les miennes.
+    nadine-moranus: J’ai rien contre les dresseurs. J’ai un ami dresseur. Il est très bien intégré. Dehors quand même.
+    marine-lahaine: 'Je ne te chasse pas, je te raccompagne. Avec bon sens. Et avec mon chat.'
+    francois-filou: Je suis irréprochable. Ce costume m’a été prêté. Les douze autres aussi.
+    jordan-bavardella: Les Français attendent des réponses. Voilà. Abonne-toi.
+    jk-ralwing: 'On veut me faire taire, darling. Je le répète à mes douze millions de lecteurs.'
+    vincent-volore: 'J’ai racheté la radio, le journal et le mur des affiches. Tu as un avis ? Il est à moi.'
+    alice-cordonbleu: 'Je protège toutes les femmes. Enfin, sauf la liste. Elle est longue, la liste.'
+    etron-muscle: 'Ce village s’appelle X maintenant. La coche bleue pour respirer, c’est 8 dollars.'
+    androu-tarte: 'Top G ne recule pas, bro. Mon avocat m’attend. Ma formation est à 49,99.'
+    donald-trompe: 'Énorme village. Le meilleur. Personne ne l’occupe mieux que moi. Toi, fake news.'
+    vladimir-putain: 'Ce n’est pas une occupation, c’est un référendum. Reste loin des fenêtres.'
   arena:
-    intro: 'Salut la team ! Regardez le touriste et ses bêtes de gouttière. Si tu gagnes, tu captureras jusqu’au niveau {levelCap}. Tu gagneras pas, Marine l’a dit.'
-    back: 'Encore toi ? Je filme, la team adore les losers. Jusqu’au niveau {levelCap}, tu dis ? Abonne-toi d’abord.'
-    challenge: 'Un défi ? J’ai un programme pour ça. Il est en cours de chargement. En attendant, t’es nul.'
+    eric-zemmerde:
+      intro: 'Halte. Cette arène est à moi, je l’ai démontré dans douze tomes. Gagne et tu captureras jusqu’au niveau {levelCap}. C’est faux, mais c’est un fait.'
+      back: 'Encore toi ? Le grand remplacement des dresseurs. Jusqu’au niveau {levelCap} ? On t’a mal lu.'
+      challenge: Un défi ? Napoléon l’a refusé en 1492. Je l’ai écrit.
+    jordan-bavardella:
+      intro: 'Salut la team ! Regardez le touriste et ses bêtes de gouttière. Si tu gagnes, tu captureras jusqu’au niveau {levelCap}. Tu gagneras pas, Marine l’a dit.'
+      back: 'Encore toi ? Je filme, la team adore les losers. Jusqu’au niveau {levelCap}, tu dis ? Abonne-toi d’abord.'
+      challenge: 'Un défi ? J’ai un programme pour ça. Il est en cours de chargement. En attendant, t’es nul.'
+    etron-muscle:
+      intro: 'J’ai racheté l’arène. Elle s’appelle X. Gagne et tu captures jusqu’au niveau {levelCap}, abonnement non compris.'
+      back: 'Toi encore ? Je peux te bannir en un clic. Niveau {levelCap} maximum, c’est 420 % plus disruptif.'
+      challenge: Un défi ? On fera ça sur Mars. L’an prochain.
+    androu-tarte:
+      intro: 'Bienvenue dans mon gym, bro. Tu vois la Matrice ? C’est toi. Gagne et tu captures jusqu’au niveau {levelCap}.'
+      back: 'Encore là ? Mindset de perdant. Niveau {levelCap}, ça s’achète : 49,99 par mois.'
+      challenge: Un défi ? Top G accepte. Mon avocat confirmera.
 en:
+  reward:
+    dollars: '+10% Shlagidollars from your wins'
+    xp: '+10% XP from your wins'
+    shop: 'Village shop: 20% off'
+    eggs: 'Eggs hatch 25% faster'
+    breeding: 'Breeding costs 25% less'
+    dojo: 'The dojo costs 25% less'
+    shlagpur: '+10% pure Schlags from your wins'
   banner: Village under occupation
   free: Free it
   poster:
     clean:
-      title: A clean Paume is a Paume without you
-      sign: 'Signed: the team (Marine approved)'
+      title: A clean {town} is {town} without you
+      sign: 'Signed: the team of real ones'
     chief:
       title: The chief is always right
       sign: Especially when he is wrong
@@ -40,9 +80,33 @@ en:
       sign: Before what? We are working on it
   thug:
     pascal-proute: 'We are live! A trainer without an armband! Cut their mic. And now, adverts!'
-    thais-descufion: 'Go home, a real Paume stays by the stove. My course is 97 € a month.'
+    thais-descufion: 'A real woman stays home. I say it from the street, my course is 97 € a month.'
     eric-zemmerde: Your Shlagédex is a forgery. There are pages missing. Mine.
+    nadine-moranus: 'I have nothing against trainers. One of my friends is one. Very well integrated. Still, out.'
+    marine-lahaine: 'I am not throwing you out, I am seeing you off. With common sense. And my cat.'
+    francois-filou: I am beyond reproach. This suit was lent to me. So were the other twelve.
+    jordan-bavardella: People want answers. There you go. Subscribe.
+    jk-ralwing: 'They want to silence me, darling. I keep telling my twelve million readers.'
+    vincent-volore: 'I bought the radio, the paper and the poster wall. You have an opinion? It is mine.'
+    alice-cordonbleu: 'I protect all women. Well, except the list. It is a long list.'
+    etron-muscle: This village is called X now. The blue tick to breathe is 8 dollars.
+    androu-tarte: 'Top G does not back down, bro. My lawyer is waiting. My course is 49.99.'
+    donald-trompe: 'Tremendous village. The best. Nobody occupies it better than me. You, fake news.'
+    vladimir-putain: 'This is not an occupation, it is a referendum. Stay away from the windows.'
   arena:
-    intro: 'Hey team! Look at this tourist and their alley critters. Win and you could catch up to level {levelCap}. You will not win, Marine said so.'
-    back: 'You again? I am filming, the team loves losers. Up to level {levelCap}, you say? Subscribe first.'
-    challenge: 'A challenge? I have a plan for that. It is still loading. Meanwhile, you are rubbish.'
+    eric-zemmerde:
+      intro: 'Halt. This arena is mine, I proved it in twelve volumes. Win and you catch up to level {levelCap}. It is false, but it is a fact.'
+      back: 'You again? The great replacement of trainers. Up to level {levelCap}? You misread me.'
+      challenge: A challenge? Napoleon turned it down in 1492. I wrote it.
+    jordan-bavardella:
+      intro: 'Hey team! Look at this tourist and their alley critters. Win and you could catch up to level {levelCap}. You will not win, Marine said so.'
+      back: 'You again? I am filming, the team loves losers. Up to level {levelCap}, you say? Subscribe first.'
+      challenge: 'A challenge? I have a plan for that. It is still loading. Meanwhile, you are rubbish.'
+    etron-muscle:
+      intro: 'I bought the arena. It is called X. Win and you catch up to level {levelCap}, subscription not included.'
+      back: 'You again? I can ban you in one click. Level {levelCap} max, 420% more disruptive.'
+      challenge: A challenge? We will do it on Mars. Next year.
+    androu-tarte:
+      intro: 'Welcome to my gym, bro. See the Matrix? That is you. Win and you catch up to level {levelCap}.'
+      back: 'Still here? Loser mindset. Level {levelCap} can be bought: 49.99 a month.'
+      challenge: A challenge? Top G accepts. My lawyer will confirm.

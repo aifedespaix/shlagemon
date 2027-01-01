@@ -1,0 +1,18 @@
+fr:
+  title: Carte de guerre
+  freed: '{n} sur {max} libérés'
+  steps: '{n}/{max} étapes'
+  stars: '{n} étoiles sur 3'
+  state:
+    held: Occupé
+    going: En cours
+    freed: Libéré
+en:
+  title: War map
+  freed: '{n} of {max} freed'
+  steps: '{n}/{max} steps'
+  stars: '{n} stars out of 3'
+  state:
+    held: Occupied
+    going: Under way
+    freed: Free

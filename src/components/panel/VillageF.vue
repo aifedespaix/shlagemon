@@ -22,7 +22,8 @@ const waves = useVillageFWaves()
 const { t } = useI18n()
 
 /** Village visé : le premier encore tenu. */
-const target = ref<VfMissionId>(VF_MISSIONS.find(m => !vf.raid[m.id])?.id ?? VF_MISSIONS[0].id)
+const target = ref<VfMissionId>(vf.focus ?? VF_MISSIONS.find(m => !vf.raid[m.id])?.id ?? VF_MISSIONS[0].id)
+vf.focus = undefined
 type View = { name: 'hub' | 'room' | 'signal' | 'landing' } | { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }
 // Avant le QG : capter le signal des résistants, puis débarquer (une seule fois).
 const view = ref<View>({

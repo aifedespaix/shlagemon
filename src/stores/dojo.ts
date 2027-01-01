@@ -6,6 +6,7 @@ import { notifyAchievement } from '~/stores/achievements'
 import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
 import { DOJO_GENE_DURATION_MS, DOJO_POINT_DURATION_MS, dojoCost, dojoGeneCost, dojoSparringCost, isRetouchReady } from '~/utils/dojo'
 import { GENE_SPREAD } from '~/utils/genes'
+import { liberationFactor } from '~/utils/liberation'
 import { travelAction } from '~/utils/notificationActions'
 import { useWildLevelStore } from './wildLevel'
 
@@ -52,9 +53,10 @@ export const useDojoStore = defineStore('dojo', () => {
 
   /** Prix d'un entraînement, selon la meilleure zone débloquée. */
   function costFor(rarity: number, points: number): number {
-    if (rarity >= anomaly.maxRarity)
-      return dojoSparringCost(wildLevel.highestWildLevel)
-    return dojoCost(rarity, points, wildLevel.highestWildLevel, anomaly.maxRarity)
+    const cost = rarity >= anomaly.maxRarity
+      ? dojoSparringCost(wildLevel.highestWildLevel)
+      : dojoCost(rarity, points, wildLevel.highestWildLevel, anomaly.maxRarity)
+    return Math.ceil(cost * liberationFactor('dojo'))
   }
   /** Current timestamp used to compute progress for running jobs. */
   const now = ref<number>(Date.now())

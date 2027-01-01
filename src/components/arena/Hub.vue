@@ -87,7 +87,7 @@ function start() {
           <div class="bubble">
             <strong>{{ keeper.name }}</strong>
             <p v-if="arena.occupier">
-              {{ t(`data.villageOccupation.arena.${isChallenge ? 'challenge' : firstVisit ? 'intro' : 'back'}`, { levelCap: data.badge.levelCap }) }}
+              {{ t(`data.villageOccupation.arena.${arena.occupier.id}.${isChallenge ? 'challenge' : firstVisit ? 'intro' : 'back'}`, { levelCap: data.badge.levelCap }) }}
             </p>
             <p v-else-if="isChallenge">
               {{ t('components.arena.Hub.challengeIntro') }}

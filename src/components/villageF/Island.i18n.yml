@@ -1,5 +1,12 @@
 fr:
-  towns: Village à reprendre
+  count:
+    wins: '{n}/{max} combats'
+    captures: '{n}/{max} captures'
+    freed: '{n}/{max}'
+  finale:
+    title: Les sept sont libres
+    text: 'Plus un brassard, plus une affiche, plus un chef. Merdant pleure, Ondejeune a sorti les tartines et les villages te doivent un coffre légendaire.'
+    ok: Ouvrir la fête
   board: L’affiche du village
   guards: '{n} gardes au raid'
   guardsChange: 'Raid : {before} → {after} gardes'
@@ -15,24 +22,40 @@ fr:
   step:
     radio: Écouter
     ground: Terrain
+    wall: Mur
+    douane: Douane
     boat: Raid
   line:
     radio: Ils causent sur les ondes. Commence par les écouter.
-    ground: 'Fais-toi la main à {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
-    boat: Le canot est prêt. Douane et mur, c’est si tu veux moins de gardes.
-    next: Village repris. Il en reste un, et il pue pareil.
-    done: Les deux villages sont libres. Petit déj pour tout le monde.
+    ground: 'Fais-toi la main à {zone} : {ground}.'
+    wall: 'Leurs murs sont tristes : {n}/{max} tagués.'
+    douane: Les contacts attendent à la douane. Fais un service.
+    boat: Le canot est prêt. On y va quand tu veux.
+    next: 'Village repris. Encore {left} à sortir de là.'
+    done: Les sept villages sont libres. Petit déj pour tout le monde.
   go:
     radio: Écouter la radio
     ground: Y aller
+    wall: Aller au mur
+    douane: Aller à la douane
     boat: Lancer le raid
-    next: Voir l’autre village
+    next: Carte de guerre
   refuse:
     radio: Écoute d’abord leur radio. On ne débarque pas au pif.
-    boat: 'Pas encore. À {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
+    boat:
+      ground: 'Pas encore. À {zone} : {ground}.'
+      wall: 'Pas encore. Au mur : {n}/{max} tagués.'
+      douane: Pas encore. Fais d’abord un service à la douane.
     freed: Ce village est déjà repris. Plus rien à préparer.
 en:
-  towns: Village to take back
+  count:
+    wins: '{n}/{max} fights'
+    captures: '{n}/{max} catches'
+    freed: '{n}/{max}'
+  finale:
+    title: All seven are free
+    text: 'No more armbands, posters or chiefs. Merdant is crying, Ondejeune brought toast and the villages owe you a legendary chest.'
+    ok: Start the party
   board: Village notice board
   guards: '{n} guards on the raid'
   guardsChange: 'Raid: {before} → {after} guards'
@@ -48,19 +71,28 @@ en:
   step:
     radio: Listen
     ground: Groundwork
+    wall: Wall
+    douane: Border
     boat: Raid
   line:
     radio: They are chatting on air. Start by listening to them.
-    ground: 'Warm up at {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
-    boat: The dinghy is ready. Border and wall are there if you want fewer guards.
-    next: Village taken back. One left, and it stinks the same.
-    done: Both villages are free. Breakfast for everyone.
+    ground: 'Warm up at {zone}: {ground}.'
+    wall: 'Their walls look sad: {n}/{max} tagged.'
+    douane: The contacts are waiting at the border. Work a shift.
+    boat: The dinghy is ready. Whenever you like.
+    next: 'Village taken back. {left} more to get out of there.'
+    done: All seven villages are free. Breakfast for everyone.
   go:
     radio: Listen to the radio
     ground: Go there
+    wall: To the wall
+    douane: To the border
     boat: Start the raid
-    next: See the other village
+    next: War map
   refuse:
     radio: Listen to their radio first. Nobody lands blind.
-    boat: 'Not yet. At {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
+    boat:
+      ground: 'Not yet. At {zone}: {ground}.'
+      wall: 'Not yet. At the wall: {n}/{max} tagged.'
+      douane: Not yet. Work a shift at the border first.
     freed: This village is already free. Nothing left to prepare.
