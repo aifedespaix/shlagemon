@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
+import { looksShiny } from '~/utils/shiny'
 
 /** En-tête identité : rareté, nom, niveau, sexe (la croix du gabarit flotte à droite). */
 defineProps<{ mon: DexShlagemon }>()
@@ -11,7 +12,7 @@ const { t } = useI18n()
     <ShlagemonRarityInfo :rarity="mon.rarity" class="shrink-0" />
     <div class="min-w-0">
       <h2 class="truncate text-xl font-bold leading-tight">
-        <span :class="mon.isShiny ? 'shiny-text' : ''">{{ t(mon.base.name) }}</span>
+        <span :class="looksShiny(mon) ? 'shiny-text' : ''">{{ t(mon.base.name) }}</span>
       </h2>
       <p class="flex flex-wrap items-center gap-x-2 text-sm text-gray-500 dark:text-gray-400">
         <span class="text-gray-700 font-semibold dark:text-gray-200">{{ t('components.shlagemon.Detail.level', { n: mon.lvl }) }}</span>

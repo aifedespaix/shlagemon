@@ -37,7 +37,7 @@ export function useZoneCompletion(zone: Zone) {
       return false
     return list.every((base) => {
       const mon = dex.shlagemons.find(m => m.base.id === base.id)
-      return mon?.isShiny === true
+      return hasShiny(mon)
     })
   })
 

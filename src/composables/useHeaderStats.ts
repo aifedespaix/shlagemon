@@ -2,6 +2,7 @@ import type { HeaderStatId } from '~/stores/headerStats'
 import { allShlagemons } from '~/data/shlagemons'
 import { HEADER_STAT_IDS } from '~/stores/headerStats'
 import { formatCompact, formatExact } from '~/utils/formatCompact'
+import { hasShiny } from '~/utils/shiny'
 
 export interface HeaderStat {
   id: HeaderStatId
@@ -42,7 +43,7 @@ export function useHeaderStats() {
       ? ''
       : '+'
     const species = `${dex.shlagemons.length}/${allShlagemons.length}`
-    const shinies = dex.shlagemons.filter(m => m.isShiny).length
+    const shinies = dex.shlagemons.filter(hasShiny).length
     return {
       dol: amount('dol', 'money', game.shlagidolar),
       dia: amount('dia', 'money', game.shlagidiamond),

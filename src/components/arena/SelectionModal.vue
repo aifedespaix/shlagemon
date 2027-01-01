@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
 import { isLevelTooLow, matchupKind, minLevelFor, sortByAdvantage } from '~/utils/arenaMatchup'
+import { looksShiny } from '~/utils/shiny'
 
 /**
  * Choix d'un Shlagémon pour un duel : feuille ancrée en bas sur mobile, modale centrée
@@ -109,7 +110,7 @@ function pick(mon: DexShlagemon) {
             </span>
             <span class="min-w-0 flex-1 text-left">
               <span class="flex items-center gap-2">
-                <span class="truncate font-bold" :class="{ 'shiny-text': row.mon.isShiny }">{{ t(row.mon.base.name) }}</span>
+                <span class="truncate font-bold" :class="{ 'shiny-text': looksShiny(row.mon) }">{{ t(row.mon.base.name) }}</span>
                 <span class="flex-none text-xs text-gray-600 dark:text-gray-300">{{ t('components.arena.SelectionModal.level', { n: row.mon.lvl }) }}</span>
               </span>
               <span class="mt-1 flex flex-wrap items-center gap-1.5">

@@ -5,6 +5,7 @@ import type { DifficultyEstimate } from '~/utils/battleDifficulty'
 import type { CaptureState } from '~/utils/captureProgress'
 import type { CardExit } from '~/utils/cardMotion'
 import { playCardEnter, playCardExit } from '~/utils/cardMotion'
+import { looksShiny } from '~/utils/shiny'
 
 /** Réaction visuelle de la carte à un évènement de combat. */
 export type InfoCardReaction = 'damage' | 'crit' | 'heal' | 'xp' | 'capture' | 'potion-heal' | 'potion-hit'
@@ -161,7 +162,7 @@ watch(() => [props.mon.id, props.exit] as const, ([id, exit], [oldId, oldExit]) 
             :difficulty="difficulty"
             :rarity="mon.rarity"
           />
-          <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
+          <span class="name" :class="{ 'shiny-text': looksShiny(mon) }">{{ t(mon.base.name) }}</span>
           <ShlagemonOwnedBall
             v-if="ownership"
             class="owned"

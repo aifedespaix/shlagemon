@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
+import { looksShiny } from '~/utils/shiny'
 
 /**
  * Combattant en tuile basse (préparation sur écran étroit) : image, nom, niveau,
@@ -36,7 +37,7 @@ function onTap() {
       @click="onTap"
     >
       <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" class="sprite" />
-      <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
+      <span class="name" :class="{ 'shiny-text': looksShiny(mon) }">{{ t(mon.base.name) }}</span>
       <span class="level">{{ t('components.arena.Tile.level', { n: mon.lvl }) }}</span>
       <span class="hint" :class="side === 'enemy' ? 'i-carbon-information' : 'i-carbon-repeat'" aria-hidden="true" />
     </button>

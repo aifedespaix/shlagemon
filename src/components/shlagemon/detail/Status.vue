@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
 import { odorElixir } from '~/data/items'
+import { looksShiny } from '~/utils/shiny'
 
 /** Pastilles d'état d'un Shlagémon (principal, shiny, ultra, élixir, malade, occupé), à mettre dans une liste. */
 defineProps<{
@@ -17,7 +18,7 @@ const { t } = useI18n()
   <ShlagemonDetailChip v-if="isActive" tone="bg-brand/15 text-brand-ink">
     <span i-carbon-star-filled /> {{ t('components.shlagemon.Detail.main') }}
   </ShlagemonDetailChip>
-  <ShlagemonDetailChip v-if="mon.isShiny" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+  <ShlagemonDetailChip v-if="looksShiny(mon)" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
     <span class="i-mdi:star-four-points" /> {{ t('components.shlagemon.Detail.shiny') }}
   </ShlagemonDetailChip>
   <ShlagemonDetailChip v-if="mon.ultraUnlocked" tone="bg-violet-500/15 text-violet-700 dark:text-violet-300">

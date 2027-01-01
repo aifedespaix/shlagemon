@@ -1,4 +1,5 @@
 import type { DexShlagemon } from '~/type/shlagemon'
+import { hasShiny } from '~/utils/shiny'
 
 /**
  * Règles de rangement : un Shlagémon est proposé « Terminé » quand TOUTES les
@@ -62,7 +63,7 @@ export function meetsFinishRules(mon: DexShlagemon, rules: FinishRules, limits: 
     return false
   if (rules.anomalyRarity && mon.rarity < limits.anomalyMaxRarity)
     return false
-  if (rules.needShiny && !mon.isShiny)
+  if (rules.needShiny && !hasShiny(mon))
     return false
   if (rules.needUltra && limits.anomaly && !mon.isUltra)
     return false

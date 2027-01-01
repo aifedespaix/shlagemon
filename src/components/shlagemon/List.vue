@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
 import { allItems, multiExp } from '~/data/items'
+import { hasShiny } from '~/utils/shiny'
 
 // Typage strict des props
 interface Props {
@@ -109,7 +110,7 @@ const displayedMons = computed(() => {
       filtered.sort((a, b) => a.rarity - b.rarity)
       break
     case 'shiny':
-      filtered.sort((a, b) => Number(a.isShiny) - Number(b.isShiny))
+      filtered.sort((a, b) => Number(hasShiny(a)) - Number(hasShiny(b)))
       break
     case 'item':
       filtered.sort((a, b) => Number(hasItemOrMultiExp(a)) - Number(hasItemOrMultiExp(b)))

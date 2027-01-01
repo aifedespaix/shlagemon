@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { SlipDeposit } from '~/stores/slipRoad'
 import { priceCount, slipListing } from '~/data/slipRoad'
+import { hasShiny } from '~/utils/shiny'
 import { normalizeName } from '~/utils/slipRoad'
 
 /**
@@ -102,7 +103,7 @@ function done() {
             @click="toggle(m.id)"
           >
             <span v-if="m.id === dex.activeShlagemon?.id" class="absolute left-1.5 top-1.5 border border-[#6d5a25] rounded px-1 text-[10px] text-[#c9922e]">{{ t('components.pc.Oignon.badge.main') }}</span>
-            <span v-else-if="m.isShiny" class="absolute left-1.5 top-1.5 border border-[#6d5a25] rounded px-1 text-[10px] text-[#c9922e]">{{ t('components.pc.Oignon.badge.shiny') }}</span>
+            <span v-else-if="hasShiny(m)" class="absolute left-1.5 top-1.5 border border-[#6d5a25] rounded px-1 text-[10px] text-[#c9922e]">{{ t('components.pc.Oignon.badge.shiny') }}</span>
             <ShlagemonImage :id="m.base.id" :alt="t(m.base.name)" :shiny="m.isShiny" :ultra="m.isUltra" class="mx-auto aspect-1 max-w-20!" />
             <span class="block truncate text-sm font-semibold">{{ t(m.base.name) }}</span>
             <span class="block text-[11px] text-[#8d8696]">{{ t('components.pc.Oignon.stats', { lvl: m.lvl, rar: m.rarity, atk: m.attack }) }}</span>

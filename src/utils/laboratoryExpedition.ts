@@ -1,6 +1,7 @@
 import type { LootTierId } from '~/type/lootbox'
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { TypeName } from '~/type/shlagemonType'
+import { hasShiny } from '~/utils/shiny'
 
 export type ExpeditionMissionId = 'recon' | 'marsh' | 'forge' | 'altitude' | 'cryo' | 'psychic' | 'shiny' | 'legendary' | 'patrol' | 'foyer' | 'noyau'
 
@@ -237,10 +238,10 @@ export function expeditionSlots(legendaryCount: number): number {
 /** Raison pour laquelle un Shlagémon ne peut pas occuper ce poste, ou `null` s'il convient. */
 export type PostMismatch = 'legendary' | 'shiny' | 'type' | 'level' | 'rarity'
 
-export function postMismatch(post: ExpeditionPost, mon: Pick<DexShlagemon, 'lvl' | 'rarity' | 'isShiny' | 'base'>): PostMismatch | null {
+export function postMismatch(post: ExpeditionPost, mon: Pick<DexShlagemon, 'lvl' | 'rarity' | 'isShiny' | 'isUltra' | 'ultraUnlocked' | 'base'>): PostMismatch | null {
   if (post.legendary && mon.base.speciality !== 'legendary')
     return 'legendary'
-  if (post.shiny && !mon.isShiny)
+  if (post.shiny && !hasShiny(mon))
     return 'shiny'
   if (post.types && !mon.base.types.some(t => post.types!.includes(t.id as TypeName)))
     return 'type'
@@ -309,7 +310,7 @@ export function monProgress(
   }
 }
 
-type SquadCandidate = Pick<DexShlagemon, 'id' | 'lvl' | 'rarity' | 'isShiny' | 'base'>
+type SquadCandidate = Pick<DexShlagemon, 'id' | 'lvl' | 'rarity' | 'isShiny' | 'isUltra' | 'ultraUnlocked' | 'base'>
 
 /**
  * Compose la meilleure équipe possible : d'abord le plus de postes pourvus, puis

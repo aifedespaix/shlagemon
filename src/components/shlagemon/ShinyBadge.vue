@@ -15,7 +15,7 @@ const { t } = useI18n()
 
 <template>
   <span
-    v-if="shiny"
+    v-if="shiny || ultra"
     v-tooltip="ultra ? t('components.shlagemon.ListItem.ultra') : t('components.shlagemon.ListItem.shiny')"
     role="img"
     class="shiny-badge pointer-events-auto"

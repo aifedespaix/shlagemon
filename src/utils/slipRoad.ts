@@ -1,6 +1,7 @@
 import type { PriceRuleId } from '~/data/slipRoad'
 import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
 import { allShlagemons } from '~/data/shlagemons'
+import { hasShiny } from '~/utils/shiny'
 
 /** Ce qu'il faut savoir de la collection pour juger un Shlagémon proposé. */
 export interface TradeContext {
@@ -31,7 +32,9 @@ export function ineligibleReason(rule: PriceRuleId, mon: DexShlagemon, ctx: Trad
     case 'three50': return mon.rarity >= 50
       ? null
       : 'rar50'
-    case 'shiny': return mon.isShiny ? null : 'shiny'
+    case 'shiny': return hasShiny(mon)
+      ? null
+      : 'shiny'
     case 'strongest': return mon.id === ctx.strongestId
       ? null
       : 'strongest'
@@ -61,7 +64,7 @@ export function strongestOf(mons: readonly DexShlagemon[]): DexShlagemon | null 
 export function needsStrongConfirm(mons: readonly DexShlagemon[], activeId: string | null | undefined, rule: PriceRuleId): boolean {
   if (rule === 'strongest' || mons.length > 1)
     return true
-  return mons.some(m => m.id === activeId || m.isShiny || m.rarity >= 100)
+  return mons.some(m => m.id === activeId || hasShiny(m) || m.rarity >= 100)
 }
 
 /** Nom attendu pour confirmer, sans accents ni casse. */

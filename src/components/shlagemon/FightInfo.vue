@@ -3,7 +3,7 @@ import type { DexInfoLive } from '~/stores/dexInfoModal'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { odorElixir } from '~/data/items'
 import { xpForLevel } from '~/utils/dexFactory'
-import { hasShiny } from '~/utils/shiny'
+import { hasShiny, looksShiny } from '~/utils/shiny'
 
 /**
  * Fiche ouverte en touchant un Shlagémon pendant un combat, même structure que
@@ -58,7 +58,7 @@ const showDescription = computed(() => !!props.own || speciesOwned.value)
         <ShlagemonDetailChip v-if="isActive" tone="bg-brand/15 text-brand-ink">
           <span i-carbon-star-filled /> {{ t('components.shlagemon.Detail.main') }}
         </ShlagemonDetailChip>
-        <ShlagemonDetailChip v-if="mon.isShiny" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+        <ShlagemonDetailChip v-if="looksShiny(mon)" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
           <span class="i-mdi:star-four-points" /> {{ t('components.shlagemon.Detail.shiny') }}
         </ShlagemonDetailChip>
         <ShlagemonDetailChip v-if="mon.rarityFollowsLevel" v-tooltip="t('components.shlagemon.Detail.odorElixirTip')" tone="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">

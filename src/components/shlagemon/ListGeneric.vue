@@ -3,6 +3,7 @@ import type { DexStatus } from '~/stores/dexFilter'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { allItems } from '~/data/items'
 import { allShlagemons } from '~/data/shlagemons'
+import { hasShiny } from '~/utils/shiny'
 
 interface Props {
   /** Display a checkbox next to each item. */
@@ -224,7 +225,7 @@ const sortedMons = computed(() => {
       sorted.sort((a, b) => Number(a.base.speciality === 'legendary') - Number(b.base.speciality === 'legendary'))
       break
     case 'shiny':
-      sorted.sort((a, b) => Number(a.isShiny) - Number(b.isShiny))
+      sorted.sort((a, b) => Number(hasShiny(a)) - Number(hasShiny(b)))
       break
     case 'item':
       sorted.sort((a, b) => Number(hasItemOrMultiExp(a)) - Number(hasItemOrMultiExp(b)))
