@@ -7349,6 +7349,7 @@ components:
         light: Évite les lampes et les projecteurs.
         back: Dans le dos d’un garde, assomme-le.
         go: Y aller
+      finish: Terminé
     Douane:
       title: La Douane
       traveller: Voyageur {n} sur {total} · {score} bien jugé(s)
@@ -8163,7 +8164,6 @@ components:
           ground: 'Pas encore. À {zone} : {ground}.'
           wall: 'Pas encore. Au mur : {n}/{max} tagués.'
           douane: Pas encore. Fais d’abord un service à la douane.
-        freed: Ce village est déjà repris. Plus rien à préparer.
       board: L’affiche du village
       count:
         wins: '{n}/{max} combats'

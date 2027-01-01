@@ -130,7 +130,8 @@ watch([target, step], () => (refusal.value = ''))
 
 const places = computed(() => {
   const m = mission.value
-  const prep = !m.heard || m.free
+  // Un village repris reste rejouable : douane et mur ne demandent que la radio.
+  const prep = !m.heard
   return ([
     {
       id: 'radio',
@@ -223,16 +224,13 @@ function visit(id: PlaceId, locked: boolean) {
     if (!m.heard) {
       refuse(id, t(`${k}.refuse.radio`))
     }
-    else if (id === 'boat') {
+    else {
       refuse(id, t(`${k}.refuse.boat.${step.value}`, {
         ground: groundText.value,
         zone: zoneName.value,
         n: wallNeed.value?.n,
         max: wallNeed.value?.max,
       }))
-    }
-    else {
-      refuse(id, t(`${k}.refuse.freed`))
     }
     return
   }

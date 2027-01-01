@@ -7342,6 +7342,7 @@ components:
         light: Stay out of torches and searchlights.
         back: Behind a guard, knock him out.
         go: Go
+      finish: Done
     Douane:
       title: Border control
       traveller: Traveller {n} of {total} · {score} judged right
@@ -8155,7 +8156,6 @@ components:
           ground: 'Not yet. At {zone}: {ground}.'
           wall: 'Not yet. At the wall: {n}/{max} tagged.'
           douane: Not yet. Work a shift at the border first.
-        freed: This village is already free. Nothing left to prepare.
       board: Village notice board
       count:
         wins: '{n}/{max} fights'
