@@ -30,7 +30,6 @@ fr:
   refuse:
     radio: Écoute d’abord leur radio. On ne débarque pas au pif.
     boat: 'Pas encore. À {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
-    freed: Ce village est déjà repris. Plus rien à préparer.
 en:
   towns: Village to take back
   board: Village notice board
@@ -63,4 +62,3 @@ en:
   refuse:
     radio: Listen to their radio first. Nobody lands blind.
     boat: 'Not yet. At {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
-    freed: This village is already free. Nothing left to prepare.

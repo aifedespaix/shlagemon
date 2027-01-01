@@ -7320,6 +7320,7 @@ components:
         light: Évite les lampes et les projecteurs.
         back: Dans le dos d’un garde, assomme-le.
         go: Y aller
+      finish: Terminé
     Douane:
       title: La Douane
       traveller: Voyageur {n} sur {total} · {score} bien jugé(s)
@@ -8125,7 +8126,6 @@ components:
       refuse:
         radio: Écoute d’abord leur radio. On ne débarque pas au pif.
         boat: 'Pas encore. À {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
-        freed: Ce village est déjà repris. Plus rien à préparer.
       board: L’affiche du village
     Board:
       story:

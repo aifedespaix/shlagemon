@@ -246,25 +246,28 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
           </template>
           <span v-else>{{ t(`${k}.caught.${end.reason}`) }}</span>
           <template #actions>
-            <!-- Gagné, on rentre ; repéré, on y retourne. -->
+            <!-- Gagné, un seul geste : terminer. Repéré, on y retourne. -->
             <UiButton
-              :variant="end.won ? 'plain' : 'outline'"
+              v-if="end.won"
+              variant="plain"
+              tone="ok"
+              size="lg"
               native-type="button"
-              :class="{ raid__second: !end.won }"
               data-test="vf-raid-back"
               @click="emit('back')"
             >
-              <span class="i-carbon:arrow-left" aria-hidden="true" />
-              {{ t('components.layout.VillageExit.label') }}
+              <span class="i-carbon:checkmark" aria-hidden="true" />
+              {{ t(`${k}.finish`) }}
             </UiButton>
-            <UiButton
-              :variant="end.won ? 'outline' : 'plain'"
-              native-type="button"
-              :class="{ raid__second: end.won }"
-              @click="retry"
-            >
-              {{ t(`${k}.restart`) }}
-            </UiButton>
+            <template v-else>
+              <UiButton variant="outline" native-type="button" class="raid__second" data-test="vf-raid-back" @click="emit('back')">
+                <span class="i-carbon:arrow-left" aria-hidden="true" />
+                {{ t('components.layout.VillageExit.label') }}
+              </UiButton>
+              <UiButton variant="plain" native-type="button" @click="retry">
+                {{ t(`${k}.restart`) }}
+              </UiButton>
+            </template>
           </template>
         </VillageFNotice>
       </div>

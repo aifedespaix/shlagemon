@@ -6,6 +6,7 @@ fr:
   strike: Assommer
   space: Espace
   restart: Recommencer
+  finish: Terminé
   intro:
     title: 'Raid : {town}'
     door: Atteins la porte verte.
@@ -54,6 +55,7 @@ en:
   strike: Knock out
   space: Space
   restart: Restart
+  finish: Done
   intro:
     title: 'Raid: {town}'
     door: Reach the green gate.

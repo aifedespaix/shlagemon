@@ -7313,6 +7313,7 @@ components:
         light: Stay out of torches and searchlights.
         back: Behind a guard, knock him out.
         go: Go
+      finish: Done
     Douane:
       title: Border control
       traveller: Traveller {n} of {total} · {score} judged right
@@ -8117,7 +8118,6 @@ components:
       refuse:
         radio: Listen to their radio first. Nobody lands blind.
         boat: 'Not yet. At {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
-        freed: This village is already free. Nothing left to prepare.
       board: Village notice board
     Board:
       story:
