@@ -140,7 +140,6 @@ export const useQuests = createSharedComposable(() => {
       ]))),
     }
     const vf = useVillageFStore()
-    extra.vfbottle = () => vf.found ? VF_BOTTLE_WINS : vf.bottle
     extra.vfsignal = () => Number(vf.found)
     extra.vfland = () => Number(vf.arrived)
     for (const { id } of VF_MISSIONS) {
@@ -634,7 +633,7 @@ export const useQuests = createSharedComposable(() => {
         && village?.type === 'village'
         && Object.values(village.pois).some(p => p.type === target.poi)
     }
-    if (target?.kind !== 'zone' || target.zone !== zone.currentId || panel.isActivity)
+    if (target?.kind !== 'zone' || target.zone !== zone.currentId || panel.isActivity || panel.current === 'villageF')
       return false
     // Un roi prêt à être défié : « Y aller » ouvre encore son dialogue.
     return !king
@@ -943,6 +942,7 @@ export const useQuests = createSharedComposable(() => {
       step: series.steps[count],
       open: (!series.anomaly || anomaly.active)
         && (!series.island || useVillageFStore().arrived)
+        && (!series.bottle || useVillageFStore().found || useVillageFStore().bottle >= VF_BOTTLE_WINS)
         && (count > 0 || (!series.secret && dex.highestLevel >= series.level)),
     }
   }

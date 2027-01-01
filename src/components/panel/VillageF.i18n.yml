@@ -5,26 +5,11 @@ fr:
   tags: Tags
   douane: Douane
   silence: La radio ne crache que de la friture. Il te manque la fréquence.
-  prepare: Préparer
-  guards: '{n} gardes'
-  guardsChange: 'Gardes : {before} → {after}'
-  leave: Quitter
-  back: QG
-  freed: '{n} zone(s) reprise(s) sur {total}'
-  held: Tenue par les fachos
-  stars: '{n} étoiles sur 3'
-  stepRadio: Capter leur émission
-  wins: 'Combats : {n}/{max}'
-  caps: 'Captures : {n}/{max}'
-  stepRaid: Reprendre la zone
-  stepFreed: Zone libérée
+  leave: Quitter l’île
+  back: Village
   tab:
     paume: Paumé
     boule: Sux-Mais-Bouls
-  listen: Écouter
-  again: Rejouer
-  go: Y aller
-  infiltrate: Infiltrer
 en:
   title: Village F
   radio: The radio
@@ -32,23 +17,8 @@ en:
   tags: Tags
   douane: Border
   silence: The radio only spits static. You are missing the frequency.
-  prepare: Prepare
-  guards: '{n} guards'
-  guardsChange: 'Guards: {before} → {after}'
-  leave: Leave
-  back: HQ
-  freed: '{n} of {total} areas taken back'
-  held: Held by the fascists
-  stars: '{n} stars out of 3'
-  stepRadio: Pick up their broadcast
-  wins: 'Fights: {n}/{max}'
-  caps: 'Catches: {n}/{max}'
-  stepRaid: Take the area back
-  stepFreed: Area freed
+  leave: Leave the island
+  back: Village
   tab:
     paume: Paumé
     boule: Sux-Mais-Bouls
-  listen: Listen
-  again: Replay
-  go: Go
-  infiltrate: Sneak in

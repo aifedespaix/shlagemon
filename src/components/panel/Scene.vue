@@ -4,6 +4,7 @@ import BattleMain from '../battle/Main.vue'
 import BattleTrainer from '../battle/Trainer.vue'
 import LaboratoryPanel from './Laboratory.vue'
 import VillagePanel from './Village.vue'
+import VillageFPanel from './VillageF.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -18,6 +19,7 @@ const components = {
   battle: BattleMain,
   trainerBattle: BattleTrainer,
   laboratory: LaboratoryPanel,
+  villageF: VillageFPanel,
 } as const satisfies Record<ScenePanel, unknown>
 
 const currentComponent = computed(() => components[props.kind])

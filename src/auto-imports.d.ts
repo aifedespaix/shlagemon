@@ -865,7 +865,7 @@ declare global {
   export type { CraftOutcome } from './stores/workbench'
   import('./stores/workbench')
   // @ts-ignore
-  export type { TravelMapApi } from './stores/zoneTravel'
+  export type { TripStop, TravelMapApi } from './stores/zoneTravel'
   import('./stores/zoneTravel')
 }
 

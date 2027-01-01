@@ -5,14 +5,10 @@ fr:
     outro: 'Professeur Merdant : « J’ai demandé à la Résistance qui la dirigeait. Ils m’ont donné une éponge. »'
     steps:
       '1':
-        title: Repêcher la bouteille
-        line: '« Des résistants se cacheraient sur une île absente de mes cartes. Elles sont pourtant toutes classées. Bats des sauvages : un indice finira bien par s’échouer. »'
-        hint: 'Gagne 10 combats sauvages : une bouteille s’échouera.'
-      '2':
         title: Capter leur signal
         line: '« Un bout de carte et une fréquence au rouge à lèvres. Prends ma radio. Ne touche pas à mes présélections, elles sont classées. »'
         hint: Cale la radio de Merdant sur leur onde.
-      '3':
+      '2':
         title: Débarquer sur l’île
         line: '« Ça émet à l’est. Vas-y. Moi, je brille un peu, ça fait désordre. Et rapporte-moi la liste des… Pardon. Reviens entier. »'
         hint: 'Touche le drapeau du Village F, à l’est de la carte.'
@@ -795,14 +791,10 @@ en:
     outro: 'Professor Merdant: ''I asked the Resistance who was in charge. They handed me a sponge.'''
     steps:
       '1':
-        title: Fish out the bottle
-        line: '''Resistance fighters are said to hide on an island missing from my maps. All filed, mind you. Beat some wild ones: a clue will wash up.'''
-        hint: 'Win 10 wild fights: a bottle will wash ashore.'
-      '2':
         title: Pick up their signal
         line: '''A scrap of map and a frequency in lipstick. Take my radio. Don''t touch my presets, they''re filed.'''
         hint: 'Tune Merdant''s radio to their wave.'
-      '3':
+      '2':
         title: Land on the island
         line: '''It''s broadcasting from the east. Off you go. I''m a bit glowy, it looks untidy. And bring me a list of… Sorry. Come back in one piece.'''
         hint: 'Tap the Village F flag, east on the map.'

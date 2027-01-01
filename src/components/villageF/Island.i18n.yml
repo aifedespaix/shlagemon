@@ -1,0 +1,62 @@
+fr:
+  towns: Village à reprendre
+  guards: '{n} gardes'
+  guardsChange: 'Gardes : {before} → {after}'
+  tags: 'Murs : {n}/{max}'
+  progress: Étape {n} sur {max}
+  place:
+    radio: La radio
+    douane: La douane
+    wall: Le mur
+    room: Ma chambre
+    boat: La barque
+  step:
+    radio: Écouter
+    ground: Terrain
+    boat: Infiltrer
+  line:
+    radio: Ils causent sur les ondes. Commence par les écouter.
+    ground: 'Fais-toi la main à {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
+    boat: La barque est prête. Douane et mur, c’est si tu veux moins de gardes.
+    next: Village repris. Il en reste un, et il pue pareil.
+    done: Les deux villages sont libres. Petit déj pour tout le monde.
+  go:
+    radio: Écouter la radio
+    ground: Y aller
+    boat: Infiltrer
+    next: Voir l’autre village
+  refuse:
+    radio: Écoute d’abord leur radio. On ne débarque pas au pif.
+    boat: 'Pas encore. À {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
+    freed: Ce village est déjà repris. Plus rien à préparer.
+en:
+  towns: Village to take back
+  guards: '{n} guards'
+  guardsChange: 'Guards: {before} → {after}'
+  tags: 'Walls: {n}/{max}'
+  progress: Step {n} of {max}
+  place:
+    radio: The radio
+    douane: The border
+    wall: The wall
+    room: My room
+    boat: The boat
+  step:
+    radio: Listen
+    ground: Groundwork
+    boat: Sneak in
+  line:
+    radio: They are chatting on air. Start by listening to them.
+    ground: 'Warm up at {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
+    boat: The boat is ready. Border and wall are there if you want fewer guards.
+    next: Village taken back. One left, and it stinks the same.
+    done: Both villages are free. Breakfast for everyone.
+  go:
+    radio: Listen to the radio
+    ground: Go there
+    boat: Sneak in
+    next: See the other village
+  refuse:
+    radio: Listen to their radio first. Nobody lands blind.
+    boat: 'Not yet. At {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
+    freed: This village is already free. Nothing left to prepare.

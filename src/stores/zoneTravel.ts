@@ -4,6 +4,9 @@ import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
 import { defineStore } from 'pinia'
 
+/** A stop of a trip: a zone, or the island reached by sea (not a zone of the world). */
+export type TripStop = ZoneId | 'village-f'
+
 /** What the travel animation can do on the real map (registered by the map once mounted). */
 export interface TravelMapApi {
   map: LeafletMap
@@ -14,7 +17,7 @@ export interface TravelMapApi {
   /** Colors the first `walked` map units of the stretches, end to end. */
   trace: (parts: TravelPart[], walked: number) => void
   /** Walker on the path, or `null` to hide it. */
-  walker: (point: PathPoint | null) => void
+  walker: (point: PathPoint | null, atSea?: boolean) => void
   /** Highlights a zone: pulsing ring and its name, `null` to clear. */
   focus: (id: ZoneId | null, progress?: number) => void
   /** Marks a zone as the active one. */
@@ -31,7 +34,7 @@ export interface TravelMapApi {
  */
 export const useZoneTravelStore = defineStore('zoneTravel', () => {
   /** Zones of the trip, from the departure to the latest arrival. */
-  const route = ref<ZoneId[]>([])
+  const route = ref<TripStop[]>([])
   const active = ref(false)
   /** 0 (hidden) to 1 (shown): fade of the map. */
   const fade = ref(1)
@@ -51,7 +54,7 @@ export const useZoneTravelStore = defineStore('zoneTravel', () => {
   }
 
   /** Starts a trip, or lengthens the one in progress. */
-  function step(from: ZoneId, to: ZoneId, options: { fromMap?: boolean } = {}) {
+  function step(from: TripStop, to: TripStop, options: { fromMap?: boolean } = {}) {
     if (!active.value) {
       route.value = [from, to]
       skipRequested.value = false

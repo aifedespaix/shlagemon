@@ -1,5 +1,8 @@
+import type { TripStop } from '~/stores/zoneTravel'
+import type { ZoneId } from '~/type/zone'
 import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
+import { VF_POSITION } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import { easeInOut, MAP_TRIP_MAX_MS, pathLength, pointAt, stepDuration, travelParts, walkProgress } from '~/utils/zoneTravel'
 
@@ -14,6 +17,9 @@ const SLIDE_MAX_MS = 420
 
 /** Delay between two footsteps of the trip. */
 const STEP_MS = 260
+/** Delay between two strokes of the oars, and shortest crossing. */
+const STROKE_MS = 620
+const SEA_MIN_MS = 4200
 
 /**
  * Plays the trip between zones on the real map: fade in, current zone
@@ -31,6 +37,11 @@ export function useZoneTravelDirector(): void {
   const reducedMotion = useReducedMotion()
   const savages = zonesData.filter(z => z.type === 'sauvage' && z.position)
   const byId = (id: string) => zonesData.find(z => z.id === id)
+  const toIsland = (z: (typeof savages)[number]) => Math.hypot(z.position.lat - VF_POSITION[0], z.position.lng - VF_POSITION[1])
+  /** Le port : la zone sauvage la plus proche de l'île. */
+  const coast = savages.reduce((best, z) => toIsland(z) < toIsland(best)
+    ? z
+    : best)
 
   const audio = useAudioStore()
   let token = 0
@@ -73,8 +84,16 @@ export function useZoneTravelDirector(): void {
     let currentDur = 0
     let lastStepAt = 0
     let stepCount = 0
+    let sailed = false
 
-    const position = (id: string): PathPoint | null => {
+    /** Map markers only know the zones: nothing to light up for the island. */
+    const zoneOnly = (id: TripStop): ZoneId | null => id === 'village-f'
+      ? null
+      : id
+
+    const position = (id: TripStop): PathPoint | null => {
+      if (id === 'village-f')
+        return [...VF_POSITION]
       const z = byId(id)
       return z?.position
         ? [z.position.lat, z.position.lng]
@@ -98,16 +117,50 @@ export function useZoneTravelDirector(): void {
       travel.markArrival()
     }
 
-    function beginStep(now: number) {
-      const from = byId(travel.route[done])
-      const to = byId(travel.route[done + 1])
-      current = from && to
+    /** Paths of one leg: over the roads between zones, straight across the sea for the island. */
+    function legParts(a: TripStop, b: TripStop): TravelPart[] {
+      if (a === 'village-f' || b === 'village-f') {
+        // À pied jusqu'à la côte la plus proche de l'île, puis en bateau.
+        const other = byId((a === 'village-f'
+          ? b
+          : a) as ZoneId)
+        const port = position(coast.id)
+        const island = position('village-f')
+        if (!other || !port || !island)
+          return []
+        const crossing: TravelPart = {
+          kind: 'sea',
+          points: a === 'village-f'
+            ? [island, port]
+            : [port, island],
+        }
+        return a === 'village-f'
+          ? [
+              crossing,
+              ...travelParts(coast, other, savages),
+            ]
+          : [
+              ...travelParts(other, coast, savages),
+              crossing,
+            ]
+      }
+      const from = byId(a)
+      const to = byId(b)
+      return from && to
         ? travelParts(from, to, savages)
         : []
+    }
+
+    function beginStep(now: number) {
+      current = legParts(travel.route[done], travel.route[done + 1])
       currentLen = current.reduce((sum, p) => sum + pathLength(p.points), 0)
       currentDur = stepDuration(current, scale, travel.route.length > 2, fromMap
         ? MAP_TRIP_MAX_MS
         : undefined)
+      // La traversée se savoure : c'est la première, et il n'y en a pas d'autre.
+      if (current.some(part => part.kind === 'sea'))
+        currentDur = Math.max(currentDur, SEA_MIN_MS * scale)
+      sailed = false
       walkedParts.push(...current)
       lastStepAt = now - STEP_MS
 
@@ -135,7 +188,7 @@ export function useZoneTravelDirector(): void {
           const ready = !!api && layout.mapOpen && api.map.getSize().x > 0
           if (ready || t > MAP_WAIT_MS) {
             api?.dim(!reduced)
-            api?.active(travel.route[0])
+            api?.active(zoneOnly(travel.route[0]) ?? zone.currentId)
             const start = reduced ? last : first
             const here = api?.map.getCenter()
             if (fromMap && !reduced && api && start && here) {
@@ -184,7 +237,7 @@ export function useZoneTravelDirector(): void {
           break
         case 'focusFrom':
           if (!reduced) {
-            api?.focus(travel.route[0], focusMs
+            api?.focus(zoneOnly(travel.route[0]), focusMs
               ? Math.min(1, t / focusMs)
               : 1)
           }
@@ -203,33 +256,45 @@ export function useZoneTravelDirector(): void {
             ? 0
             : 0.12)
           // Footsteps while the trace walks (not for the last stretch of the ease).
-          const stepMs = fast
-            ? STEP_MS * 0.7
-            : STEP_MS
+          let walked = currentLen * f
+          const atSea = current.find((part) => {
+            walked -= pathLength(part.points)
+            return walked <= 0
+          })?.kind === 'sea'
+          // La corne une fois au départ du port, puis les rames.
+          if (atSea && !sailed) {
+            sailed = true
+            lastStepAt = now
+            audio.playSynthSfx('boatHorn')
+          }
+          const stepMs = (atSea ? STROKE_MS : STEP_MS) * (fast ? 0.7 : 1)
           if (!reduced && t < currentDur - stepMs * 0.5 && now - lastStepAt >= stepMs) {
             lastStepAt = now
-            audio.playSynthSfx(stepCount++ % 2
-              ? 'stepB'
-              : 'stepA')
+            audio.playSynthSfx(atSea
+              ? 'boatStroke'
+              : stepCount++ % 2
+                ? 'stepB'
+                : 'stepA')
           }
           api?.trace(walkedParts, walkedBefore + currentLen * f)
           const pts = current.flatMap(p => p.points)
           if (pts.length) {
             const point = pointAt(pts, f)
             api?.center(point)
-            api?.walker(point)
+            api?.walker(point, atSea)
           }
           if (t >= currentDur) {
             walkedBefore += currentLen
             done++
             api?.walker(null)
-            const arrived = travel.route[done]
+            const arrived = zoneOnly(travel.route[done])
             if (done < travel.route.length - 1) {
               // Next step of a chain: no pause on the way.
               beginStep(now)
             }
             else {
-              api?.active(arrived)
+              if (arrived)
+                api?.active(arrived)
               go('focusTo', now)
             }
           }
@@ -240,10 +305,10 @@ export function useZoneTravelDirector(): void {
             beginStep(now)
             break
           }
-          api?.active(travel.route[travel.route.length - 1])
+          api?.active(zoneOnly(travel.route[travel.route.length - 1]) ?? zone.currentId)
           if (last)
             api?.center(last)
-          api?.focus(travel.route[travel.route.length - 1], focusMs
+          api?.focus(zoneOnly(travel.route[travel.route.length - 1]), focusMs
             ? Math.min(1, t / focusMs)
             : 1)
           if (t >= focusMs + (reduced ? 120 : 0) + (fromMap ? 80 : 0))

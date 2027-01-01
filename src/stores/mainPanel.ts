@@ -97,12 +97,27 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     if (enter)
       audio.playSfx(enter.enter)
 
+    // Le Village F est une île : la première fois, on y va en bateau, sur la carte.
+    if (oldValue && value === 'villageF')
+      sail()
+
     if (oldValue) {
       const leave = transitionSfx[oldValue]
       if (leave)
         audio.playSfx(leave.leave)
     }
   })
+
+  /** Plays the sea crossing, only once: later visits are immediate. */
+  function sail() {
+    const villageF = useVillageFStore()
+    const travel = useZoneTravelStore()
+    const off = useAccessibilityStore().zoneTravelMode === 'off'
+    if (off || travel.active || !villageF.found || villageF.sailed || !useLayoutStore().canOpenMap)
+      return
+    villageF.sailed = true
+    travel.step(zone.currentId, 'village-f')
+  }
 
   function showShop() {
     if (arena.inBattle)

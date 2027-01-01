@@ -25,6 +25,7 @@ import PreyAmuletDialog from '~/components/dialog/PreyAmuletDialog.vue'
 import RainbowPotionDialog from '~/components/dialog/RainbowPotionDialog.vue'
 import SpaceCroaDialog from '~/components/dialog/SpaceCroaDialog.vue'
 import DialogStarter from '~/components/dialog/Starter.vue'
+import VillageFRumorDialog from '~/components/dialog/VillageFRumorDialog.vue'
 import WearableItemDialog from '~/components/dialog/WearableItemDialog.vue'
 import WemHintDialog from '~/components/dialog/WemHintDialog.vue'
 import IntroCinematic from '~/components/intro/Cinematic.vue'
@@ -46,6 +47,7 @@ import {
 } from '~/data/items/wearables/vitalityRing'
 import { advancedXpRing, xpAmulet, xpRing } from '~/data/items/wearables/xpRing'
 import { allShlagemons } from '~/data/shlagemons'
+import { VF_BOTTLE_WINS } from '~/data/villageF'
 import { useLaboratoryStore } from '~/stores/laboratory'
 import { useMobileTabStore } from '~/stores/mobileTab'
 import { useUIStore } from '~/stores/ui'
@@ -82,6 +84,7 @@ export const useDialogStore = defineStore('dialog', () => {
   const player = usePlayerStore()
   const laboratory = useLaboratoryStore()
   const anomaly = useAnomalyStore()
+  const villageF = useVillageFStore()
   const loginCalendar = useLoginCalendarStore()
   const ui: ReturnType<typeof useUIStore> = useUIStore()
   const mobile = useMobileTabStore()
@@ -172,6 +175,18 @@ export const useDialogStore = defineStore('dialog', () => {
       condition: () => anomaly.active
         && !anomaly.finalAvailable
         && dex.shlagemons.filter(m => m.lvl >= ANOMALY_MAX_LEVEL && m.rarity >= ANOMALY_MAX_RARITY).length >= allShlagemons.length,
+    },
+    {
+      // La bouteille repêchée : la quête « L'île qui n'existe pas » démarre toute seule,
+      // sans avoir été annoncée.
+      id: 'villageFRumor',
+      component: markRaw(VillageFRumorDialog),
+      condition: () => anomaly.active
+        && !villageF.found
+        && villageF.bottle >= VF_BOTTLE_WINS
+        && panel.current !== 'trainerBattle'
+        && panel.current !== 'miniGame'
+        && panel.current !== 'arena',
     },
     {
       id: 'attackPotion',

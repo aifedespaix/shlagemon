@@ -1115,6 +1115,29 @@ components:
       off: Tamisée
       bright: Allumée
       dim: Tamisée
+    VillageFRumorDialog:
+      sick:
+        step1:
+          text: Regarde ce que ton dernier adversaire avait dans le slip. Une bouteille. Avec une carte dedans. Enfin, un bout.
+          reply: Une carte de quoi ?
+        step2:
+          text: 'D’une île qui n’est sur aucune des miennes. Et pourtant je les classe toutes. Au dos, une fréquence au rouge à lèvres : la Résistance Shlag.'
+          reply: Des résistants à quoi ?
+        step3:
+          text: Aux colonnes. Aux listes. À moi, un jeudi sur deux. Prends ma vieille radio et ne touche pas à mes présélections.
+          reply: Allumer la radio
+          later: Plus tard
+      cured:
+        step1:
+          text: Regardez ce que votre dernier adversaire avait dans le slip. Une bouteille. Avec un bout de carte dedans.
+          reply: Une carte de quoi ?
+        step2:
+          text: 'D’une île absente des miennes. J’ai vérifié guéri : elle manque toujours. Au dos, une fréquence au rouge à lèvres, signée « Résistance Shlag ».'
+          reply: Des résistants à quoi ?
+        step3:
+          text: À ce que j’ai été. Prenez ma vieille radio. Je leur dois au moins un annuaire.
+          reply: Allumer la radio
+          later: Plus tard
   egg:
     BoxModal:
       title: Boîte à œufs
@@ -2381,8 +2404,8 @@ components:
       title: Village F
       radio: La radio
       raid: Infiltration
-      leave: Quitter
-      back: QG
+      leave: Quitter l’île
+      back: Village
       freed: '{n} zone(s) reprise(s) sur {total}'
       held: Tenue par les fachos
       stars: '{n} étoiles sur 3'
@@ -7981,6 +8004,37 @@ components:
       delete: Supprimer
       confirm: Vraiment ?
       back: Retour
+    Island:
+      towns: Village à reprendre
+      guards: '{n} gardes'
+      guardsChange: 'Gardes : {before} → {after}'
+      tags: 'Murs : {n}/{max}'
+      progress: Étape {n} sur {max}
+      place:
+        radio: La radio
+        douane: La douane
+        wall: Le mur
+        room: Ma chambre
+        boat: La barque
+      step:
+        radio: Écouter
+        ground: Terrain
+        boat: Infiltrer
+      line:
+        radio: Ils causent sur les ondes. Commence par les écouter.
+        ground: 'Fais-toi la main à {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
+        boat: La barque est prête. Douane et mur, c’est si tu veux moins de gardes.
+        next: Village repris. Il en reste un, et il pue pareil.
+        done: Les deux villages sont libres. Petit déj pour tout le monde.
+      go:
+        radio: Écouter la radio
+        ground: Y aller
+        boat: Infiltrer
+        next: Voir l’autre village
+      refuse:
+        radio: Écoute d’abord leur radio. On ne débarque pas au pif.
+        boat: 'Pas encore. À {zone} : {wins}/{winsMax} combats, {caps}/{capsMax} captures.'
+        freed: Ce village est déjà repris. Plus rien à préparer.
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -13212,14 +13266,10 @@ data:
       outro: 'Professeur Merdant : « J’ai demandé à la Résistance qui la dirigeait. Ils m’ont donné une éponge. »'
       steps:
         '1':
-          title: Repêcher la bouteille
-          line: '« Des résistants se cacheraient sur une île absente de mes cartes. Elles sont pourtant toutes classées. Bats des sauvages : un indice finira bien par s’échouer. »'
-          hint: 'Gagne 10 combats sauvages : une bouteille s’échouera.'
-        '2':
           title: Capter leur signal
           line: « Un bout de carte et une fréquence au rouge à lèvres. Prends ma radio. Ne touche pas à mes présélections, elles sont classées. »
           hint: Cale la radio de Merdant sur leur onde.
-        '3':
+        '2':
           title: Débarquer sur l’île
           line: « Ça émet à l’est. Vas-y. Moi, je brille un peu, ça fait désordre. Et rapporte-moi la liste des… Pardon. Reviens entier. »
           hint: Touche le drapeau du Village F, à l’est de la carte.
@@ -14974,8 +15024,6 @@ stores:
     empty: Ton appeau n'a plus de souffle. Il se recharge quand tu combats sans appeau.
     ambush: 'Attaque surprise repoussée : {value}/{need}.'
     next: Un appeau n'a plus de souffle, le suivant prend le relais.
-  villageF:
-    bottle: Une bouteille s’est échouée, avec un bout de carte dedans. Regarde tes quêtes.
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

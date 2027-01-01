@@ -18,6 +18,7 @@ export const SCENE_PANELS = [
   'battle',
   'trainerBattle',
   'laboratory',
+  'villageF',
 ] as const
 export type ScenePanel = typeof SCENE_PANELS[number]
 
@@ -38,7 +39,6 @@ export const ACTIVITY_PANELS = [
   'palombiere',
   'nightclub',
   'workbench',
-  'villageF',
 ] as const
 export type ActivityPanel = typeof ACTIVITY_PANELS[number]
 

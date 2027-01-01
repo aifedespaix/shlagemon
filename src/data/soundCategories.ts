@@ -261,6 +261,8 @@ export const SYNTH_SFX_CATEGORY: Record<SynthSfxKind | HitSfxKind | PcSfxKind | 
   bjPush: 'casino',
   bjLose: 'casino',
   stepA: 'navigation',
+  boatHorn: 'navigation',
+  boatStroke: 'navigation',
   stepB: 'navigation',
   barClink: 'shops',
   shCoins: 'shops',

@@ -2,9 +2,9 @@ import type { Zone } from '~/type/zone'
 import type { PathPoint } from '~/utils/mapPaths'
 import { buildShortestWildPath, buildVillagePath } from '~/utils/mapPaths'
 
-/** A stretch of a trip: the yellow path between wild zones or the green path of a village. */
+/** A stretch of a trip: the yellow path between wild zones, the green path of a village, or the open sea. */
 export interface TravelPart {
-  kind: 'wild' | 'village'
+  kind: 'wild' | 'village' | 'sea'
   points: PathPoint[]
 }
 

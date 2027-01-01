@@ -6,6 +6,7 @@
  * - `g*`: the games (tap, flag, slide, push, wrong move, win, lose, boom…).
  * - `barClink`: glasses touching, before the gulp of a round at the bar.
  * - `stepA` / `stepB`: footsteps of the trip on the map (left, right).
+ * - `boatHorn` / `boatStroke`: leaving the harbour, then the oars and the wash.
  */
 import { bus, hz, jingle, note, sweep } from './synthSfx'
 
@@ -19,7 +20,7 @@ export type PcSfxKind
     | 'rouSpin' | 'rouBall' | 'rouDrop' | 'rouSweep'
     | 'czEnter' | 'trTrump' | 'trKing' | 'trTrick' | 'pkKnock' | 'pkAllIn' | 'pkFold' | 'pkPot'
     | 'bjDeal' | 'bjFlip' | 'bjChip' | 'bjWin' | 'bjNatural' | 'bjPush' | 'bjLose'
-    | 'stepA' | 'stepB'
+    | 'stepA' | 'stepB' | 'boatHorn' | 'boatStroke'
 
 type Player = (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void
 
@@ -894,6 +895,42 @@ const PLAYERS: Record<PcSfxKind, Player> = {
       g: 0.45,
     })
     sweep(ctx, o, 0, 0.06, 2200, 800, 0.16, 0.8)
+  },
+  // Corne de barque : deux notes graves, un peu enrouées, la seconde qui traîne.
+  boatHorn: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.5)
+    ;[
+      [0, 0.35],
+      [0.45, 0.9],
+    ].forEach(([at, d]) => {
+      note(ctx, o, {
+        at,
+        f: 147,
+        d,
+        wave: 'sawtooth',
+        g: 0.14,
+      })
+      note(ctx, o, {
+        at,
+        f: 185,
+        d,
+        wave: 'sawtooth',
+        g: 0.1,
+      })
+    })
+  },
+  // Coup de rame : le bois qui grince puis l'eau qui se retire.
+  boatStroke: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.6)
+    note(ctx, o, {
+      at: 0,
+      f: 210 * (0.95 + Math.random() * 0.1),
+      to: 140,
+      d: 0.09,
+      wave: 'triangle',
+      g: 0.18,
+    })
+    sweep(ctx, o, 0.08, 0.42, 500, 1500, 0.22, 0.7)
   },
 }
 

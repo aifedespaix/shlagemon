@@ -1,0 +1,46 @@
+fr:
+  sick:
+    step1:
+      text: 'Regarde ce que ton dernier adversaire avait dans le slip. Une bouteille. Avec une carte dedans. Enfin, un bout.'
+      reply: Une carte de quoi ?
+    step2:
+      text: 'D’une île qui n’est sur aucune des miennes. Et pourtant je les classe toutes. Au dos, une fréquence au rouge à lèvres : la Résistance Shlag.'
+      reply: Des résistants à quoi ?
+    step3:
+      text: 'Aux colonnes. Aux listes. À moi, un jeudi sur deux. Prends ma vieille radio et ne touche pas à mes présélections.'
+      reply: Allumer la radio
+      later: Plus tard
+  cured:
+    step1:
+      text: Regardez ce que votre dernier adversaire avait dans le slip. Une bouteille. Avec un bout de carte dedans.
+      reply: Une carte de quoi ?
+    step2:
+      text: 'D’une île absente des miennes. J’ai vérifié guéri : elle manque toujours. Au dos, une fréquence au rouge à lèvres, signée « Résistance Shlag ».'
+      reply: Des résistants à quoi ?
+    step3:
+      text: À ce que j’ai été. Prenez ma vieille radio. Je leur dois au moins un annuaire.
+      reply: Allumer la radio
+      later: Plus tard
+en:
+  sick:
+    step1:
+      text: 'Look what your last opponent had down their pants. A bottle. With a map in it. Well, a piece of one.'
+      reply: A map of what?
+    step2:
+      text: 'Of an island that is on none of mine. And I file them all. On the back, a frequency in lipstick: the Shlag Resistance.'
+      reply: Resisting what?
+    step3:
+      text: 'Columns. Lists. Me, every other Thursday. Take my old radio and do not touch my presets.'
+      reply: Turn on the radio
+      later: Later
+  cured:
+    step1:
+      text: Look what your last opponent had down their pants. A bottle. With a piece of map in it.
+      reply: A map of what?
+    step2:
+      text: 'Of an island missing from mine. I checked once cured: still missing. On the back, a frequency in lipstick, signed ''Shlag Resistance''.'
+      reply: Resisting what?
+    step3:
+      text: What I used to be. Take my old radio. I owe them a phone book at least.
+      reply: Turn on the radio
+      later: Later

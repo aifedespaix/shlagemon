@@ -7,7 +7,7 @@ export { buildNextStepPath, buildSimplePath, buildVillagePath, buildZigzagPath, 
 const renderer = new SVG({ padding: 40 })
 
 /** Kinds of road: open wild route, village branch, dotted next step, and the colored trace of a trip. */
-export type RouteKind = 'main' | 'village' | 'next' | 'trace' | 'traceVillage'
+export type RouteKind = 'main' | 'village' | 'next' | 'trace' | 'traceVillage' | 'traceSea'
 
 interface RouteStyle {
   width: number
@@ -32,6 +32,12 @@ function styleOf(kind: RouteKind): RouteStyle {
       return {
         width: 6,
         color: brandColor(),
+      }
+    case 'traceSea':
+      return {
+        width: 5,
+        color: '#ffffff',
+        dash: '2 14',
       }
     case 'traceVillage':
       return {

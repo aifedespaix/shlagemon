@@ -1108,6 +1108,29 @@ components:
       off: Dimmed
       bright: Bright
       dim: Dimmed
+    VillageFRumorDialog:
+      sick:
+        step1:
+          text: Look what your last opponent had down their pants. A bottle. With a map in it. Well, a piece of one.
+          reply: A map of what?
+        step2:
+          text: 'Of an island that is on none of mine. And I file them all. On the back, a frequency in lipstick: the Shlag Resistance.'
+          reply: Resisting what?
+        step3:
+          text: Columns. Lists. Me, every other Thursday. Take my old radio and do not touch my presets.
+          reply: Turn on the radio
+          later: Later
+      cured:
+        step1:
+          text: Look what your last opponent had down their pants. A bottle. With a piece of map in it.
+          reply: A map of what?
+        step2:
+          text: "Of an island missing from mine. I checked once cured: still missing. On the back, a frequency in lipstick, signed 'Shlag Resistance'."
+          reply: Resisting what?
+        step3:
+          text: What I used to be. Take my old radio. I owe them a phone book at least.
+          reply: Turn on the radio
+          later: Later
   egg:
     BoxModal:
       title: Egg box
@@ -2374,8 +2397,8 @@ components:
       title: Village F
       radio: The radio
       raid: Infiltration
-      leave: Leave
-      back: HQ
+      leave: Leave the island
+      back: Village
       freed: '{n} of {total} areas taken back'
       held: Held by the fascists
       stars: '{n} stars out of 3'
@@ -7973,6 +7996,37 @@ components:
       delete: Delete
       confirm: Really?
       back: Back
+    Island:
+      towns: Village to take back
+      guards: '{n} guards'
+      guardsChange: 'Guards: {before} → {after}'
+      tags: 'Walls: {n}/{max}'
+      progress: Step {n} of {max}
+      place:
+        radio: The radio
+        douane: The border
+        wall: The wall
+        room: My room
+        boat: The boat
+      step:
+        radio: Listen
+        ground: Groundwork
+        boat: Sneak in
+      line:
+        radio: They are chatting on air. Start by listening to them.
+        ground: 'Warm up at {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
+        boat: The boat is ready. Border and wall are there if you want fewer guards.
+        next: Village taken back. One left, and it stinks the same.
+        done: Both villages are free. Breakfast for everyone.
+      go:
+        radio: Listen to the radio
+        ground: Go there
+        boat: Sneak in
+        next: See the other village
+      refuse:
+        radio: Listen to their radio first. Nobody lands blind.
+        boat: 'Not yet. At {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
+        freed: This village is already free. Nothing left to prepare.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -13209,14 +13263,10 @@ data:
       outro: "Professor Merdant: 'I asked the Resistance who was in charge. They handed me a sponge.'"
       steps:
         '1':
-          title: Fish out the bottle
-          line: "'Resistance fighters are said to hide on an island missing from my maps. All filed, mind you. Beat some wild ones: a clue will wash up.'"
-          hint: 'Win 10 wild fights: a bottle will wash ashore.'
-        '2':
           title: Pick up their signal
           line: "'A scrap of map and a frequency in lipstick. Take my radio. Don't touch my presets, they're filed.'"
           hint: Tune Merdant's radio to their wave.
-        '3':
+        '2':
           title: Land on the island
           line: "'It's broadcasting from the east. Off you go. I'm a bit glowy, it looks untidy. And bring me a list of… Sorry. Come back in one piece.'"
           hint: Tap the Village F flag, east on the map.
@@ -14971,8 +15021,6 @@ stores:
     empty: Your decoy call is out of breath. It recharges while you fight without one.
     ambush: 'Surprise attack repelled: {value}/{need}.'
     next: One call is out of breath, the next one takes over.
-  villageF:
-    bottle: A bottle washed ashore, with a piece of map in it. Check your quests.
 common:
   loading: Loading…
   pleaseWait: Please wait

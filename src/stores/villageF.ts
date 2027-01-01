@@ -2,8 +2,6 @@ import type { VfMissionId } from '~/data/villageF'
 import { defineStore } from 'pinia'
 import { VF_BOTTLE_WINS, VF_CAPTURES_NEEDED, VF_GUARDS_SWING, VF_MISSIONS, VF_TAGS_MAX, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
-import { i18n } from '~/modules/i18n'
-import { toast } from '~/modules/toast'
 
 type PerMission = Partial<Record<VfMissionId, number>>
 
@@ -32,6 +30,8 @@ export const useVillageFStore = defineStore('villageF', () => {
   const bottle = ref(0)
   const signal = ref(false)
   const landed = ref(false)
+  /** La traversée en bateau ne se joue qu'une fois. */
+  const sailed = ref(false)
   // Une partie d'avant la découverte, déjà passée par la radio, connaît l'île.
   const played = computed(() => Object.keys(radio.value).length > 0)
   const found = computed(() => signal.value || played.value)
@@ -71,12 +71,9 @@ export const useVillageFStore = defineStore('villageF', () => {
     }
   }
   function trackWin(zoneId: string) {
-    if (useAnomalyStore().active && bottle.value < VF_BOTTLE_WINS) {
+    // Compté en silence : au bon moment, Merdant vient annoncer la bouteille.
+    if (useAnomalyStore().active && bottle.value < VF_BOTTLE_WINS)
       bottle.value++
-      // La bouteille ne doit pas passer inaperçue au milieu des combats.
-      if (bottle.value === VF_BOTTLE_WINS && !found.value)
-        toast.info(i18n.global.t('stores.villageF.bottle'))
-    }
     count(wins, VF_WINS_NEEDED, zoneId)
   }
   const trackCapture = (zoneId: string) => count(captures, VF_CAPTURES_NEEDED, zoneId)
@@ -99,12 +96,14 @@ export const useVillageFStore = defineStore('villageF', () => {
     bottle.value = 0
     signal.value = false
     landed.value = false
+    sailed.value = false
   }
 
   return {
     bottle,
     signal,
     landed,
+    sailed,
     found,
     arrived,
     tags,

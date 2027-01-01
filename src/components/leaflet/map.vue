@@ -9,6 +9,7 @@ import { computed, onBeforeUnmount, onMounted, ref, toRef, unref, watch } from '
 import { useLeafletMap } from '~/composables/leaflet/useLeafletMap'
 import { useMapMarkers } from '~/composables/leaflet/useMapMarkers'
 import { buildNextStepPath, buildVillagePath, buildZigzagPath, roundPath, useMapPaths } from '~/composables/leaflet/useMapPaths'
+import { VF_POSITION } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -31,7 +32,6 @@ const emit = defineEmits<{
 }>()
 
 /** L'île du Village F, à l'est de la carte. */
-const VF_POSITION: [number, number] = [-124, 158]
 
 const anomaly = useAnomalyStore()
 const { t } = useI18n()
@@ -145,7 +145,7 @@ onMounted(() => {
     : quests.mapQuests.value, next => markers.setQuests(next), { immediate: true })
   map.on('click', () => emit('preview', null))
   // Le Village F n'apparaît sur la carte qu'une fois son signal capté.
-  const vfMarker = new Marker(VF_POSITION, {
+  const vfMarker = new Marker([...VF_POSITION], {
     keyboard: true,
     icon: new DivIcon({
       className: 'vf-marker',
@@ -242,6 +242,16 @@ onMounted(() => {
     fillOpacity: 1,
     interactive: false,
   })
+  const boat = new Marker([0, 0], {
+    interactive: false,
+    zIndexOffset: 1000,
+    icon: new DivIcon({
+      className: 'travel-boat',
+      iconSize: [56, 48],
+      iconAnchor: [28, 36],
+      html: '<svg viewBox="0 0 56 48" aria-hidden="true"><g class="travel-boat__hull" stroke="#15131c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M27 34V6" fill="none"/><path d="M29 8l18 10-18 9z" fill="#c2102c"/><path d="M7 31h42l-7 11H14z" fill="#8a5a34"/></g><path class="travel-boat__wave" d="M2 43q6-5 13 0t13 0 13 0 13 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    }),
+  })
   const ring = new CircleMarker([0, 0], {
     radius: 30,
     color: brandColor(),
@@ -271,9 +281,11 @@ onMounted(() => {
         const local = Math.min(1, Math.max(0, (walked - done) / (len || 1)))
         done += len
         if (!traceLines[i]) {
-          traceLines[i] = drawRoute([], part.kind === 'village'
-            ? 'traceVillage'
-            : 'trace')
+          traceLines[i] = drawRoute([], part.kind === 'sea'
+            ? 'traceSea'
+            : part.kind === 'village'
+              ? 'traceVillage'
+              : 'trace')
         }
         // Same rounded corners as the road underneath; the walk is measured on the raw path.
         let smooth = smoothParts.get(part.points)
@@ -288,9 +300,18 @@ onMounted(() => {
       })
       walker.bringToFront()
     },
-    walker: (point: PathPoint | null) => {
-      if (!point) {
+    walker: (point: PathPoint | null, atSea = false) => {
+      if (!point || atSea)
         walker.remove()
+      if (!point || !atSea)
+        boat.remove()
+      if (!point)
+        return
+      // En mer, le marcheur monte dans sa barque.
+      if (atSea) {
+        boat.setLatLng(point)
+        if (!map.hasLayer(boat))
+          boat.addTo(map)
         return
       }
       walker.setLatLng(point)
@@ -344,6 +365,7 @@ onMounted(() => {
       traceLines.forEach(pair => pair.forEach(l => l.remove()))
       traceLines.length = 0
       walker.remove()
+      boat.remove()
       ring.remove()
       removeCaption()
       lines.value.forEach(l => l.setStyle({ opacity: 1 }))
@@ -412,6 +434,34 @@ onMounted(() => {
 }
 
 /* Zone name shown during a trip (Leaflet tooltip, outside the component's scope). */
+.travel-boat {
+  background: none;
+  border: 0;
+}
+.travel-boat__hull {
+  transform-origin: 28px 40px;
+  animation: travel-boat-roll 1.1s ease-in-out infinite alternate;
+}
+.travel-boat__wave {
+  animation: travel-boat-wave 0.55s ease-in-out infinite alternate;
+}
+@keyframes travel-boat-roll {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes travel-boat-wave {
+  to {
+    transform: translateX(4px);
+  }
+}
+html.reduce-motion .travel-boat__hull,
+html.reduce-motion .travel-boat__wave {
+  animation: none;
+}
 .leaflet-tooltip.travel-cap {
   padding: 2px 9px;
   border: 0;

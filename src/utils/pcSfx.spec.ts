@@ -56,6 +56,8 @@ const kinds = [
   'bjLose',
   'stepA',
   'stepB',
+  'boatHorn',
+  'boatStroke',
 ] as const
 
 /** A context that accepts every call, to check each recipe runs to the end. */

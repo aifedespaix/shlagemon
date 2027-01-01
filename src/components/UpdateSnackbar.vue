@@ -38,7 +38,7 @@ onBeforeUnmount(() => clearInterval(timer))
 const safeMoment = computed(() => props.onHome || (
   !arena.inBattle
   && panel.current !== 'trainerBattle'
-  && !isActivityPanel(panel.current)
+  && !isActivityPanel(panel.current) && panel.current !== 'villageF'
   && !dialog.isDialogVisible
   && !travel.active
 ))

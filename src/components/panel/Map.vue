@@ -143,7 +143,12 @@ function onSelect(id: ZoneId) {
 }
 
 /** During a trip the map starts from the zone left behind, not from the one already reached. */
-const focusId = computed(() => (travel.active ? travel.fromId : null) ?? currentZoneId.value)
+const focusId = computed(() => {
+  const from = travel.active ? travel.fromId : null
+  return from && from !== 'village-f'
+    ? from
+    : currentZoneId.value
+})
 
 onMounted(() => {
   mapRef.value?.centerOn(focusId.value)

@@ -5,7 +5,7 @@ import { appeaux } from './appeaux'
 import { fetishSock } from './items/wearables/fetishSock'
 import { tierceTicket } from './items/wearables/tierceTicket'
 import { walkieTalkie } from './items/wearables/walkieTalkie'
-import { VF_BOTTLE_WINS, VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfWildZone } from './villageF'
+import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfWildZone } from './villageF'
 import { zonesData } from './zones'
 
 /**
@@ -40,6 +40,8 @@ export interface QuestSeries {
   anomaly?: boolean
   /** Ne se propose qu'une fois le joueur arrivé au Village F. */
   island?: boolean
+  /** Ne se propose qu'une fois la bouteille repêchée : rien ne l'annonce avant. */
+  bottle?: boolean
   /** Objet unique remis avec la dernière étape. */
   prize?: string
 }
@@ -69,10 +71,9 @@ function secret(...args: Parameters<typeof series>): QuestSeries {
   }
 }
 
-/** Trouver l'île : la bouteille à la mer, le signal, la traversée. */
+/** Trouver l'île, une fois la bouteille repêchée : le signal, puis la traversée. */
 const island: QuestSeries = {
   ...series('vfile', 'prof-merdant', 1, [
-    ['vfbottle', VF_BOTTLE_WINS],
     [
       'vfsignal',
       1,
@@ -85,6 +86,7 @@ const island: QuestSeries = {
     ],
   ], 'i-mdi:island'),
   anomaly: true,
+  bottle: true,
 }
 
 /** Une zone à reprendre : l'émission, les objectifs sur la carte, puis l'infiltration. */
