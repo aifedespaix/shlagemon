@@ -1,6 +1,8 @@
 fr:
-  evolution: 'Évolution :'
-  level: lvl {n}
+  from: Vient de
+  into: Évolue en
+  level: niv. {n}
 en:
-  evolution: 'Evolution:'
+  from: Evolves from
+  into: Evolves into
   level: lvl {n}

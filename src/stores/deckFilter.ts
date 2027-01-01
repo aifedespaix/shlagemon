@@ -1,19 +1,17 @@
 import { defineStore } from 'pinia'
 
-export type DeckSort = 'name' | 'type'
+export type DeckSort = 'number' | 'name' | 'type'
 
 export const useDeckFilterStore = defineStore('deckFilter', () => {
   const search = ref('')
-  const sortBy = ref<DeckSort>('name')
-  const sortAsc = ref(true)
+  const sortBy = ref<DeckSort>('number')
 
   function reset() {
     search.value = ''
-    sortBy.value = 'name'
-    sortAsc.value = true
+    sortBy.value = 'number'
   }
 
-  return { search, sortBy, sortAsc, reset }
+  return { search, sortBy, reset }
 }, {
   persist: true,
 })

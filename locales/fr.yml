@@ -510,12 +510,33 @@ components:
   deck:
     Detail:
       evolution: 'Évolution :'
-      level: lvl {n}
+      level: niv. {n}
+      from: Vient de
+      into: Évolue en
     List:
       search: Rechercher
       sort:
         name: Nom
         type: Type
+    Pokedex:
+      title: Shlagédex
+      typeChart: Table des types
+      random: Un Shlagémon au hasard
+      previous: Précédent
+      next: Suivant
+      back10: Reculer de 10
+      forward10: Avancer de 10
+      card: Voir la fiche
+      search: Rechercher
+      sortBy: 'Trier : {sort}'
+      sort:
+        number: N°
+        name: A à Z
+        type: Type
+      number: N° {n}
+      types: Filtrer par type
+      empty: Aucun Shlagémon ici, même pas un qui pue.
+      reset: Tout revoir
   dialog:
     AnotherShlagemonDialog:
       steps:

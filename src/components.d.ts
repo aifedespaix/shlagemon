@@ -125,7 +125,7 @@ declare module 'vue' {
     CroaButton: typeof import('./components/croa/Button.vue')['default']
     CroaSettingsModal: typeof import('./components/croa/SettingsModal.vue')['default']
     DeckDetail: typeof import('./components/deck/Detail.vue')['default']
-    DeckList: typeof import('./components/deck/List.vue')['default']
+    DeckPokedex: typeof import('./components/deck/Pokedex.vue')['default']
     DeveloperSettingsModal: typeof import('./components/developer/SettingsModal.vue')['default']
     DialogAnotherShlagemonDialog: typeof import('./components/dialog/AnotherShlagemonDialog.vue')['default']
     DialogAttackPotionDialog: typeof import('./components/dialog/AttackPotionDialog.vue')['default']

@@ -1,0 +1,38 @@
+fr:
+  title: Shlagédex
+  typeChart: Table des types
+  random: Un Shlagémon au hasard
+  previous: Précédent
+  next: Suivant
+  back10: Reculer de 10
+  forward10: Avancer de 10
+  card: Voir la fiche
+  search: Rechercher
+  sortBy: 'Trier : {sort}'
+  sort:
+    number: N°
+    name: A à Z
+    type: Type
+  number: N° {n}
+  types: Filtrer par type
+  empty: Aucun Shlagémon ici, même pas un qui pue.
+  reset: Tout revoir
+en:
+  title: Shlagedex
+  typeChart: Type chart
+  random: A random Shlagemon
+  previous: Previous
+  next: Next
+  back10: Back 10
+  forward10: Forward 10
+  card: See the entry
+  search: Search
+  sortBy: 'Sort: {sort}'
+  sort:
+    number: No.
+    name: A to Z
+    type: Type
+  number: No. {n}
+  types: Filter by type
+  empty: No Shlagemon here, not even a smelly one.
+  reset: Show all

@@ -507,11 +507,32 @@ components:
     Detail:
       evolution: 'Evolution:'
       level: lvl {n}
+      from: Evolves from
+      into: Evolves into
     List:
       search: Search
       sort:
         name: Name
         type: Type
+    Pokedex:
+      title: Shlagedex
+      typeChart: Type chart
+      random: A random Shlagemon
+      previous: Previous
+      next: Next
+      back10: Back 10
+      forward10: Forward 10
+      card: See the entry
+      search: Search
+      sortBy: 'Sort: {sort}'
+      sort:
+        number: No.
+        name: A to Z
+        type: Type
+      number: No. {n}
+      types: Filter by type
+      empty: No Shlagemon here, not even a smelly one.
+      reset: Show all
   dialog:
     AnotherShlagemonDialog:
       steps:

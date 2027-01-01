@@ -1,45 +1,72 @@
 <script setup lang="ts">
-import type { BaseShlagemon } from '~/type/shlagemon'
+import type { BaseShlagemon, ShlagemonEvolution } from '~/type'
+import { allShlagemons } from '~/data/shlagemons'
 
-const props = defineProps<{ mon: BaseShlagemon | null }>()
+/** Fiche d'une espèce : description et lignée (écran droit du Shlagédex, ou modale sur mobile). */
+const props = defineProps<{ mon: BaseShlagemon }>()
 const emit = defineEmits<{
   (e: 'openMon', mon: BaseShlagemon): void
 }>()
 const { t } = useI18n()
+
+function evolutionsOf(mon: BaseShlagemon): ShlagemonEvolution[] {
+  return mon.evolutions ?? (mon.evolution
+    ? [mon.evolution]
+    : [])
+}
+
+const parents = computed(() => allShlagemons.filter(m =>
+  evolutionsOf(m).some(e => e.base.id === props.mon.id),
+))
+const children = computed(() => evolutionsOf(props.mon))
+
+function condition(evolution: ShlagemonEvolution) {
+  const { condition } = evolution
+  return condition.type === 'lvl'
+    ? t('components.deck.Detail.level', { n: condition.value })
+    : t(condition.value.name)
+}
 </script>
 
 <template>
-  <div v-if="props.mon" class="max-w-xl w-full flex flex-col gap-2">
-    <h2 class="text-center text-lg font-bold">
-      {{ t(props.mon.name) }}
-    </h2>
-    <div class="mx-auto h-40 w-full">
-      <ShlagemonImage :id="props.mon.id" :alt="t(props.mon.name)" class="h-full w-full object-contain" />
+  <div class="flex flex-col gap-2 text-sm">
+    <p>{{ t(props.mon.description) }}</p>
+    <div v-if="parents.length" class="flex flex-wrap items-center gap-2">
+      <span class="font-bold">{{ t('components.deck.Detail.from') }}</span>
+      <button
+        v-for="parent in parents"
+        :key="parent.id"
+        type="button"
+        class="dex-link"
+        @click="emit('openMon', parent)"
+      >
+        {{ t(parent.name) }}
+      </button>
     </div>
-    <div class="flex justify-center gap-1">
-      <ShlagemonType
-        v-for="typeItem in props.mon.types"
-        :key="typeItem.id"
-        :value="typeItem"
-        open-on-click
-      />
-    </div>
-    <p class="tiny-scrollbar max-h-40 overflow-auto text-sm italic">
-      {{ t(props.mon.description) }}
-    </p>
-    <div v-if="props.mon.evolution" class="flex flex-col items-center text-sm font-medium">
-      <span>{{ t('components.deck.Detail.evolution') }}</span>
-      <div class="mt-1 flex items-center gap-1">
-        <UiButton variant="outline" @click="emit('openMon', props.mon.evolution.base)">
-          {{ t(props.mon.evolution.base.name) }}
-        </UiButton>
-        <span v-if="props.mon.evolution.condition.type === 'lvl'">
-          - {{ t('components.deck.Detail.level', { n: props.mon.evolution.condition.value }) }}
-        </span>
-        <span v-else>
-          - {{ t(props.mon.evolution.condition.value.name) }}
-        </span>
-      </div>
+    <div v-if="children.length" class="flex flex-wrap items-center gap-2">
+      <span class="font-bold">{{ t('components.deck.Detail.into') }}</span>
+      <button
+        v-for="child in children"
+        :key="child.base.id"
+        type="button"
+        class="dex-link"
+        @click="emit('openMon', child.base)"
+      >
+        {{ t(child.base.name) }} <span class="opacity-70">· {{ condition(child) }}</span>
+      </button>
     </div>
   </div>
 </template>
+
+<style scoped>
+.dex-link {
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+.dex-link:hover {
+  background: rgb(148 163 184 / 0.2);
+}
+</style>
