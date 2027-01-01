@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import type { Marker } from 'leaflet'
+import type { Occupation } from '~/data/villageOccupation'
 import type { VillagePOI, VillageZone } from '~/type'
 import { render } from 'vue'
 import { useLeafletMap } from '~/composables/leaflet/useLeafletMap'
+import { useLeafletMarker } from '~/composables/leaflet/useLeafletMarker'
 import { usePoiMarkers } from '~/composables/leaflet/usePoiMarkers'
+import { OCCUPATION_POSTERS } from '~/data/villageOccupation'
 
 /**
  * Interactive Leaflet map displaying points of interest for a village.
@@ -44,9 +48,12 @@ import { usePoiMarkers } from '~/composables/leaflet/usePoiMarkers'
 const props = defineProps<{
   readonly village: VillageZone
   readonly activePoiId?: string | null
+  /** Village occupé : fascistes et affiches posés sur la carte. */
+  readonly occupation?: Occupation
 }>()
 const emit = defineEmits<{
   (e: 'select', poi: VillagePOI): void
+  (e: 'thug', id: string): void
 }>()
 
 const { mapRef, map, setTileLayer } = useLeafletMap({
@@ -59,6 +66,7 @@ const { mapRef, map, setTileLayer } = useLeafletMap({
   },
 })
 const slots = useSlots()
+const { t } = useI18n()
 
 onMounted(() => {
   const leaflet = map.value!
@@ -105,6 +113,39 @@ onMounted(() => {
     },
     { immediate: true },
   )
+
+  let occupiers: Marker[] = []
+  const clearOccupiers = () => {
+    occupiers.forEach(m => m.remove())
+    occupiers = []
+  }
+  watch(() => props.occupation, (occupation) => {
+    clearOccupiers()
+    if (!occupation)
+      return
+    occupation.posters.forEach((at, i) => {
+      const key = `data.villageOccupation.poster.${OCCUPATION_POSTERS[i % OCCUPATION_POSTERS.length]}.title`
+      occupiers.push(useLeafletMarker({
+        map: leaflet,
+        position: at,
+        html: `<div class="vo-poster">${t(key)}</div>`,
+        size: 84,
+      }))
+    })
+    occupation.thugs.forEach((thug) => {
+      const marker = useLeafletMarker({
+        map: leaflet,
+        position: thug.at,
+        html: `<img class="vo-thug" src="/characters/${thug.id}/${thug.id}.webp" alt="">`,
+        size: 56,
+        interactive: true,
+        title: thug.name,
+      })
+      marker.on('click', () => emit('thug', thug.id))
+      occupiers.push(marker)
+    })
+  }, { immediate: true })
+  onUnmounted(clearOccupiers)
 })
 
 function getTarget() {
@@ -115,8 +156,6 @@ function getTarget() {
   }
   return props.village.map.center
 }
-
-const { t } = useI18n()
 </script>
 
 <template>
@@ -125,3 +164,27 @@ const { t } = useI18n()
     <div ref="mapRef" class="h-full w-full" :aria-label="t('components.village.Map.ariaLabel')" />
   </div>
 </template>
+
+<style>
+.vo-thug {
+  width: 100%;
+  height: 100%;
+  border: 3px solid #b3121f;
+  border-radius: 9999px;
+  background: #fff7e6;
+  object-fit: contain;
+}
+.vo-poster {
+  padding: 0.25rem;
+  border: 2px solid #15131c;
+  background: #b3121f;
+  color: #fff7e6;
+  font:
+    400 0.75rem/1.05 'Shlag Poster',
+    Impact,
+    sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: -4deg;
+}
+</style>

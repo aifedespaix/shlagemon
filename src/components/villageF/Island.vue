@@ -77,6 +77,18 @@ const stepIndex = computed(() => {
     : i
 })
 
+/** L'affiche du village : elle s'ouvre seule la première fois qu'on le vise. */
+const board = ref(false)
+const paused = inject('vf-paused', ref(false))
+watch([target, paused], () => {
+  if (!vf.briefed[target.value] && !vf.raid[target.value] && !paused.value)
+    board.value = true
+}, { immediate: true })
+watch(board, (open) => {
+  if (!open)
+    vf.briefed = { ...vf.briefed, [target.value]: true }
+})
+
 /** Refus d'un lieu : Ondejeune le dit à la place de l'objectif, quelques secondes. */
 const refusal = ref('')
 const shaken = ref<PlaceId | ''>('')
@@ -252,6 +264,9 @@ function act() {
         <span class="town__name">{{ town.name }}</span>
         <span class="town__short">{{ town.short }}</span>
       </button>
+      <button v-tooltip="t(`${k}.board`)" type="button" class="town town--board" :aria-label="t(`${k}.board`)" data-test="vf-board" @click="board = true">
+        <span class="i-mdi:bulletin-board" aria-hidden="true" />
+      </button>
     </div>
 
     <div class="land">
@@ -328,6 +343,7 @@ function act() {
         {{ t(`${k}.go.${step}`) }}
       </UiButton>
     </div>
+    <VillageFBoard v-model="board" :mission="target" />
   </div>
 </template>
 
@@ -380,6 +396,12 @@ function act() {
   font-size: 0.8125rem;
   font-weight: 800;
   cursor: pointer;
+}
+.town--board {
+  flex: 0 0 2.75rem;
+}
+.town--board > span:first-child {
+  color: var(--ink);
 }
 .town > span:first-child {
   flex: none;

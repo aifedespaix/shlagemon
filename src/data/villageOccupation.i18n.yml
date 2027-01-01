@@ -1,0 +1,48 @@
+fr:
+  banner: Village occupé
+  free: Libérer
+  poster:
+    clean:
+      title: Une Paume propre, c’est une Paume sans toi
+      sign: 'Signé : la team (Marine a validé)'
+    chief:
+      title: Le chef a toujours raison
+      sign: Surtout quand il se trompe
+    level:
+      title: Les bas niveaux, dehors
+      sign: Le chef est niveau 4
+    before:
+      title: C’était mieux avant
+      sign: Avant quoi ? On y travaille
+  thug:
+    pascal-proute: On est en direct ! Un dresseur sans brassard ! Coupez-lui le micro. Et la pub !
+    thais-descufion: 'Rentre à la maison, une vraie Paume reste au foyer. Ma formation est à 97 € par mois.'
+    eric-zemmerde: Ton Shlagédex est un faux. Il manque des pages. Les miennes.
+  arena:
+    intro: 'Salut la team ! Regardez le touriste et ses bêtes de gouttière. Si tu gagnes, tu captureras jusqu’au niveau {levelCap}. Tu gagneras pas, Marine l’a dit.'
+    back: 'Encore toi ? Je filme, la team adore les losers. Jusqu’au niveau {levelCap}, tu dis ? Abonne-toi d’abord.'
+    challenge: 'Un défi ? J’ai un programme pour ça. Il est en cours de chargement. En attendant, t’es nul.'
+en:
+  banner: Village under occupation
+  free: Free it
+  poster:
+    clean:
+      title: A clean Paume is a Paume without you
+      sign: 'Signed: the team (Marine approved)'
+    chief:
+      title: The chief is always right
+      sign: Especially when he is wrong
+    level:
+      title: Low levels, get out
+      sign: The chief is level 4
+    before:
+      title: It was better before
+      sign: Before what? We are working on it
+  thug:
+    pascal-proute: 'We are live! A trainer without an armband! Cut their mic. And now, adverts!'
+    thais-descufion: 'Go home, a real Paume stays by the stove. My course is 97 € a month.'
+    eric-zemmerde: Your Shlagédex is a forgery. There are pages missing. Mine.
+  arena:
+    intro: 'Hey team! Look at this tourist and their alley critters. Win and you could catch up to level {levelCap}. You will not win, Marine said so.'
+    back: 'You again? I am filming, the team loves losers. Up to level {levelCap}, you say? Subscribe first.'
+    challenge: 'A challenge? I have a plan for that. It is still loading. Meanwhile, you are rubbish.'

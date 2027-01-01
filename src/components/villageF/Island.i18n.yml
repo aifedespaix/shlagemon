@@ -1,5 +1,6 @@
 fr:
   towns: Village à reprendre
+  board: L’affiche du village
   guards: '{n} gardes au raid'
   guardsChange: 'Raid : {before} → {after} gardes'
   tags: 'Gardes ralentis : {n}/{max}'
@@ -32,6 +33,7 @@ fr:
     freed: Ce village est déjà repris. Plus rien à préparer.
 en:
   towns: Village to take back
+  board: Village notice board
   guards: '{n} guards on the raid'
   guardsChange: 'Raid: {before} → {after} guards'
   tags: 'Guards slowed: {n}/{max}'

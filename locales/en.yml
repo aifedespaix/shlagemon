@@ -1665,6 +1665,7 @@ components:
         priceDesc: Price, high to low
         name: Name
       hideLowerShort: Hide lower
+      freed: 'Village freed: 20% off everything'
     Village:
       exit: Leave the village
       back: Back to {zone}
@@ -3350,6 +3351,7 @@ components:
       palombiereHint: Éric Zemmerde's sorting post
       rematch: Rematch against {label}
       rematchHint: A team at your level and rarity
+      arenaOccupiedHint: 'Occupied: {name} is waiting'
     Map:
       ariaLabel: Village map
     Progress:
@@ -8114,6 +8116,24 @@ components:
         radio: Listen to their radio first. Nobody lands blind.
         boat: 'Not yet. At {zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches.'
         freed: This village is already free. Nothing left to prepare.
+      board: Village notice board
+    Board:
+      story:
+        paume: Bavardella took the arena, Proute is yelling in the square and posters sprout on every wall. The village “chose” this, apparently.
+        boule: The fascists hold the yard of Sux-Mais-Bouls and count everything that goes by, balls included. Nobody gets in without an armband.
+      todo: Your mission
+      step:
+        radio: Listen to their radio
+        ground: '{zone}: {wins}/{winsMax} fights, {caps}/{capsMax} catches'
+        raid: Sneak into the yard (the raid)
+      bonus: 'Optional: the border and the wall make the raid easier.'
+      after: After the raid
+      reward:
+        clean: Not one fascist or poster left in the village
+        arena: Professor Merdant gets the arena back
+        shop: 'Village shop: 20% off, for good'
+        flag: Your flag goes up in Village F
+      ok: Got it
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -14306,6 +14326,30 @@ data:
     decor-lavalamp: 'Bedroom: lava lamp'
     decor-slot: 'Bedroom: slot machine'
     decor-jacuzzi: 'Bedroom: hot tub'
+  villageOccupation:
+    banner: Village under occupation
+    free: Free it
+    poster:
+      clean:
+        title: A clean Paume is a Paume without you
+        sign: 'Signed: the team (Marine approved)'
+      chief:
+        title: The chief is always right
+        sign: Especially when he is wrong
+      level:
+        title: Low levels, get out
+        sign: The chief is level 4
+      before:
+        title: It was better before
+        sign: Before what? We are working on it
+    thug:
+      pascal-proute: We are live! A trainer without an armband! Cut their mic. And now, adverts!
+      thais-descufion: Go home, a real Paume stays by the stove. My course is 97 € a month.
+      eric-zemmerde: Your Shlagédex is a forgery. There are pages missing. Mine.
+    arena:
+      intro: Hey team! Look at this tourist and their alley critters. Win and you could catch up to level {levelCap}. You will not win, Marine said so.
+      back: You again? I am filming, the team loves losers. Up to level {levelCap}, you say? Subscribe first.
+      challenge: A challenge? I have a plan for that. It is still loading. Meanwhile, you are rubbish.
 layouts:
   NotFound:
     not-found: Page not found

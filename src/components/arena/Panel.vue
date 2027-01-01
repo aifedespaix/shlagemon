@@ -331,7 +331,7 @@ onUnmounted(() => {
       <ArenaDuel
         :player="arena.team[arena.currentIndex]"
         :enemy="arena.enemyTeam[arena.currentIndex]"
-        :trainer="arena.arenaData?.character"
+        :trainer="arena.keeper"
         :last-enemy="arena.currentIndex >= arena.enemyTeam.length - 1"
         @end="onDuelEnd"
       >
