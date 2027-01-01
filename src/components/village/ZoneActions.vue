@@ -269,7 +269,7 @@ function openLaboratory() {
         tone="red"
         icon="i-mdi:sword-cross"
         :label="arenaCompleted ? t('components.village.ZoneActions.challenge') : t('components.village.ZoneActions.arena')"
-        :hint="occupation ? t('components.village.ZoneActions.arenaOccupiedHint', { name: occupation.keeper.name }) : arenaCompleted ? t('components.village.ZoneActions.challengeHint', { n: Math.min(3, progress.getChallengeCleared(zone.current.id)) }) : t('components.village.ZoneActions.arenaHint')"
+        :hint="occupation?.arena ? t('components.village.ZoneActions.arenaOccupiedHint', { name: occupation.chief.name }) : arenaCompleted ? t('components.village.ZoneActions.challengeHint', { n: Math.min(3, progress.getChallengeCleared(zone.current.id)) }) : t('components.village.ZoneActions.arenaHint')"
         :disabled="arena.inBattle"
         @click="openArena"
       />
@@ -415,7 +415,7 @@ function openLaboratory() {
     </div>
     <!-- Un mur d'affiches, collé sous les lieux du village occupé. -->
     <div v-if="occupation" class="grid grid-cols-3 gap-2 px-1 py-2" aria-hidden="true">
-      <VillagePoster v-for="poster in OCCUPATION_POSTERS.slice(1)" :key="poster" :poster="poster" />
+      <VillagePoster v-for="poster in OCCUPATION_POSTERS.slice(1)" :key="poster" :poster="poster" :town="t(`components.panel.VillageF.tab.${occupation.mission}`)" />
     </div>
     <EggMonsModal />
   </div>

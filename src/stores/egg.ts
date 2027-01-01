@@ -10,6 +10,7 @@ import { useQuestsStore } from '~/stores/quests'
 import { generateRarity } from '~/utils/dexFactory'
 import { hatchDurationForRarity, INCUBATOR_SLOTS } from '~/utils/egg'
 import { eggSerializer } from '~/utils/egg-serialize'
+import { liberationFactor } from '~/utils/liberation'
 import { travelAction } from '~/utils/notificationActions'
 import { pickRandom } from '~/utils/spawn'
 
@@ -101,7 +102,7 @@ export const useEggStore = defineStore('egg', () => {
     }
 
     const rarity = clampRarity(forcedRarity ?? generateRarity(100))
-    const duration = hatchDurationForRarity(rarity)
+    const duration = Math.round(hatchDurationForRarity(rarity) * liberationFactor('eggs'))
     const startedAt = Date.now()
     const id = startedAt + Math.random()
 

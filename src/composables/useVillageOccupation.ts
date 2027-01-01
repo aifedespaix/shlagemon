@@ -1,4 +1,5 @@
-import { FREED_DISCOUNT, occupations } from '~/data/villageOccupation'
+import { occupations } from '~/data/villageOccupation'
+import { liberationFactor } from '~/utils/liberation'
 
 /** Ce que l'anomalie, puis le raid, font au village où l'on se trouve. */
 export function useVillageOccupation() {
@@ -17,10 +18,18 @@ export function useVillageOccupation() {
   /** Le prix en boutique : un village libéré fait une remise sur les Shlagidolars. */
   function priceOf(item: { price?: number, currency?: string }) {
     const price = item.price ?? 0
-    if (!freed.value || (item.currency && item.currency !== 'shlagidolar'))
+    // La remise ne vaut que dans la boutique du village qui l'offre.
+    if (!freed.value || here.value!.reward !== 'shop' || (item.currency && item.currency !== 'shlagidolar'))
       return price
-    return Math.ceil(price * (1 - FREED_DISCOUNT))
+    return Math.ceil(price * liberationFactor('shop'))
   }
 
-  return { occupation, freed, priceOf }
+  const discounted = computed(() => freed.value && here.value!.reward === 'shop')
+
+  return {
+    occupation,
+    freed,
+    discounted,
+    priceOf,
+  }
 }

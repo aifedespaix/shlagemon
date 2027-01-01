@@ -16,6 +16,7 @@ import { CUCK_RING_ID, cuckMoneyReward } from '~/utils/cuckRing'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
 import { FACH_HOUR_SHINY_CHANCE, FACH_HOUR_SPAWN_SHARE, FACH_HOUR_ULTRA_FACTOR, fachHourType, isFachHour } from '~/utils/fachHour'
 import { itemPerk } from '~/utils/itemPerks'
+import { liberationFactor } from '~/utils/liberation'
 import { pickByAlphabet } from '~/utils/spawn'
 import { makeUltra, ultraChance } from '~/utils/ultra'
 import { WEATHER_SPAWN_SHARE } from '~/utils/weather'
@@ -228,7 +229,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
       zone.rewardMultiplier,
       dex.activeShlagemon?.heldItemId === CUCK_RING_ID,
       bar.drunkLevel,
-    ) * festival.bonus('dollars') * comboFactor(mix, 'money') * (1 + itemPerk(dex.activeShlagemon?.heldItemId, 'dollars') / 100)), { source: 'combat' })
+    ) * festival.bonus('dollars') * comboFactor(mix, 'money') * (1 + itemPerk(dex.activeShlagemon?.heldItemId, 'dollars') / 100) * liberationFactor('dollars')), { source: 'combat' })
     // Objet de Noël : de temps en temps, la victoire laisse un cadeau.
     if (Math.random() * 100 < itemPerk(dex.activeShlagemon?.heldItemId, 'loot'))
       useLootBoxStore().grant('normal', 'event')
@@ -239,19 +240,19 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
       fachHour: anomaly.active && isFachHour(defeated),
     })
     const shlagpur = anomaly.active
-      ? shlagpurForKill(defeated.lvl, defeated.rarity, resistance.shlagpurPct, isFachHour(defeated), !!defeated.isUltra, resistance.masteryFactor)
+      ? Math.round(shlagpurForKill(defeated.lvl, defeated.rarity, resistance.shlagpurPct, isFachHour(defeated), !!defeated.isUltra, resistance.masteryFactor) * liberationFactor('shlagpur'))
       : 0
     if (shlagpur > 0)
       game.addShlagpur(shlagpur)
     feedback.pushReward(
       game.shlagidolar - coinsBefore,
       dex.activeShlagemon
-        ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp') * comboXp * throws.xpFactor(defeated.id))), defeated.lvl)
+        ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp') * comboXp * throws.xpFactor(defeated.id) * liberationFactor('xp'))), defeated.lvl)
         : 0,
       shlagpur,
     )
     if (dex.activeShlagemon) {
-      const xp = Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp') * comboXp * throws.xpFactor(defeated.id))
+      const xp = Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp') * comboXp * throws.xpFactor(defeated.id) * liberationFactor('xp'))
       await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, defeated.lvl)
       await multiExp.distribute(xp, defeated.lvl)
     }

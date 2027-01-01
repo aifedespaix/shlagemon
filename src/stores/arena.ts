@@ -54,7 +54,7 @@ export const useArenaStore = defineStore('arena', () => {
     const occupation = Object.values(occupations).find(o => o.arena === arenaData.value?.id)
     if (!occupation || !useAnomalyStore().active || useVillageFStore().raid[occupation.mission])
       return undefined
-    return occupation.keeper
+    return occupation.chief
   })
   /** Qui tient l'arène : le professeur, ou l'occupant. */
   const keeper = computed(() => occupier.value ?? arenaData.value?.character)

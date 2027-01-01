@@ -2,13 +2,13 @@
 import type { OCCUPATION_POSTERS } from '~/data/villageOccupation'
 
 /** Une affiche de propagande. */
-defineProps<{ poster: typeof OCCUPATION_POSTERS[number] }>()
+defineProps<{ poster: typeof OCCUPATION_POSTERS[number], town: string }>()
 const { t } = useI18n()
 </script>
 
 <template>
   <div class="poster">
-    <b>{{ t(`data.villageOccupation.poster.${poster}.title`) }}</b>
+    <b>{{ t(`data.villageOccupation.poster.${poster}.title`, { town }) }}</b>
     <small>{{ t(`data.villageOccupation.poster.${poster}.sign`) }}</small>
   </div>
 </template>

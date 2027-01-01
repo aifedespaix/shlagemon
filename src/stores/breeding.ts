@@ -7,6 +7,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
 import { BREEDING_DURATION_MS, breedingCost } from '~/utils/breeding'
+import { liberationFactor } from '~/utils/liberation'
 import { travelAction } from '~/utils/notificationActions'
 import { findRootAncestorId } from '~/utils/shlagemon-ancestor'
 import { useEggBoxStore } from './eggBox'
@@ -53,7 +54,7 @@ export const useBreedingStore = defineStore('breeding', () => {
 
   /** Prix d'un élevage pour une rareté, selon la meilleure zone débloquée. */
   function costFor(rarity: number): number {
-    return breedingCost(rarity, wildLevel.highestWildLevel)
+    return Math.ceil(breedingCost(rarity, wildLevel.highestWildLevel) * liberationFactor('breeding'))
   }
 
   /** Un Shlagémon peut être confié si aucun élevage de son type d'œuf n'est en cours. */

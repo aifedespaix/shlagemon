@@ -146,6 +146,8 @@ export const useQuests = createSharedComposable(() => {
       extra[`vfradio:${id}`] = () => Number(!!vf.radio[id])
       extra[`vfwins:${id}`] = () => vf.wins[id] ?? 0
       extra[`vfcaps:${id}`] = () => vf.captures[id] ?? 0
+      extra[`vftags:${id}`] = () => vf.tags[id] ?? 0
+      extra[`vfcustoms:${id}`] = () => Number(vf.customs[id] !== undefined)
       extra[`vfraid:${id}`] = () => Number(!!vf.raid[id])
     }
     const out: Record<string, number> = {}

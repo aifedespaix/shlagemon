@@ -7,6 +7,7 @@ import { useLeafletMap } from '~/composables/leaflet/useLeafletMap'
 import { useLeafletMarker } from '~/composables/leaflet/useLeafletMarker'
 import { usePoiMarkers } from '~/composables/leaflet/usePoiMarkers'
 import { OCCUPATION_POSTERS } from '~/data/villageOccupation'
+import { occupationSpots } from '~/utils/occupationSpots'
 
 /**
  * Interactive Leaflet map displaying points of interest for a village.
@@ -123,20 +124,26 @@ onMounted(() => {
     clearOccupiers()
     if (!occupation)
       return
-    occupation.posters.forEach((at, i) => {
-      const key = `data.villageOccupation.poster.${OCCUPATION_POSTERS[i % OCCUPATION_POSTERS.length]}.title`
+    const spots = occupationSpots(props.village)
+    const town = t(`components.panel.VillageF.tab.${occupation.mission}`)
+    spots.posters.forEach((at, i) => {
+      const key = `data.villageOccupation.poster.${OCCUPATION_POSTERS[i]}.title`
       occupiers.push(useLeafletMarker({
         map: leaflet,
         position: at,
-        html: `<div class="vo-poster">${t(key)}</div>`,
+        html: `<div class="vo-poster">${t(key, { town })}</div>`,
         size: 84,
       }))
     })
-    occupation.thugs.forEach((thug) => {
+    ;[occupation.chief, ...occupation.thugs].forEach((thug, i) => {
+      if (!spots.thugs[i])
+        return
       const marker = useLeafletMarker({
         map: leaflet,
-        position: thug.at,
-        html: `<img class="vo-thug" src="/characters/${thug.id}/${thug.id}.webp" alt="">`,
+        position: spots.thugs[i],
+        html: thug.icon
+          ? `<span class="vo-thug ${thug.icon}"></span>`
+          : `<img class="vo-thug" src="/characters/${thug.id}/${thug.id}.webp" alt="">`,
         size: 56,
         interactive: true,
         title: thug.name,

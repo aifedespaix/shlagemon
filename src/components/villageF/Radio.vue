@@ -46,6 +46,46 @@ const SETUPS: Record<VfMissionId | 'signal', { time: number, drift: number, deco
     jam: true,
     pitch: 84,
   },
+  veaux: {
+    time: 55,
+    drift: 12,
+    decoys: 1,
+    faint: false,
+    jam: false,
+    pitch: 125,
+  },
+  caca: {
+    time: 55,
+    drift: 16,
+    decoys: 2,
+    faint: false,
+    jam: true,
+    pitch: 98,
+  },
+  cassos: {
+    time: 60,
+    drift: 18,
+    decoys: 2,
+    faint: true,
+    jam: false,
+    pitch: 92,
+  },
+  clito: {
+    time: 60,
+    drift: 20,
+    decoys: 3,
+    faint: true,
+    jam: true,
+    pitch: 78,
+  },
+  giga: {
+    time: 70,
+    drift: 22,
+    decoys: 3,
+    faint: true,
+    jam: true,
+    pitch: 64,
+  },
 }
 const setup = SETUPS[props.mission]
 

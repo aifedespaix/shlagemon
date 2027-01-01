@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
-import { VF_CAPTURES_NEEDED, VF_MISSIONS, VF_WINS_NEEDED, vfWildZone } from '~/data/villageF'
+import { VF_MISSIONS, vfWildZone } from '~/data/villageF'
 import { occupations } from '~/data/villageOccupation'
 import { zonesData } from '~/data/zones'
 
@@ -13,42 +13,15 @@ const open = defineModel<boolean>({ required: true })
 
 const k = 'components.villageF.Board'
 const { t } = useI18n()
-const vf = useVillageFStore()
 
 const village = computed(() => VF_MISSIONS.find(m => m.id === props.mission)!.village)
 const town = computed(() => t(zonesData.find(z => z.id === village.value)!.name))
 const zone = computed(() => t(zonesData.find(z => z.id === vfWildZone(props.mission, zonesData))!.name))
-const occupied = computed(() => !!occupations[village.value])
-
-const steps = computed(() => {
-  const id = props.mission
-  const freed = !!vf.raid[id]
-  const wins = vf.wins[id] ?? 0
-  const captures = vf.captures[id] ?? 0
-  return [
-    {
-      id: 'radio',
-      done: !!vf.radio[id],
-      text: t(`${k}.step.radio`),
-    },
-    {
-      id: 'ground',
-      done: freed || (wins >= VF_WINS_NEEDED && captures >= VF_CAPTURES_NEEDED),
-      text: t(`${k}.step.ground`, {
-        zone: zone.value,
-        wins: freed ? VF_WINS_NEEDED : wins,
-        winsMax: VF_WINS_NEEDED,
-        caps: freed ? VF_CAPTURES_NEEDED : captures,
-        capsMax: VF_CAPTURES_NEEDED,
-      }),
-    },
-    {
-      id: 'raid',
-      done: freed,
-      text: t(`${k}.step.raid`),
-    },
-  ]
-})
+const occupation = computed(() => occupations[village.value]!)
+const steps = computed(() => vfMissionSteps(props.mission).map(step => ({
+  ...step,
+  text: t(`${k}.step.${step.id}`, { ...step, zone: zone.value }),
+})))
 const current = computed(() => steps.value.find(s => !s.done)?.id)
 </script>
 
@@ -73,7 +46,7 @@ const current = computed(() => steps.value.find(s => !s.done)?.id)
             <span>{{ s.text }}</span>
           </li>
         </ol>
-        <p class="mt-1 text-xs opacity-70">
+        <p v-if="steps.length === 3" class="mt-1 text-xs opacity-70">
           {{ t(`${k}.bonus`) }}
         </p>
       </section>
@@ -82,15 +55,13 @@ const current = computed(() => steps.value.find(s => !s.done)?.id)
         <h3 class="mb-1 text-xs font-bold uppercase opacity-60">
           {{ t(`${k}.after`) }}
         </h3>
-        <ul class="list-disc pl-4">
-          <li v-if="occupied">
-            {{ t(`${k}.reward.clean`) }}
-          </li>
-          <li v-if="occupied">
+        <p class="border border-green-600/50 rounded-lg bg-green-500/10 px-2 py-1.5 font-bold">
+          {{ t(`data.villageOccupation.reward.${occupation.reward}`) }}
+        </p>
+        <ul class="mt-1 list-disc pl-4">
+          <li>{{ t(`${k}.reward.clean`) }}</li>
+          <li v-if="occupation.arena">
             {{ t(`${k}.reward.arena`) }}
-          </li>
-          <li v-if="occupied">
-            {{ t(`${k}.reward.shop`) }}
           </li>
           <li>{{ t(`${k}.reward.flag`) }}</li>
         </ul>
