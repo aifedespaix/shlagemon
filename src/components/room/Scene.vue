@@ -473,4 +473,11 @@ const name = (id: string) => t(`components.room.Scene.items.${id}`)
 :global(html.reduce-motion .art) {
   transition: none;
 }
+:global(html.dark .sign[data-testid='room-name']) {
+  background: #1c1a26;
+  color: #f4efe2;
+}
+:global(html.dark .sign[data-testid='room-name'] small) {
+  color: #b9b4c6;
+}
 </style>

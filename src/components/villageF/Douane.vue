@@ -64,9 +64,6 @@ const over = computed(() => fired.value || n.value + 1 >= SHIFT)
 const dexType = computed(() => t(bases.get(traveller.value!.mon.id)!.types[0].name))
 
 /** Fenêtre basse : le bouton du Dex n'a plus que son icône, donc une infobulle. */
-const root = ref<HTMLElement>()
-const { height } = useElementSize(root)
-const compact = computed(() => height.value <= 448)
 /** Petit écran : la carte s'agrandit au toucher, sur toute la scène. */
 const big = ref(false)
 
@@ -255,7 +252,7 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
 </script>
 
 <template>
-  <div ref="root" class="douane">
+  <div class="douane">
     <!-- Accueil et fin : le même poste, une pancarte par-dessus. -->
     <section v-if="step !== 'play'" class="scene scene--cover">
       <VillageFBorder>
@@ -343,9 +340,9 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
         </button>
 
         <div class="desk" aria-hidden="true" />
-        <button v-if="!verdict" v-tooltip="compact ? t(`${k}.dex`) : ''" type="button" class="tool tool--dex" :aria-pressed="talk === 'dex'" :aria-label="t(`${k}.dex`)" data-test="vf-douane-dex" @click="checkDex">
+        <button v-if="!verdict" type="button" class="tool tool--dex" :aria-pressed="talk === 'dex'" data-test="vf-douane-dex" @click="checkDex">
           <span class="i-mdi:book-open-variant" aria-hidden="true" />
-          <span class="tool__label">{{ t(`${k}.dex`) }}</span>
+          <span class="tool__label">{{ t(`${k}.${talk === 'dex' ? 'dexClose' : 'dex'}`) }}</span>
         </button>
 
         <div :key="`${n}-${turn}`" class="bubble" aria-live="polite">
@@ -608,10 +605,11 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
   border-color: transparent;
   background: none;
 }
+/* Sous le passeport, à sa largeur. */
 .tool--dex {
+  right: 0.5rem;
   bottom: 0.25rem;
-  left: 0.375rem;
-  width: calc(100% - var(--card-w) - 1rem);
+  width: var(--card-w);
   background: #b3123a;
   color: #fff;
 }
@@ -719,7 +717,8 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
   container: card / size;
   position: absolute;
   top: calc(var(--top) + var(--bubble) + 0.25rem);
-  bottom: 0.75rem;
+  /* la place du bouton « Comparer avec le Dex » */
+  bottom: 3rem;
   z-index: 4;
   border: 0;
   background: none;
@@ -738,21 +737,22 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
   z-index: 5;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: flex-end;
   width: calc(100% - var(--card-w) - 1.125rem);
-  bottom: var(--floor);
   cursor: pointer;
   animation: open-dex 0.22s cubic-bezier(0.2, 1.3, 0.4, 1);
 }
 /* côte à côte, à la même taille : la photo et la signature se comparent */
 .scene--dex .slot {
-  justify-content: flex-start;
   width: calc(50% - 0.5625rem);
 }
 .scene--hit .slot--card {
   animation: thud 0.2s linear 0.16s;
 }
 .slot__zoom {
+  display: none;
+}
+.scene--big .tool--dex {
   display: none;
 }
 
@@ -917,13 +917,11 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
   }
   .slot--card {
     top: calc(var(--top) + 0.5rem);
-    justify-content: center;
   }
   .slot--dex {
     left: auto;
     right: calc(var(--card-w) + 1rem);
     top: calc(var(--top) + 0.5rem);
-    bottom: 0.75rem;
     max-width: none;
     width: min(var(--card-w), calc(100% - var(--card-w) - 1.5rem));
   }
@@ -933,10 +931,6 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
   }
   .scene :deep(.border-post) {
     --barrier-w: min(calc(100% - var(--card-w) - 0.5rem), 24rem);
-  }
-  .tool--dex {
-    width: auto;
-    padding: 0 0.75rem;
   }
   .side {
     min-height: 3.5rem;
@@ -971,8 +965,7 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
     --card-w: 64%;
     --barrier-dip: 0.875rem;
   }
-  .desk,
-  .tool__label {
+  .desk {
     display: none;
   }
   .gantry {
@@ -1002,21 +995,18 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
   .tool--restart {
     top: 0.1875rem;
     right: auto;
-    left: 2.9375rem;
+    left: 0.1875rem;
     border-color: var(--ink);
     background: var(--paper);
   }
   .tool--dex {
-    top: 0.1875rem;
-    bottom: auto;
-    left: 0.1875rem;
-    width: 2.5rem;
-    padding: 0;
+    right: 0.25rem;
+    bottom: 0.1875rem;
   }
   .bubble {
     top: 0.1875rem;
     right: 0.25rem;
-    left: 5.75rem;
+    left: 3rem;
     min-height: 3.75rem;
     padding: 0.125rem 0.5rem;
   }
@@ -1033,7 +1023,7 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
     max-height: calc(100% - 4.25rem);
   }
   .slot {
-    bottom: 0.25rem;
+    bottom: 2.875rem;
   }
   .slot--card {
     right: 0.25rem;
@@ -1281,5 +1271,39 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
 :global(html.reduce-motion .douane .mon--out),
 :global(html.reduce-motion .douane .mon--in) {
   visibility: hidden;
+}
+/* Thème sombre : portique, bulles, fiches et boutons s'assombrissent aussi. */
+:global(html.dark .douane .bubble),
+:global(html.dark .douane .notice),
+:global(html.dark .douane .tool),
+:global(html.dark .douane .asks button) {
+  --ink: #e9e2d0;
+  --paper: #1c1a26;
+  color: #f4efe2;
+}
+:global(html.dark .douane .tool--dex) {
+  background: #8c0f2f;
+}
+:global(html.dark .douane .tool--dex[aria-pressed='true']) {
+  background: #5e0a1f;
+}
+:global(html.dark .douane .gantry) {
+  background: #43370f;
+  color: #ffe48a;
+}
+:global(html.dark .douane .bubble small) {
+  color: #93b4ff;
+}
+:global(html.dark .douane .bubble small.good),
+:global(html.dark .douane .asks .ok small),
+:global(html.dark .douane .notice__title--yes) {
+  color: #4ade80;
+}
+:global(html.dark .douane .notice__title--no) {
+  color: #f87171;
+}
+:global(html.dark .douane .asks .now) {
+  background: #43370f;
+  color: #ffe48a;
 }
 </style>

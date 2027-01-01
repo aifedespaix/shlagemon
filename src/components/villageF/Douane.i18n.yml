@@ -14,7 +14,7 @@ fr:
   signature: Signature
   seal: Sceau
   photo: 'Photo de {name}'
-  dex: Consulter le Dex
+  dex: Comparer avec le Dex
   dexClose: Fermer le Dex
   zoom: Agrandir la carte
   zoomOut: Réduire la carte
@@ -49,6 +49,10 @@ fr:
   guards: 'Gardes au raid : {before} → {after}'
   kept: Ton meilleur service reste compté.
   fired: 'Trois erreurs : ce service ne compte pas.'
+  tv:
+    - BF Merde TV
+    - C Merde
+    - i-Télébile
   tell:
     facho: '« {q} » : {a} C’est du facho tout cru.'
     subtil: '« {q} » : {a} C’est du facho poli : ça vise des gens.'
@@ -67,7 +71,7 @@ fr:
     points: L’étoile du sceau n’a pas cinq branches.
     mrz: La bande du bas épelle mal son nom.
     born: '« {town} » n’existe pas. Les villages : {towns}.'
-    level: 'Son niveau a baissé par rapport au Dex : impossible.'
+    level: 'Son niveau a baissé depuis le Dex : il regarde forcément {tv}.'
     face: La photo est inversée par rapport à celle du Dex.
     color: La photo n’a pas les mêmes couleurs que celle du Dex.
     leap: '29/02/2028 : 2028 est bissextile, la date existe.'
@@ -527,7 +531,7 @@ en:
   signature: Signature
   seal: Seal
   photo: 'Photo of {name}'
-  dex: Check the Dex
+  dex: Compare with the Dex
   dexClose: Close the Dex
   zoom: Enlarge the card
   zoomOut: Shrink the card
@@ -562,6 +566,10 @@ en:
   guards: 'Guards during the raid: {before} → {after}'
   kept: Your best shift still counts.
   fired: 'Three mistakes: this shift does not count.'
+  tv:
+    - BF Crap TV
+    - C Crap
+    - i-Télédumb
   tell:
     facho: '"{q}": {a} Pure raw fascism.'
     subtil: '"{q}": {a} Polite fascism: it targets people.'
@@ -580,7 +588,7 @@ en:
     points: The star on the seal does not have five points.
     mrz: The bottom strip misspells the name.
     born: '"{town}" does not exist. The villages: {towns}.'
-    level: 'The level went down compared with the Dex: impossible.'
+    level: 'Its level went down since the Dex: it has surely been watching {tv}.'
     face: The photo is mirrored compared with the Dex.
     color: The photo does not have the same colours as in the Dex.
     leap: '29/02/2028: 2028 is a leap year, the date exists.'
