@@ -1,4 +1,32 @@
 fr:
+  stencil: Pochoir
+  none: Rien
+  write: Texte
+  draw: Dessiner
+  takeOff: Enlever
+  putBack: Remettre
+  takeOffLabel: 'Enlever le pochoir « {name} »'
+  putBackLabel: 'Remettre le pochoir « {name} »'
+  pick: Choisir un pochoir
+  back: Retour
+  groups:
+    face: Visage
+    fight: Luttes
+    words: Slogans
+    misc: Bazar
+    mine: À moi
+  drawing: Mon dessin
+  noDrawing: Rien ici pour l’instant. Dessine ton premier pochoir.
+  drawingsFull: '{n} dessins maximum : effaces-en un d’abord.'
+  erase: Effacer ce dessin
+  eraseSure: Sûr ?
+  pad: Zone de dessin
+  padHint: Dessine ta forme au doigt.
+  stroke: Trait
+  solid: Plein
+  undo: Annuler le dernier trait
+  clear: Tout effacer
+  use: Découper
   title: Les tags
   wall: 'Mur {n}/{total}'
   tagged: '{n}/3 murs tagués'
@@ -26,8 +54,6 @@ fr:
   cut: Découper le pochoir
   cancel: Annuler
   locked: 'Encore {n} étoile(s) pour « {name} ».'
-  previous: Pochoirs précédents
-  following: Pochoirs suivants
   stage: Affiche à taguer
   color: 'Couleur {name}'
   cap: 'Jet {name}'
@@ -180,6 +206,34 @@ fr:
       letter: U
       after: "MOI, JE SUIS L'ORDURE"
 en:
+  stencil: Stencil
+  none: None
+  write: Text
+  draw: Draw
+  takeOff: Remove
+  putBack: Put back
+  takeOffLabel: 'Remove the "{name}" stencil'
+  putBackLabel: 'Put the "{name}" stencil back'
+  pick: Pick a stencil
+  back: Back
+  groups:
+    face: Face
+    fight: Struggle
+    words: Slogans
+    misc: Junk
+    mine: Mine
+  drawing: My drawing
+  noDrawing: Nothing here yet. Draw your first stencil.
+  drawingsFull: '{n} drawings at most: erase one first.'
+  erase: Erase this drawing
+  eraseSure: Sure?
+  pad: Drawing area
+  padHint: Draw your shape with your finger.
+  stroke: Line
+  solid: Solid
+  undo: Undo the last line
+  clear: Erase all
+  use: Cut it out
   title: Tagging
   wall: 'Wall {n}/{total}'
   tagged: '{n}/3 walls tagged'
@@ -207,8 +261,6 @@ en:
   cut: Cut the stencil
   cancel: Cancel
   locked: '{n} more star(s) to get "{name}".'
-  previous: Previous stencils
-  following: Next stencils
   stage: Poster to tag
   color: 'Colour {name}'
   cap: '{name} nozzle'

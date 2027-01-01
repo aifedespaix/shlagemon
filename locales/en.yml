@@ -7839,7 +7839,7 @@ components:
       restart: Restart
       next: Next wall
       another: One more stencil
-      back: Back to HQ
+      back: Back
       done: Poster ruined.
       signed: Signed.
       now: 'It now reads: "{text}"'
@@ -8004,6 +8004,33 @@ components:
           after: I AM THE FLAW
       saved: Saved to your posters.
       gallery: My posters
+      stencil: Stencil
+      none: None
+      write: Text
+      draw: Draw
+      takeOff: Remove
+      putBack: Put back
+      takeOffLabel: Remove the "{name}" stencil
+      putBackLabel: Put the "{name}" stencil back
+      pick: Pick a stencil
+      groups:
+        face: Face
+        fight: Struggle
+        words: Slogans
+        misc: Junk
+        mine: Mine
+      drawing: My drawing
+      noDrawing: Nothing here yet. Draw your first stencil.
+      drawingsFull: '{n} drawings at most: erase one first.'
+      erase: Erase this drawing
+      eraseSure: Sure?
+      pad: Drawing area
+      padHint: Draw your shape with your finger.
+      stroke: Line
+      solid: Solid
+      undo: Undo the last line
+      clear: Erase all
+      use: Cut it out
     Landing:
       aria: Arriving at Village F
       skip: Skip

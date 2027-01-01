@@ -762,6 +762,7 @@ onBeforeUnmount(() => {
 /* Le message, sur la bande de papier du poste. */
 .printed {
   margin: 0;
+  color: #15131c;
   padding: 0.25rem 0.5rem;
   border: 2px dashed #b8ad93;
   background: #f4efe2;
@@ -770,8 +771,11 @@ onBeforeUnmount(() => {
     monospace;
 }
 .result .second {
-  border: 2px solid #15131c;
+  border: 2px solid currentcolor;
   color: #15131c;
+}
+:global(html.dark .result .second) {
+  color: #f4efe2;
 }
 @container (min-height: 27rem) {
   .radio__antenna {

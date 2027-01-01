@@ -7846,7 +7846,7 @@ components:
       restart: Recommencer
       next: Mur suivant
       another: Encore un pochoir
-      back: Retour au QG
+      back: Retour
       done: Affiche ruinée.
       signed: C’est signé.
       now: 'Ça dit maintenant : « {text} »'
@@ -8012,6 +8012,33 @@ components:
           after: MOI, JE SUIS L'ORDURE
       saved: Enregistrée dans tes affiches.
       gallery: Mes affiches
+      stencil: Pochoir
+      none: Rien
+      write: Texte
+      draw: Dessiner
+      takeOff: Enlever
+      putBack: Remettre
+      takeOffLabel: Enlever le pochoir « {name} »
+      putBackLabel: Remettre le pochoir « {name} »
+      pick: Choisir un pochoir
+      groups:
+        face: Visage
+        fight: Luttes
+        words: Slogans
+        misc: Bazar
+        mine: À moi
+      drawing: Mon dessin
+      noDrawing: Rien ici pour l’instant. Dessine ton premier pochoir.
+      drawingsFull: '{n} dessins maximum : effaces-en un d’abord.'
+      erase: Effacer ce dessin
+      eraseSure: Sûr ?
+      pad: Zone de dessin
+      padHint: Dessine ta forme au doigt.
+      stroke: Trait
+      solid: Plein
+      undo: Annuler le dernier trait
+      clear: Tout effacer
+      use: Découper
     Landing:
       aria: Arrivée au Village F
       skip: Passer

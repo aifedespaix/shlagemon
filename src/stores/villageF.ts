@@ -5,6 +5,12 @@ import { zonesData } from '~/data/zones'
 
 type PerMission = Partial<Record<VfMissionId, number>>
 
+/** Un pochoir dessiné par le joueur : un tracé dans un carré de 100, au trait ou plein. */
+export interface VfDrawing { id: string, d: string, line?: number }
+export const VF_DRAWINGS_MAX = 12
+/** Longueur maximale d'un tracé enregistré : la sauvegarde reste bornée. */
+export const VF_DRAWING_CHARS = 4000
+
 /**
  * Village F : la Résistance. On capte une émission (mission débloquée), on
  * remplit les objectifs sur la carte, puis on infiltre pour libérer la zone.
@@ -25,6 +31,18 @@ export const useVillageFStore = defineStore('villageF', () => {
   const tags = ref<PerMission>({})
   /** Meilleures étoiles de chaque pochoir : une entrée par pochoir au plus. */
   const stencils = ref<Record<string, number>>({})
+
+  /** Pochoirs dessinés par le joueur, le plus récent d'abord. */
+  const drawings = ref<VfDrawing[]>([])
+  function addDrawing(drawing: VfDrawing) {
+    if (drawings.value.length >= VF_DRAWINGS_MAX || drawing.d.length > VF_DRAWING_CHARS)
+      return false
+    drawings.value = [drawing, ...drawings.value]
+    return true
+  }
+  function removeDrawing(id: string) {
+    drawings.value = drawings.value.filter(d => d.id !== id)
+  }
 
   /** Découverte de l'île : la bouteille, le signal capté, la première arrivée. */
   const bottle = ref(0)
@@ -93,6 +111,7 @@ export const useVillageFStore = defineStore('villageF', () => {
     customs.value = {}
     tags.value = {}
     stencils.value = {}
+    drawings.value = []
     bottle.value = 0
     signal.value = false
     landed.value = false
@@ -109,6 +128,9 @@ export const useVillageFStore = defineStore('villageF', () => {
     tags,
     stencils,
     winTags,
+    drawings,
+    addDrawing,
+    removeDrawing,
     keepStencil,
     customs,
     winCustoms,
