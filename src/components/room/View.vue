@@ -80,6 +80,12 @@ function isActive(id: string) {
 }
 
 const selected = ref<string | null>(null)
+/** Le tiroir des choix se range pour laisser toute la place à la chambre. */
+const trayOpen = useLocalStorage('room-tray-open', true)
+function openTab(id: Tab) {
+  tab.value = id
+  trayOpen.value = true
+}
 const note = ref('')
 const { start: fadeNote, stop: keepNote } = useTimeoutFn(() => note.value = '', 2600, { immediate: false })
 function say(text: string) {
@@ -189,7 +195,7 @@ function save() {
             </UiButton>
           </form>
           <template v-else-if="movable">
-            <span class="bar-label">{{ t(`components.room.Scene.items.${selected}`) }}</span>
+            <span class="bar-label" role="status">{{ note || t(`components.room.Scene.items.${selected}`) }}</span>
             <UiButton v-if="selected === 'sign'" size="sm" variant="tonal" native-type="button" data-testid="room-rename" @click="edit">
               <span class="i-carbon-edit" aria-hidden="true" />
               {{ t('components.room.Scene.changeName') }}
@@ -216,22 +222,34 @@ function save() {
       </div>
 
       <div class="panel">
-        <div class="tabs" role="tablist">
+        <div class="tray-head">
+          <div class="tabs" role="tablist">
+            <button
+              v-for="{ id, icon } in tabs"
+              :key="id"
+              type="button"
+              role="tab"
+              :aria-selected="trayOpen && tab === id"
+              :class="trayOpen && tab === id ? 'bg-brand-500/15 text-brand-700 dark:text-brand-300' : 'text-gray-600 dark:text-gray-400'"
+              @click="openTab(id)"
+            >
+              <span :class="icon" class="shrink-0 text-base" aria-hidden="true" />
+              {{ t(`components.room.View.tabs.${id}`) }}
+            </button>
+          </div>
           <button
-            v-for="{ id, icon } in tabs"
-            :key="id"
             type="button"
-            role="tab"
-            :aria-selected="tab === id"
-            :class="tab === id ? 'bg-brand-500/15 text-brand-700 dark:text-brand-300' : 'text-gray-600 dark:text-gray-400'"
-            @click="tab = id"
+            class="fold text-gray-600 dark:text-gray-400"
+            :aria-expanded="trayOpen"
+            :aria-label="t(trayOpen ? 'components.room.View.fold' : 'components.room.View.unfold')"
+            data-testid="room-fold"
+            @click="trayOpen = !trayOpen"
           >
-            <span :class="icon" class="text-base" aria-hidden="true" />
-            {{ t(`components.room.View.tabs.${id}`) }}
+            <span :class="trayOpen ? 'i-carbon-chevron-down' : 'i-carbon-chevron-up'" aria-hidden="true" />
           </button>
         </div>
 
-        <ul class="choices" :class="`choices-${tab}`">
+        <ul v-show="trayOpen" class="choices" :class="`choices-${tab}`">
           <li v-for="choice in catalog[tab]" :key="`${tab}-${choice.id}`">
             <button
               type="button"
@@ -333,22 +351,37 @@ function save() {
   flex-direction: column;
   gap: 0.375rem;
 }
-.tabs {
+.tray-head {
   display: flex;
+  justify-content: center;
   gap: 0.25rem;
 }
-.tabs button {
+.tabs {
   display: flex;
   min-width: 0;
-  min-height: 2.5rem;
   flex: 1;
+  gap: 0.25rem;
+}
+.tabs button,
+.fold {
+  display: flex;
+  min-height: 2.5rem;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
   border-radius: 0.6rem;
+  cursor: pointer;
+}
+.tabs button {
+  min-width: 0;
+  flex: 1;
+  gap: 0.3rem;
   font-size: 0.8rem;
   font-weight: 700;
-  cursor: pointer;
+}
+.fold {
+  width: 2.5rem;
+  flex: none;
+  font-size: 1.1rem;
 }
 /* Même hauteur pour les quatre onglets : la chambre ne saute pas. */
 .choices {
@@ -450,6 +483,37 @@ function save() {
   font-size: 0.85rem;
 }
 /* Panneau large et bas (PC) : les choix passent à droite. */
+/* Grand écran : les choix tiennent sur une seule rangée, sous la chambre. */
+@container (min-width: 34rem) {
+  .tabs {
+    flex: 0 1 30rem;
+  }
+  .choices {
+    height: 6rem;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .choices-wall {
+    grid-template-columns: repeat(5, minmax(0, 8rem));
+    justify-content: center;
+  }
+  .choices-frame {
+    grid-template-columns: repeat(7, minmax(0, 7rem));
+    justify-content: center;
+  }
+  .choices-title {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .choices-title .name {
+    font-size: 0.65rem;
+  }
+}
+@container (min-width: 34rem) and (max-height: 30rem) {
+  .choices {
+    height: 4.5rem;
+  }
+}
 /* Petit téléphone : une seule rangée qui glisse, la chambre garde sa place. */
 @container (max-width: 33.99rem) and (max-height: 30rem) {
   .choices {
@@ -468,35 +532,10 @@ function save() {
     font-size: 0.72rem;
   }
 }
-@container (min-width: 40rem) or ((min-width: 34rem) and (max-height: 30rem)) {
-  .room {
-    flex-direction: row;
-    gap: 0.75rem;
-  }
-  .panel {
-    width: 17rem;
-    min-height: 0;
-  }
-  .tabs button {
-    gap: 0.2rem;
-    font-size: 0.75rem;
-  }
-  .choices,
-  .choices-frame {
-    height: auto;
-    min-height: 0;
-    flex: 1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: none;
-    grid-auto-rows: minmax(0, 1fr);
-  }
-  .choices-title {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-  }
-  .choices-title .choice {
-    flex-direction: row;
-    gap: 0.4rem;
+/* Très petit écran : les noms d'onglets d'abord, sans leurs icônes. */
+@container (max-width: 21rem) {
+  .tabs button span {
+    display: none;
   }
 }
 </style>

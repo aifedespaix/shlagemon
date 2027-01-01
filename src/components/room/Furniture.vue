@@ -5,18 +5,27 @@ import { roomItem } from '~/data/roomSpots'
  * Les meubles de la chambre, dessinés à plat : un trait sombre, des aplats et
  * une seule ombre par objet. Chaque dessin remplit la boîte de `roomSpots`.
  */
-const props = defineProps<{ id: string }>()
+const props = defineProps<{
+  id: string
+  /** Meuble en service : allumé, occupé, en bulles. */
+  on?: boolean
+  /** Bouchées prises dans la pizza (0 à 3). */
+  bites?: number
+  reels?: string[]
+}>()
 
 const item = computed(() => roomItem(props.id))
 const box = computed(() => item.value
   ? `0 0 ${item.value.w} ${item.value.h}`
   : '0 0 60 40')
 /** La fenêtre montre l'heure qu'il est ; au prérendu, il fait jour. */
-const night = ref(false)
+const darkOutside = ref(false)
 onMounted(() => {
   const hour = new Date().getHours()
-  night.value = hour < 7 || hour >= 20
+  darkOutside.value = hour < 7 || hour >= 20
 })
+/** Toucher la fenêtre passe du jour à la nuit. */
+const night = computed(() => darkOutside.value !== !!props.on)
 </script>
 
 <template>
@@ -51,6 +60,11 @@ onMounted(() => {
       <!-- chaussette qui traîne -->
       <path d="M120 96h9v5q9-1 9 4t-12 3q-6 0-6-6z" fill="#e8e4d8" stroke-width="2" />
       <path d="M121 98h7" stroke="#c2415c" />
+      <g v-if="on" class="rise" fill="#fff" stroke-width="3" paint-order="stroke" style="font-weight: 800">
+        <text x="56" y="34" style="font-size: 18px">Z</text>
+        <text x="72" y="22" style="font-size: 14px">z</text>
+        <text x="84" y="12" style="font-size: 11px">z</text>
+      </g>
     </template>
 
     <template v-else-if="id === 'window'">
@@ -105,11 +119,18 @@ onMounted(() => {
 
     <template v-else-if="id === 'pizza'">
       <path d="M2 27q27 6 54 0" stroke="#000" opacity=".18" stroke-width="4" />
-      <path d="M4 22L44 4q12 7 10 20z" fill="#ffd25a" />
-      <path d="M44 4q12 7 10 20" stroke="#c98434" stroke-width="7" />
-      <circle cx="24" cy="18" r="4" fill="#c0392b" stroke-width="1.5" />
-      <circle cx="39" cy="14" r="4.5" fill="#c0392b" stroke-width="1.5" />
-      <circle cx="42" cy="22" r="2.5" fill="#4e9a4a" stroke="none" />
+      <template v-if="!bites">
+        <path d="M4 22L44 4q12 7 10 20z" fill="#ffd25a" />
+      </template>
+      <path v-else-if="bites === 1" d="M18 22q6-2 3-7l3-6L44 4q12 7 10 20z" fill="#ffd25a" />
+      <path v-else-if="bites === 2" d="M33 23q7-3 2-8t0-7l9-4q12 7 10 20z" fill="#ffd25a" />
+      <path v-else d="M12 25h.1M24 22h.1M34 26h.1M44 23h.1" stroke="#c98434" stroke-width="5" />
+      <template v-if="(bites ?? 0) < 3">
+        <path d="M44 4q12 7 10 20" stroke="#c98434" stroke-width="7" />
+        <circle cx="42" cy="22" r="2.5" fill="#4e9a4a" stroke="none" />
+        <circle v-if="(bites ?? 0) < 2" cx="39" cy="14" r="4.5" fill="#c0392b" stroke-width="1.5" />
+        <circle v-if="!bites" cx="24" cy="18" r="4" fill="#c0392b" stroke-width="1.5" />
+      </template>
     </template>
 
     <template v-else-if="id === 'toilet'">
@@ -124,9 +145,13 @@ onMounted(() => {
 
     <template v-else-if="id === 'lavalamp'">
       <ellipse cx="19" cy="79" rx="17" ry="3" fill="#000" opacity=".18" stroke="none" />
-      <path d="M12 14h14l7 44H5z" fill="#5b2a86" />
-      <path d="M13 28q8-6 11 3t-6 8q-8-2-5-11zM10 50q4-7 10-2t9 8H9z" fill="#ff7ac6" stroke="none" />
-      <circle cx="23" cy="20" r="2.5" fill="#ff7ac6" stroke="none" />
+      <ellipse v-if="on" class="glow" cx="19" cy="36" rx="19" ry="30" fill="#ff7ac6" stroke="none" />
+      <path d="M12 14h14l7 44H5z" :fill="on ? '#5b2a86' : '#3b2a4d'" />
+      <g :class="{ blobs: on }" :fill="on ? '#ff7ac6' : '#7d5a73'" stroke="none">
+        <path d="M13 28q8-6 11 3t-6 8q-8-2-5-11z" />
+        <circle cx="23" cy="20" r="2.5" />
+      </g>
+      <path d="M10 50q4-7 10-2t9 8H9z" :fill="on ? '#ff7ac6' : '#7d5a73'" stroke="none" />
       <path d="M13 4h12l1 10H12z" fill="#c9ced6" />
       <path d="M5 58h28L27 68l7 10H4l7-10z" fill="#c9ced6" />
     </template>
@@ -137,7 +162,7 @@ onMounted(() => {
       <path d="M12 26q4-16 20-16t20 16z" fill="#ffd34d" />
       <path d="M11 34h42v30H11z" fill="#2a1b14" />
       <path d="M14 38h11v22H14zM27 38h11v22H27zM40 38h10v22H40z" fill="#fff" stroke="none" />
-      <path d="M17 44h6l-4 11M30 44h6l-4 11M42 44h6l-4 11" stroke="#c0392b" />
+      <text v-for="(symbol, i) in reels" :key="i" :x="[19.5, 32.5, 45][i]" y="54" text-anchor="middle" style="font-size: 13px; font-weight: 800" fill="#c0392b" stroke="none">{{ symbol }}</text>
       <path d="M11 72h42v12H11z" fill="#8f2a20" />
       <path d="M18 94h28v12H18z" fill="#2a1b14" />
       <path d="M24 98h.1M32 100h.1M39 97h.1" stroke="#ffd34d" stroke-width="5" />
@@ -158,6 +183,12 @@ onMounted(() => {
       <path d="M66 30q-3-9 7-9 0-10 9-9 7 1 6 8l6 2-7 2q4 8-9 8t-12-2z" fill="#ffd34d" stroke-width="2" />
       <path d="M83 16h.1" stroke-width="3.5" />
       <path d="M30 14q-5-5 0-10M110 14q5-5 0-10" stroke="#8fd3e2" stroke-width="2" />
+      <g v-if="on" class="rise" fill="#fff" stroke="#4fc3dc" stroke-width="1.5">
+        <circle cx="28" cy="22" r="5" />
+        <circle cx="56" cy="14" r="4" />
+        <circle cx="104" cy="18" r="6" />
+        <circle cx="120" cy="26" r="3.5" />
+      </g>
     </template>
 
     <template v-else-if="id === 'crown'">
@@ -166,3 +197,43 @@ onMounted(() => {
     </template>
   </svg>
 </template>
+
+<style scoped>
+.rise {
+  animation: rise 1.6s ease-in-out infinite;
+}
+.blobs {
+  animation: blobs 2.6s ease-in-out infinite alternate;
+}
+.glow {
+  opacity: 0.35;
+}
+@keyframes rise {
+  0% {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-7px);
+    opacity: 0;
+  }
+}
+@keyframes blobs {
+  to {
+    transform: translateY(13px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .blobs {
+    animation: none;
+  }
+}
+:global(html.reduce-motion .rise),
+:global(html.reduce-motion .blobs) {
+  animation: none;
+}
+</style>

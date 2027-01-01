@@ -7,6 +7,8 @@ en:
     wall: Wall
     decor: Furniture
   box: Loot box
+  fold: Put the drawer away
+  unfold: Open the drawer
   fromBox: '{choice}: found in legendary boxes.'
   secret: Secret
   missing: '{choice}: {n} more achievements.'
@@ -55,6 +57,8 @@ fr:
     wall: Mur
     decor: Meubles
   box: Butin
+  fold: Ranger le tiroir
+  unfold: Ouvrir le tiroir
   fromBox: '{choice} : se trouve dans les boîtes légendaires.'
   secret: Secret
   missing: '{choice} : encore {n} succès.'
