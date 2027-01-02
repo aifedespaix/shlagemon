@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
-import { VF_MISSIONS, VF_TAGS_MAX, vfGuards, vfWildZone } from '~/data/villageF'
+import { VF_MISSIONS, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
 import '../finale/finale.css'
 
@@ -14,7 +14,7 @@ import '../finale/finale.css'
  * Ondejeune. Le Shlagémon du joueur se tient là où il faut aller.
  */
 const emit = defineEmits<{
-  open: [view: { name: 'radio' | 'raid' | 'douane' | 'tags' | 'plan', mission: VfMissionId } | { name: 'room' | 'plans' }]
+  open: [view: { name: 'plan', mission: VfMissionId } | { name: 'room' | 'plans' | 'training' | 'camp' }]
   /** Le ponton : on rentre comme par « Quitter l'île ». */
   leave: []
 }>()
@@ -31,7 +31,7 @@ const { t } = useI18n()
 const audio = useAudioStore()
 const hero = computed(() => useShlagedexStore().activeShlagemon)
 
-type PlaceId = 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier' | 'plans'
+type PlaceId = 'plans' | 'training' | 'camp' | 'room' | 'pier'
 
 const townName = (id: VfMissionId) => t(zonesData.find(z => z.id === VF_MISSIONS.find(m => m.id === id)!.village)!.name)
 /** Les villages repris, dans l'ordre de la carte : leurs fanions sont au mât. */
@@ -43,11 +43,7 @@ const mission = computed(() => {
     zone: vfWildZone(id, zonesData),
     heard: !!vf.radio[id],
     ready: vf.ready(id),
-    stars: vf.raid[id] ?? 0,
     free: vf.free(id),
-    guards: vfGuards(id),
-    guardsNow: vfGuards(id, vf.customs[id] ?? 0),
-    tags: vf.tags[id] ?? 0,
   }
 })
 const zoneName = computed(() => t(zonesData.find(z => z.id === mission.value.zone)!.name))
@@ -94,95 +90,23 @@ watch(() => [vf.allFreed, paused.value], () => {
     finale.value = true
 }, { immediate: true })
 
-/** Refus d'un lieu : Ondejeune le dit à la place de l'objectif, quelques secondes. */
-const refusal = ref('')
-const shaken = ref<PlaceId | ''>('')
-const { start: forget, stop: keep } = useTimeoutFn(() => (refusal.value = ''), 3500, { immediate: false })
-function refuse(id: PlaceId, text: string) {
-  keep()
-  refusal.value = text
-  shaken.value = ''
-  void nextTick(() => (shaken.value = id))
-  audio.playSynthSfx('vfDeny')
-  forget()
-}
-watch([target, step], () => (refusal.value = ''))
-
-const places = computed(() => {
-  const m = mission.value
-  // Un village repris reste rejouable : douane et mur ne demandent que la radio.
-  const prep = !m.heard
-  return ([
-    {
-      id: 'radio',
-      locked: false,
-      done: m.heard,
-      note: '',
-    },
-    {
-      id: 'douane',
-      locked: prep,
-      done: false,
-      note: prep
-        ? ''
-        : m.guardsNow === m.guards
-          ? t(`${k}.guards`, { n: m.guards })
-          : t(`${k}.guardsChange`, { before: m.guards, after: m.guardsNow }),
-    },
-    {
-      id: 'wall',
-      locked: prep,
-      done: m.tags >= VF_TAGS_MAX,
-      note: prep
-        ? ''
-        : t(`${k}.tags`, {
-            n: Math.min(m.tags, VF_TAGS_MAX),
-            max: VF_TAGS_MAX,
-          }),
-    },
-    {
-      id: 'plans',
-      locked: false,
-      done: false,
-      note: '',
-    },
-    {
-      id: 'room',
-      locked: false,
-      done: false,
-      note: '',
-    },
-    {
-      id: 'boat',
-      locked: !m.ready && !m.free,
-      done: m.free,
-      note: m.free
-        ? '★'.repeat(m.stars) + '☆'.repeat(3 - m.stars)
-        : '',
-    },
-    {
-      id: 'pier',
-      locked: false,
-      done: false,
-      note: '',
-    },
-  ] as { id: PlaceId, locked: boolean, done: boolean, note: string }[]).map(p => ({
-    ...p,
-    next: p.id === 'plans'
-      ? step.value === 'next'
-      : step.value === p.id,
-  }))
-})
+const places = computed(() => ([
+  {
+    id: 'plans',
+    note: t(`${k}.count.freed`, { n: vf.freedCount, max: VF_MISSIONS.length }),
+  },
+  { id: 'training', note: '' },
+  { id: 'camp', note: '' },
+  { id: 'room', note: '' },
+  { id: 'pier', note: '' },
+] as { id: PlaceId, note: string }[]).map(p => ({
+  ...p,
+  // Le QG est le seul endroit d'où l'on agit pour de vrai.
+  next: p.id === 'plans' && step.value !== 'done',
+})))
 
 /** Le lieu d'où l'on revient fait signe en rouvrant l'île. */
 const from = ref(cameFrom)
-
-/** Là où se tient le Shlagémon du joueur : il marche quand l'étape change. */
-const stand = computed(() => step.value === 'ground'
-  ? 'pier'
-  : step.value === 'boat' || step.value === 'radio'
-    ? step.value
-    : 'home')
 
 /** Un village repris depuis la dernière visite : son fanion monte au mât. */
 const hoist = ref(false)
@@ -200,66 +124,25 @@ function endParty() {
   useLootBoxStore().grant('legendary', 'village', 'vf:liberation')
 }
 
-function visit(id: PlaceId, locked: boolean) {
-  const m = mission.value
-  if (locked) {
-    if (!m.heard) {
-      refuse(id, t(`${k}.refuse.radio`))
-    }
-    else {
-      refuse(id, t(`${k}.refuse.boat.${step.value}`, {
-        ground: groundText.value,
-        zone: zoneName.value,
-        n: wallNeed.value?.n,
-        max: wallNeed.value?.max,
-      }))
-    }
-    return
-  }
+function visit(id: PlaceId) {
   if (id === 'pier') {
     emit('leave')
     return
   }
   cameFrom = id
-  if (id === 'room' || id === 'plans') {
-    emit('open', { name: id })
-  }
-  else {
-    emit('open', {
-      name: id === 'wall'
-        ? 'tags'
-        : id === 'boat'
-          ? 'raid'
-          : id,
-      mission: m.id,
-    })
-  }
+  emit('open', { name: id })
 }
 
 function act() {
-  const m = mission.value
   if (step.value === 'ground') {
-    quests.go({ kind: 'zone', zone: m.zone })
+    quests.go({ kind: 'zone', zone: mission.value.zone })
   }
   else if (step.value === 'next') {
-    visit('plans', false)
-  }
-  else if (step.value === 'wall' || step.value === 'douane') {
-    cameFrom = step.value
-    emit('open', {
-      name: step.value === 'wall'
-        ? 'tags'
-        : 'douane',
-      mission: m.id,
-    })
-  }
-  else if (step.value === 'radio') {
-    cameFrom = 'radio'
-    emit('open', { name: 'radio', mission: m.id })
+    visit('plans')
   }
   else {
-    cameFrom = 'boat'
-    emit('open', { name: 'raid', mission: m.id })
+    cameFrom = 'plans'
+    emit('open', { name: 'plan', mission: target.value })
   }
 }
 </script>
@@ -267,7 +150,7 @@ function act() {
 <template>
   <div class="island">
     <div class="towns">
-      <button type="button" class="town town--on town--war" :class="{ 'town--free': mission.free }" data-test="vf-war" @click="visit('plans', false)">
+      <button type="button" class="town town--on town--war" :class="{ 'town--free': mission.free }" data-test="vf-war" @click="visit('plans')">
         <span :class="mission.free ? 'i-mdi:check-circle' : 'i-mdi:flag'" aria-hidden="true" />
         <span class="town__name">{{ townName(target) }}</span>
         <span class="town__count">
@@ -310,24 +193,21 @@ function act() {
           :key="p.id"
           type="button"
           class="spot"
-          :class="[`spot--${p.id}`, { 'spot--locked': p.locked, 'spot--next': p.next, 'spot--shaken': shaken === p.id, 'spot--left': from === p.id }]"
-          :aria-disabled="p.locked"
+          :class="[`spot--${p.id}`, { 'spot--next': p.next, 'spot--left': from === p.id }]"
           :data-test="`vf-place-${p.id}`"
-          @click="visit(p.id, p.locked)"
+          @click="visit(p.id)"
         >
           <span v-if="p.next" class="spot__pin i-mdi:map-marker" aria-hidden="true" />
           <VillageFPlace :kind="p.id" />
           <span class="spot__sign">
-            <span v-if="p.locked" class="i-mdi:lock" aria-hidden="true" />
-            <span v-else-if="p.done" class="i-mdi:check-bold" aria-hidden="true" />
-            <span v-else-if="p.id === 'pier'" class="i-mdi:arrow-left" aria-hidden="true" />
+            <span v-if="p.id === 'pier'" class="i-mdi:arrow-left" aria-hidden="true" />
             {{ t(`${k}.place.${p.id}`) }}
           </span>
           <span v-if="p.note" class="spot__note">{{ p.note }}</span>
         </button>
 
-        <div v-if="hero" class="hero" :class="`hero--${stand}`" aria-hidden="true">
-          <ShlagemonImage :id="hero.base.id" :key="stand" alt="" :shiny="hero.isShiny" :ultra="!!hero.isUltra" class="hero__img" />
+        <div v-if="hero" class="hero" aria-hidden="true">
+          <ShlagemonImage :id="hero.base.id" alt="" :shiny="hero.isShiny" :ultra="!!hero.isUltra" class="hero__img" />
         </div>
         <div v-if="hoist" class="confetti" aria-hidden="true">
           <i v-for="i in 14" :key="i" :style="{ '--a': `${i * 25.7}deg`, '--c': ['#ffd23f', '#e1122f', '#2fbf71', '#6a4fb0'][i % 4] }" />
@@ -335,11 +215,11 @@ function act() {
       </div>
     </div>
 
-    <div class="goal" :class="{ 'goal--no': refusal }">
+    <div class="goal">
       <img class="goal__face" src="/characters/ondejeune/ondejeune-w512.webp" alt="Ondejeune">
       <div class="goal__body" aria-live="polite">
-        <p :key="refusal || step" class="goal__line">
-          {{ refusal || t(`${k}.line.${step}`, { zone: zoneName, ground: groundText, n: wallNeed?.n, max: wallNeed?.max, left: VF_MISSIONS.length - vf.freedCount }) }}
+        <p :key="step" class="goal__line">
+          {{ t(`${k}.line.${step}`, { zone: zoneName, ground: groundText, n: wallNeed?.n, max: wallNeed?.max, left: VF_MISSIONS.length - vf.freedCount }) }}
         </p>
         <ol v-if="step !== 'done'" class="goal__steps" :aria-label="t(`${k}.progress`, { n: Math.min(stepIndex + 1, STEPS.length), max: STEPS.length })">
           <li v-for="(s, i) in STEPS" :key="s" :class="{ done: i < stepIndex, now: i === stepIndex }">
@@ -348,7 +228,7 @@ function act() {
         </ol>
       </div>
       <UiButton v-if="step !== 'done'" class="goal__go min-h-11" variant="plain" :tone="step === 'boat' ? 'boss' : 'brand'" native-type="button" data-test="vf-go" @click="act">
-        {{ t(`${k}.go.${step}`) }}
+        {{ t(`${k}.go.${step === 'ground' || step === 'next' ? step : 'plan'}`) }}
       </UiButton>
     </div>
     <UiModal :model-value="finale" :title="t(`${k}.finale.title`)" size="sm" guard-taps @close="endParty">
@@ -505,7 +385,7 @@ function act() {
   pointer-events: none;
 }
 .spot {
-  --w: min(36cqw, 25cqh, 11rem);
+  --w: min(38cqw, 27cqh, 12rem);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -531,52 +411,44 @@ function act() {
     transform: translate(-50%, -58%);
   }
 }
-.spot--radio {
-  --x: 25%;
-  --y: 19%;
+.spot--plans {
+  --x: 33%;
+  --y: 22%;
 }
-.spot--wall {
-  --x: 74%;
-  --y: 25%;
+.spot--training {
+  --x: 73%;
+  --y: 37%;
 }
-.spot--douane {
-  --x: 23%;
-  --y: 45%;
+.spot--camp {
+  --x: 29%;
+  --y: 55%;
 }
 .spot--room {
-  --x: 77%;
-  --y: 49%;
-}
-.spot--boat {
-  --x: 78%;
-  --y: 86%;
-}
-.spot--plans {
-  --x: 51%;
-  --y: 69%;
+  --x: 73%;
+  --y: 70%;
 }
 .spot--pier {
   --x: 26%;
   --y: 86%;
 }
 .pine-a {
-  --x: 50%;
+  --x: 66%;
   --y: 12%;
   --w: min(11cqw, 9cqh);
 }
 .pine-b {
   --x: 91%;
-  --y: 66%;
+  --y: 54%;
   --w: min(10cqw, 8cqh);
 }
 .pine-c {
   --x: 8%;
-  --y: 32%;
+  --y: 37%;
   --w: min(12cqw, 10cqh);
 }
 .rock-a {
-  --x: 95%;
-  --y: 72%;
+  --x: 94%;
+  --y: 84%;
   --w: min(8cqw, 7cqh);
 }
 .rock-b {
@@ -585,13 +457,13 @@ function act() {
   --w: min(7cqw, 6cqh);
 }
 .linen {
-  --x: 19%;
-  --y: 65%;
-  --w: min(22cqw, 20cqh);
+  --x: 52%;
+  --y: 84%;
+  --w: min(20cqw, 18cqh);
 }
 .mast {
-  --x: 51%;
-  --y: 37%;
+  --x: 50%;
+  --y: 47%;
   --w: min(13cqw, 11cqh);
 }
 .camp {
@@ -603,39 +475,21 @@ function act() {
   --w: min(24cqw, 21cqh);
 }
 .confetti {
-  --x: 51%;
-  --y: 30%;
+  --x: 50%;
+  --y: 38%;
 }
 .hero {
+  --x: 56%;
+  --y: 24%;
   --w: min(16cqw, 13cqh);
   width: var(--w);
   aspect-ratio: 1;
   translate: -50% -60%;
   pointer-events: none;
-  transition:
-    left 0.6s ease-in-out,
-    top 0.6s ease-in-out;
 }
 .hero__img {
   width: 100%;
   height: 100%;
-  animation: waddle 0.3s ease-in-out 2;
-}
-.hero--radio {
-  --x: 47%;
-  --y: 24%;
-}
-.hero--pier {
-  --x: 42%;
-  --y: 72%;
-}
-.hero--boat {
-  --x: 56%;
-  --y: 77%;
-}
-.hero--home {
-  --x: 51%;
-  --y: 53%;
 }
 
 /* ---- Places, paysage ---- */
@@ -647,35 +501,27 @@ function act() {
     display: block;
   }
   .spot {
-    --w: min(18cqw, 33cqh, 11rem);
-  }
-  .spot--radio {
-    --x: 15%;
-    --y: 33%;
-  }
-  .spot--douane {
-    --x: 27%;
-    --y: 66%;
-  }
-  .spot--wall {
-    --x: 43%;
-    --y: 30%;
-  }
-  .spot--room {
-    --x: 70%;
-    --y: 58%;
-  }
-  .spot--boat {
-    --x: 87%;
-    --y: 75%;
+    --w: min(22cqw, 40cqh, 12rem);
   }
   .spot--plans {
-    --x: 49%;
-    --y: 78%;
+    --x: 45%;
+    --y: 29%;
+  }
+  .spot--training {
+    --x: 20%;
+    --y: 48%;
+  }
+  .spot--camp {
+    --x: 55%;
+    --y: 73%;
+  }
+  .spot--room {
+    --x: 85%;
+    --y: 43%;
   }
   .spot--pier {
-    --x: 10%;
-    --y: 82%;
+    --x: 11%;
+    --y: 86%;
   }
   .pine-a {
     --x: 60%;
@@ -713,42 +559,25 @@ function act() {
     --w: 16cqh;
   }
   .camp {
-    --x: 47%;
-    --y: 75%;
+    --x: 38%;
+    --y: 76%;
     --w: 14cqh;
   }
   .camp--party {
     --w: 25cqh;
   }
   .confetti {
-    --x: 68%;
-    --y: 20%;
+    --x: 66%;
+    --y: 24%;
   }
   .hero {
+    --x: 54%;
+    --y: 38%;
     --w: 17cqh;
-  }
-  .hero--radio {
-    --x: 27%;
-    --y: 40%;
-  }
-  .hero--pier {
-    --x: 20%;
-    --y: 68%;
-  }
-  .hero--boat {
-    --x: 76%;
-    --y: 68%;
-  }
-  .hero--home {
-    --x: 52%;
-    --y: 54%;
   }
 }
 
 /* ---- États d'un lieu ---- */
-.spot--locked :deep(.place-art) {
-  filter: grayscale(1) brightness(1.1) contrast(0.7);
-}
 .spot__sign {
   display: flex;
   align-items: center;
@@ -762,9 +591,6 @@ function act() {
   font-weight: 800;
   line-height: 1.2;
   white-space: nowrap;
-}
-.spot--locked .spot__sign {
-  background: #d9d4cc;
 }
 .spot--next .spot__sign {
   background: #ffd23f;
@@ -788,9 +614,6 @@ function act() {
   font-size: 2rem;
   filter: drop-shadow(0 2px 0 var(--ink));
   animation: pin 0.3s ease-out 6 alternate;
-}
-.spot--shaken {
-  animation: refuse 0.28s linear;
 }
 .spot--left .spot__sign {
   animation: hello 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s;
@@ -816,9 +639,6 @@ function act() {
   border-radius: 0.875rem;
   background: var(--paper);
   color: var(--ink);
-}
-.goal--no {
-  background: #ffe1e1;
 }
 .goal__face {
   width: 3.5rem;
@@ -926,24 +746,9 @@ function act() {
     transform: translateY(-0.5rem);
   }
 }
-@keyframes refuse {
-  20%,
-  60% {
-    translate: -5px 0;
-  }
-  40%,
-  80% {
-    translate: 5px 0;
-  }
-}
 @keyframes hello {
   40% {
     transform: scale(1.25) rotate(-4deg);
-  }
-}
-@keyframes waddle {
-  50% {
-    transform: translateY(-14%) rotate(5deg);
   }
 }
 @keyframes burst {

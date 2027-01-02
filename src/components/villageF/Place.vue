@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Dessin d'un lieu du Village F, dans le style plat des cinématiques. */
-defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier' | 'plans' }>()
+defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier' | 'plans' | 'training' | 'camp' }>()
 </script>
 
 <template>
@@ -54,6 +54,26 @@ defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier' | 'pl
         <path d="M37 47q8-8 14-2t12-3" fill="none" stroke="#c2102c" stroke-dasharray="3 4" />
         <path d="M58 40l6 6M64 40l-6 6" stroke="#c2102c" />
         <path d="M50 8V2l10 3-10 3" fill="#e1122f" />
+      </template>
+      <!-- L'entraînement : un mannequin de paille et sa cible. -->
+      <template v-else-if="kind === 'training'">
+        <path d="M30 68V26M14 36h32M22 68h16" fill="none" stroke="#6b4a2b" stroke-width="5" />
+        <path d="M20 34h20l-4 22H24z" fill="#e9c46a" />
+        <circle cx="30" cy="20" r="10" fill="#e9c46a" />
+        <path d="M66 68l10-18 10 18" fill="none" stroke="#6b4a2b" stroke-width="4" />
+        <circle cx="76" cy="38" r="20" fill="#fbf9f4" />
+        <circle cx="76" cy="38" r="12" fill="#e1122f" />
+        <circle cx="76" cy="38" r="4" fill="#fbf9f4" />
+        <path d="M58 22l16 15M58 22v8M58 22h8" fill="none" />
+      </template>
+      <!-- Le campement : deux tentes et un feu. -->
+      <template v-else-if="kind === 'camp'">
+        <path d="M4 66L30 22l26 44z" fill="#e1795a" />
+        <path d="M30 40l-9 26h18z" fill="#3a2a24" />
+        <path d="M54 66l22-36 20 36z" fill="#6a9fc9" />
+        <path d="M76 46l-7 20h14z" fill="#24384a" />
+        <path d="M40 72l22-6M62 72l-22-6" stroke="#6b4a2b" stroke-width="5" />
+        <path d="M45 68q-3-10 6-16 0 6 4 6 1-6 5-7 4 11-2 17z" fill="#ff9f43" />
       </template>
       <!-- Le raid : un canot noir, de nuit, une lampe sourde à l'avant. -->
       <template v-else-if="kind === 'boat'">

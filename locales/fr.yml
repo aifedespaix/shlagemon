@@ -2457,6 +2457,8 @@ components:
       silence: La radio ne crache que de la friture. Il te manque la fréquence.
       quit: Quitter
       plans: Le QG
+      training: L’entraînement
+      camp: Le campement
   settings:
     AccessibilityTab:
       autoHide:
@@ -7351,6 +7353,7 @@ components:
         back: Dans le dos d’un garde, assomme-le.
         go: Y aller
       finish: Terminé
+      practiced: Entraînement réussi
     Douane:
       title: La Douane
       traveller: Voyageur {n} sur {total} · {score} bien jugé(s)
@@ -8127,6 +8130,8 @@ components:
         boat: Le raid
         pier: Rentrer
         plans: Le QG
+        training: Entraînement
+        camp: Le campement
       step:
         radio: Écouter
         ground: Terrain
@@ -8148,6 +8153,7 @@ components:
         next: Aller au QG
         wall: Aller au mur
         douane: Aller à la douane
+        plan: Voir le plan
       refuse:
         radio: Écoute d’abord leur radio. On ne débarque pas au pif.
         boat:
@@ -8240,6 +8246,43 @@ components:
         going: En cours
         freed: Libre
         fallen: Retombé
+    Camp:
+      freed: villages au campement
+      hint: Touche une tente pour prendre des nouvelles.
+      empty: Personne. Ils sont encore là-bas, derrière les affiches.
+      gone: Les fachos sont revenus, ils sont repartis défendre leurs maisons. Un raid et ils reviennent.
+      state:
+        home: À l’abri
+        empty: Tente vide
+        gone: Repartis
+      who:
+        veaux: Mamie Roupille
+        boule: Les boulistes
+        paume: La vache
+        caca: Les poules
+        cassos: La file d’attente
+        clito: L’élève du dojo
+        giga: Les maçons
+      thanks:
+        veaux: J’ai dormi sans casque. Les veaux aussi, ils ronflent comme des chefs, sans en être.
+        boule: Vingt ans qu’on s’engueule sur le cochonnet. On était contents de pouvoir recommencer.
+        paume: Meuh. (Elle ne regrette personne.)
+        caca: Nos œufs sont sortis de garde à vue sans casier. Enfin presque tous.
+        cassos: On danse gratuit. Personne n’avait 8 dollars de toute façon.
+        clito: J’ai trouvé la sortie. C’était la porte. J’avais payé douze leçons pour ça.
+        giga: On a posé les truelles. Son mur, il se le finira tout seul.
+    Training:
+      intro: Joue tant que tu veux. Ici, rien ne libère un village.
+      game:
+        radio: La radio
+        douane: La douane
+        wall: Le mur
+        raid: Le raid
+      best:
+        douane: 'Record : {n}'
+        wall: 'Record : {n}/{max} murs'
+      locked: À découvrir au QG
+      refuse: Joue-le d’abord depuis un plan
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

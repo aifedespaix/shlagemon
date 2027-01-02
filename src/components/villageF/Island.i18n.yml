@@ -7,18 +7,13 @@ fr:
     title: Les sept sont libres
     text: 'Plus un brassard, plus une affiche, plus un chef. Merdant pleure, Ondejeune a sorti les tartines et les villages te doivent un coffre légendaire.'
     ok: Ouvrir la fête
-  guards: '{n} gardes au raid'
-  guardsChange: 'Raid : {before} → {after} gardes'
-  tags: 'Gardes ralentis : {n}/{max}'
   progress: Étape {n} sur {max}
   place:
-    radio: La radio
-    douane: La douane
-    wall: Le mur
-    room: Ma chambre
-    boat: Le raid
-    pier: Rentrer
     plans: Le QG
+    training: Entraînement
+    camp: Le campement
+    room: Ma chambre
+    pier: Rentrer
   step:
     radio: Écouter
     ground: Terrain
@@ -34,18 +29,9 @@ fr:
     next: 'Village repris. Encore {left} à sortir de là.'
     done: Les sept villages sont libres. Petit déj pour tout le monde.
   go:
-    radio: Écouter la radio
+    plan: Voir le plan
     ground: Y aller
-    wall: Aller au mur
-    douane: Aller à la douane
-    boat: Lancer le raid
     next: Aller au QG
-  refuse:
-    radio: Écoute d’abord leur radio. On ne débarque pas au pif.
-    boat:
-      ground: 'Pas encore. À {zone} : {ground}.'
-      wall: 'Pas encore. Au mur : {n}/{max} tagués.'
-      douane: Pas encore. Fais d’abord un service à la douane.
 en:
   count:
     wins: '{n}/{max} fights'
@@ -55,18 +41,13 @@ en:
     title: All seven are free
     text: 'No more armbands, posters or chiefs. Merdant is crying, Ondejeune brought toast and the villages owe you a legendary chest.'
     ok: Start the party
-  guards: '{n} guards on the raid'
-  guardsChange: 'Raid: {before} → {after} guards'
-  tags: 'Guards slowed: {n}/{max}'
   progress: Step {n} of {max}
   place:
-    radio: The radio
-    douane: The border
-    wall: The wall
-    room: My room
-    boat: The raid
-    pier: Go home
     plans: HQ
+    training: Training
+    camp: The camp
+    room: My room
+    pier: Go home
   step:
     radio: Listen
     ground: Groundwork
@@ -82,15 +63,6 @@ en:
     next: 'Village taken back. {left} more to get out of there.'
     done: All seven villages are free. Breakfast for everyone.
   go:
-    radio: Listen to the radio
+    plan: See the plan
     ground: Go there
-    wall: To the wall
-    douane: To the border
-    boat: Start the raid
     next: To the HQ
-  refuse:
-    radio: Listen to their radio first. Nobody lands blind.
-    boat:
-      ground: 'Not yet. At {zone}: {ground}.'
-      wall: 'Not yet. At the wall: {n}/{max} tagged.'
-      douane: Not yet. Work a shift at the border first.

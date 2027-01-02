@@ -18,6 +18,7 @@ fr:
   left: Aller à gauche
   right: Aller à droite
   won: Zone libérée !
+  practiced: Entraînement réussi
   lost: Repéré
   stars: '{n} étoiles sur 3'
   back_at_base: '{name} rentre au QG en {n} s.'
@@ -67,6 +68,7 @@ en:
   left: Move left
   right: Move right
   won: Area freed!
+  practiced: Practice done
   lost: Spotted
   stars: '{n} stars out of 3'
   back_at_base: '{name} is back at HQ in {n} s.'

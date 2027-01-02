@@ -5,6 +5,8 @@ import { zonesData } from '~/data/zones'
 import { dayKey } from '~/utils/dayKey'
 
 type PerMission = Partial<Record<VfMissionId, number>>
+/** Les mini-jeux de l'île, rejouables à l'entraînement. */
+export type VfGame = 'radio' | 'douane' | 'wall' | 'raid'
 
 /** Un pochoir dessiné par le joueur : un tracé dans un carré de 100, au trait ou plein. */
 export interface VfDrawing { id: string, d: string, line?: number }
@@ -59,6 +61,21 @@ export const useVillageFStore = defineStore('villageF', () => {
   const relapseDay = ref('')
   /** Village demandé depuis sa propre rue (jamais sauvegardé). */
   const focus = ref<VfMissionId>()
+  /** Partie d'entraînement en cours : rien ne compte (jamais sauvegardé). */
+  const practice = ref(false)
+  /** Meilleur score d'entraînement : une entrée par jeu. */
+  const practiceBest = ref<Partial<Record<VfGame, number>>>({})
+  /** Vrai à l'entraînement : le score est noté à part, la campagne ne bouge pas. */
+  function trained(game: VfGame, score: number) {
+    if (practice.value) {
+      practiceBest.value = {
+        ...practiceBest.value,
+        [game]: Math.max(score, practiceBest.value[game] ?? -Infinity),
+      }
+    }
+    return practice.value
+  }
+
   /** La traversée en bateau ne se joue qu'une fois. */
   const sailed = ref(false)
   // Une partie d'avant la découverte, déjà passée par la radio, connaît l'île.
@@ -100,8 +117,13 @@ export const useVillageFStore = defineStore('villageF', () => {
       [id]: Math.max(stars, target.value[id] ?? -Infinity),
     }
   }
-  const captureRadio = (id: VfMissionId, stars: number) => keepBest(radio, id, stars)
+  function captureRadio(id: VfMissionId, stars: number) {
+    if (!trained('radio', stars))
+      keepBest(radio, id, stars)
+  }
   function winRaid(id: VfMissionId, stars: number) {
+    if (trained('raid', stars))
+      return
     keepBest(raid, id, stars)
     if (!fallen.value[id])
       return
@@ -110,10 +132,17 @@ export const useVillageFStore = defineStore('villageF', () => {
     useLootBoxStore().grant('rare', 'village', `vf:retake:${id}:${falls.value[id]}`)
   }
 
-  const winCustoms = (id: VfMissionId, bonus: number) =>
-    keepBest(customs, id, Math.max(-VF_GUARDS_SWING, Math.min(VF_GUARDS_SWING, bonus)))
+  function winCustoms(id: VfMissionId, bonus: number) {
+    const kept = Math.max(-VF_GUARDS_SWING, Math.min(VF_GUARDS_SWING, bonus))
+    if (!trained('douane', kept))
+      keepBest(customs, id, kept)
+  }
 
-  const winTags = (id: VfMissionId, walls: number) => keepBest(tags, id, Math.min(VF_TAGS_MAX, walls))
+  function winTags(id: VfMissionId, walls: number) {
+    const kept = Math.min(VF_TAGS_MAX, walls)
+    if (!trained('wall', kept))
+      keepBest(tags, id, kept)
+  }
   /** `known` écarte les textes libres : la sauvegarde reste bornée. */
   function keepStencil(id: string, stars: number, known: boolean) {
     if (known) {
@@ -177,9 +206,13 @@ export const useVillageFStore = defineStore('villageF', () => {
     fallen.value = {}
     falls.value = {}
     relapseDay.value = ''
+    practice.value = false
+    practiceBest.value = {}
   }
 
   return {
+    practice,
+    practiceBest,
     bottle,
     signal,
     landed,
@@ -218,6 +251,6 @@ export const useVillageFStore = defineStore('villageF', () => {
   }
 }, {
   persist: {
-    omit: ['focus'],
+    omit: ['focus', 'practice'],
   },
 })

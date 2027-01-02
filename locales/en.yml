@@ -2450,6 +2450,8 @@ components:
       silence: The radio only spits static. You are missing the frequency.
       quit: Leave
       plans: HQ
+      training: Training
+      camp: The camp
   settings:
     AccessibilityTab:
       autoHide:
@@ -7344,6 +7346,7 @@ components:
         back: Behind a guard, knock him out.
         go: Go
       finish: Done
+      practiced: Practice done
     Douane:
       title: Border control
       traveller: Traveller {n} of {total} · {score} judged right
@@ -8119,6 +8122,8 @@ components:
         boat: The raid
         pier: Go home
         plans: HQ
+        training: Training
+        camp: The camp
       step:
         radio: Listen
         ground: Groundwork
@@ -8140,6 +8145,7 @@ components:
         next: To the HQ
         wall: To the wall
         douane: To the border
+        plan: See the plan
       refuse:
         radio: Listen to their radio first. Nobody lands blind.
         boat:
@@ -8232,6 +8238,43 @@ components:
         going: Underway
         freed: Free
         fallen: Fallen
+    Camp:
+      freed: villages at camp
+      hint: Tap a tent to hear the news.
+      empty: Nobody. They are still over there, behind the posters.
+      gone: The fascists came back, so they left to defend their homes. One raid and they return.
+      state:
+        home: Safe
+        empty: Empty tent
+        gone: Gone back
+      who:
+        veaux: Granny Roupille
+        boule: The pétanque players
+        paume: The cow
+        caca: The hens
+        cassos: The queue
+        clito: The dojo student
+        giga: The masons
+      thanks:
+        veaux: I slept without a helmet. So did the calves, they snore like bosses without being one.
+        boule: Twenty years of arguing over the jack. We are glad to start again.
+        paume: Moo. (She misses nobody.)
+        caca: Our eggs got out of custody with no record. Well, almost all of them.
+        cassos: We dance for free. Nobody had 8 dollars anyway.
+        clito: I found the exit. It was the door. I had paid for twelve lessons.
+        giga: We downed our trowels. He can finish his wall himself.
+    Training:
+      intro: Play as much as you like. Nothing here frees a village.
+      game:
+        radio: The radio
+        douane: The border
+        wall: The wall
+        raid: The raid
+      best:
+        douane: 'Best: {n}'
+        wall: 'Best: {n}/{max} walls'
+      locked: Discover it at HQ
+      refuse: Play it from a plan first
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

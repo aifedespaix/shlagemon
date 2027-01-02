@@ -103,3 +103,37 @@ describe('les villages retombent', () => {
     }
   })
 })
+
+describe('l’entraînement', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+
+  it('ne libère rien et ne garde que le meilleur score', () => {
+    const vf = useVillageFStore()
+    vf.practice = true
+    vf.captureRadio('paume', 2)
+    vf.winTags('paume', 3)
+    vf.winCustoms('paume', 2)
+    vf.winRaid('paume', 3)
+    vf.winRaid('paume', 1)
+    expect([
+      vf.radio.paume,
+      vf.tags.paume,
+      vf.customs.paume,
+      vf.raid.paume,
+    ]).toEqual([
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+    ])
+    expect(vf.practiceBest).toEqual({
+      radio: 2,
+      wall: 3,
+      douane: 2,
+      raid: 3,
+    })
+    vf.practice = false
+    vf.winRaid('paume', 1)
+    expect(vf.raid.paume).toBe(1)
+  })
+})

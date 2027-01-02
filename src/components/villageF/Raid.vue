@@ -232,7 +232,7 @@ const onKey = (event: MouseEvent, action: () => void) => event.detail === 0 && a
       </div>
       <div v-if="end" class="raid__end" data-test="vf-raid-end">
         <VillageFNotice
-          :title="t(`${k}.${end.won ? 'won' : 'lost'}`)"
+          :title="t(`${k}.${end.won ? (store.practice ? 'practiced' : 'won') : 'lost'}`)"
           :mark="end.won ? 'yes' : 'no'"
           :stars="end.won ? end.stars : undefined"
           :stars-label="t(`${k}.stars`, { n: end.stars ?? 0 })"

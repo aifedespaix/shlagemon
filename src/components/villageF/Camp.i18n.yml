@@ -1,0 +1,50 @@
+fr:
+  freed: villages au campement
+  hint: Touche une tente pour prendre des nouvelles.
+  empty: Personne. Ils sont encore là-bas, derrière les affiches.
+  gone: Les fachos sont revenus, ils sont repartis défendre leurs maisons. Un raid et ils reviennent.
+  state:
+    home: À l’abri
+    empty: Tente vide
+    gone: Repartis
+  who:
+    veaux: Mamie Roupille
+    boule: Les boulistes
+    paume: La vache
+    caca: Les poules
+    cassos: La file d’attente
+    clito: L’élève du dojo
+    giga: Les maçons
+  thanks:
+    veaux: J’ai dormi sans casque. Les veaux aussi, ils ronflent comme des chefs, sans en être.
+    boule: Vingt ans qu’on s’engueule sur le cochonnet. On était contents de pouvoir recommencer.
+    paume: Meuh. (Elle ne regrette personne.)
+    caca: Nos œufs sont sortis de garde à vue sans casier. Enfin presque tous.
+    cassos: On danse gratuit. Personne n’avait 8 dollars de toute façon.
+    clito: J’ai trouvé la sortie. C’était la porte. J’avais payé douze leçons pour ça.
+    giga: On a posé les truelles. Son mur, il se le finira tout seul.
+en:
+  freed: villages at camp
+  hint: Tap a tent to hear the news.
+  empty: Nobody. They are still over there, behind the posters.
+  gone: The fascists came back, so they left to defend their homes. One raid and they return.
+  state:
+    home: Safe
+    empty: Empty tent
+    gone: Gone back
+  who:
+    veaux: Granny Roupille
+    boule: The pétanque players
+    paume: The cow
+    caca: The hens
+    cassos: The queue
+    clito: The dojo student
+    giga: The masons
+  thanks:
+    veaux: I slept without a helmet. So did the calves, they snore like bosses without being one.
+    boule: Twenty years of arguing over the jack. We are glad to start again.
+    paume: Moo. (She misses nobody.)
+    caca: Our eggs got out of custody with no record. Well, almost all of them.
+    cassos: We dance for free. Nobody had 8 dollars anyway.
+    clito: I found the exit. It was the door. I had paid for twelve lessons.
+    giga: We downed our trowels. He can finish his wall himself.

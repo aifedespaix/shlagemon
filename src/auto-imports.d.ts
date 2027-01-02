@@ -871,7 +871,7 @@ declare global {
   export type { VillageExitGuard } from './stores/villageExit'
   import('./stores/villageExit')
   // @ts-ignore
-  export type { VfDrawing } from './stores/villageF'
+  export type { VfGame, VfDrawing } from './stores/villageF'
   import('./stores/villageF')
   // @ts-ignore
   export type { CraftOutcome } from './stores/workbench'

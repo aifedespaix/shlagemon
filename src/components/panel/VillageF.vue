@@ -24,7 +24,8 @@ const { t } = useI18n()
 
 /** Village visé : le premier encore tenu. */
 const target = ref<VfMissionId>(vf.focus ?? VF_MISSIONS.find(m => !vf.free(m.id))?.id ?? VF_MISSIONS[0].id)
-type View = { name: 'hub' | 'room' | 'signal' | 'landing' | 'plans' } | { name: 'plan' | 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }
+type View = { name: 'hub' | 'room' | 'signal' | 'landing' | 'plans' | 'training' | 'camp' }
+  | { name: 'plan' | 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId, practice?: boolean }
 // Avant le QG : capter le signal des résistants, puis débarquer (une seule fois).
 const view = ref<View>({
   name: !vf.found
@@ -56,16 +57,19 @@ function seeMap() {
       : { duration: 1.1, easeLinearity: 0.3 })
   }, 500)
 }
-/** Le plan d'où l'on est parti : on y revient en sortant. */
+/** Le plan ou l'entraînement d'où l'on est parti : on y revient en sortant. */
 let from: View | undefined
 function open(next: View) {
   if (next.name === 'plan') {
     target.value = next.mission
     from = undefined
   }
-  else if (view.value.name === 'plan') {
+  else if (view.value.name === 'plan' || view.value.name === 'training') {
     from = view.value
   }
+  // Seul un jeu lancé de l'entraînement ne compte pas.
+  if (next.name === 'radio' || next.name === 'raid' || next.name === 'douane' || next.name === 'tags')
+    vf.practice = !!next.practice
   view.value = next
 }
 function back() {
@@ -91,6 +95,8 @@ const AMBIENCE: Record<View['name'], VfPlace> = {
   hub: 'isle',
   plans: 'room',
   plan: 'room',
+  training: 'isle',
+  camp: 'isle',
   signal: 'isle',
   landing: 'sea',
   radio: 'radio',
@@ -115,6 +121,7 @@ watch(() => view.value.name, name => (ui.placeMusic = name === 'room'
   : null))
 onBeforeUnmount(() => {
   ui.placeMusic = null
+  vf.practice = false
   if (!travel.crossing)
     audio.setVfAmbience(null)
 })
@@ -123,7 +130,7 @@ onBeforeUnmount(() => {
 watch(() => view.value.name, (name, old) => {
   if ((name === 'hub' && old !== 'landing') || (name === 'plans' && old === 'plan'))
     audio.playSynthSfx('vfPlaceOut')
-  else if (old === 'hub' || old === 'plans' || old === 'plan')
+  else if (old === 'hub' || old === 'plans' || old === 'plan' || old === 'training')
     audio.playSynthSfx('vfPlaceIn')
 })
 
@@ -214,6 +221,8 @@ function aim(event: PointerEvent) {
           <VillageFLanding v-else-if="view.name === 'landing'" @done="vf.landed = true; back()" />
           <VillageFPlans v-else-if="view.name === 'plans'" :target="target" @pick="open({ name: 'plan', mission: $event })" />
           <VillageFPlan v-else-if="view.name === 'plan'" :mission="view.mission" @open="open" />
+          <VillageFTraining v-else-if="view.name === 'training'" @open="open" />
+          <VillageFCamp v-else-if="view.name === 'camp'" />
           <VillageFRadio v-else-if="view.name === 'radio'" :mission="view.mission" @back="back" />
           <VillageFDouane v-else-if="view.name === 'douane'" :mission="view.mission" @back="back" />
           <VillageFTags v-else-if="view.name === 'tags'" :mission="view.mission" />

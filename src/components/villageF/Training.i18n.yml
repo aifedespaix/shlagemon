@@ -1,0 +1,24 @@
+fr:
+  intro: Joue tant que tu veux. Ici, rien ne libère un village.
+  game:
+    radio: La radio
+    douane: La douane
+    wall: Le mur
+    raid: Le raid
+  best:
+    douane: 'Record : {n}'
+    wall: 'Record : {n}/{max} murs'
+  locked: À découvrir au QG
+  refuse: Joue-le d’abord depuis un plan
+en:
+  intro: Play as much as you like. Nothing here frees a village.
+  game:
+    radio: The radio
+    douane: The border
+    wall: The wall
+    raid: The raid
+  best:
+    douane: 'Best: {n}'
+    wall: 'Best: {n}/{max} walls'
+  locked: Discover it at HQ
+  refuse: Play it from a plan first
