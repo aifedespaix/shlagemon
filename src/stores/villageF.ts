@@ -49,10 +49,6 @@ export const useVillageFStore = defineStore('villageF', () => {
   const bottle = ref(0)
   const signal = ref(false)
   const landed = ref(false)
-  /** Missions dont l'affiche s'est déjà ouverte toute seule. */
-  const briefed = ref<Partial<Record<VfMissionId, boolean>>>({})
-  /** La carte de guerre s'est déjà ouverte toute seule. */
-  const warSeen = ref(false)
   /** La fête des sept villages libres a eu lieu. */
   const ended = ref(false)
   /** Villages libérés puis repris par les fachos. */
@@ -177,8 +173,6 @@ export const useVillageFStore = defineStore('villageF', () => {
     signal.value = false
     landed.value = false
     sailed.value = false
-    briefed.value = {}
-    warSeen.value = false
     ended.value = false
     fallen.value = {}
     falls.value = {}
@@ -190,8 +184,6 @@ export const useVillageFStore = defineStore('villageF', () => {
     signal,
     landed,
     sailed,
-    briefed,
-    warSeen,
     ended,
     focus,
     fallen,

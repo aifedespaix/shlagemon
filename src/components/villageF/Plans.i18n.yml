@@ -1,0 +1,16 @@
+fr:
+  freed: villages libérés
+  hint: Touche un plan
+  state:
+    held: Occupé
+    going: En cours
+    freed: Libre
+    fallen: Retombé
+en:
+  freed: villages freed
+  hint: Tap a plan
+  state:
+    held: Occupied
+    going: Underway
+    freed: Free
+    fallen: Fallen

@@ -1,0 +1,122 @@
+/* Une feuille par village : son papier et son encre, en clair comme en sombre. */
+.sheet {
+  --plan-red: #c2102c;
+  border: 3px solid #15131c;
+  background-color: var(--sheet);
+  color: var(--sheet-ink);
+}
+/* Bleu d'architecte au bord de la Marne. */
+.sheet--veaux {
+  --sheet: #23517a;
+  --sheet-ink: #eaf4ff;
+  --plan-red: #ffc14d;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+/* La nappe à carreaux de la buvette. */
+.sheet--boule {
+  --sheet: #fdf3ea;
+  --sheet-ink: #3a1c14;
+  background-image:
+    linear-gradient(rgb(214 60 50 / 0.13) 50%, transparent 50%),
+    linear-gradient(90deg, rgb(214 60 50 / 0.13) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+/* Une carte routière trop souvent pliée. */
+.sheet--paume {
+  --sheet: #e4e9c4;
+  --sheet-ink: #2c3318;
+  background-image: linear-gradient(
+    90deg,
+    transparent 32%,
+    rgb(0 0 0 / 0.1) 33%,
+    transparent 34%,
+    transparent 66%,
+    rgb(0 0 0 / 0.1) 67%,
+    transparent 68%
+  );
+}
+/* Une carte marine. */
+.sheet--caca {
+  --sheet: #d5eef0;
+  --sheet-ink: #0f3d47;
+  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 22px, rgb(15 61 71 / 0.1) 22px 23px);
+}
+/* Le carton d'une boîte à pizza, au marqueur. */
+.sheet--cassos {
+  --sheet: #c9a26b;
+  --sheet-ink: #1f1408;
+  --plan-red: #8f0a1f;
+  background-image: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.07) 0 3px, transparent 3px 9px);
+}
+/* Un tract de soirée au feutre fluo. */
+.sheet--clito {
+  --sheet: #3b1d5c;
+  --sheet-ink: #f8e9ff;
+  --plan-red: #ff6fc4;
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1.5px, transparent 2px);
+  background-size: 16px 16px;
+}
+/* Un dossier secret sur papier millimétré. */
+.sheet--giga {
+  --sheet: #f4e7d3;
+  --sheet-ink: #26211a;
+  background-image: repeating-linear-gradient(135deg, rgb(194 16 44 / 0.08) 0 10px, transparent 10px 24px);
+}
+html.dark .sheet--boule {
+  --sheet: #3a231f;
+  --sheet-ink: #fbe6da;
+  --plan-red: #ff7a6b;
+}
+html.dark .sheet--paume {
+  --sheet: #2f3620;
+  --sheet-ink: #e8eecb;
+  --plan-red: #ff7a6b;
+}
+html.dark .sheet--caca {
+  --sheet: #123a43;
+  --sheet-ink: #d5eef0;
+  --plan-red: #ff7a6b;
+}
+html.dark .sheet--cassos {
+  --sheet: #4d3920;
+  --sheet-ink: #f7e5c6;
+  --plan-red: #ff8f6b;
+}
+html.dark .sheet--giga {
+  --sheet: #332c22;
+  --sheet-ink: #f4e7d3;
+  --plan-red: #ff7a6b;
+}
+
+/* Le coup de tampon : l'état du village. */
+.stamp {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.375rem;
+  border: 2px solid #15131c;
+  border-radius: 0.25rem;
+  background: #e1122f;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 900;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: -3deg;
+}
+.stamp--going {
+  background: #ffd23f;
+  color: #15131c;
+}
+.stamp--freed {
+  background: #15803d;
+}
+.stamp--fallen {
+  border-style: dashed;
+  border-color: #fff;
+}

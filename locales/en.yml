@@ -2449,6 +2449,7 @@ components:
       tags: Tags
       silence: The radio only spits static. You are missing the frequency.
       quit: Leave
+      plans: HQ
   settings:
     AccessibilityTab:
       autoHide:
@@ -8129,6 +8130,7 @@ components:
         room: My room
         boat: The raid
         pier: Go home
+        plans: HQ
       step:
         radio: Listen
         ground: Groundwork
@@ -8147,7 +8149,7 @@ components:
         radio: Listen to the radio
         ground: Go there
         boat: Start the raid
-        next: War map
+        next: To the HQ
         wall: To the wall
         douane: To the border
       refuse:
@@ -8202,6 +8204,46 @@ components:
         going: Under way
         freed: Free
         fallen: Fell back
+    Plan:
+      codename:
+        veaux: Operation Curdled Milk
+        boule: Operation Little Jack
+        paume: Operation Dead End
+        caca: Operation Low Tide
+        cassos: Operation Queue
+        clito: Operation Fire Exit
+        giga: Operation Half a Wall
+      note:
+        veaux: We follow the Marne to the inn. Proute is on air, he will not turn around, he is listening to himself.
+        boule: The guards count the balls. We throw one too many, they start over, we walk through.
+        paume: One road, so one road watched. We cut through the field, the cow is with us.
+        caca: We land behind the hen house. Madame Lahaine is checking the seagulls’ papers, that keeps her busy.
+        cassos: We queue at the X like everyone else. Nobody has 8 dollars, the guards doze off.
+        clito: Androu sells a course on finding the exit. We have the map. We go in that way.
+        giga: Trompe finished half his wall. We walk through the other half.
+      fallen: They came back overnight. Same plan, only shorter, one raid and they are out, with a rare box for you.
+      freed: '{town} is ours. Drop by again for fun.'
+      action:
+        radio: Listen to their radio
+        wall: The wall
+        wallCount: 'The wall: {n}/{max}'
+        douane: The border
+        raid: Start the raid
+      count:
+        wins: '{n}/{max} fights'
+        captures: '{n}/{max} catches'
+      optional: Optional
+      locked:
+        radio: Listen to their radio first.
+        raid: Finish the steps first.
+    Plans:
+      freed: villages freed
+      hint: Tap a plan
+      state:
+        held: Occupied
+        going: Underway
+        freed: Free
+        fallen: Fallen
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

@@ -2456,6 +2456,7 @@ components:
       tags: Tags
       silence: La radio ne crache que de la friture. Il te manque la fréquence.
       quit: Quitter
+      plans: Le QG
   settings:
     AccessibilityTab:
       autoHide:
@@ -8137,6 +8138,7 @@ components:
         room: Ma chambre
         boat: Le raid
         pier: Rentrer
+        plans: Le QG
       step:
         radio: Écouter
         ground: Terrain
@@ -8155,7 +8157,7 @@ components:
         radio: Écouter la radio
         ground: Y aller
         boat: Lancer le raid
-        next: Carte de guerre
+        next: Aller au QG
         wall: Aller au mur
         douane: Aller à la douane
       refuse:
@@ -8209,6 +8211,46 @@ components:
         held: Occupé
         going: En cours
         freed: Libéré
+        fallen: Retombé
+    Plan:
+      codename:
+        veaux: Opération Lait caillé
+        boule: Opération Cochonnet
+        paume: Opération Cul-de-sac
+        caca: Opération Marée basse
+        cassos: Opération File d’attente
+        clito: Opération Sortie de secours
+        giga: Opération Mur pas fini
+      note:
+        veaux: On longe la Marne jusqu’à l’auberge. Proute est en direct, il ne se retournera pas, il s’écoute.
+        boule: Les gardes comptent les boules. On en lance une de trop, ils recommencent à zéro, on passe.
+        paume: Une seule route, donc une seule surveillée. On coupe par le champ, la vache est avec nous.
+        caca: On accoste derrière le poulailler. Madame Lahaine contrôle les papiers des mouettes, ça l’occupe.
+        cassos: On fait la queue au X comme tout le monde. Personne n’a 8 dollars, les gardes s’endorment.
+        clito: Androu vend un cours pour trouver la sortie. Nous, on a le plan. On entre par là.
+        giga: Trompe a fini la moitié de son mur. On passe par l’autre moitié.
+      fallen: Ils sont revenus dans la nuit. Même plan, en plus court, un raid et ils ressortent avec une boîte rare pour toi.
+      freed: '{town} est à nous. Tu peux repasser pour le plaisir.'
+      action:
+        radio: Écouter leur radio
+        wall: Le mur
+        wallCount: 'Le mur : {n}/{max}'
+        douane: La douane
+        raid: Lancer le raid
+      count:
+        wins: '{n}/{max} combats'
+        captures: '{n}/{max} captures'
+      optional: En option
+      locked:
+        radio: D’abord, écoute leur radio.
+        raid: Finis les étapes avant.
+    Plans:
+      freed: villages libérés
+      hint: Touche un plan
+      state:
+        held: Occupé
+        going: En cours
+        freed: Libre
         fallen: Retombé
 composables:
   useFormatDuration:

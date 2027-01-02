@@ -4,6 +4,7 @@ fr:
   raid: Le raid
   tags: Tags
   douane: Douane
+  plans: Le QG
   silence: La radio ne crache que de la friture. Il te manque la fréquence.
   quit: Quitter
   leave: Quitter l’île
@@ -22,6 +23,7 @@ en:
   raid: The raid
   tags: Tags
   douane: Border
+  plans: HQ
   silence: The radio only spits static. You are missing the frequency.
   quit: Leave
   leave: Leave the island

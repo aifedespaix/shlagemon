@@ -14,7 +14,7 @@ import '../finale/finale.css'
  * Ondejeune. Le Shlagémon du joueur se tient là où il faut aller.
  */
 const emit = defineEmits<{
-  open: [view: { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId } | { name: 'room' }]
+  open: [view: { name: 'radio' | 'raid' | 'douane' | 'tags' | 'plan', mission: VfMissionId } | { name: 'room' | 'plans' }]
   /** Le ponton : on rentre comme par « Quitter l'île ». */
   leave: []
 }>()
@@ -31,7 +31,7 @@ const { t } = useI18n()
 const audio = useAudioStore()
 const hero = computed(() => useShlagedexStore().activeShlagemon)
 
-type PlaceId = 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier'
+type PlaceId = 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier' | 'plans'
 
 const townName = (id: VfMissionId) => t(zonesData.find(z => z.id === VF_MISSIONS.find(m => m.id === id)!.village)!.name)
 /** Les villages repris, dans l'ordre de la carte : leurs fanions sont au mât. */
@@ -86,33 +86,13 @@ const groundText = computed(() => vfMissionSteps(target.value)
   .join(', '))
 const wallNeed = computed(() => vfMissionSteps(target.value).find(s => s.id === 'tags'))
 
-/** La carte de guerre : elle s'ouvre seule à la première visite de l'île. */
-const warMap = ref(false)
-/** L'affiche du village : elle s'ouvre seule la première fois qu'on le vise. */
-const board = ref(false)
 const paused = inject('vf-paused', ref(false))
 /** La vraie fin : les sept villages sont libres. */
 const finale = ref(false)
-watch([target, paused, warMap], () => {
-  if (paused.value || warMap.value || finale.value || (vf.allFreed && !vf.ended))
-    return
-  if (!vf.warSeen) {
-    // Notée dès l'ouverture : choisir un village ne doit pas la rouvrir.
-    vf.warSeen = true
-    warMap.value = true
-  }
-  else if (!vf.briefed[target.value] && !vf.free(target.value)) {
-    board.value = true
-  }
-}, { immediate: true })
 watch(() => [vf.allFreed, paused.value], () => {
   if (vf.allFreed && !vf.ended && !paused.value)
     finale.value = true
 }, { immediate: true })
-watch(board, (open) => {
-  if (!open)
-    vf.briefed = { ...vf.briefed, [target.value]: true }
-})
 
 /** Refus d'un lieu : Ondejeune le dit à la place de l'objectif, quelques secondes. */
 const refusal = ref('')
@@ -161,6 +141,12 @@ const places = computed(() => {
           }),
     },
     {
+      id: 'plans',
+      locked: false,
+      done: false,
+      note: '',
+    },
+    {
       id: 'room',
       locked: false,
       done: false,
@@ -182,7 +168,9 @@ const places = computed(() => {
     },
   ] as { id: PlaceId, locked: boolean, done: boolean, note: string }[]).map(p => ({
     ...p,
-    next: step.value === p.id,
+    next: p.id === 'plans'
+      ? step.value === 'next'
+      : step.value === p.id,
   }))
 })
 
@@ -205,12 +193,6 @@ onMounted(() => {
     audio.playSynthSfx('vfFlag')
   flown = new Set(freed.value)
 })
-
-function pick(id: VfMissionId) {
-  audio.playSynthSfx('vfTap')
-  target.value = id
-  warMap.value = false
-}
 
 function endParty() {
   vf.ended = true
@@ -239,8 +221,8 @@ function visit(id: PlaceId, locked: boolean) {
     return
   }
   cameFrom = id
-  if (id === 'room') {
-    emit('open', { name: 'room' })
+  if (id === 'room' || id === 'plans') {
+    emit('open', { name: id })
   }
   else {
     emit('open', {
@@ -260,7 +242,7 @@ function act() {
     quests.go({ kind: 'zone', zone: m.zone })
   }
   else if (step.value === 'next') {
-    warMap.value = true
+    visit('plans', false)
   }
   else if (step.value === 'wall' || step.value === 'douane') {
     cameFrom = step.value
@@ -285,16 +267,13 @@ function act() {
 <template>
   <div class="island">
     <div class="towns">
-      <button type="button" class="town town--on town--war" :class="{ 'town--free': mission.free }" data-test="vf-war" @click="warMap = true">
+      <button type="button" class="town town--on town--war" :class="{ 'town--free': mission.free }" data-test="vf-war" @click="visit('plans', false)">
         <span :class="mission.free ? 'i-mdi:check-circle' : 'i-mdi:flag'" aria-hidden="true" />
         <span class="town__name">{{ townName(target) }}</span>
         <span class="town__count">
           <span class="i-mdi:map" aria-hidden="true" />
           {{ t(`${k}.count.freed`, { n: vf.freedCount, max: VF_MISSIONS.length }) }}
         </span>
-      </button>
-      <button v-tooltip="t(`${k}.board`)" type="button" class="town town--board" :aria-label="t(`${k}.board`)" data-test="vf-board" @click="board = true">
-        <span class="i-mdi:bulletin-board" aria-hidden="true" />
       </button>
     </div>
 
@@ -324,7 +303,7 @@ function act() {
         <VillageFDecor kind="rock" class="deco rock-b" />
         <VillageFDecor kind="linen" class="deco linen" />
         <VillageFDecor kind="mast" class="deco mast" :flags="freed.length" :hoist="hoist" />
-        <VillageFDecor :kind="step === 'done' ? 'table' : 'pot'" class="deco camp" :class="{ 'camp--party': step === 'done' }" />
+        <VillageFDecor v-if="step === 'done'" kind="table" class="deco camp camp--party" />
 
         <button
           v-for="p in places"
@@ -372,8 +351,6 @@ function act() {
         {{ t(`${k}.go.${step}`) }}
       </UiButton>
     </div>
-    <VillageFBoard v-model="board" :mission="target" />
-    <VillageFWarMap v-model="warMap" :target="target" @pick="pick" />
     <UiModal :model-value="finale" :title="t(`${k}.finale.title`)" size="sm" guard-taps @close="endParty">
       <p class="text-sm leading-snug" data-test="vf-finale">
         {{ t(`${k}.finale.text`) }}
@@ -436,12 +413,6 @@ function act() {
   font-size: 0.8125rem;
   font-weight: 800;
   cursor: pointer;
-}
-.town--board {
-  flex: 0 0 2.75rem;
-}
-.town--board > span:first-child {
-  color: var(--ink);
 }
 .town > span:first-child {
   flex: none;
@@ -569,16 +540,20 @@ function act() {
   --y: 25%;
 }
 .spot--douane {
-  --x: 26%;
-  --y: 47%;
+  --x: 23%;
+  --y: 45%;
 }
 .spot--room {
-  --x: 74%;
-  --y: 55%;
+  --x: 77%;
+  --y: 49%;
 }
 .spot--boat {
   --x: 78%;
   --y: 86%;
+}
+.spot--plans {
+  --x: 51%;
+  --y: 69%;
 }
 .spot--pier {
   --x: 26%;
@@ -590,13 +565,13 @@ function act() {
   --w: min(11cqw, 9cqh);
 }
 .pine-b {
-  --x: 89%;
-  --y: 42%;
+  --x: 91%;
+  --y: 66%;
   --w: min(10cqw, 8cqh);
 }
 .pine-c {
-  --x: 12%;
-  --y: 67%;
+  --x: 8%;
+  --y: 32%;
   --w: min(12cqw, 10cqh);
 }
 .rock-a {
@@ -610,9 +585,9 @@ function act() {
   --w: min(7cqw, 6cqh);
 }
 .linen {
-  --x: 31%;
-  --y: 69%;
-  --w: min(24cqw, 22cqh);
+  --x: 19%;
+  --y: 65%;
+  --w: min(22cqw, 20cqh);
 }
 .mast {
   --x: 51%;
@@ -659,8 +634,8 @@ function act() {
   --y: 77%;
 }
 .hero--home {
-  --x: 52%;
-  --y: 56%;
+  --x: 51%;
+  --y: 53%;
 }
 
 /* ---- Places, paysage ---- */
@@ -679,20 +654,24 @@ function act() {
     --y: 33%;
   }
   .spot--douane {
-    --x: 32%;
-    --y: 69%;
+    --x: 27%;
+    --y: 66%;
   }
   .spot--wall {
     --x: 43%;
     --y: 30%;
   }
   .spot--room {
-    --x: 62%;
-    --y: 67%;
+    --x: 70%;
+    --y: 58%;
   }
   .spot--boat {
     --x: 87%;
     --y: 75%;
+  }
+  .spot--plans {
+    --x: 49%;
+    --y: 78%;
   }
   .spot--pier {
     --x: 10%;

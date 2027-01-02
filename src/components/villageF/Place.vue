@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Dessin d'un lieu du Village F, dans le style plat des cinématiques. */
-defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier' }>()
+defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier' | 'plans' }>()
 </script>
 
 <template>
@@ -43,6 +43,17 @@ defineProps<{ kind: 'radio' | 'douane' | 'wall' | 'room' | 'boat' | 'pier' }>()
         <path d="M62 45v13M54 51h17" fill="none" />
         <path d="M70 26V14h9v19" fill="#c2413b" />
         <path class="smoke" d="M75 9q6-4 1-8" fill="none" stroke="#f4f1ea" />
+      </template>
+      <!-- Le QG : une tente, et la table des plans. -->
+      <template v-else-if="kind === 'plans'">
+        <path d="M8 40L50 8l42 32z" fill="#4f7d4a" />
+        <path d="M16 38v30M84 38v30" stroke="#6b4a2b" stroke-width="4" />
+        <path d="M22 50h56v8H22z" fill="#c98f55" />
+        <path d="M28 58v11M72 58v11" stroke="#6b4a2b" stroke-width="4" />
+        <path d="M30 50l4-12h32l4 12z" fill="#fbf9f4" />
+        <path d="M37 47q8-8 14-2t12-3" fill="none" stroke="#c2102c" stroke-dasharray="3 4" />
+        <path d="M58 40l6 6M64 40l-6 6" stroke="#c2102c" />
+        <path d="M50 8V2l10 3-10 3" fill="#e1122f" />
       </template>
       <!-- Le raid : un canot noir, de nuit, une lampe sourde à l'avant. -->
       <template v-else-if="kind === 'boat'">

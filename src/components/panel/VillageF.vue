@@ -4,6 +4,7 @@ import type { VfPlace } from '~/utils/villageF/ambience'
 import { SCORE_FOLLOWS_SETTINGS } from '~/composables/useAnomalyScore'
 import { getCharacterTrack } from '~/data/music'
 import { VF_BOTTLE_WINS, VF_MISSIONS, VF_POSITION } from '~/data/villageF'
+import { zonesData } from '~/data/zones'
 import { isMotionReduced } from '~/utils/motion'
 
 /**
@@ -23,13 +24,7 @@ const { t } = useI18n()
 
 /** Village visé : le premier encore tenu. */
 const target = ref<VfMissionId>(vf.focus ?? VF_MISSIONS.find(m => !vf.free(m.id))?.id ?? VF_MISSIONS[0].id)
-watch(() => vf.focus, (focus) => {
-  if (!focus)
-    return
-  target.value = focus
-  vf.focus = undefined
-}, { immediate: true })
-type View = { name: 'hub' | 'room' | 'signal' | 'landing' } | { name: 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }
+type View = { name: 'hub' | 'room' | 'signal' | 'landing' | 'plans' } | { name: 'plan' | 'radio' | 'raid' | 'douane' | 'tags', mission: VfMissionId }
 // Avant le QG : capter le signal des résistants, puis débarquer (une seule fois).
 const view = ref<View>({
   name: !vf.found
@@ -38,6 +33,15 @@ const view = ref<View>({
         ? 'landing'
         : 'hub',
 })
+// Venu pour un village précis (sa rue, la quête de reprise) : son plan s'ouvre.
+watch(() => vf.focus, (focus) => {
+  if (!focus)
+    return
+  target.value = focus
+  vf.focus = undefined
+  if (vf.arrived)
+    view.value = { name: 'plan', mission: focus }
+}, { immediate: true })
 /** La carte s'ouvre là où l'on est, puis glisse jusqu'à l'île qu'on vient de capter. */
 function seeMap() {
   panel.reset()
@@ -52,7 +56,25 @@ function seeMap() {
       : { duration: 1.1, easeLinearity: 0.3 })
   }, 500)
 }
-const back = () => (view.value = { name: 'hub' })
+/** Le plan d'où l'on est parti : on y revient en sortant. */
+let from: View | undefined
+function open(next: View) {
+  if (next.name === 'plan') {
+    target.value = next.mission
+    from = undefined
+  }
+  else if (view.value.name === 'plan') {
+    from = view.value
+  }
+  view.value = next
+}
+function back() {
+  const name = view.value.name
+  view.value = name === 'plan'
+    ? { name: 'plans' }
+    : from ?? { name: 'hub' }
+  from = undefined
+}
 
 /** Un autre écran est devant : les jeux et l'ambiance attendent. */
 const visibility = useDocumentVisibility()
@@ -67,6 +89,8 @@ provide(SCORE_FOLLOWS_SETTINGS, true)
 
 const AMBIENCE: Record<View['name'], VfPlace> = {
   hub: 'isle',
+  plans: 'room',
+  plan: 'room',
   signal: 'isle',
   landing: 'sea',
   radio: 'radio',
@@ -97,9 +121,9 @@ onBeforeUnmount(() => {
 
 // Entrer dans un lieu et en sortir s'entend, comme dans les autres villages.
 watch(() => view.value.name, (name, old) => {
-  if (name === 'hub' && old !== 'landing')
+  if ((name === 'hub' && old !== 'landing') || (name === 'plans' && old === 'plan'))
     audio.playSynthSfx('vfPlaceOut')
-  else if (old === 'hub')
+  else if (old === 'hub' || old === 'plans' || old === 'plan')
     audio.playSynthSfx('vfPlaceIn')
 })
 
@@ -110,6 +134,10 @@ const title = computed(() => {
     return t('components.room.View.title')
   if (view.value.name === 'signal')
     return t('components.panel.VillageF.radio')
+  if (view.value.name === 'plan') {
+    const { mission } = view.value
+    return t(zonesData.find(z => z.id === VF_MISSIONS.find(m => m.id === mission)!.village)!.name)
+  }
   return t(`components.panel.VillageF.${top.value ? 'title' : view.value.name}`)
 })
 /** Avant l'île, on n'est encore que sur la plage d'en face. */
@@ -172,7 +200,7 @@ function aim(event: PointerEvent) {
     <!-- On plonge dans chaque lieu, et le village revient en sortant. -->
     <div v-else class="min-h-0 w-full flex flex-1 flex-col" :style="{ '--vf-origin': origin }" @pointerdown.capture="aim">
       <Transition :name="view.name === 'hub' ? 'vf-out' : 'vf-in'" mode="out-in">
-        <div :key="view.name" class="min-h-0 w-full flex flex-1 flex-col gap-2 overflow-hidden">
+        <div :key="view.name === 'plan' ? `plan-${view.mission}` : view.name" class="min-h-0 w-full flex flex-1 flex-col gap-2 overflow-hidden">
           <RoomView v-if="view.name === 'room'" />
           <template v-else-if="view.name === 'signal'">
             <VillageFRadio v-if="vf.bottle >= VF_BOTTLE_WINS" mission="signal" @back="vf.signal ? seeMap() : leave()" />
@@ -184,11 +212,13 @@ function aim(event: PointerEvent) {
             </div>
           </template>
           <VillageFLanding v-else-if="view.name === 'landing'" @done="vf.landed = true; back()" />
+          <VillageFPlans v-else-if="view.name === 'plans'" :target="target" @pick="open({ name: 'plan', mission: $event })" />
+          <VillageFPlan v-else-if="view.name === 'plan'" :mission="view.mission" @open="open" />
           <VillageFRadio v-else-if="view.name === 'radio'" :mission="view.mission" @back="back" />
           <VillageFDouane v-else-if="view.name === 'douane'" :mission="view.mission" @back="back" />
           <VillageFTags v-else-if="view.name === 'tags'" :mission="view.mission" />
           <VillageFRaid v-else-if="view.name === 'raid'" :mission="view.mission" @back="back" />
-          <VillageFIsland v-else v-model:target="target" @open="view = $event" @leave="leave" />
+          <VillageFIsland v-else v-model:target="target" @open="open" @leave="leave" />
         </div>
       </Transition>
     </div>
