@@ -8030,6 +8030,11 @@ components:
         vote: ZEMMERDE, TOUT COURT
         control: TROMPE, TOUJOURS GAGNANT
         order: LAHAINE 2027
+        filou: LE CANDIDAT IRRÉPROCHABLE
+        ralwing: J.K. RÂLWING
+        cordonbleu: LES VRAIES FEMMES (SÉLECTION)
+        tarte: TOP G UNIVERSITÉ
+        descufion: THAÏS, CHEZ ELLE (PAS LÀ)
       twists:
         vote:
           name: Changer le bulletin
@@ -8075,6 +8080,171 @@ components:
       discard: Enlever le pochoir
       again: Reposer
       hintSign: Place ta signature, puis touche-la.
+      posters:
+        veaux:
+          proute:
+            - ON NE PEUT PLUS RIEN DIRE (24 H/24)
+            - EST-CE QU'ON A ENCORE LE DROIT DE MEUGLER ?
+            - LA CANICULE N'EXISTE PAS. SUEZ EN SILENCE.
+            - "LES VEAUX VOUS LE DISENT : C'ÉTAIT MIEUX AVANT"
+            - 'CE SOIR : LA PLUIE, À QUI LA FAUTE ?'
+            - JE COUPE LA PAROLE, DONC JE SUIS
+            - UN DÉBAT LIBRE OÙ JE PARLE SEUL
+            - JE L'AVAIS DIT ! (JE NE SAIS PLUS QUOI)
+            - VOTRE OPINION APRÈS LA PUB
+          moranus:
+            - JE TRIE PAS, J'AI UN NUANCIER
+            - JE N'AI RIEN CONTRE PERSONNE (LISTE JOINTE)
+            - 'TWEET SUPPRIMÉ, REPOSTÉ, SUPPRIMÉ : MON SPORT'
+            - J'AI UN AMI FEU. IL EST TRÈS DISCRET.
+            - '40 000 INSULTES REÇUES : QUEL TRIOMPHE'
+            - LE BON SENS PRÈS DE CHEZ VOUS, HÉLAS
+          zemmerde:
+            - TON PRÉNOM EST INTERDIT
+            - MEUH EN FRANÇAIS, S'IL VOUS PLAÎT
+            - MES CONDAMNATIONS SONT MES DIPLÔMES
+            - CENSURÉ ! RETROUVEZ-MOI CE SOIR À LA TÉLÉ
+        boule:
+          zemmerde:
+            - MON TOME 12 EST SORTI. PERSONNE NE L'OUVRE.
+            - LE GRAND REMPLACEMENT DE MON VERRE
+            - NAPOLÉON M'A DONNÉ RAISON EN 1492
+            - JE L'AI DÉMONTRÉ. NE VÉRIFIEZ PAS.
+            - BOULE APPELLERA SES GOSSES COMME JE VEUX
+            - ON M'A MAL LU (SURTOUT LE JUGE)
+            - 7 % DES VOIX, 100 % DE LA PAROLE
+          lahaine:
+            - L'ARGENT DE L'EUROPE D'ABORD
+            - LA PRIORITÉ AUX BOULES DE SOUCHE
+            - JE NE CHASSE PAS, JE RACCOMPAGNE
+            - UN CHATON SUR L'AFFICHE, TOUT VA BIEN
+            - CANDIDATE DU PEUPLE, HÉRITIÈRE DU MANOIR
+            - CE N'EST PAS MOI, C'EST LE SYSTÈME
+          filou:
+            - MOINS DE FONCTIONNAIRES, PLUS DE COSTUMES
+            - LA RIGUEUR POUR TOUS, SAUF À LA MAISON
+            - ON M'A OFFERT CETTE AFFICHE
+            - 'EMBAUCHEZ PÉNÉLOPE : ELLE EST TRÈS DISCRÈTE'
+            - STOP À L'ASSISTANAT (HORS FAMILLE)
+        paume:
+          bavardella:
+            - LES FRANÇAIS VEULENT DES RÉPONSES. BIENTÔT.
+            - MON PROGRAMME POUR LE VILLAGE EST EN COURS DE
+            - ABONNE-TOI, ON RÉFLÉCHIRA APRÈS
+            - PAUMÉ, MAIS AVEC LE BRUSHING
+            - LA TEAM D'ABORD, LE DOSSIER JAMAIS
+            - CONTRE L'EUROPE, POUR LE SALAIRE
+            - UN CHIFFRE ? ABSOLUMENT. PLUS TARD.
+            - PRÉSENT SUR TIKTOK, ABSENT AU BUREAU
+            - MARINE VOUS LE DIRA EN TEMPS VOULU
+          proute:
+            - 'PAUMÉ ? NON : ENVAHI PAR LES PANNEAUX'
+            - COUPEZ LE MICRO DU VILLAGE !
+            - QUI A VOLÉ LE NOËL DE NOS ROND-POINTS ?
+            - ICI, LE SEUL AVIS EST LE MIEN
+            - "PROUTE TV : L'INFO QUI SENT FORT"
+          descufion:
+            - RESTE AU FOYER, COMME MOI À LA CAMÉRA
+            - 'MA FORMATION : NE PAS TRAVAILLER, 97 €/MOIS'
+            - LA FÉMINITÉ, MAINTENANT EN ABONNEMENT
+            - SOUMISE À MON AGENDA DE TOURNAGE
+            - LA FEMME À LA MAISON (PAS AVANT 22 H)
+          marcon:
+            - TRAVERSE LA RUE (PAS LA MIENNE)
+        caca:
+          lahaine:
+            - CACA BOUDIN AUX CACA-BOUDINOIS
+            - CONTRÔLE D'IDENTITÉ DES CACAHUÈTES
+            - LE BON SENS, UN AN SOUS BRACELET
+            - MES ASSISTANTS ? JE LES DÉCOUVRE AUSSI
+            - DOUCEMENT, MAIS VERS LA SORTIE
+            - 'LE PARTI A CHANGÉ : NOUVELLE PEINTURE BLEUE'
+            - PRÉFÉRENCE LOCALE SUR LES ŒUFS
+            - MON CHAT EST D'ACCORD AVEC MOI
+          bavardella:
+            - AVEC MOI, LE CACA SENTIRA BON. COMMENT ?
+            - SUIS-MOI POUR LA SUITE DE LA PHRASE
+            - UNE VISION CLAIRE COMME DU BOUDIN
+            - DÉPUTÉ LE PLUS VU, LE MOINS LÀ
+            - LE PLAN EST PRÊT, IL MANQUE LE PLAN
+            - "J'AI PERDU LE DÉBAT : 3 MILLIONS DE VUES"
+          ralwing:
+            - ON VEUT ME FAIRE TAIRE (EN 14 MILLIONS D'EXEMPLAIRES)
+            - JE CROIS AUX DRAGONS. AUX GENS, ÇA DÉPEND.
+            - UNE BAGUETTE DANS CHAQUE TOILETTE, DARLING
+            - ANNULÉE EN DIRECT DEVANT LE MONDE ENTIER
+            - MON 400e TWEET DU MATIN VOUS DÉRANGE ?
+        cassos:
+          muscle:
+            - 'PARLE LIBREMENT : ABONNE-TOI OU TAIS-TOI'
+            - CASSOS LAND S'APPELLE DÉSORMAIS X
+            - 'LA COCHE BLEUE POUR RESPIRER : 8 DOLLARS'
+            - MARS L'AN PROCHAIN. COMME L'AN DERNIER.
+            - MON BRAS A ÉTÉ MAL INTERPRÉTÉ
+            - TOUT LE MONDE EST VIRÉ, SAUF LA TRONÇONNEUSE
+            - 420 % PLUS DISRUPTIF QUE TON ÉTABLE
+            - CE N'EST PAS UNE PANNE, C'EST UN TEST
+            - LIBERTÉ TOTALE (TOI, TU ES BANNI)
+            - 'ÉLEVAGE AUTOPILOTÉ : ÇA FONCE DANS LE MUR'
+          cordonbleu:
+            - TOUTES LES FEMMES ! (VOIR LA LISTE DES EXCEPTIONS)
+            - SORORITÉ, SOUS RÉSERVE DE PAPIERS
+            - MARCHE POUR LA SÉCURITÉ, CAGOULES OFFERTES
+            - L'AGRESSEUR EST DU COIN ? PARLONS D'AUTRE CHOSE
+            - MON FÉMINISME A UN VIDEUR
+          proute:
+            - 'CASSOS : ASSISTÉS OU ASSISTÉS ? ON EN DÉBAT'
+            - LE CLIMAT VA TRÈS BIEN, JE L'AI INTERROGÉ
+            - 'UN SEUL PLATEAU, SIX AVIS : LES MIENS'
+            - AUDIENCE RECORD CHEZ CEUX QUI DORMENT
+            - LA VÉRITÉ, APRÈS CETTE PAGE DE PUB
+        clito:
+          tarte:
+            - 'SORS DE LA MATRICE : 49,99 PAR MOIS'
+            - TOP G NE RECULE PAS (SAUF DEVANT UN JUGE)
+            - DEVIENS UN HOMME, ENVOIE TA CARTE
+            - MINDSET DE LION, LOYER CHEZ MAMAN
+            - TU AS DES CHEVEUX ? FAIBLE.
+            - 'CLITO LAND : ON CHERCHE ENCORE'
+            - LA BUGATTI EST À CRÉDIT, LE MÉPRIS AUSSI
+            - INDÉPENDANT GRÂCE AUX ABONNEMENTS D'ADOS
+            - PAS MAINTENANT, MON AVOCAT M'ATTEND
+            - "LE DOJO, C'EST POUR LES PAUVRES. LE MIEN : 999."
+          cordonbleu:
+            - JE PROTÈGE LES FEMMES, LOIN DE TOP G, PARFOIS
+            - SÉCURITÉ DES FEMMES, TARIF SELON L'ORIGINE
+            - ON NE DIRA RIEN SUR LE PATRON
+            - SŒURS ! SAUF TOI. ET TOI. ET ELLE.
+            - UNE PANCARTE POUR CHAQUE CAUSE UTILE
+          descufion:
+            - OBÉIS À TON MARI (LE MIEN EST EN OPTION)
+            - PAS DE CARRIÈRE ! ABONNE-TOI À LA MIENNE
+            - MA FEMME DE MÉNAGE, C'EST DIFFÉRENT
+            - 'NOTRE NATURE : PANIER, CODE PROMO'
+            - TARTE AUX POMMES MAISON, ACHETÉE CE MATIN
+        giga:
+          trompe:
+            - LE MUR SERA PAYÉ PAR CEUX QUI LE VOIENT
+            - GIGA USINE, LA PLUS GIGA, ON ME LE DIT
+            - J'AI GAGNÉ MÊME LES ÉLECTIONS PERDUES
+            - 34 CHEFS D'ACCUSATION, UN RECORD, BRAVO MOI
+            - "TAXE SUR LES IMPORTS : C'EST TOI QUI PAIES"
+            - GRÂCE PRÉSIDENTIELLE POUR MES COPAINS
+            - 'FAKE NEWS : CETTE AFFICHE EST PARFAITE'
+            - DES GAILLARDS EN LARMES ME DISENT « SIR »
+            - RENDONS L'USINE GRANDE. ELLE L'ÉTAIT DÉJÀ.
+          putain:
+            - TON JARDIN EST À MOI, HISTORIQUEMENT
+            - OPÉRATION DE 3 JOURS, 5e ANNÉE
+            - 'RÉFÉRENDUM : 98 % DE OUI, 1 INSCRIT'
+            - BEAU BALCON. CE SERAIT DOMMAGE.
+            - CE N'EST PAS UN VOL, C'EST UN RETOUR
+            - JE ME DÉFENDS CHEZ LES AUTRES
+          muscle:
+            - L'USINE TOURNE. EN ROND. SUR X.
+            - VOTRE PAUSE PIPI EST UN ABONNEMENT
+            - ROBOTS LIVRÉS L'AN PROCHAIN, PROMIS
+            - "J'OPTIMISE : VOUS DORMIREZ SOUS LE BUREAU"
     Landing:
       aria: Arrivée au Village F
       skip: Passer

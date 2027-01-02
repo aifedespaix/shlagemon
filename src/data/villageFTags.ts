@@ -1,3 +1,5 @@
+import type { VfMissionId } from '~/data/villageF'
+
 /** Les pochoirs : tracés dans un carré de 100 (pleins, ou au trait avec `line`), ou des lettres. `need` = étoiles à cumuler. */
 export interface Stencil { id: string, need: number, size: number, d?: string, line?: number, text?: boolean }
 
@@ -337,119 +339,179 @@ export const VF_STENCILS: readonly Stencil[] = [
   },
 ]
 
+export type PosterWho = 'proute' | 'zemmerde' | 'lahaine' | 'trompe' | 'putain' | 'muscle' | 'bavardella' | 'marcon' | 'moranus' | 'filou' | 'ralwing' | 'cordonbleu' | 'tarte' | 'descufion'
+
 export interface PosterWall {
   id: string
   /** Portrait du facho : sert aussi à placer les pochoirs sur son visage. */
-  who: 'proute' | 'zemmerde' | 'lahaine' | 'trompe' | 'putain' | 'muscle' | 'bavardella' | 'marcon' | 'moranus'
+  who: PosterWho
   character: string
   bk: string
   ink: string
   acc: string
+  /** Rang du slogan parmi ceux de ce facho dans ce village (pas pour un détournement). */
+  slogan?: number
   /** Détournement : le seul pochoir de ce mur barre des lettres ou en ajoute une. */
   twist?: boolean
 }
 
-export const VF_WALLS: readonly PosterWall[] = [
-  {
-    id: 'proute',
-    who: 'proute',
+/** Le portrait de chacun et ses couleurs d'affiche (fond, texte, aplat), en alternance. */
+const PEOPLE: Record<PosterWho, { character: string, colors: readonly (readonly [string, string, string])[] }> = {
+  proute: {
     character: 'pascal-proute',
-    bk: '#ffd400',
-    ink: '#111',
-    acc: '#b91c1c',
+    colors: [
+      ['#ffd400', '#111', '#b91c1c'],
+      ['#b91c1c', '#fff', '#ffd400'],
+      ['#111827', '#fff', '#ffd400'],
+    ],
   },
-  {
-    id: 'trompe',
-    who: 'trompe',
-    character: 'donald-trompe',
-    bk: '#b91c1c',
-    ink: '#fff',
-    acc: '#fde047',
-  },
-  {
-    id: 'marcon',
-    who: 'marcon',
-    character: 'marcon',
-    bk: '#1d4ed8',
-    ink: '#fff',
-    acc: '#fbbf24',
-  },
-  {
-    id: 'lahaine',
-    who: 'lahaine',
-    character: 'marine-lahaine',
-    bk: '#1e3a8a',
-    ink: '#fff',
-    acc: '#f1f5f9',
-  },
-  {
-    id: 'vote',
-    who: 'zemmerde',
+  zemmerde: {
     character: 'eric-zemmerde',
-    bk: '#17120c',
-    ink: '#f5e9c8',
-    acc: '#d4a017',
-    twist: true,
+    colors: [
+      ['#17120c', '#f5e9c8', '#d4a017'],
+      ['#f5e9c8', '#17120c', '#7f1d1d'],
+    ],
   },
-  {
-    id: 'bavardella',
-    who: 'bavardella',
-    character: 'jordan-bavardella',
-    bk: '#0f172a',
-    ink: '#fff',
-    acc: '#38bdf8',
+  lahaine: {
+    character: 'marine-lahaine',
+    colors: [
+      ['#1e3a8a', '#fff', '#f1f5f9'],
+      ['#f1f5f9', '#1e3a8a', '#60a5fa'],
+    ],
   },
-  {
-    id: 'putain',
-    who: 'putain',
+  trompe: {
+    character: 'donald-trompe',
+    colors: [
+      ['#b91c1c', '#fff', '#fde047'],
+      ['#1e3a8a', '#fff', '#f87171'],
+    ],
+  },
+  putain: {
     character: 'vladimir-putain',
-    bk: '#14532d',
-    ink: '#fff',
-    acc: '#d1d5db',
+    colors: [
+      ['#14532d', '#fff', '#d1d5db'],
+      ['#7f1d1d', '#fff', '#fbbf24'],
+    ],
   },
-  {
-    id: 'muscle',
-    who: 'muscle',
+  muscle: {
     character: 'etron-muscle',
-    bk: '#000',
-    ink: '#fff',
-    acc: '#ef4444',
+    colors: [
+      ['#000', '#fff', '#ef4444'],
+      ['#0f172a', '#fff', '#38bdf8'],
+    ],
   },
-  {
-    id: 'control',
-    who: 'trompe',
-    character: 'donald-trompe',
-    bk: '#b91c1c',
-    ink: '#fff',
-    acc: '#fde047',
-    twist: true,
+  bavardella: {
+    character: 'jordan-bavardella',
+    colors: [
+      ['#0f172a', '#fff', '#38bdf8'],
+      ['#e0f2fe', '#0c4a6e', '#0ea5e9'],
+    ],
   },
-  {
-    id: 'moranus',
-    who: 'moranus',
+  marcon: {
+    character: 'marcon',
+    colors: [
+      ['#1d4ed8', '#fff', '#fbbf24'],
+    ],
+  },
+  moranus: {
     character: 'nadine-moranus',
-    bk: '#f8fafc',
-    ink: '#b91c1c',
-    acc: '#1e3a8a',
+    colors: [
+      ['#f8fafc', '#b91c1c', '#1e3a8a'],
+      ['#be185d', '#fff', '#fbcfe8'],
+    ],
   },
-  {
-    id: 'zemmerde',
-    who: 'zemmerde',
-    character: 'eric-zemmerde',
-    bk: '#17120c',
-    ink: '#f5e9c8',
-    acc: '#d4a017',
+  filou: {
+    character: 'francois-filou',
+    colors: [
+      ['#334155', '#fff', '#93c5fd'],
+      ['#fef3c7', '#1f2937', '#a16207'],
+    ],
   },
-  {
-    id: 'order',
-    who: 'lahaine',
-    character: 'marine-lahaine',
-    bk: '#1e3a8a',
-    ink: '#fff',
-    acc: '#f1f5f9',
-    twist: true,
+  ralwing: {
+    character: 'jk-ralwing',
+    colors: [
+      ['#3b0764', '#fff', '#c4b5fd'],
+      ['#fae8ff', '#4a044e', '#a21caf'],
+    ],
   },
-]
+  cordonbleu: {
+    character: 'alice-cordonbleu',
+    colors: [
+      ['#fdba74', '#431407', '#c2410c'],
+      ['#431407', '#fff', '#fdba74'],
+    ],
+  },
+  tarte: {
+    character: 'androu-tarte',
+    colors: [
+      ['#111', '#facc15', '#a3a3a3'],
+      ['#7f1d1d', '#fff', '#facc15'],
+    ],
+  },
+  descufion: {
+    character: 'thais-descufion',
+    colors: [
+      ['#fbcfe8', '#831843', '#db2777'],
+      ['#fff7ed', '#7c2d12', '#fb923c'],
+    ],
+  },
+}
+
+/** Chaque village a ses affiches : le nombre de slogans par facho (textes dans Tags.i18n.yml). */
+export const VF_POSTERS: Record<VfMissionId, Partial<Record<PosterWho, number>>> = {
+  veaux: { proute: 9, moranus: 6, zemmerde: 4 },
+  boule: { zemmerde: 7, lahaine: 6, filou: 5 },
+  paume: {
+    bavardella: 9,
+    proute: 5,
+    descufion: 5,
+    marcon: 1,
+  },
+  caca: { lahaine: 8, bavardella: 6, ralwing: 5 },
+  cassos: { muscle: 10, cordonbleu: 5, proute: 5 },
+  clito: { tarte: 10, cordonbleu: 5, descufion: 5 },
+  giga: { trompe: 9, putain: 6, muscle: 4 },
+}
+
+const TWISTS = { vote: 'zemmerde', control: 'trompe', order: 'lahaine' } as const
+const VILLAGE_TWISTS: Partial<Record<VfMissionId, readonly (keyof typeof TWISTS)[]>> = {
+  veaux: ['vote'],
+  boule: ['vote', 'order'],
+  caca: ['order'],
+  giga: ['control'],
+}
+
+function wall(id: string, who: PosterWho, colors = 0): PosterWall {
+  const { character, colors: all } = PEOPLE[who]
+  const [bk, ink, acc] = all[colors % all.length]
+  return { id, who, character, bk, ink, acc }
+}
+
+/**
+ * Les murs d'un village, mélangés à chaque visite. Le premier n'est jamais un
+ * détournement : on commence avec le pochoir de son choix.
+ */
+export function vfWalls(mission: VfMissionId, random = Math.random): PosterWall[] {
+  const walls = Object.entries(VF_POSTERS[mission]).flatMap(([who, count]) =>
+    Array.from({ length: count }, (_, i) => ({
+      ...wall(`${mission}-${who}-${i}`, who as PosterWho, i),
+      slogan: i,
+    })))
+  for (const id of VILLAGE_TWISTS[mission] ?? []) {
+    walls.push({
+      ...wall(id, TWISTS[id]),
+      slogan: 0,
+      twist: true,
+    })
+  }
+  for (let i = walls.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[walls[i], walls[j]] = [walls[j], walls[i]]
+  }
+  const first = walls.findIndex(w => !w.twist)
+  ;[walls[0], walls[first]] = [walls[first], walls[0]]
+  return walls
+}
 
 /** Rangement des pochoirs dans la fenêtre de choix. */
 export const VF_STENCIL_GROUPS: readonly { id: 'face' | 'fight' | 'words' | 'misc', items: readonly string[] }[] = [

@@ -8022,6 +8022,11 @@ components:
         vote: ZEMMERDE, FULL STOP
         control: TROMPE, ALWAYS WINNING
         order: LAHAINE 2027
+        filou: THE SPOTLESS CANDIDATE
+        ralwing: J.K. RÂLWING
+        cordonbleu: REAL WOMEN (SELECTION)
+        tarte: TOP G UNIVERSITY
+        descufion: THAÏS, AT HOME (OUT)
       twists:
         vote:
           name: Fix the ballot
@@ -8067,6 +8072,171 @@ components:
       discard: Remove the stencil
       again: Put back
       hintSign: Place your signature, then tap it.
+      posters:
+        veaux:
+          proute:
+            - YOU CANNOT SAY ANYTHING ANY MORE (24/7)
+            - ARE WE STILL ALLOWED TO MOO?
+            - THERE IS NO HEATWAVE. SWEAT QUIETLY.
+            - 'THE CALVES SAY IT: IT WAS BETTER BEFORE'
+            - 'TONIGHT: THE RAIN, WHO IS TO BLAME?'
+            - I INTERRUPT, THEREFORE I AM
+            - A FREE DEBATE WHERE ONLY I TALK
+            - I SAID SO! (I FORGET WHAT)
+            - YOUR OPINION AFTER THE BREAK
+          moranus:
+            - I DON'T SORT PEOPLE, I HAVE A COLOUR CHART
+            - I HAVE NOTHING AGAINST ANYONE (LIST ATTACHED)
+            - 'DELETE, REPOST, DELETE: MY WORKOUT'
+            - I HAVE A FIRE-TYPE FRIEND. VERY QUIET ONE.
+            - '40,000 ANGRY REPLIES: WHAT A TRIUMPH'
+            - COMMON SENSE, NEAR YOU, SADLY
+          zemmerde:
+            - YOUR FIRST NAME IS BANNED
+            - MOO IN PROPER FRENCH, PLEASE
+            - MY CONVICTIONS ARE MY DEGREES
+            - SILENCED! CATCH ME ON TV TONIGHT
+        boule:
+          zemmerde:
+            - VOLUME 12 IS OUT. NOBODY OPENS IT.
+            - THE GREAT REPLACEMENT OF MY DRINK
+            - NAPOLEON AGREED WITH ME IN 1492
+            - I HAVE PROVED IT. DO NOT CHECK.
+            - BOULE WILL NAME ITS KIDS MY WAY
+            - I WAS MISREAD (MOSTLY BY THE JUDGE)
+            - 7% OF THE VOTE, 100% OF THE TALKING
+          lahaine:
+            - EUROPE'S MONEY FIRST
+            - PRIORITY FOR PURE-BRED BOULES
+            - I DON'T KICK OUT, I ESCORT
+            - ONE KITTEN ON THE POSTER, ALL IS FINE
+            - PEOPLE'S CANDIDATE, MANOR HEIRESS
+            - IT WASN'T ME, IT WAS THE SYSTEM
+          filou:
+            - FEWER CIVIL SERVANTS, MORE SUITS
+            - AUSTERITY FOR ALL, EXCEPT AT HOME
+            - SOMEBODY GAVE ME THIS POSTER
+            - 'HIRE PÉNÉLOPE: SHE IS VERY LOW-KEY'
+            - END HANDOUTS (FAMILY EXEMPT)
+        paume:
+          bavardella:
+            - THE PEOPLE WANT ANSWERS. SOON.
+            - MY PLAN FOR THE VILLAGE IS CURRENTLY
+            - SUBSCRIBE NOW, THINK LATER
+            - LOST, BUT WITH GREAT HAIR
+            - THE TEAM FIRST, THE HOMEWORK NEVER
+            - AGAINST EUROPE, FOR THE PAYCHECK
+            - A FIGURE? ABSOLUTELY. LATER.
+            - LIVE ON TIKTOK, AWAY FROM THE DESK
+            - MARINE WILL TELL YOU IN DUE COURSE
+          proute:
+            - 'LOST? NO: INVADED BY ROAD SIGNS'
+            - CUT THE VILLAGE'S MICROPHONE!
+            - WHO STOLE CHRISTMAS FROM OUR ROUNDABOUTS?
+            - AROUND HERE, THE ONLY OPINION IS MINE
+            - 'PROUTE TV: NEWS WITH A STRONG SMELL'
+          descufion:
+            - STAY HOME, LIKE ME ON CAMERA
+            - 'MY COURSE: HOW NOT TO WORK, €97 A MONTH'
+            - FEMININITY, NOW BY SUBSCRIPTION
+            - OBEDIENT TO MY FILMING SCHEDULE
+            - WOMEN AT HOME (ME, NOT BEFORE 10 PM)
+          marcon:
+            - CROSS THE STREET (NOT MINE)
+        caca:
+          lahaine:
+            - CACA BOUDIN FOR CACA BOUDINERS
+            - ID CHECKS FOR ALL PEANUTS
+            - COMMON SENSE, ONE YEAR ON AN ANKLE TAG
+            - MY ASSISTANTS? NEWS TO ME TOO
+            - GENTLY, BUT TOWARDS THE EXIT
+            - 'THE PARTY HAS CHANGED: FRESH BLUE PAINT'
+            - LOCALS FIRST FOR THE EGGS
+            - MY CAT AGREES WITH ME
+          bavardella:
+            - UNDER ME, CACA WILL SMELL NICE. HOW?
+            - FOLLOW ME FOR THE REST OF THE SENTENCE
+            - A VISION AS CLEAR AS BLACK PUDDING
+            - MOST VIEWED MP, LEAST PRESENT
+            - THE PLAN IS READY, ONLY THE PLAN IS MISSING
+            - 'I LOST THE DEBATE: 3 MILLION VIEWS'
+          ralwing:
+            - THEY SILENCE ME (14 MILLION COPIES)
+            - I BELIEVE IN DRAGONS. IN PEOPLE, IT DEPENDS.
+            - A WAND IN EVERY TOILET, DARLING
+            - CANCELLED LIVE IN FRONT OF THE WHOLE WORLD
+            - DOES MY 400TH MORNING TWEET BOTHER YOU?
+        cassos:
+          muscle:
+            - 'SPEAK FREELY: SUBSCRIBE OR SHUT UP'
+            - CASSOS LAND IS NOW CALLED X
+            - 'BLUE TICK FOR BREATHING: 8 DOLLARS'
+            - MARS NEXT YEAR. SAME AS LAST YEAR.
+            - MY ARM WAS MISUNDERSTOOD
+            - EVERYONE IS FIRED, EXCEPT THE CHAINSAW
+            - 420% MORE DISRUPTIVE THAN YOUR BARN
+            - IT'S NOT A CRASH, IT'S A TEST
+            - TOTAL FREEDOM (YOU ARE BANNED)
+            - 'SELF-DRIVING FARM: STRAIGHT INTO THE WALL'
+          cordonbleu:
+            - ALL WOMEN! (SEE LIST OF EXCEPTIONS)
+            - SISTERHOOD, SUBJECT TO PAPERS
+            - SAFETY MARCH, FREE BALACLAVAS
+            - HE'S A LOCAL? LET'S CHANGE THE SUBJECT
+            - MY FEMINISM HAS A BOUNCER
+          proute:
+            - 'CASSOS: SCROUNGERS OR SCROUNGERS? DEBATE'
+            - THE CLIMATE IS FINE, I ASKED IT
+            - 'ONE PANEL, SIX OPINIONS: ALL MINE'
+            - RECORD RATINGS AMONG SLEEPERS
+            - THE TRUTH, AFTER THESE MESSAGES
+        clito:
+          tarte:
+            - 'ESCAPE THE MATRIX: 49.99 A MONTH'
+            - TOP G NEVER BACKS DOWN (EXCEPT FOR A JUDGE)
+            - BECOME A MAN, SEND YOUR CARD DETAILS
+            - LION MINDSET, RENT AT MUM'S
+            - YOU HAVE HAIR? WEAK.
+            - 'CLITO LAND: STILL LOOKING FOR IT'
+            - THE BUGATTI IS ON CREDIT, SO IS THE SCORN
+            - INDEPENDENT THANKS TO TEEN SUBSCRIPTIONS
+            - NOT NOW, MY LAWYER IS WAITING
+            - 'DOJOS ARE FOR THE POOR. MINE: 999.'
+          cordonbleu:
+            - I PROTECT WOMEN, SOMETIMES, NOT FROM TOP G
+            - WOMEN'S SAFETY, PRICED BY ORIGIN
+            - WE HAVE NOTHING TO SAY ABOUT THE BOSS
+            - SISTERS! NOT YOU. OR YOU. OR HER.
+            - A PLACARD FOR EVERY CONVENIENT CAUSE
+          descufion:
+            - OBEY YOUR HUSBAND (MINE IS OPTIONAL)
+            - NO CAREERS! SUBSCRIBE TO MINE
+            - MY CLEANER IS DIFFERENT
+            - 'OUR TRUE NATURE: BASKET, PROMO CODE'
+            - HOMEMADE APPLE PIE, BOUGHT THIS MORNING
+        giga:
+          trompe:
+            - THE WALL WILL BE PAID FOR BY THOSE WHO SEE IT
+            - THE GIGAEST FACTORY, PEOPLE TELL ME
+            - I EVEN WON THE ELECTIONS I LOST
+            - 34 COUNTS, A RECORD, WELL DONE ME
+            - "IMPORT TARIFFS: YOU'RE THE ONE PAYING"
+            - PRESIDENTIAL PARDONS FOR MY BUDDIES
+            - 'FAKE NEWS: THIS POSTER IS PERFECT'
+            - BIG STRONG GUYS CRY AND CALL ME SIR
+            - MAKE THE FACTORY BIG. IT ALREADY WAS.
+          putain:
+            - YOUR GARDEN IS MINE, HISTORICALLY
+            - THREE-DAY OPERATION, YEAR FIVE
+            - 'REFERENDUM: 98% YES, 1 VOTER'
+            - NICE BALCONY. SHAME IF YOU LEANED.
+            - IT'S NOT THEFT, IT'S A HOMECOMING
+            - I DEFEND MYSELF IN OTHER PEOPLE'S HOMES
+          muscle:
+            - THE FACTORY RUNS. IN CIRCLES. ON X.
+            - YOUR TOILET BREAK IS A SUBSCRIPTION
+            - ROBOTS ARRIVING NEXT YEAR, PROMISE
+            - "OPTIMISING: YOU'LL SLEEP UNDER THE DESK"
     Landing:
       aria: Arriving at Village F
       skip: Skip

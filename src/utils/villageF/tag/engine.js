@@ -30,6 +30,11 @@ export function mountTag(els, opts) {
     bavardella: [0.62, 0.20, 0.25, 0.30, 0.07, 0.42],
     marcon: [0.47, 0.21, 0.25, 0.30, 0.10, 0.36],
     moranus: [0.50, 0.18, 0.215, 0.27, 0.06, 0.42],
+    filou: [0.46, 0.17, 0.21, 0.25, 0.03, 0.32],
+    ralwing: [0.45, 0.205, 0.255, 0.31, 0.03, 0.46],
+    cordonbleu: [0.49, 0.18, 0.23, 0.285, 0.04, 0.34],
+    tarte: [0.48, 0.16, 0.20, 0.24, 0.03, 0.34],
+    descufion: [0.46, 0.22, 0.27, 0.31, 0.04, 0.40],
   }
   // où se pose chaque pochoir de visage, et sa taille en largeurs de tête
   const FIT = {

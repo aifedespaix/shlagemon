@@ -4,7 +4,7 @@ import type { PosterWall, Stencil } from '~/data/villageFTags'
 import type { TagCut as Cut } from '~/utils/villageF/tag/cuts'
 import { Howler } from 'howler'
 import { VF_TAG_SLOWDOWN, VF_TAGS_MAX } from '~/data/villageF'
-import { VF_STENCILS, VF_WALLS } from '~/data/villageFTags'
+import { VF_STENCILS, vfWalls } from '~/data/villageFTags'
 import { TAG_FONTS } from '~/utils/villageF/tag/cuts'
 import { mountTag } from '~/utils/villageF/tag/engine'
 
@@ -65,7 +65,9 @@ function cutName(cut: Cut) {
 }
 
 const index = ref(0)
-const wall = computed<PosterWall>(() => VF_WALLS[index.value])
+/** Les affiches de ce village, dans un ordre nouveau à chaque visite. */
+const walls = vfWalls(props.mission)
+const wall = computed<PosterWall>(() => walls[index.value])
 /** Le détournement d'un mur à slogan : son seul pochoir. */
 function twist(w: PosterWall): Cut {
   const key = `${k}.twists.${w.id}`
@@ -133,8 +135,10 @@ function poster() {
     bk: w.bk,
     ink: w.ink,
     acc: w.acc,
-    slogan: t(`${k}.slogans.${w.id}`),
-    sign: t(`${k}.signs.${w.id}`),
+    slogan: w.twist
+      ? t(`${k}.slogans.${w.id}`)
+      : rt((tm(`${k}.posters.${props.mission}.${w.who}`) as string[])[w.slogan!]),
+    sign: t(`${k}.signs.${w.twist ? w.id : w.who}`),
     portrait: `/characters/${w.character}/${w.character}-w512.webp`,
   }
 }
@@ -287,7 +291,7 @@ function clearWall() {
 function nextWall() {
   keepShot()
   audio.playSynthSfx('vfPlaceIn')
-  index.value = (index.value + 1) % VF_WALLS.length
+  index.value = (index.value + 1) % walls.length
   void loadWall()
 }
 
@@ -367,7 +371,7 @@ const actions = computed(() => {
 <template>
   <div class="tags">
     <header class="tags__head">
-      <span class="shrink-0 font-bold">{{ t(`${k}.wall`, { n: index + 1, total: VF_WALLS.length }) }} · ★ {{ total }}</span>
+      <span class="shrink-0 font-bold">{{ t(`${k}.wall`, { n: index + 1, total: walls.length }) }} · ★ {{ total }}</span>
       <span class="min-w-0 flex-1 truncate text-right" :class="best ? 'text-green-700 font-bold dark:text-green-400' : 'opacity-70'">
         {{ best ? t(`${k}.effect`, { n: Math.round(best * VF_TAG_SLOWDOWN * 100) }) : t(`${k}.noEffect`) }}
       </span>
