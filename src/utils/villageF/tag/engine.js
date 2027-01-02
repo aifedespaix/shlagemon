@@ -55,7 +55,7 @@ export function mountTag(els, opts) {
   }
   function fit(o) {
     const f = FIT[o?.id]
-    if (!f || !face)
+    if (!f || !face || !FACES[target.id])
       return null
     const [x, eyes, nose, mouth, top, hw] = FACES[target.id]; const W0 = face.w * hw; const size = W0 * f[1]
     const y = {
@@ -112,8 +112,57 @@ export function mountTag(els, opts) {
       lines: lines.map((t, i) => ({ t, x: box.x + (box.w - W.measureText(t).width) / 2, y: box.y + size * 1.15 + i * size * 1.12 })),
     }
   }
+  // affiche tout en texte : le slogan prend toute la place, trois mises en page
+  function drawPlain(p, top, height) {
+    const words = p.slogan.split(' '); const mid = box.x + box.w / 2
+    let size = box.w * 0.22; let lines
+    for (;;) {
+      W.font = FONT(size); lines = []; let line = ''
+      for (const w of words) {
+        const t = line
+          ? `${line} ${w}`
+          : w; if (line && W.measureText(t).width > box.w * 0.8) { lines.push(line); line = w }
+        else {
+          line = t
+        }
+      }
+      lines.push(line)
+      if (size <= 10 || (lines.length * size * 1.18 <= height * 0.72 && lines.every(l => W.measureText(l).width <= box.w * 0.82)))
+        break
+      size -= 1
+    }
+    const start = top + (height - lines.length * size * 1.18) / 2 + size * 0.92
+    W.fillStyle = W.strokeStyle = p.ink; W.textAlign = 'center'
+    if (p.plain === 0) {
+      // un avis officiel : double filet et étoiles
+      W.lineWidth = box.w * 0.02; W.strokeRect(box.x + box.w * 0.04, top + box.w * 0.04, box.w * 0.92, height - box.w * 0.08)
+      W.lineWidth = box.w * 0.007; W.strokeRect(box.x + box.w * 0.075, top + box.w * 0.075, box.w * 0.85, height - box.w * 0.15)
+      W.font = FONT(box.w * 0.07); W.fillText('★  ★  ★', mid, top + box.w * 0.18)
+    }
+    else if (p.plain === 1) {
+      // un panneau de chantier : rayures en haut et en bas
+      const band = box.w * 0.11
+      for (const y of [top, top + height - band]) {
+        W.save(); W.beginPath(); W.rect(box.x, y, box.w, band); W.clip()
+        W.fillStyle = p.acc; W.fillRect(box.x, y, box.w, band); W.fillStyle = p.ink
+        for (let x = box.x - band; x < box.x + box.w; x += band * 1.5) { W.beginPath(); W.moveTo(x, y + band); W.lineTo(x + band * 0.7, y + band); W.lineTo(x + band * 1.7, y); W.lineTo(x + band, y); W.fill() }
+        W.restore()
+      }
+    }
+    else {
+      // un tract : un mot d'ordre sur des bandes
+      W.fillStyle = p.acc
+      for (let i = 0; i < lines.length; i++) { const w = Math.min(box.w * 0.94, W.measureText(lines[i]).width + size * 0.6); W.fillRect(mid - w / 2, start + i * size * 1.18 - size * 0.86, w, size * 1.08) }
+    }
+    W.font = FONT(size); W.fillStyle = p.plain === 2
+      ? p.bk
+      : p.ink
+    lines.forEach((l, i) => W.fillText(l, mid, start + i * size * 1.18))
+  }
   function drawWall() {
-    const p = target; const img = image(target.portrait)
+    const p = target; const img = p.portrait
+      ? image(p.portrait)
+      : null
     W.setTransform(dpr, 0, 0, dpr, 0, 0)
     W.fillStyle = '#7a4636'; W.fillRect(0, 0, width, height)
     W.fillStyle = '#5c3328'
@@ -123,7 +172,14 @@ export function mountTag(els, opts) {
         : 32; bx < width; bx += 64) W.fillRect(bx, y, 3, 24)
     }
     W.fillStyle = p.bk; W.fillRect(box.x, box.y, box.w, box.h)
-    const s = sloganLayout(target); const top = s.lines.at(-1).y + s.size * 0.5; const foot = box.h * 0.08
+    const foot = box.h * 0.08
+    const signed = () => { W.fillStyle = p.acc; W.fillRect(box.x, box.y + box.h - foot, box.w, foot); W.fillStyle = p.bk; W.textAlign = 'center'; W.font = FONT(foot * 0.42); W.fillText(p.sign, box.x + box.w / 2, box.y + box.h - foot * 0.34) }
+    face = null
+    if (!img) {
+      drawPlain(p, box.y, box.h - foot)
+      return signed()
+    }
+    const s = sloganLayout(target); const top = s.lines.at(-1).y + s.size * 0.5
     W.fillStyle = p.acc; W.fillRect(box.x + 10, top, box.w - 20, box.y + box.h - foot - top)
     if (img.width) {
       const k = Math.min((box.w - 20) / img.width, (box.y + box.h - foot - top) / img.height); face = {
@@ -135,7 +191,7 @@ export function mountTag(els, opts) {
     }
     W.fillStyle = p.ink; W.textAlign = 'left'; W.font = FONT(s.size)
     for (const l of s.lines) W.fillText(l.t, l.x, l.y)
-    W.fillStyle = p.acc; W.fillRect(box.x, box.y + box.h - foot, box.w, foot); W.fillStyle = p.bk; W.textAlign = 'center'; W.font = FONT(foot * 0.42); W.fillText(p.sign, box.x + box.w / 2, box.y + box.h - foot * 0.34)
+    signed()
   }
   // trace la forme demandée : sur le masque (pleine) et sur le guide (pointillés)
   // découpe la forme demandée dans le masque
@@ -690,9 +746,11 @@ export function mountTag(els, opts) {
       target = next; obj = stencil && !stencil.free
         ? stencil
         : null; placing = !!obj
-      const img = image(next.portrait)
+      const img = next.portrait
+        ? image(next.portrait)
+        : null
       await Promise.all([
-        img.decode().catch(() => {}),
+        img?.decode().catch(() => {}),
         ...opts.fonts.map(f => document.fonts.load(`40px "${f}"`).catch(() => {})),
       ])
       if (dead)

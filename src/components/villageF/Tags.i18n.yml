@@ -322,6 +322,71 @@ fr:
         - VOTRE PAUSE PIPI EST UN ABONNEMENT
         - "ROBOTS LIVRÉS L'AN PROCHAIN, PROMIS"
         - "J'OPTIMISE : VOUS DORMIREZ SOUS LE BUREAU"
+  art:
+    bench:
+      slogans:
+        - "BANC CITOYEN : PERSONNE NE S'ASSOIT, MÊME PAS NOUS"
+        - 'MISÈRE RÉGLÉE : ON A MIS DES PICS'
+    wall:
+      slogans:
+        - "NOTRE MUR FAIT 3 MÈTRES. L'ÉCHELLE EN FAIT 4."
+        - FERMONS TOUT ! (QUI A LES CLÉS ?)
+    rainbow:
+      slogans:
+        - "INTERDISONS L'ARC-EN-CIEL (LA PLUIE EST PRÉVENUE)"
+        - "L'AMOUR DES AUTRES NOUS DÉRANGE : ON N'EN REÇOIT PAS"
+    camera:
+      slogans:
+        - 'SOURIEZ, VOUS ÊTES SUSPECT'
+        - '24 CAMÉRAS, 0 IDÉE'
+    barbed:
+      slogans:
+        - ON EST CHEZ NOUS. ON NE PEUT PLUS SORTIR.
+        - 'LA LIBERTÉ, BIEN CLÔTURÉE'
+    boot:
+      slogans:
+        - "L'ORDRE, POINTURE 48"
+        - 'MARCHEZ DROIT, PENSEZ PAS'
+    books:
+      slogans:
+        - 'UN LIVRE BRÛLÉ, UN LIVRE DE MOINS À LIRE'
+        - BIBLIOTHÈQUE SIMPLIFIÉE
+    pan:
+      slogans:
+        - SA PLACE EST À LA CUISINE (LE CHEF RATE LES ŒUFS)
+        - 'LES TRADITIONS ! (LA VAISSELLE, PAS MOI)'
+    soup:
+      slogans:
+        - 'SOUPE INTERDITE : LA FAIM, ÇA SE MÉRITE'
+        - "PARTAGER, C'EST SE VOLER SOI-MÊME"
+    press:
+      slogans:
+        - UNE PRESSE LIBRE DE DIRE COMME NOUS
+        - 'MOINS DE FAITS, PLUS DE CONFORT'
+    pizza:
+      slogans:
+        - 'PIZZA DE CHEZ NOUS ! (LE KEBAB, DEHORS)'
+        - 'DÉFENDONS NOTRE GASTRONOMIE : SUSHIS, BURGERS, PIZZAS'
+    yacht:
+      slogans:
+        - TOUCHE PAS À MON MILLIARDAIRE
+        - 'TON LOYER EST TROP BAS, SON YACHT TROP PETIT'
+    label:
+      slogans:
+        - '100 % DE CHEZ NOUS (FABRIQUÉ AILLEURS)'
+        - 'ACHETEZ LOCAL : COMMANDÉ HIER EN CHINE'
+    plane:
+      slogans:
+        - 'ÉTRANGERS DEHORS ! NOUS, ON PART À BALI'
+        - CHACUN CHEZ SOI (SAUF MES VACANCES)
+    coffee:
+      slogans:
+        - "RIEN D'ÉTRANGER CHEZ MOI. UN CAFÉ ?"
+        - 'BUVONS FRANÇAIS : CAFÉ, THÉ, CHOCOLAT'
+    digits:
+      slogans:
+        - NON AUX CHIFFRES ARABES !
+        - ON COMPTE CHEZ NOUS (SUR NOS DOIGTS)
   signs:
     filou: LE CANDIDAT IRRÉPROCHABLE
     ralwing: J.K. RÂLWING
@@ -677,6 +742,71 @@ en:
         - YOUR TOILET BREAK IS A SUBSCRIPTION
         - 'ROBOTS ARRIVING NEXT YEAR, PROMISE'
         - "OPTIMISING: YOU'LL SLEEP UNDER THE DESK"
+  art:
+    bench:
+      slogans:
+        - 'CIVIC BENCH: NOBODY SITS, NOT EVEN US'
+        - 'POVERTY SOLVED: WE ADDED SPIKES'
+    wall:
+      slogans:
+        - OUR WALL IS 3 METRES. THE LADDER IS 4.
+        - LOCK IT ALL UP! (WHO HAS THE KEYS?)
+    rainbow:
+      slogans:
+        - BAN THE RAINBOW (THE RAIN HAS BEEN WARNED)
+        - "OTHER PEOPLE'S LOVE BOTHERS US: WE GET NONE"
+    camera:
+      slogans:
+        - 'SMILE, YOU ARE A SUSPECT'
+        - '24 CAMERAS, 0 IDEAS'
+    barbed:
+      slogans:
+        - THIS IS OUR HOME. WE CANNOT GET OUT.
+        - 'FREEDOM, SAFELY FENCED IN'
+    boot:
+      slogans:
+        - 'ORDER, SIZE 13'
+        - "WALK STRAIGHT, DON'T THINK"
+    books:
+      slogans:
+        - 'ONE BOOK BURNT, ONE LESS TO READ'
+        - SIMPLIFIED LIBRARY
+    pan:
+      slogans:
+        - HER PLACE IS THE KITCHEN (THE BOSS BURNS EGGS)
+        - TRADITION! (NOT ME ON THE DISHES)
+    soup:
+      slogans:
+        - 'NO SOUP: HUNGER MUST BE EARNED'
+        - SHARING IS ROBBING YOURSELF
+    press:
+      slogans:
+        - A PRESS FREE TO AGREE WITH US
+        - 'FEWER FACTS, MORE COMFORT'
+    pizza:
+      slogans:
+        - 'OUR OWN PIZZA! (KEBABS, OUT)'
+        - 'DEFEND OUR CUISINE: SUSHI, BURGERS, PIZZA'
+    yacht:
+      slogans:
+        - HANDS OFF MY BILLIONAIRE
+        - 'YOUR RENT IS TOO LOW, HIS YACHT TOO SMALL'
+    label:
+      slogans:
+        - '100% OURS (MADE ELSEWHERE)'
+        - 'BUY LOCAL: ORDERED YESTERDAY FROM CHINA'
+    plane:
+      slogans:
+        - "FOREIGNERS OUT! WE'RE OFF TO BALI"
+        - EVERYONE STAYS HOME (EXCEPT MY HOLIDAYS)
+    coffee:
+      slogans:
+        - NOTHING FOREIGN IN MY HOUSE. COFFEE?
+        - 'DRINK NATIONAL: COFFEE, TEA, COCOA'
+    digits:
+      slogans:
+        - NO TO ARABIC NUMERALS!
+        - WE COUNT OUR OWN WAY (ON OUR FINGERS)
   signs:
     filou: THE SPOTLESS CANDIDATE
     ralwing: J.K. RÂLWING

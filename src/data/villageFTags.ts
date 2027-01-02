@@ -1,4 +1,5 @@
 import type { VfMissionId } from '~/data/villageF'
+import type { VfPosterArt } from '~/data/villageFPosterArt'
 
 /** Les pochoirs : tracés dans un carré de 100 (pleins, ou au trait avec `line`), ou des lettres. `need` = étoiles à cumuler. */
 export interface Stencil { id: string, need: number, size: number, d?: string, line?: number, text?: boolean }
@@ -343,9 +344,15 @@ export type PosterWho = 'proute' | 'zemmerde' | 'lahaine' | 'trompe' | 'putain' 
 
 export interface PosterWall {
   id: string
-  /** Portrait du facho : sert aussi à placer les pochoirs sur son visage. */
-  who: PosterWho
-  character: string
+  /** Portrait du facho (sert aussi à placer les pochoirs sur son visage), ou un dessin. */
+  who: PosterWho | 'art'
+  character?: string
+  /** Affiche sans portrait : son pictogramme. */
+  art?: VfPosterArt
+  /** Le facho qui signe une affiche dessinée. */
+  by?: PosterWho
+  /** Affiche tout en texte : sa mise en page. */
+  plain?: number
   bk: string
   ink: string
   acc: string
@@ -473,6 +480,120 @@ export const VF_POSTERS: Record<VfMissionId, Partial<Record<PosterWho, number>>>
   giga: { trompe: 9, putain: 6, muscle: 4 },
 }
 
+/** Nombre de mises en page des affiches tout en texte. */
+export const VF_PLAIN_LAYOUTS = 3
+
+/** Les couleurs des affiches dessinées : fond, texte, aplat sous le dessin. */
+const ART_COLORS: Record<VfPosterArt, readonly [string, string, string]> = {
+  bench: ['#14532d', '#fff', '#d9f99d'],
+  wall: ['#1e3a8a', '#fff', '#bae6fd'],
+  rainbow: ['#1f2937', '#fff', '#d1d5db'],
+  camera: ['#facc15', '#111', '#fef9c3'],
+  barbed: ['#7f1d1d', '#fff', '#fed7aa'],
+  boot: ['#b91c1c', '#fff', '#fecaca'],
+  books: ['#111827', '#fff', '#fde68a'],
+  pan: ['#9d174d', '#fff', '#fbcfe8'],
+  soup: ['#3f3f46', '#fff', '#fef3c7'],
+  press: ['#0c4a6e', '#fff', '#7dd3fc'],
+  pizza: ['#166534', '#fff', '#fecaca'],
+  yacht: ['#1e1b4b', '#fde68a', '#bae6fd'],
+  label: ['#f8fafc', '#1e3a8a', '#93c5fd'],
+  plane: ['#0369a1', '#fff', '#e0f2fe'],
+  coffee: ['#78350f', '#fff', '#fde68a'],
+  digits: ['#4c1d95', '#fff', '#ddd6fe'],
+}
+
+/**
+ * Les affiches dessinées de chaque village, signées par un facho du coin selon
+ * ses marottes. Leurs slogans alternent d'un village à l'autre.
+ */
+export const VF_ART_POSTERS: Record<VfMissionId, Partial<Record<VfPosterArt, PosterWho>>> = {
+  veaux: {
+    bench: 'moranus',
+    barbed: 'moranus',
+    camera: 'proute',
+    pan: 'proute',
+    books: 'zemmerde',
+    boot: 'zemmerde',
+    pizza: 'proute',
+    yacht: 'proute',
+    label: 'moranus',
+    digits: 'zemmerde',
+  },
+  boule: {
+    books: 'zemmerde',
+    wall: 'lahaine',
+    press: 'zemmerde',
+    rainbow: 'zemmerde',
+    bench: 'filou',
+    soup: 'lahaine',
+    digits: 'zemmerde',
+    coffee: 'filou',
+    pizza: 'lahaine',
+    plane: 'filou',
+  },
+  paume: {
+    camera: 'proute',
+    pan: 'descufion',
+    wall: 'proute',
+    soup: 'proute',
+    rainbow: 'descufion',
+    press: 'bavardella',
+    plane: 'bavardella',
+    label: 'bavardella',
+    pizza: 'bavardella',
+    coffee: 'descufion',
+  },
+  caca: {
+    wall: 'lahaine',
+    soup: 'lahaine',
+    rainbow: 'ralwing',
+    barbed: 'lahaine',
+    bench: 'bavardella',
+    books: 'ralwing',
+    pizza: 'bavardella',
+    coffee: 'ralwing',
+    yacht: 'bavardella',
+    digits: 'lahaine',
+  },
+  cassos: {
+    press: 'muscle',
+    boot: 'proute',
+    bench: 'muscle',
+    camera: 'cordonbleu',
+    soup: 'proute',
+    barbed: 'cordonbleu',
+    yacht: 'muscle',
+    plane: 'muscle',
+    label: 'proute',
+    coffee: 'cordonbleu',
+  },
+  clito: {
+    pan: 'descufion',
+    rainbow: 'descufion',
+    boot: 'tarte',
+    books: 'descufion',
+    camera: 'cordonbleu',
+    press: 'tarte',
+    yacht: 'tarte',
+    pizza: 'cordonbleu',
+    plane: 'tarte',
+    label: 'cordonbleu',
+  },
+  giga: {
+    wall: 'trompe',
+    barbed: 'putain',
+    camera: 'muscle',
+    press: 'putain',
+    boot: 'putain',
+    bench: 'trompe',
+    yacht: 'muscle',
+    digits: 'trompe',
+    label: 'trompe',
+    pizza: 'muscle',
+  },
+}
+
 const TWISTS = { vote: 'zemmerde', control: 'trompe', order: 'lahaine' } as const
 const VILLAGE_TWISTS: Partial<Record<VfMissionId, readonly (keyof typeof TWISTS)[]>> = {
   veaux: ['vote'],
@@ -487,16 +608,45 @@ function wall(id: string, who: PosterWho, colors = 0): PosterWall {
   return { id, who, character, bk, ink, acc }
 }
 
+/** Le style d'une affiche : portrait, dessin, ou tout en texte. */
+export function vfPosterStyle(w: PosterWall): 'face' | 'art' | 'text' {
+  return w.art
+    ? 'art'
+    : w.plain === undefined
+      ? 'face'
+      : 'text'
+}
+
 /**
- * Les murs d'un village, mélangés à chaque visite. Le premier n'est jamais un
- * détournement : on commence avec le pochoir de son choix.
+ * Les murs d'un village, mélangés à chaque visite : jamais deux affiches du
+ * même style à la suite, et si possible pas deux du même facho. Le premier
+ * n'est jamais un détournement : on commence avec le pochoir de son choix.
  */
 export function vfWalls(mission: VfMissionId, random = Math.random): PosterWall[] {
+  // un slogan sur deux a son portrait, l'autre s'étale en grosses lettres
+  let plain = 0
   const walls = Object.entries(VF_POSTERS[mission]).flatMap(([who, count]) =>
-    Array.from({ length: count }, (_, i) => ({
+    Array.from({ length: count }, (_, i): PosterWall => ({
       ...wall(`${mission}-${who}-${i}`, who as PosterWho, i),
       slogan: i,
+      plain: i % 2
+        ? plain++ % VF_PLAIN_LAYOUTS
+        : undefined,
     })))
+  const village = Object.keys(VF_POSTERS).indexOf(mission)
+  for (const [i, [art, by]] of (Object.entries(VF_ART_POSTERS[mission]) as [VfPosterArt, PosterWho][]).entries()) {
+    const [bk, ink, acc] = ART_COLORS[art]
+    walls.push({
+      id: `${mission}-${art}`,
+      who: 'art',
+      art,
+      by,
+      bk,
+      ink,
+      acc,
+      slogan: (village + i) % 2,
+    })
+  }
   for (const id of VILLAGE_TWISTS[mission] ?? []) {
     walls.push({
       ...wall(id, TWISTS[id]),
@@ -504,13 +654,32 @@ export function vfWalls(mission: VfMissionId, random = Math.random): PosterWall[
       twist: true,
     })
   }
-  for (let i = walls.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[walls[i], walls[j]] = [walls[j], walls[i]]
+  return mix(walls, random)
+}
+
+function mix(walls: PosterWall[], random: () => number): PosterWall[] {
+  const left = [...walls]
+  const order: PosterWall[] = []
+  const who = (w: PosterWall) => w.by ?? w.who
+  while (left.length) {
+    const last = order.at(-1)
+    let pool = left.filter(w => last
+      ? vfPosterStyle(w) !== vfPosterStyle(last)
+      : !w.twist)
+    if (!pool.length)
+      pool = left
+    // on pioche dans le style le plus fourni : aucun ne reste seul à la fin
+    const count = (w: PosterWall) => left.filter(o => vfPosterStyle(o) === vfPosterStyle(w)).length
+    const most = Math.max(...pool.map(count))
+    pool = pool.filter(w => count(w) === most)
+    const others = pool.filter(w => !last || who(w) !== who(last))
+    if (others.length)
+      pool = others
+    const next = pool[Math.floor(random() * pool.length)]
+    order.push(next)
+    left.splice(left.indexOf(next), 1)
   }
-  const first = walls.findIndex(w => !w.twist)
-  ;[walls[0], walls[first]] = [walls[first], walls[0]]
-  return walls
+  return order
 }
 
 /** Rangement des pochoirs dans la fenêtre de choix. */

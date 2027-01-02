@@ -4,6 +4,7 @@ import type { PosterWall, Stencil } from '~/data/villageFTags'
 import type { TagCut as Cut } from '~/utils/villageF/tag/cuts'
 import { Howler } from 'howler'
 import { VF_TAG_SLOWDOWN, VF_TAGS_MAX } from '~/data/villageF'
+import { vfPosterArtUrl } from '~/data/villageFPosterArt'
 import { VF_STENCILS, vfWalls } from '~/data/villageFTags'
 import { TAG_FONTS } from '~/utils/villageF/tag/cuts'
 import { mountTag } from '~/utils/villageF/tag/engine'
@@ -132,7 +133,9 @@ function poster() {
   const w = wall.value
   const slogan = w.twist
     ? t(`${k}.slogans.${w.id}`)
-    : rt((tm(`${k}.posters.${props.mission}.${w.who}`) as string[])[w.slogan!])
+    : rt((tm(w.art
+        ? `${k}.art.${w.art}.slogans`
+        : `${k}.posters.${props.mission}.${w.who}`) as string[])[w.slogan!])
   return {
     id: w.who,
     bk: w.bk,
@@ -140,8 +143,15 @@ function poster() {
     acc: w.acc,
     // « : », « ! » et « ? » ne passent jamais seuls à la ligne
     slogan: slogan.replace(/ (?=[:!?])/g, '\u00A0'),
-    sign: t(`${k}.signs.${w.twist ? w.id : w.who}`),
-    portrait: `/characters/${w.character}/${w.character}-w512.webp`,
+    sign: t(`${k}.signs.${w.twist
+      ? w.id
+      : w.by ?? w.who}`),
+    plain: w.plain,
+    portrait: w.art
+      ? vfPosterArtUrl(w.art)
+      : w.plain === undefined
+        ? `/characters/${w.character}/${w.character}-w512.webp`
+        : null,
   }
 }
 

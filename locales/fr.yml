@@ -8245,6 +8245,81 @@ components:
             - VOTRE PAUSE PIPI EST UN ABONNEMENT
             - ROBOTS LIVRÉS L'AN PROCHAIN, PROMIS
             - "J'OPTIMISE : VOUS DORMIREZ SOUS LE BUREAU"
+      art:
+        bench:
+          slogans:
+            - "BANC CITOYEN : PERSONNE NE S'ASSOIT, MÊME PAS NOUS"
+            - 'MISÈRE RÉGLÉE : ON A MIS DES PICS'
+          sign: MAIRIE PROPRE
+        wall:
+          slogans:
+            - NOTRE MUR FAIT 3 MÈTRES. L'ÉCHELLE EN FAIT 4.
+            - FERMONS TOUT ! (QUI A LES CLÉS ?)
+          sign: COMITÉ DU GRAND VERROU
+        rainbow:
+          slogans:
+            - INTERDISONS L'ARC-EN-CIEL (LA PLUIE EST PRÉVENUE)
+            - "L'AMOUR DES AUTRES NOUS DÉRANGE : ON N'EN REÇOIT PAS"
+          sign: LIGUE DU GRIS
+        camera:
+          slogans:
+            - SOURIEZ, VOUS ÊTES SUSPECT
+            - 24 CAMÉRAS, 0 IDÉE
+          sign: SÉCURITÉ TOTALE
+        barbed:
+          slogans:
+            - ON EST CHEZ NOUS. ON NE PEUT PLUS SORTIR.
+            - LA LIBERTÉ, BIEN CLÔTURÉE
+          sign: AMIS DU BARBELÉ
+        boot:
+          slogans:
+            - L'ORDRE, POINTURE 48
+            - MARCHEZ DROIT, PENSEZ PAS
+          sign: BRIGADE DU CIRAGE
+        books:
+          slogans:
+            - UN LIVRE BRÛLÉ, UN LIVRE DE MOINS À LIRE
+            - BIBLIOTHÈQUE SIMPLIFIÉE
+          sign: CERCLE DES NON-LECTEURS
+        pan:
+          slogans:
+            - SA PLACE EST À LA CUISINE (LE CHEF RATE LES ŒUFS)
+            - LES TRADITIONS ! (LA VAISSELLE, PAS MOI)
+          sign: LA FAMILLE D'AVANT
+        soup:
+          slogans:
+            - 'SOUPE INTERDITE : LA FAIM, ÇA SE MÉRITE'
+            - PARTAGER, C'EST SE VOLER SOI-MÊME
+          sign: UNION DES RADINS
+        press:
+          slogans:
+            - UNE PRESSE LIBRE DE DIRE COMME NOUS
+            - MOINS DE FAITS, PLUS DE CONFORT
+          sign: MINISTÈRE DU VRAI
+        pizza:
+          slogans:
+            - PIZZA DE CHEZ NOUS ! (LE KEBAB, DEHORS)
+            - 'DÉFENDONS NOTRE GASTRONOMIE : SUSHIS, BURGERS, PIZZAS'
+        yacht:
+          slogans:
+            - TOUCHE PAS À MON MILLIARDAIRE
+            - TON LOYER EST TROP BAS, SON YACHT TROP PETIT
+        label:
+          slogans:
+            - 100 % DE CHEZ NOUS (FABRIQUÉ AILLEURS)
+            - 'ACHETEZ LOCAL : COMMANDÉ HIER EN CHINE'
+        plane:
+          slogans:
+            - ÉTRANGERS DEHORS ! NOUS, ON PART À BALI
+            - CHACUN CHEZ SOI (SAUF MES VACANCES)
+        coffee:
+          slogans:
+            - RIEN D'ÉTRANGER CHEZ MOI. UN CAFÉ ?
+            - 'BUVONS FRANÇAIS : CAFÉ, THÉ, CHOCOLAT'
+        digits:
+          slogans:
+            - NON AUX CHIFFRES ARABES !
+            - ON COMPTE CHEZ NOUS (SUR NOS DOIGTS)
     Landing:
       aria: Arrivée au Village F
       skip: Passer

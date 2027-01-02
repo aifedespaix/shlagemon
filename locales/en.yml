@@ -8237,6 +8237,81 @@ components:
             - YOUR TOILET BREAK IS A SUBSCRIPTION
             - ROBOTS ARRIVING NEXT YEAR, PROMISE
             - "OPTIMISING: YOU'LL SLEEP UNDER THE DESK"
+      art:
+        bench:
+          slogans:
+            - 'CIVIC BENCH: NOBODY SITS, NOT EVEN US'
+            - 'POVERTY SOLVED: WE ADDED SPIKES'
+          sign: CLEAN TOWN HALL
+        wall:
+          slogans:
+            - OUR WALL IS 3 METRES. THE LADDER IS 4.
+            - LOCK IT ALL UP! (WHO HAS THE KEYS?)
+          sign: THE BIG BOLT COMMITTEE
+        rainbow:
+          slogans:
+            - BAN THE RAINBOW (THE RAIN HAS BEEN WARNED)
+            - "OTHER PEOPLE'S LOVE BOTHERS US: WE GET NONE"
+          sign: THE GREY LEAGUE
+        camera:
+          slogans:
+            - SMILE, YOU ARE A SUSPECT
+            - 24 CAMERAS, 0 IDEAS
+          sign: TOTAL SECURITY
+        barbed:
+          slogans:
+            - THIS IS OUR HOME. WE CANNOT GET OUT.
+            - FREEDOM, SAFELY FENCED IN
+          sign: FRIENDS OF BARBED WIRE
+        boot:
+          slogans:
+            - ORDER, SIZE 13
+            - WALK STRAIGHT, DON'T THINK
+          sign: THE SHOE POLISH BRIGADE
+        books:
+          slogans:
+            - ONE BOOK BURNT, ONE LESS TO READ
+            - SIMPLIFIED LIBRARY
+          sign: THE NON-READERS CLUB
+        pan:
+          slogans:
+            - HER PLACE IS THE KITCHEN (THE BOSS BURNS EGGS)
+            - TRADITION! (NOT ME ON THE DISHES)
+          sign: THE FAMILY OF YORE
+        soup:
+          slogans:
+            - 'NO SOUP: HUNGER MUST BE EARNED'
+            - SHARING IS ROBBING YOURSELF
+          sign: THE SKINFLINTS UNION
+        press:
+          slogans:
+            - A PRESS FREE TO AGREE WITH US
+            - FEWER FACTS, MORE COMFORT
+          sign: MINISTRY OF TRUTH
+        pizza:
+          slogans:
+            - OUR OWN PIZZA! (KEBABS, OUT)
+            - 'DEFEND OUR CUISINE: SUSHI, BURGERS, PIZZA'
+        yacht:
+          slogans:
+            - HANDS OFF MY BILLIONAIRE
+            - YOUR RENT IS TOO LOW, HIS YACHT TOO SMALL
+        label:
+          slogans:
+            - 100% OURS (MADE ELSEWHERE)
+            - 'BUY LOCAL: ORDERED YESTERDAY FROM CHINA'
+        plane:
+          slogans:
+            - FOREIGNERS OUT! WE'RE OFF TO BALI
+            - EVERYONE STAYS HOME (EXCEPT MY HOLIDAYS)
+        coffee:
+          slogans:
+            - NOTHING FOREIGN IN MY HOUSE. COFFEE?
+            - 'DRINK NATIONAL: COFFEE, TEA, COCOA'
+        digits:
+          slogans:
+            - NO TO ARABIC NUMERALS!
+            - WE COUNT OUR OWN WAY (ON OUR FINGERS)
     Landing:
       aria: Arriving at Village F
       skip: Skip
