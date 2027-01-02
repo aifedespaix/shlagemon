@@ -7875,22 +7875,11 @@ components:
       tagged: '{n}/3 murs tagués'
       effect: Repérage des gardes −{n} %
       noEffect: Tague pour les ralentir
-      stick: Poser le pochoir
-      remove: Retirer le pochoir
-      removeAt: Retirer · {n} %
-      validate: Signer
-      shake: Secouer
-      size: Taille
-      paint: Peinture restante
-      restart: Recommencer
       next: Mur suivant
-      another: Encore un pochoir
       back: Retour
       done: Affiche ruinée.
-      signed: C’est signé.
       now: 'Ça dit maintenant : « {text} »'
-      stars: '{n} étoiles sur 3'
-      unlocked: 'Nouveaux pochoirs : {list}.'
+      unlocked: 'Nouveaux pochoirs débloqués : {n}'
       free: Tag libre
       mine: Mon texte
       text: Ton slogan
@@ -7903,12 +7892,9 @@ components:
       stage: Affiche à taguer
       color: Couleur {name}
       cap: Jet {name}
-      hint: Place-le, tire un scotch pour tourner.
-      hintPaint: Arrose le trou, déborde sans crainte.
-      hintFree: 'Tag libre : fais ce que tu veux, puis signe.'
-      ready: 'C’est bon : fignole, puis retire.'
-      missing: Il manque de la peinture dans le trou.
-      empty: 'Bombe vide : secoue-la.'
+      hint: Glisse le pochoir, puis touche-le pour le coller.
+      hintPaint: Arrose le trou, puis retire.
+      hintFree: Peins où tu veux.
       colors:
         black: noir
         red: rouge
@@ -8049,16 +8035,11 @@ components:
           at: L'ORD
           letter: U
           after: MOI, JE SUIS L'ORDURE
-      saved: Enregistrée dans tes affiches.
       gallery: Mes affiches
       stencil: Pochoir
       none: Rien
       write: Texte
       draw: Dessiner
-      takeOff: Enlever
-      putBack: Remettre
-      takeOffLabel: Enlever le pochoir « {name} »
-      putBackLabel: Remettre le pochoir « {name} »
       pick: Choisir un pochoir
       groups:
         face: Visage
@@ -8066,6 +8047,7 @@ components:
         words: Slogans
         misc: Bazar
         mine: À moi
+        sign: Signature
       drawing: Mon dessin
       noDrawing: Rien ici pour l’instant. Dessine ton premier pochoir.
       drawingsFull: '{n} dessins maximum : effaces-en un d’abord.'
@@ -8075,9 +8057,15 @@ components:
       padHint: Dessine ta forme au doigt.
       stroke: Trait
       solid: Plein
-      undo: Annuler le dernier trait
+      undo: Annuler
       clear: Tout effacer
       use: Découper
+      apply: Coller
+      signHere: Signer ici
+      peel: Retirer
+      discard: Enlever le pochoir
+      again: Reposer
+      hintSign: Place ta signature, puis touche-la.
     Landing:
       aria: Arrivée au Village F
       skip: Passer

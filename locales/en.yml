@@ -7868,22 +7868,11 @@ components:
       tagged: '{n}/3 walls tagged'
       effect: Guard spotting −{n}%
       noEffect: Tag to slow the guards
-      stick: Stick the stencil
-      remove: Peel the stencil off
-      removeAt: Peel off · {n}%
-      validate: Sign
-      shake: Shake
-      size: Size
-      paint: Paint left
-      restart: Restart
       next: Next wall
-      another: One more stencil
       back: Back
       done: Poster ruined.
-      signed: Signed.
       now: 'It now reads: "{text}"'
-      stars: '{n} stars out of 3'
-      unlocked: 'New stencils: {list}.'
+      unlocked: 'New stencils unlocked: {n}'
       free: Free tag
       mine: My text
       text: Your slogan
@@ -7896,12 +7885,9 @@ components:
       stage: Poster to tag
       color: Colour {name}
       cap: '{name} nozzle'
-      hint: Place it, pull a tape to turn it.
-      hintPaint: Fill the hole, spill all you like.
-      hintFree: 'Free tag: do what you want, then sign.'
-      ready: 'Good: touch it up, then peel it off.'
-      missing: Some paint is missing in the hole.
-      empty: 'Empty can: shake it.'
+      hint: Drag the stencil, then tap it to stick it.
+      hintPaint: Spray the hole, then peel it off.
+      hintFree: Paint wherever you like.
       colors:
         black: black
         red: red
@@ -8041,16 +8027,11 @@ components:
           at: 'THE '
           letter: F
           after: I AM THE FLAW
-      saved: Saved to your posters.
       gallery: My posters
       stencil: Stencil
       none: None
       write: Text
       draw: Draw
-      takeOff: Remove
-      putBack: Put back
-      takeOffLabel: Remove the "{name}" stencil
-      putBackLabel: Put the "{name}" stencil back
       pick: Pick a stencil
       groups:
         face: Face
@@ -8058,6 +8039,7 @@ components:
         words: Slogans
         misc: Junk
         mine: Mine
+        sign: Signature
       drawing: My drawing
       noDrawing: Nothing here yet. Draw your first stencil.
       drawingsFull: '{n} drawings at most: erase one first.'
@@ -8067,9 +8049,15 @@ components:
       padHint: Draw your shape with your finger.
       stroke: Line
       solid: Solid
-      undo: Undo the last line
+      undo: Undo
       clear: Erase all
       use: Cut it out
+      apply: Stick
+      signHere: Sign here
+      peel: Peel off
+      discard: Remove the stencil
+      again: Put back
+      hintSign: Place your signature, then tap it.
     Landing:
       aria: Arriving at Village F
       skip: Skip

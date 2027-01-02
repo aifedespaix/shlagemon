@@ -28,6 +28,7 @@ defineProps<{ cut: TagCut }>()
   stroke-linejoin: round;
 }
 .art__word {
+  max-width: 100%;
   font-size: 0.6875rem;
   line-height: 1.15;
   text-align: center;

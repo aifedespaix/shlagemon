@@ -8,6 +8,8 @@ export interface TagCut {
   font?: string
   /** Aucun pochoir : tag libre. */
   free?: boolean
+  /** Signature : posée d'un appui, sans arroser. */
+  stamp?: boolean
   strike?: string
   insert?: { at: string, letter: string }
   need: number

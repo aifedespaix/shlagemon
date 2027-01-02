@@ -1,12 +1,19 @@
 fr:
+  apply: Coller
+  signHere: Signer ici
+  peel: Retirer
+  discard: Enlever le pochoir
+  again: Reposer
+  undo: Annuler
+  clear: Tout effacer
+  hint: 'Glisse le pochoir, puis touche-le pour le coller.'
+  hintSign: 'Place ta signature, puis touche-la.'
+  hintPaint: 'Arrose le trou, puis retire.'
+  hintFree: Peins où tu veux.
   stencil: Pochoir
   none: Rien
   write: Texte
   draw: Dessiner
-  takeOff: Enlever
-  putBack: Remettre
-  takeOffLabel: 'Enlever le pochoir « {name} »'
-  putBackLabel: 'Remettre le pochoir « {name} »'
   pick: Choisir un pochoir
   back: Retour
   groups:
@@ -14,6 +21,7 @@ fr:
     fight: Luttes
     words: Slogans
     misc: Bazar
+    sign: Signature
     mine: À moi
   drawing: Mon dessin
   noDrawing: Rien ici pour l’instant. Dessine ton premier pochoir.
@@ -24,29 +32,16 @@ fr:
   padHint: Dessine ta forme au doigt.
   stroke: Trait
   solid: Plein
-  undo: Annuler le dernier trait
-  clear: Tout effacer
   use: Découper
   title: Les tags
   wall: 'Mur {n}/{total}'
   tagged: '{n}/3 murs tagués'
   effect: 'Repérage des gardes −{n} %'
   noEffect: Tague pour les ralentir
-  stick: Poser le pochoir
-  remove: Retirer le pochoir
-  removeAt: 'Retirer · {n} %'
-  validate: Signer
-  shake: Secouer
-  size: Taille
-  paint: Peinture restante
-  restart: Recommencer
   next: Mur suivant
-  another: Encore un pochoir
   done: Affiche ruinée.
-  signed: C’est signé.
   now: 'Ça dit maintenant : « {text} »'
-  stars: '{n} étoiles sur 3'
-  unlocked: 'Nouveaux pochoirs : {list}.'
+  unlocked: 'Nouveaux pochoirs débloqués : {n}'
   free: Tag libre
   mine: Mon texte
   text: Ton slogan
@@ -57,14 +52,7 @@ fr:
   stage: Affiche à taguer
   color: 'Couleur {name}'
   cap: 'Jet {name}'
-  saved: Enregistrée dans tes affiches.
   gallery: Mes affiches
-  hint: 'Place-le, tire un scotch pour tourner.'
-  hintPaint: 'Arrose le trou, déborde sans crainte.'
-  hintFree: 'Tag libre : fais ce que tu veux, puis signe.'
-  ready: 'C’est bon : fignole, puis retire.'
-  missing: Il manque de la peinture dans le trou.
-  empty: 'Bombe vide : secoue-la.'
   colors:
     black: noir
     red: rouge
@@ -206,14 +194,21 @@ fr:
       letter: U
       after: "MOI, JE SUIS L'ORDURE"
 en:
+  apply: Stick
+  signHere: Sign here
+  peel: Peel off
+  discard: Remove the stencil
+  again: Put back
+  undo: Undo
+  clear: Erase all
+  hint: 'Drag the stencil, then tap it to stick it.'
+  hintSign: 'Place your signature, then tap it.'
+  hintPaint: 'Spray the hole, then peel it off.'
+  hintFree: Paint wherever you like.
   stencil: Stencil
   none: None
   write: Text
   draw: Draw
-  takeOff: Remove
-  putBack: Put back
-  takeOffLabel: 'Remove the "{name}" stencil'
-  putBackLabel: 'Put the "{name}" stencil back'
   pick: Pick a stencil
   back: Back
   groups:
@@ -221,6 +216,7 @@ en:
     fight: Struggle
     words: Slogans
     misc: Junk
+    sign: Signature
     mine: Mine
   drawing: My drawing
   noDrawing: Nothing here yet. Draw your first stencil.
@@ -231,29 +227,16 @@ en:
   padHint: Draw your shape with your finger.
   stroke: Line
   solid: Solid
-  undo: Undo the last line
-  clear: Erase all
   use: Cut it out
   title: Tagging
   wall: 'Wall {n}/{total}'
   tagged: '{n}/3 walls tagged'
   effect: 'Guard spotting −{n}%'
   noEffect: Tag to slow the guards
-  stick: Stick the stencil
-  remove: Peel the stencil off
-  removeAt: 'Peel off · {n}%'
-  validate: Sign
-  shake: Shake
-  size: Size
-  paint: Paint left
-  restart: Restart
   next: Next wall
-  another: One more stencil
   done: Poster ruined.
-  signed: Signed.
   now: 'It now reads: "{text}"'
-  stars: '{n} stars out of 3'
-  unlocked: 'New stencils: {list}.'
+  unlocked: 'New stencils unlocked: {n}'
   free: Free tag
   mine: My text
   text: Your slogan
@@ -264,14 +247,7 @@ en:
   stage: Poster to tag
   color: 'Colour {name}'
   cap: '{name} nozzle'
-  saved: Saved to your posters.
   gallery: My posters
-  hint: 'Place it, pull a tape to turn it.'
-  hintPaint: 'Fill the hole, spill all you like.'
-  hintFree: 'Free tag: do what you want, then sign.'
-  ready: 'Good: touch it up, then peel it off.'
-  missing: Some paint is missing in the hole.
-  empty: 'Empty can: shake it.'
   colors:
     black: black
     red: red
