@@ -8,9 +8,14 @@ type PerMission = Partial<Record<VfMissionId, number>>
 /** Les mini-jeux de l'île, rejouables à l'entraînement. */
 export type VfGame = 'radio' | 'douane' | 'wall' | 'raid'
 
-/** Un pochoir dessiné par le joueur : un tracé dans un carré de 100, au trait ou plein. */
-export interface VfDrawing { id: string, d: string, line?: number }
-export const VF_DRAWINGS_MAX = 12
+/**
+ * Un pochoir fabriqué par le joueur : un tracé dans un carré de 100 (au trait
+ * ou plein), ou ses mots dans une écriture.
+ */
+export interface VfDrawing { id: string, d?: string, line?: number, text?: string[], font?: string }
+export const VF_DRAWINGS_MAX = 24
+/** Longueur maximale d'un texte enregistré, toutes lignes comprises. */
+export const VF_TEXT_CHARS = 40
 /** Longueur maximale d'un tracé enregistré : la sauvegarde reste bornée. */
 export const VF_DRAWING_CHARS = 4000
 
@@ -38,7 +43,8 @@ export const useVillageFStore = defineStore('villageF', () => {
   /** Pochoirs dessinés par le joueur, le plus récent d'abord. */
   const drawings = ref<VfDrawing[]>([])
   function addDrawing(drawing: VfDrawing) {
-    if (drawings.value.length >= VF_DRAWINGS_MAX || drawing.d.length > VF_DRAWING_CHARS)
+    const tooLong = (drawing.d?.length ?? 0) > VF_DRAWING_CHARS || (drawing.text?.join(' ').length ?? 0) > VF_TEXT_CHARS
+    if (drawings.value.length >= VF_DRAWINGS_MAX || tooLong)
       return false
     drawings.value = [drawing, ...drawings.value]
     return true

@@ -57,7 +57,7 @@ function cutName(cut: Cut) {
     return t(`${k}.free`)
   if (cut.strike || cut.insert)
     return t(`${k}.twists.${cut.id}.name`)
-  if (cut.id === 'mine' || cut.stamp)
+  if (cut.text && (cut.id.startsWith('draw-') || cut.stamp))
     return cut.text?.join(' ') ?? t(`${k}.groups.sign`)
   return cut.id.startsWith('draw-')
     ? t(`${k}.drawing`)
@@ -91,12 +91,12 @@ function twist(w: PosterWall): Cut {
 
 const color = ref<string>(COLORS[1][1])
 const cap = ref(1)
-/** Le pochoir en main. */
-const cut = shallowRef<Cut>(toCut(VF_STENCILS[0]))
-/** Le dernier choisi dans la fenêtre : il revient sur le mur suivant, ou d'un appui. */
+/** Le pochoir en main : aucun tant que le joueur n'en prend pas un. */
+const cut = shallowRef<Cut>(FREE)
+/** Le dernier choisi dans la fenêtre : un appui le repose. */
 const chosen = shallowRef<Cut>(cut.value)
 const state = ref<State>({
-  mode: 'place',
+  mode: 'free',
   card: null,
   shaking: false,
   canUndo: false,
@@ -130,14 +130,16 @@ let engine: ReturnType<typeof mountTag> | null = null
 
 function poster() {
   const w = wall.value
+  const slogan = w.twist
+    ? t(`${k}.slogans.${w.id}`)
+    : rt((tm(`${k}.posters.${props.mission}.${w.who}`) as string[])[w.slogan!])
   return {
     id: w.who,
     bk: w.bk,
     ink: w.ink,
     acc: w.acc,
-    slogan: w.twist
-      ? t(`${k}.slogans.${w.id}`)
-      : rt((tm(`${k}.posters.${props.mission}.${w.who}`) as string[])[w.slogan!]),
+    // « : », « ! » et « ? » ne passent jamais seuls à la ligne
+    slogan: slogan.replace(/ (?=[:!?])/g, '\u00A0'),
     sign: t(`${k}.signs.${w.twist ? w.id : w.who}`),
     portrait: `/characters/${w.character}/${w.character}-w512.webp`,
   }
@@ -154,9 +156,7 @@ async function loadWall() {
   stars.value = 0
   dirty = false
   shotId = `${wall.value.id}-${Date.now()}`
-  cut.value = wall.value.twist
-    ? twist(wall.value)
-    : chosen.value
+  cut.value = FREE
   await engine?.load(poster(), cut.value)
 }
 
@@ -204,9 +204,15 @@ onBeforeUnmount(() => {
 })
 watch(locale, () => void loadWall())
 
+// Un pochoir effacé de la collection ne se repose plus.
+watch(() => store.drawings, (list) => {
+  if (chosen.value.id.startsWith('draw-') && !list.some(d => d.id === chosen.value.id))
+    chosen.value = FREE
+})
+
 async function choose(next: Cut) {
   cut.value = next
-  if (!next.stamp && !next.strike && !next.insert)
+  if (!next.free && !next.stamp && !next.strike && !next.insert)
     chosen.value = next
   stars.value = 0
   news.value = ''
@@ -390,7 +396,7 @@ const actions = computed(() => {
       <p v-if="stars" :key="shots" class="tags__flash" aria-hidden="true">
         {{ '★'.repeat(stars) }}{{ '☆'.repeat(3 - stars) }}
       </p>
-      <div ref="can" class="tags__can" :class="{ 'tags__can--shaking': state.shaking }">
+      <div ref="can" class="tags__can" :class="{ 'tags__can--shaking': state.shaking, 'tags__can--away': state.mode === 'place' }">
         <svg viewBox="0 0 56 100" aria-hidden="true">
           <rect x="22" y="2" width="12" height="10" rx="2" fill="#e5e7eb" />
           <rect x="18" y="11" width="20" height="9" rx="3" fill="#9ca3af" />
@@ -413,8 +419,8 @@ const actions = computed(() => {
         </button>
       </div>
       <button v-else-if="back && state.mode === 'free' && cut.free" type="button" class="tags__again" data-test="vf-tags-again" @pointerdown.stop @click="choose(back)">
-        <span class="tags__thumb"><VillageFStencilArt :cut="back" /></span>
-        {{ t(`${k}.again`) }}
+        <span class="tags__thumb"><VillageFStencilArt :cut="back" mini /></span>
+        {{ wall.twist ? cutName(back) : t(`${k}.again`) }}
       </button>
     </div>
 
@@ -431,7 +437,7 @@ const actions = computed(() => {
       </div>
       <div class="tags__row">
         <button v-tooltip="t(`${k}.pick`)" type="button" class="tags__pick" data-test="vf-tags-pick" :aria-label="t(`${k}.pick`)" @click="picking = true">
-          <span class="tags__thumb"><VillageFStencilArt :cut="cut" /></span>
+          <span class="tags__thumb"><VillageFStencilArt :cut="cut" mini /></span>
           <span class="tags__label">{{ t(`${k}.stencil`) }}</span>
           <span class="tags__more i-carbon:chevron-up" aria-hidden="true" />
         </button>
@@ -519,6 +525,10 @@ const actions = computed(() => {
   width: 54px;
   height: 96px;
   pointer-events: none;
+}
+/* On déplace un pochoir : pas de bombe, seulement le curseur de déplacement. */
+.tags__can--away {
+  visibility: hidden;
 }
 .tags__can--rest {
   transition: transform 0.25s ease-out;

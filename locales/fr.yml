@@ -7903,7 +7903,7 @@ components:
       cap: Jet {name}
       hint: Glisse le pochoir, puis touche-le pour le coller.
       hintPaint: Arrose le trou, puis retire.
-      hintFree: Peins où tu veux.
+      hintFree: Peins où tu veux, ou choisis un pochoir.
       colors:
         black: noir
         red: rouge
@@ -8060,12 +8060,12 @@ components:
         fight: Luttes
         words: Slogans
         misc: Bazar
-        mine: À moi
+        mine: Mes pochoirs
         sign: Signature
       drawing: Mon dessin
-      noDrawing: Rien ici pour l’instant. Dessine ton premier pochoir.
-      drawingsFull: '{n} dessins maximum : effaces-en un d’abord.'
-      erase: Effacer ce dessin
+      noDrawing: Rien ici pour l’instant. Écris ou dessine ton premier pochoir.
+      drawingsFull: '{n} pochoirs maximum : effaces-en un d’abord.'
+      erase: Effacer ce pochoir
       eraseSure: Sûr ?
       pad: Zone de dessin
       padHint: Dessine ta forme au doigt.

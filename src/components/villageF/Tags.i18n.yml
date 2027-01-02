@@ -9,7 +9,7 @@ fr:
   hint: 'Glisse le pochoir, puis touche-le pour le coller.'
   hintSign: 'Place ta signature, puis touche-la.'
   hintPaint: 'Arrose le trou, puis retire.'
-  hintFree: Peins où tu veux.
+  hintFree: 'Peins où tu veux, ou choisis un pochoir.'
   stencil: Pochoir
   none: Rien
   write: Texte
@@ -22,11 +22,11 @@ fr:
     words: Slogans
     misc: Bazar
     sign: Signature
-    mine: À moi
+    mine: Mes pochoirs
   drawing: Mon dessin
-  noDrawing: Rien ici pour l’instant. Dessine ton premier pochoir.
-  drawingsFull: '{n} dessins maximum : effaces-en un d’abord.'
-  erase: Effacer ce dessin
+  noDrawing: Rien ici pour l’instant. Écris ou dessine ton premier pochoir.
+  drawingsFull: '{n} pochoirs maximum : effaces-en un d’abord.'
+  erase: Effacer ce pochoir
   eraseSure: Sûr ?
   pad: Zone de dessin
   padHint: Dessine ta forme au doigt.
@@ -365,7 +365,7 @@ en:
   hint: 'Drag the stencil, then tap it to stick it.'
   hintSign: 'Place your signature, then tap it.'
   hintPaint: 'Spray the hole, then peel it off.'
-  hintFree: Paint wherever you like.
+  hintFree: 'Paint wherever you like, or pick a stencil.'
   stencil: Stencil
   none: None
   write: Text
@@ -378,11 +378,11 @@ en:
     words: Slogans
     misc: Junk
     sign: Signature
-    mine: Mine
+    mine: My stencils
   drawing: My drawing
-  noDrawing: Nothing here yet. Draw your first stencil.
-  drawingsFull: '{n} drawings at most: erase one first.'
-  erase: Erase this drawing
+  noDrawing: Nothing here yet. Write or draw your first stencil.
+  drawingsFull: '{n} stencils at most: erase one first.'
+  erase: Erase this stencil
   eraseSure: Sure?
   pad: Drawing area
   padHint: Draw your shape with your finger.

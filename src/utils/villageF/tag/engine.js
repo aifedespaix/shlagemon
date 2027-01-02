@@ -360,7 +360,12 @@ export function mountTag(els, opts) {
       canUndo: wet || past.length > 0,
     }
     const key = JSON.stringify(state)
-    if (key !== sent) { sent = key; opts.onState(state) }
+    if (key !== sent) {
+      sent = key
+      if (!held)
+        point()
+      opts.onState(state)
+    }
   }
   function reset() {
     past.length = 0; painted = 0; spraying = null
@@ -551,6 +556,18 @@ export function mountTag(els, opts) {
     }
   }
   const movable = () => obj && placing && !obj.strike && !obj.insert
+  // tant que le carton n'est pas collé, le curseur dit ce que fait le geste
+  function point(taken) {
+    stage.style.cursor = !obj || !placing
+      ? ''
+      : taken?.turn
+        ? 'nwse-resize'
+        : taken?.fixed
+          ? 'pointer'
+          : !movable()
+              ? 'default'
+              : held ? 'grabbing' : 'grab'
+  }
   stage.addEventListener('pointerdown', (e) => {
     if (lifting)
       return
@@ -566,8 +583,12 @@ export function mountTag(els, opts) {
       }
       return
     }
+    // un pochoir pas encore collé : on le déplace, on ne peint pas
     if (obj && placing) {
-      const taken = grab(p)
+      let taken = grab(p)
+      // à côté du carton, il suit quand même le doigt, sans sauter dessous
+      if (!taken && movable() && sheet)
+        taken = { dx: sheet.cx / dpr - p.x, dy: sheet.cy / dpr - p.y, outside: true }
       if (taken) {
         // la peinture fraîche passe sous le carton qu'on déplace
         commit()
@@ -577,11 +598,12 @@ export function mountTag(els, opts) {
           y: p.y,
           moved: false,
         }
-        return
+        point(held)
       }
+      return
     }
     // un trait libre chaque fois : « Annuler » les reprend un par un
-    if (!obj || placing)
+    if (!obj)
       commit()
     spraying = { x: p.x, y: p.y, lx: p.x, ly: p.y }; placeCan(p.x + 14, p.y + 10)
     sound(true)
@@ -603,10 +625,12 @@ export function mountTag(els, opts) {
         drag(p)
       return
     }
+    if (obj && placing)
+      return point(grab(p))
     placeCan(p.x + 14, p.y + 10); if (spraying) { spraying.x = p.x; spraying.y = p.y }
   }, on)
   const stop = (e) => {
-    const tap = held && !held.moved && e?.type === 'pointerup'
+    const tap = held && !held.moved && !held.outside && e?.type === 'pointerup'
     if (e)
       fingers.delete(e.pointerId)
     else
@@ -618,6 +642,7 @@ export function mountTag(els, opts) {
       restCan()
     if (tap)
       opts.onTap()
+    point()
     notify()
   }
   stage.addEventListener('pointerup', stop, on); stage.addEventListener('pointercancel', stop, on)

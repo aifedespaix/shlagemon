@@ -65,6 +65,7 @@ declare global {
   const THROW_COOLDOWN: typeof import('./stores/throwables').THROW_COOLDOWN
   const VF_DRAWINGS_MAX: typeof import('./stores/villageF').VF_DRAWINGS_MAX
   const VF_DRAWING_CHARS: typeof import('./stores/villageF').VF_DRAWING_CHARS
+  const VF_TEXT_CHARS: typeof import('./stores/villageF').VF_TEXT_CHARS
   const WORD_SECONDS: typeof import('./composables/useAnomalyStage').WORD_SECONDS
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
@@ -941,6 +942,7 @@ declare module 'vue' {
     readonly THROW_COOLDOWN: UnwrapRef<typeof import('./stores/throwables')['THROW_COOLDOWN']>
     readonly VF_DRAWINGS_MAX: UnwrapRef<typeof import('./stores/villageF')['VF_DRAWINGS_MAX']>
     readonly VF_DRAWING_CHARS: UnwrapRef<typeof import('./stores/villageF')['VF_DRAWING_CHARS']>
+    readonly VF_TEXT_CHARS: UnwrapRef<typeof import('./stores/villageF')['VF_TEXT_CHARS']>
     readonly WORD_SECONDS: UnwrapRef<typeof import('./composables/useAnomalyStage')['WORD_SECONDS']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>

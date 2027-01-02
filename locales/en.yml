@@ -7896,7 +7896,7 @@ components:
       cap: '{name} nozzle'
       hint: Drag the stencil, then tap it to stick it.
       hintPaint: Spray the hole, then peel it off.
-      hintFree: Paint wherever you like.
+      hintFree: Paint wherever you like, or pick a stencil.
       colors:
         black: black
         red: red
@@ -8052,12 +8052,12 @@ components:
         fight: Struggle
         words: Slogans
         misc: Junk
-        mine: Mine
+        mine: My stencils
         sign: Signature
       drawing: My drawing
-      noDrawing: Nothing here yet. Draw your first stencil.
-      drawingsFull: '{n} drawings at most: erase one first.'
-      erase: Erase this drawing
+      noDrawing: Nothing here yet. Write or draw your first stencil.
+      drawingsFull: '{n} stencils at most: erase one first.'
+      erase: Erase this stencil
       eraseSure: Sure?
       pad: Drawing area
       padHint: Draw your shape with your finger.

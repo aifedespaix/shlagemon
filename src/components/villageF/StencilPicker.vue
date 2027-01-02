@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { VfDrawing } from '~/stores/villageF'
 import type { TagCut } from '~/utils/villageF/tag/cuts'
 import { VF_STENCIL_GROUPS } from '~/data/villageFTags'
 import { VF_DRAWING_CHARS, VF_DRAWINGS_MAX } from '~/stores/villageF'
@@ -26,9 +27,9 @@ const audio = useAudioStore()
 
 type Group = typeof VF_STENCIL_GROUPS[number]['id'] | 'sign' | 'mine'
 const GROUPS: Group[] = [
+  'mine',
   ...VF_STENCIL_GROUPS.map(g => g.id),
   'sign',
-  'mine',
 ]
 const view = ref<'list' | 'text' | 'draw'>('list')
 const group = ref<Group>('face')
@@ -36,11 +37,15 @@ const message = ref('')
 const erasing = ref('')
 
 const byId = computed(() => new Map(props.stencils.map(s => [s.id, s])))
-const mine = computed<TagCut[]>(() => store.drawings.map(d => ({
-  ...d,
-  size: 0.66,
-  need: 0,
-})))
+/** Un pochoir enregistré, prêt à poser. */
+function toCut(d: VfDrawing): TagCut {
+  return {
+    ...d,
+    size: d.text ? 0.9 : 0.66,
+    need: 0,
+  }
+}
+const mine = computed(() => store.drawings.map(toCut))
 const shown = computed(() => group.value === 'mine'
   ? mine.value
   : group.value === 'sign'
@@ -83,7 +88,7 @@ function tab(next: Group) {
   audio.playSynthSfx('vfTap')
 }
 function show(next: 'list' | 'text' | 'draw') {
-  if (next === 'draw' && store.drawings.length >= VF_DRAWINGS_MAX) {
+  if (next !== 'list' && store.drawings.length >= VF_DRAWINGS_MAX) {
     group.value = 'mine'
     message.value = t(`${k}.drawingsFull`, { n: VF_DRAWINGS_MAX })
     audio.playSynthSfx('vfDeny')
@@ -110,13 +115,8 @@ function drawn(shape: { d: string, line?: number }) {
     d: shape.d.slice(0, VF_DRAWING_CHARS),
     id: `draw-${Date.now().toString(36)}`,
   }
-  if (store.addDrawing(drawing)) {
-    pick({
-      ...drawing,
-      size: 0.66,
-      need: 0,
-    })
-  }
+  if (store.addDrawing(drawing))
+    pick(toCut(drawing))
 }
 
 const text = ref('')
@@ -143,13 +143,16 @@ function cutText() {
   const value = text.value.trim().toUpperCase()
   if (!value)
     return
-  pick({
-    id: 'mine',
-    size: 0.9,
-    need: 0,
-    text: wrap(value),
+  const lines = wrap(value)
+  // les mêmes mots dans la même écriture ne sont gardés qu'une fois
+  const saved = store.drawings.find(d => d.font === font.value && d.text?.join(' ') === lines.join(' '))
+  const drawing = saved ?? {
+    id: `draw-${Date.now().toString(36)}`,
+    text: lines,
     font: font.value,
-  })
+  }
+  if (saved || store.addDrawing(drawing))
+    pick(toCut(drawing))
 }
 const title = computed(() => view.value === 'list'
   ? t(`${k}.pick`)
@@ -166,7 +169,7 @@ const title = computed(() => view.value === 'list'
           <span class="i-carbon:paint-brush text-2xl" aria-hidden="true" />
           {{ t(`${k}.none`) }}
         </button>
-        <button type="button" class="pick__tile" :aria-pressed="current.id === 'mine'" data-test="vf-tags-mine" @click="show('text')">
+        <button type="button" class="pick__tile" data-test="vf-tags-mine" @click="show('text')">
           <b class="pick__abc" aria-hidden="true">Abc</b>
           {{ t(`${k}.write`) }}
         </button>
@@ -193,7 +196,7 @@ const title = computed(() => view.value === 'list'
             class="pick__tile pick__tile--cut"
             :class="{ 'pick__tile--shut': cut.need > total }"
             :aria-pressed="current.id === cut.id"
-            :aria-label="group === 'mine' ? `${t(`${k}.drawing`)} ${mine.length - i}` : name(cut)"
+            :aria-label="group === 'mine' && !cut.text ? `${t(`${k}.drawing`)} ${mine.length - i}` : name(cut)"
             :data-test="`vf-tags-cut-${cut.id}`"
             @click="tap(cut)"
           >
