@@ -1,11 +1,9 @@
-<script lang="ts">
-/** Ce que l'île retient d'une visite à l'autre : le lieu d'où l'on revient, et les fanions déjà hissés. */
-</script>
-
 <script setup lang="ts">
 import type { VfMissionId } from '~/data/villageF'
+import type { WalkSpot } from '~/utils/villageF/walk'
 import { VF_MISSIONS, vfWildZone } from '~/data/villageF'
 import { zonesData } from '~/data/zones'
+import { islandMemory as memory } from '~/utils/villageF/islandMemory'
 import '../finale/finale.css'
 
 /**
@@ -18,8 +16,6 @@ const emit = defineEmits<{
   /** Le ponton : on rentre comme par « Quitter l'île ». */
   leave: []
 }>()
-let cameFrom = ''
-let flown: Set<string> | null = null
 
 const target = defineModel<VfMissionId>('target', { required: true })
 
@@ -29,9 +25,7 @@ const quests = useQuests()
 const { t } = useI18n()
 
 const audio = useAudioStore()
-const hero = computed(() => useShlagedexStore().activeShlagemon)
-
-type PlaceId = 'plans' | 'training' | 'camp' | 'room' | 'pier'
+type PlaceId = WalkSpot
 
 const townName = (id: VfMissionId) => t(zonesData.find(z => z.id === VF_MISSIONS.find(m => m.id === id)!.village)!.name)
 /** Les villages repris, dans l'ordre de la carte : leurs fanions sont au mât. */
@@ -106,17 +100,45 @@ const places = computed(() => ([
 })))
 
 /** Le lieu d'où l'on revient fait signe en rouvrant l'île. */
-const from = ref(cameFrom)
+const from = ref(memory.cameFrom)
 
 /** Un village repris depuis la dernière visite : son fanion monte au mât. */
 const hoist = ref(false)
 onMounted(() => {
-  cameFrom = ''
-  hoist.value = !!flown && freed.value.some(id => !flown!.has(id))
+  memory.cameFrom = ''
+  hoist.value = !!memory.flown && freed.value.some(id => !memory.flown!.has(id))
   if (hoist.value)
     audio.playSynthSfx('vfFlag')
-  flown = new Set(freed.value)
+  memory.flown = new Set(freed.value)
 })
+
+const walker = ref<{ go: (to: WalkSpot, max?: number) => Promise<void>, nearest: (point: { x: number, y: number }) => WalkSpot }>()
+const start: WalkSpot = memory.stood ?? 'pier'
+/** On débarque au ponton : il file vers ce qu'il y a à faire. */
+const { start: setOff, stop: stay } = useTimeoutFn(() => void walker.value?.go(step.value === 'done'
+  ? 'camp'
+  : 'plans'), 500, { immediate: false })
+onMounted(() => {
+  if (!memory.stood)
+    setOff()
+})
+
+/** Viser un lieu (souris ou clavier) : il s'en approche. */
+function aim(id: WalkSpot) {
+  stay()
+  memory.stood = id
+  void walker.value?.go(id)
+}
+/** Toucher la carte à côté d'un lieu : il vient voir au plus près. */
+function wander(event: MouseEvent) {
+  const map = event.currentTarget as HTMLElement
+  const box = map.getBoundingClientRect()
+  if ((event.target as HTMLElement).closest('button') || !box.width || !walker.value)
+    return
+  aim(walker.value.nearest({ x: (event.clientX - box.left) / box.width * 100, y: (event.clientY - box.top) / box.height * 100 }))
+}
+/** Sur le départ : un second toucher ne relance rien. */
+let leaving = false
 
 function endParty() {
   vf.ended = true
@@ -124,12 +146,21 @@ function endParty() {
   useLootBoxStore().grant('legendary', 'village', 'vf:liberation')
 }
 
-function visit(id: PlaceId) {
+/** Il court jusqu'au lieu touché, puis on y entre. */
+async function visit(id: PlaceId) {
+  if (leaving)
+    return
+  leaving = true
+  stay()
+  memory.stood = id
+  await walker.value?.go(id, 450)
+  leaving = false
   if (id === 'pier') {
+    memory.stood = null
     emit('leave')
     return
   }
-  cameFrom = id
+  memory.cameFrom = id
   emit('open', { name: id })
 }
 
@@ -141,7 +172,7 @@ function act() {
     visit('plans')
   }
   else {
-    cameFrom = 'plans'
+    memory.cameFrom = 'plans'
     emit('open', { name: 'plan', mission: target.value })
   }
 }
@@ -161,7 +192,7 @@ function act() {
     </div>
 
     <div class="land">
-      <div class="map">
+      <div class="map" @click="wander">
         <svg v-for="shape in ['tall', 'wide'] as const" :key="shape" class="map__ground" :class="`map__ground--${shape}`" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <template v-if="shape === 'tall'">
             <path class="map__foam" d="M9 7Q30 1 52 5T91 9Q98 22 95 40T95 64Q93 73 80 74T59 77Q50 80 38 79T13 77Q4 73 6 62T5 34Q2 16 9 7z" />
@@ -175,7 +206,7 @@ function act() {
             <path class="map__shore" d="M6 12Q28 2 50 7T90 10Q97 18 95 34T84 50Q77 58 78 72T66 93Q48 97 34 93Q21 90 20 78T8 62Q3 50 5 36T6 12z" />
             <path class="map__grass" d="M8 16Q28 7 50 12T88 15Q94 21 92 33T82 46Q74 55 75 70T64 88Q48 91 35 88Q24 85 23 74T11 58Q6 48 7 36T8 16z" />
             <path class="map__patch" d="M24 24q8-5 14 0t-4 8-10-8zM42 74q8-4 14 1t-5 7-9-8zM66 18q9-4 16 1t-6 7-10-8z" />
-            <path class="map__path" d="M12 72Q12 54 15 46Q20 62 30 80Q40 60 45 42Q58 44 62 78Q74 84 82 76M22 44Q34 38 40 42" />
+            <path class="map__path" d="M12 72Q12 54 15 46Q20 62 30 80Q40 60 45 42Q58 44 62 78Q72 80 74 64M22 44Q34 38 40 42" />
           </template>
         </svg>
 
@@ -196,6 +227,8 @@ function act() {
           :class="[`spot--${p.id}`, { 'spot--next': p.next, 'spot--left': from === p.id }]"
           :data-test="`vf-place-${p.id}`"
           @click="visit(p.id)"
+          @pointerenter="$event.pointerType === 'mouse' && aim(p.id)"
+          @focus="aim(p.id)"
         >
           <span v-if="p.next" class="spot__pin i-mdi:map-marker" aria-hidden="true" />
           <VillageFPlace :kind="p.id" />
@@ -206,9 +239,7 @@ function act() {
           <span v-if="p.note" class="spot__note">{{ p.note }}</span>
         </button>
 
-        <div v-if="hero" class="hero" aria-hidden="true">
-          <ShlagemonImage :id="hero.base.id" alt="" :shiny="hero.isShiny" :ultra="!!hero.isUltra" class="hero__img" />
-        </div>
+        <VillageFWalker ref="walker" :start="start" />
         <div v-if="hoist" class="confetti" aria-hidden="true">
           <i v-for="i in 14" :key="i" :style="{ '--a': `${i * 25.7}deg`, '--c': ['#ffd23f', '#e1122f', '#2fbf71', '#6a4fb0'][i % 4] }" />
         </div>
@@ -373,7 +404,6 @@ function act() {
 /* ---- Places, portrait ---- */
 .spot,
 .deco,
-.hero,
 .confetti {
   position: absolute;
   left: var(--x);
@@ -478,18 +508,8 @@ function act() {
   --x: 50%;
   --y: 38%;
 }
-.hero {
-  --x: 56%;
-  --y: 24%;
-  --w: min(16cqw, 13cqh);
-  width: var(--w);
-  aspect-ratio: 1;
-  translate: -50% -60%;
-  pointer-events: none;
-}
-.hero__img {
-  width: 100%;
-  height: 100%;
+.map {
+  --walker: min(16cqw, 13cqh);
 }
 
 /* ---- Places, paysage ---- */
@@ -570,10 +590,8 @@ function act() {
     --x: 66%;
     --y: 24%;
   }
-  .hero {
-    --x: 54%;
-    --y: 38%;
-    --w: 17cqh;
+  .map {
+    --walker: 17cqh;
   }
 }
 
@@ -732,8 +750,8 @@ function act() {
     padding: 0 0.3125rem;
     font-size: 0.6875rem;
   }
-  .hero {
-    --w: 15cqh;
+  .map {
+    --walker: 15cqh;
   }
   .spot__pin {
     top: -0.875rem;

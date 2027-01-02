@@ -145,14 +145,12 @@ export function mountRaid(root, opts) {
     }
     const shade = new THREE.Mesh(new THREE.CircleGeometry(0.34, 24), flat('#000', 0.42))
     shade.rotation.x = -Math.PI / 2; shade.position.y = 0.04
-    const feet = [-0.17, 0.17].map((x) => { const f = ball(0.11, '#a97bbd', x, 0.08, 0.1, g); f.scale.set(1.15, 0.65, 1.4); return f })
     g.add(shade, turn)
     return {
       g,
       turn,
       shade,
       slices,
-      feet,
       face: -1,
       flip: 1,
     }
@@ -501,12 +499,6 @@ export function mountRaid(root, opts) {
     hero.turn.scale.set((Math.abs(hero.flip) < 0.08
       ? 0.08
       : hero.flip) * (2 - squash), squash, 1)
-    // un pied après l'autre
-    hero.feet.forEach((f, i) => {
-      const s = i
-        ? -gait
-        : gait; f.position.y = 0.08 + Math.max(0, s) * 0.2; f.position.z = 0.1 + s * 0.12
-    })
     hero.shade.scale.setScalar(1 - jump * 0.2)
     const ghost = active('cape')
     hero.slices.forEach((m, i) => { m.visible = !ghost || i === 11; if (m.material.transparent !== ghost) { m.material.transparent = ghost; m.material.alphaTest = ghost ? 0.1 : 0.5; m.material.opacity = ghost ? 0.35 : 1; m.material.needsUpdate = true } })

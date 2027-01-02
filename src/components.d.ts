@@ -590,6 +590,7 @@ declare module 'vue' {
     VillageFStencilPicker: typeof import('./components/villageF/StencilPicker.vue')['default']
     VillageFTags: typeof import('./components/villageF/Tags.vue')['default']
     VillageFTraining: typeof import('./components/villageF/Training.vue')['default']
+    VillageFWalker: typeof import('./components/villageF/Walker.vue')['default']
     VillageFWaves: typeof import('./components/villageF/Waves.vue')['default']
     VillageMap: typeof import('./components/village/Map.vue')['default']
     VillageOccupationBanner: typeof import('./components/village/OccupationBanner.vue')['default']
