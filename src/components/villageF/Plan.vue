@@ -267,6 +267,9 @@ function launch(action: { id: ActionId, locked: boolean }) {
   background: #d9d4cc;
   color: #4b4756;
 }
+.action--locked small {
+  opacity: 1;
+}
 :global(html.dark .action) {
   background: #201d29;
   color: #f4f1ea;
