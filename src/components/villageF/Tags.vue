@@ -14,7 +14,7 @@ import { mountTag } from '~/utils/villageF/tag/engine'
  */
 const props = defineProps<{ mission: VfMissionId }>()
 
-interface State { phase: 'place' | 'paint' | 'done', ready: boolean, percent: number, zoom: number, paint: number, shaking: boolean }
+interface State { mode: 'free' | 'place' | 'stuck', card: { x: number, top: number, bottom: number } | null, shaking: boolean, canUndo: boolean }
 
 const k = 'components.villageF.Tags'
 const { t, tm, rt, locale } = useI18n()
@@ -57,8 +57,8 @@ function cutName(cut: Cut) {
     return t(`${k}.free`)
   if (cut.strike || cut.insert)
     return t(`${k}.twists.${cut.id}.name`)
-  if (cut.id === 'mine')
-    return cut.text!.join(' ')
+  if (cut.id === 'mine' || cut.stamp)
+    return cut.text?.join(' ') ?? t(`${k}.groups.sign`)
   return cut.id.startsWith('draw-')
     ? t(`${k}.drawing`)
     : t(`${k}.names.${cut.id}`)
@@ -89,25 +89,36 @@ function twist(w: PosterWall): Cut {
 
 const color = ref<string>(COLORS[1][1])
 const cap = ref(1)
+/** Le pochoir en main. */
 const cut = shallowRef<Cut>(toCut(VF_STENCILS[0]))
+/** Le dernier choisi dans la fenêtre : il revient sur le mur suivant, ou d'un appui. */
+const chosen = shallowRef<Cut>(cut.value)
 const state = ref<State>({
-  phase: 'place',
-  ready: false,
-  percent: 0,
-  zoom: 100,
-  paint: 100,
+  mode: 'place',
+  card: null,
   shaking: false,
+  canUndo: false,
 })
-const message = ref('')
+/** Ce qui vient de se passer, quelques secondes, à la place de la consigne. */
+const news = ref('')
+const { start: forget, stop: keep } = useTimeoutFn(() => (news.value = ''), 3500, { immediate: false })
+function say(text: string) {
+  keep()
+  news.value = text
+  forget()
+}
 const shots = ref(0)
-const result = ref<null | { stars: number, gained: string[] }>(null)
+const stars = ref(0)
 /** Murs ruinés depuis l'ouverture de l'écran. */
 const tagged = ref(new Set<string>())
+/** L'affiche a changé depuis sa dernière mise en galerie. */
+let dirty = false
 
 const total = computed(() => Object.values(store.stencils).reduce((sum, n) => sum + n, 0))
 const best = computed(() => store.tags[props.mission] ?? 0)
 
 const stage = ref<HTMLElement>()
+const { width: stageWidth, height: stageHeight } = useElementSize(stage)
 const wallCanvas = ref<HTMLCanvasElement>()
 const art = ref<HTMLCanvasElement>()
 const paint = ref<HTMLCanvasElement>()
@@ -128,28 +139,35 @@ function poster() {
   }
 }
 
-/** Le dernier pochoir enlevé : un appui le remet. */
-const last = shallowRef<Cut | null>(null)
-
-function hint() {
-  return t(`${k}.${cut.value.free
-    ? 'hintFree'
-    : cut.value.strike || cut.value.insert
-      ? 'hintPaint'
-      : 'hint'}`)
-}
+const hint = computed(() => t(`${k}.${state.value.mode === 'free'
+  ? 'hintFree'
+  : state.value.mode === 'stuck'
+    ? 'hintPaint'
+    : cut.value.stamp ? 'hintSign' : 'hint'}`))
 
 async function loadWall() {
-  result.value = null
-  last.value = null
+  news.value = ''
+  stars.value = 0
+  dirty = false
   shotId = `${wall.value.id}-${Date.now()}`
   cut.value = wall.value.twist
     ? twist(wall.value)
-    : (cut.value.strike || cut.value.insert
-        ? toCut(VF_STENCILS[0])
-        : cut.value)
-  message.value = hint()
+    : chosen.value
   await engine?.load(poster(), cut.value)
+}
+
+/** L'affiche part dans la galerie sans rien demander. */
+function keepShot() {
+  if (!dirty || !engine)
+    return
+  dirty = false
+  void gallery.save(shotId, engine.snapshot())
+}
+
+function ruined() {
+  dirty = true
+  tagged.value.add(wall.value.id)
+  store.winTags(props.mission, tagged.value.size)
 }
 
 onMounted(() => {
@@ -169,138 +187,181 @@ onMounted(() => {
     audio: volume > 0 && Howler.ctx && Howler.masterGain
       ? { ctx: Howler.ctx, destination: Howler.masterGain, volume }
       : null,
-    onState: (value: State) => {
-      if (value.phase === 'paint' && value.ready && !state.value.ready && !cut.value.free)
-        message.value = t(`${k}.ready`)
-      state.value = value
-    },
-    onEmpty: () => {
-      message.value = t(`${k}.empty`)
-      audio.playSynthSfx('vfDeny')
-    },
+    onState: (value: State) => (state.value = value),
+    onTap: () => apply(),
+    onPaint: ruined,
   })
   void loadWall()
 })
 watch(paused, on => on && engine?.hush())
-onBeforeUnmount(() => engine?.dispose())
+onBeforeUnmount(() => {
+  keepShot()
+  engine?.dispose()
+})
 watch(locale, () => void loadWall())
 
 async function choose(next: Cut) {
-  if (!cut.value.free)
-    last.value = cut.value
   cut.value = next
-  result.value = null
-  message.value = hint()
+  if (!next.stamp && !next.strike && !next.insert)
+    chosen.value = next
+  stars.value = 0
+  news.value = ''
   audio.playSynthSfx('vfTap')
   await engine?.choose(next)
 }
 
-function finished(stars: number) {
-  const before = total.value
-  // Le tag libre n'a pas de note : un coup de bombe suffit à ruiner le mur.
-  if (stars > 0 || (cut.value.free && state.value.paint < 100)) {
-    store.keepStencil(cut.value.id, stars, VF_STENCILS.some(s => s.id === cut.value.id))
-    tagged.value.add(wall.value.id)
-    store.winTags(props.mission, tagged.value.size)
+/** Toucher le pochoir : le coller ; toucher la signature : la poser. */
+function apply() {
+  if (cut.value.stamp) {
+    engine?.stamp()
+    cut.value = FREE
+    dirty = true
+    audio.playSynthSfx('vfStick')
   }
-  const gained = VF_STENCILS.filter(s => s.need > before && s.need <= total.value).map(s => t(`${k}.names.${s.id}`))
-  shots.value++
-  result.value = { stars, gained }
-  if (engine)
-    void gallery.save(shotId, engine.snapshot())
-  audio.playSynthSfx(gained.length
-    ? 'lootRare'
-    : stars > 2
-      ? 'vfWallDone3'
-      : stars > 1
-        ? 'vfWallDone2'
-        : 'vfWallDone1')
-}
-
-/** Un seul gros bouton : poser, puis retirer (ou signer). */
-function main() {
-  if (state.value.phase === 'place') {
+  else {
     engine?.stick()
     audio.playSynthSfx('vfStick')
-    message.value = t(`${k}.hintPaint`)
-  }
-  else if (!engine?.finish(finished)) {
-    message.value = t(`${k}.missing`)
-    audio.playSynthSfx('vfDeny')
-  }
-  else if (!cut.value.free) {
-    audio.playSynthSfx('vfPeel')
   }
 }
-const mainLabel = computed(() => {
-  if (state.value.phase === 'place')
-    return t(`${k}.stick`)
-  if (cut.value.free)
-    return t(`${k}.validate`)
-  return state.value.ready
-    ? t(`${k}.remove`)
-    : t(`${k}.removeAt`, { n: state.value.percent })
-})
 
-const verdict = computed(() => {
-  const text = cut.value.free
-    ? t(`${k}.signed`)
-    : wall.value.twist
-      ? t(`${k}.now`, {
-          text: t(`${k}.twists.${wall.value.id}.after`),
-        })
-      : t(`${k}.done`)
-  return result.value?.stars
-    ? `${text} ${'★'.repeat(result.value.stars)}`
-    : text
-})
+function peel() {
+  const done = cut.value
+  audio.playSynthSfx('vfPeel')
+  engine?.peel((covered: number) => {
+    cut.value = FREE
+    // Aucune retenue : on retire quand on veut, les étoiles récompensent le trou bien rempli.
+    const note = covered >= 0.85
+      ? 3
+      : covered >= 0.6
+        ? 2
+        : covered >= 0.3
+          ? 1
+          : 0
+    if (!note)
+      return
+    const before = total.value
+    store.keepStencil(done.id, note, VF_STENCILS.some(s => s.id === done.id))
+    stars.value = note
+    shots.value++
+    ruined()
+    keepShot()
+    dirty = true
+    const gained = VF_STENCILS.filter(s => s.need > before && s.need <= total.value).length
+    if (gained) {
+      say(t(`${k}.unlocked`, { n: gained }))
+    }
+    else if (done.strike || done.insert) {
+      say(t(`${k}.now`, {
+        text: t(`${k}.twists.${wall.value.id}.after`),
+      }))
+    }
+    else {
+      say(`${t(`${k}.done`)} ${'★'.repeat(note)}`)
+    }
+    audio.playSynthSfx(gained
+      ? 'lootRare'
+      : `vfWallDone${note as 1 | 2 | 3}`)
+  })
+}
 
-function restart() {
+function discard() {
+  void choose(FREE)
+}
+/** Reprendre le pochoir : le détournement sur son affiche, sinon le dernier choisi. */
+const back = computed(() => wall.value.twist
+  ? twist(wall.value)
+  : chosen.value.free ? null : chosen.value)
+
+function undo() {
   audio.playSynthSfx('vfTap')
-  result.value = null
-  message.value = hint()
-  engine?.reset()
+  stars.value = 0
+  news.value = ''
+  engine?.undo()
+}
+function clearWall() {
+  audio.playSynthSfx('vfTap')
+  engine?.clear()
+  stars.value = 0
+  dirty = false
 }
 function nextWall() {
+  keepShot()
   audio.playSynthSfx('vfPlaceIn')
   index.value = (index.value + 1) % VF_WALLS.length
   void loadWall()
 }
-function another() {
-  void choose(cut.value.free
-    ? toCut(VF_STENCILS[0])
-    : cut.value)
-}
 
 function pickColor(value: string) {
   color.value = value
-  audio.playSynthSfx('vfTap')
   engine?.color(value)
+  engine?.shake()
 }
-function pickCap(value: number) {
-  cap.value = value
+function nextCap() {
+  cap.value = (cap.value + 1) % 3
   audio.playSynthSfx('vfTap')
-  engine?.cap(value)
+  engine?.cap(cap.value)
 }
+const capName = computed(() => rt((tm(`${k}.caps`) as string[])[cap.value]))
+
+/** Les petites signatures : ton pseudo dans trois écritures, et trois marques. */
+const player = usePlayerStore()
+const signatures = computed<Cut[]>(() => {
+  const name = (player.pseudo || 'SHLAG').slice(0, 12)
+  const mark = (id: string) => VF_STENCILS.find(s => s.id === id)!
+  return [
+    ...(['Marqueur', 'Coulure', 'Bulles'] as const).map((font, i) => ({
+      id: `sig-${i}`,
+      text: [name],
+      font,
+      size: 0.42,
+      need: 0,
+      stamp: true,
+    })),
+    {
+      id: 'sig-161',
+      text: ['161'],
+      font: 'Graff',
+      size: 0.3,
+      need: 0,
+      stamp: true,
+    },
+    ...[
+      'rainbowHeart',
+      'star',
+      'anarchyA',
+      'bolt',
+    ].map(id => ({
+      id: `sig-${id}`,
+      d: mark(id).d,
+      line: mark(id).line,
+      size: 0.18,
+      need: 0,
+      stamp: true,
+    })),
+  ]
+})
 
 const picking = ref(false)
 const all = computed<Cut[]>(() => VF_STENCILS.map(toCut))
-/** Sur une affiche à détourner, son seul pochoir se remet toujours. */
-const back = computed(() => wall.value.twist
-  ? twist(wall.value)
-  : last.value)
-function takeOff() {
-  if (cut.value.free) {
-    if (back.value)
-      void choose(back.value)
+
+/** Les boutons suivent le pochoir : dessous, ou dessus quand il touche le bas. */
+const ACTIONS = 44
+const actions = computed(() => {
+  const card = state.value.card
+  if (!card)
+    return null
+  const below = card.bottom + 6
+  const top = below + ACTIONS <= stageHeight.value
+    ? below
+    : card.top - ACTIONS - 6 >= 0
+      ? card.top - ACTIONS - 6
+      : stageHeight.value - ACTIONS - 4
+  const half = 92
+  return {
+    top: `${top}px`,
+    left: `${Math.max(half, Math.min(stageWidth.value - half, card.x))}px`,
   }
-  else {
-    void choose(FREE)
-  }
-}
-function nextCap() {
-  pickCap((cap.value + 1) % 3)
-}
+})
 </script>
 
 <template>
@@ -321,11 +382,11 @@ function nextCap() {
       <canvas ref="art" />
       <canvas ref="guide" class="tags__guide" />
       <canvas ref="paint" />
-      <!-- la note passe et s'efface : on admire ensuite -->
-      <p v-if="result?.stars" :key="shots" class="tags__flash" aria-hidden="true">
-        {{ '★'.repeat(result.stars) }}{{ '☆'.repeat(3 - result.stars) }}
+      <!-- la note passe et s'efface : on continue de peindre -->
+      <p v-if="stars" :key="shots" class="tags__flash" aria-hidden="true">
+        {{ '★'.repeat(stars) }}{{ '☆'.repeat(3 - stars) }}
       </p>
-      <div v-show="!result" ref="can" class="tags__can" :class="{ 'tags__can--shaking': state.shaking }">
+      <div ref="can" class="tags__can" :class="{ 'tags__can--shaking': state.shaking }">
         <svg viewBox="0 0 56 100" aria-hidden="true">
           <rect x="22" y="2" width="12" height="10" rx="2" fill="#e5e7eb" />
           <rect x="18" y="11" width="20" height="9" rx="3" fill="#9ca3af" />
@@ -333,81 +394,59 @@ function nextCap() {
           <rect x="6" y="36" width="44" height="42" :fill="color" />
         </svg>
       </div>
+      <!-- posés sur le pochoir : tout se fait là où l'on regarde -->
+      <div v-if="actions" class="tags__actions" :style="actions" @pointerdown.stop>
+        <button v-if="state.mode === 'place'" type="button" class="tags__do" data-test="vf-tags-apply" @click="apply">
+          <span class="i-carbon:checkmark" aria-hidden="true" />
+          {{ t(`${k}.${cut.stamp ? 'signHere' : 'apply'}`) }}
+        </button>
+        <button v-else type="button" class="tags__do" data-test="vf-tags-peel" @click="peel">
+          <span class="i-carbon:checkmark" aria-hidden="true" />
+          {{ t(`${k}.peel`) }}
+        </button>
+        <button type="button" class="tags__drop" :aria-label="t(`${k}.discard`)" data-test="vf-tags-discard" @click="discard">
+          <span class="i-carbon:close" aria-hidden="true" />
+        </button>
+      </div>
+      <button v-else-if="back && state.mode === 'free' && cut.free" type="button" class="tags__again" data-test="vf-tags-again" @pointerdown.stop @click="choose(back)">
+        <span class="tags__thumb"><VillageFStencilArt :cut="back" /></span>
+        {{ t(`${k}.again`) }}
+      </button>
     </div>
 
     <p class="tags__msg" aria-live="polite">
-      {{ result ? verdict : message }}
+      {{ news || hint }}
     </p>
 
-    <div v-if="result" class="tags__end" data-test="vf-tags-end">
-      <p class="tags__gained">
-        {{ result.gained.length ? t(`${k}.unlocked`, { list: result.gained.join(', ') }) : t(`${k}.saved`) }}
-      </p>
-      <div class="flex justify-center gap-2">
-        <UiButton v-if="!wall.twist" variant="tonal" native-type="button" @click="another">
-          {{ t(`${k}.another`) }}
-        </UiButton>
-        <UiButton native-type="button" data-test="vf-tags-next" @click="nextWall">
-          {{ t(`${k}.next`) }}
-        </UiButton>
-      </div>
-    </div>
-
-    <div v-show="!result" class="tags__bar">
-      <label v-if="state.phase === 'place'" class="tags__size">
-        <span>{{ t(`${k}.size`) }}</span>
-        <input type="range" min="40" max="250" :value="state.zoom" :disabled="!!(cut.strike || cut.insert)" @input="engine?.zoom(Number(($event.target as HTMLInputElement).value))">
-      </label>
-      <template v-else>
-        <div class="tags__gauge" role="meter" :aria-label="t(`${k}.paint`)" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="state.paint">
-          <i :style="{ width: `${state.paint}%`, background: color === '#0b0b0f' ? '#8b93a7' : color }" />
-        </div>
-        <UiButton variant="outline" tone="neutral" size="sm" native-type="button" @click="engine?.refill(0.34)">
-          {{ t(`${k}.shake`) }}
-        </UiButton>
-      </template>
-      <UiButton variant="ghost" tone="neutral" size="sm" native-type="button" :aria-label="t(`${k}.restart`)" @click="restart">
-        <span class="i-carbon:restart" aria-hidden="true" />
-      </UiButton>
-      <UiButton size="sm" native-type="button" :variant="state.phase === 'paint' && !state.ready ? 'tonal' : 'plain'" data-test="vf-tags-main" @click="main">
-        {{ mainLabel }}
-      </UiButton>
-    </div>
-
-    <div v-show="!result" class="tags__tray">
-      <div class="tags__row">
-        <button type="button" class="tags__pick" :disabled="wall.twist" data-test="vf-tags-pick" @click="picking = true">
-          <span class="tags__thumb"><VillageFStencilArt :cut="cut" /></span>
-          <span class="min-w-0 flex-1 text-left">
-            <small>{{ t(`${k}.stencil`) }}</small>
-            <b>{{ cut.free ? t(`${k}.none`) : cutName(cut) }}</b>
-          </span>
-          <span v-if="!wall.twist" class="i-carbon:chevron-up shrink-0" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          class="tags__toggle"
-          :disabled="cut.free && !back"
-          :aria-label="cut.free ? (back ? t(`${k}.putBackLabel`, { name: cutName(back) }) : t(`${k}.putBack`)) : t(`${k}.takeOffLabel`, { name: cutName(cut) })"
-          data-test="vf-tags-toggle"
-          @click="takeOff"
-        >
-          <span :class="cut.free ? 'i-carbon:redo' : 'i-carbon:close'" aria-hidden="true" />
-          {{ cut.free ? t(`${k}.putBack`) : t(`${k}.takeOff`) }}
-        </button>
-        <button type="button" class="tags__cap" :aria-label="t(`${k}.cap`, { name: rt((tm(`${k}.caps`) as string[])[cap]) })" @click="nextCap">
-          <i :style="{ width: `${0.4 + cap * 0.35}rem`, height: `${0.4 + cap * 0.35}rem` }" aria-hidden="true" />
-          {{ rt((tm(`${k}.caps`) as string[])[cap]) }}
-        </button>
-      </div>
+    <div class="tags__tray">
       <div class="tags__row">
         <button v-for="[name, value] in COLORS" :key="name" type="button" class="tags__color" :style="{ background: value }" :aria-label="t(`${k}.color`, { name: t(`${k}.colors.${name}`) })" :aria-pressed="color === value" @click="pickColor(value)" />
+        <button type="button" class="tags__tool" :aria-label="t(`${k}.cap`, { name: capName })" data-test="vf-tags-cap" @click="nextCap">
+          <i :style="{ width: `${0.45 + cap * 0.4}rem`, height: `${0.45 + cap * 0.4}rem` }" aria-hidden="true" />
+        </button>
+      </div>
+      <div class="tags__row">
+        <button v-tooltip="t(`${k}.pick`)" type="button" class="tags__pick" data-test="vf-tags-pick" :aria-label="t(`${k}.pick`)" @click="picking = true">
+          <span class="tags__thumb"><VillageFStencilArt :cut="cut" /></span>
+          <span class="tags__label">{{ t(`${k}.stencil`) }}</span>
+          <span class="tags__more i-carbon:chevron-up" aria-hidden="true" />
+        </button>
+        <button type="button" class="tags__tool" :disabled="!state.canUndo" :aria-label="t(`${k}.undo`)" data-test="vf-tags-undo" @click="undo">
+          <span class="i-carbon:undo" aria-hidden="true" />
+        </button>
+        <button type="button" class="tags__tool" :disabled="!state.canUndo" :aria-label="t(`${k}.clear`)" data-test="vf-tags-clear" @click="clearWall">
+          <span class="i-carbon:trash-can" aria-hidden="true" />
+        </button>
+        <button type="button" class="tags__next" data-test="vf-tags-next" @click="nextWall">
+          {{ t(`${k}.next`) }}
+          <span class="i-carbon:arrow-right" aria-hidden="true" />
+        </button>
       </div>
     </div>
 
     <VillageFGallery v-model="galleryOpen" />
 
-    <VillageFStencilPicker v-model="picking" :stencils="all" :current="cut" :total="total" :name="cutName" @pick="choose" />
+    <VillageFStencilPicker v-model="picking" :stencils="all" :signatures="signatures" :special="wall.twist ? twist(wall) : null" :current="cut" :total="total" :name="cutName" @pick="choose" />
   </div>
 </template>
 
@@ -477,6 +516,9 @@ function nextCap() {
   height: 96px;
   pointer-events: none;
 }
+.tags__can--rest {
+  transition: transform 0.25s ease-out;
+}
 .tags__can svg {
   width: 100%;
   height: 100%;
@@ -515,23 +557,46 @@ function nextCap() {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* même hauteur que barre + plateau : l'affiche ne change pas de taille */
-.tags__end {
+.tags__actions {
+  position: absolute;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  height: 8.25rem;
-  overflow: hidden;
-  text-align: center;
+  gap: 0.375rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
-.tags__gained {
-  display: -webkit-box;
-  overflow: hidden;
-  margin: 0;
+.tags__do,
+.tags__drop,
+.tags__again {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2.75rem;
+  border: 2px solid #15131c;
+  border-radius: 9999px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tags__do {
+  padding: 0 1rem;
+  background: #16a34a;
+  color: #fff;
+}
+.tags__drop {
+  width: 2.75rem;
+  background: #fffaf0;
+  color: #15131c;
+  font-size: 1.25rem;
+}
+.tags__again {
+  position: absolute;
+  bottom: 0.375rem;
+  left: 0.375rem;
+  padding: 0 0.875rem 0 0.5rem;
+  background: #fffaf0;
+  color: #15131c;
   font-size: 0.8125rem;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
 }
 .tags__flash {
   position: absolute;
@@ -572,74 +637,57 @@ function nextCap() {
   font-size: 1.125rem;
   cursor: pointer;
 }
-.tags__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 2.75rem;
-}
-.tags__size,
-.tags__gauge {
-  flex: 1;
-  min-width: 0;
-}
-.tags__size {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-.tags__size input {
-  flex: 1;
-  min-width: 0;
-  height: 2.5rem;
-}
-.tags__gauge {
-  height: 0.75rem;
-  overflow: hidden;
-  border-radius: 9999px;
-  background: rgb(128 128 150 / 0.3);
-}
-.tags__gauge i {
-  display: block;
-  height: 100%;
-}
-/* Deux rangées : le pochoir, puis les couleurs. */
+/* Deux rangées : la peinture, puis le pochoir et « Mur suivant » en bas à droite. */
 .tags__tray {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   width: 100%;
-  max-width: 32rem;
-  height: 5.25rem;
+  max-width: 36rem;
   align-self: center;
+  container-type: inline-size;
 }
 .tags__row {
   display: flex;
-  flex: 1;
   gap: 0.25rem;
-  min-height: 0;
+  height: 2.75rem;
 }
 .tags__pick,
-.tags__toggle,
-.tags__cap {
+.tags__tool,
+.tags__next {
   display: flex;
   align-items: center;
+  justify-content: center;
   border: 2px solid rgb(128 128 150 / 0.35);
   border-radius: 0.75rem;
   background: rgb(128 128 150 / 0.1);
   color: inherit;
+  font-weight: 800;
   cursor: pointer;
 }
 .tags__pick {
   flex: 1;
-  min-width: 0;
+  justify-content: flex-start;
   gap: 0.5rem;
+  min-width: 0;
+  overflow: hidden;
   padding: 0 0.5rem;
+  font-size: 0.8125rem;
 }
-.tags__pick:disabled {
-  cursor: default;
+.tags__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tags__more {
+  flex: none;
+  margin-left: auto;
+}
+/* Petit écran : la vignette et le chevron disent assez ce qu'on ouvre. */
+@container (max-width: 22rem) {
+  .tags__label {
+    display: none;
+  }
 }
 .tags__thumb {
   display: grid;
@@ -649,56 +697,43 @@ function nextCap() {
   height: 1.75rem;
   overflow: hidden;
 }
-.tags__pick small,
-.tags__pick b {
-  display: block;
-  overflow: hidden;
-  line-height: 1.1;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.tags__pick small {
-  font-size: 0.625rem;
-  opacity: 0.7;
-}
-.tags__pick b {
-  font-size: 0.8125rem;
-}
-.tags__toggle,
-.tags__cap {
+.tags__tool {
+  width: 2.75rem;
   flex: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.125rem;
-  min-width: 3.75rem;
-  padding: 0 0.25rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: 1.25rem;
 }
-.tags__toggle:disabled {
+.tags__tool:disabled {
   cursor: default;
-  opacity: 0.4;
+  opacity: 0.35;
 }
-.tags__cap i {
+.tags__tool i {
   display: block;
   border-radius: 9999px;
   background: currentcolor;
 }
+.tags__next {
+  flex: none;
+  gap: 0.375rem;
+  padding: 0 0.875rem;
+  border-color: #6d28d9;
+  background: #6d28d9;
+  color: #fff;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
 .tags__color {
   flex: 1;
+  min-width: 0;
   border: 3px solid rgb(128 128 150 / 0.35);
-  border-radius: 0.75rem;
+  border-radius: 0.625rem;
   cursor: pointer;
 }
 .tags__color[aria-pressed='true'] {
   border-color: #8b5cf6;
   box-shadow: inset 0 0 0 2px #fff;
 }
-.tags__bar > :deep(button) {
-  min-height: 2.5rem;
-}
 /* Fenêtre très basse : l'affiche d'abord. L'en-tête et la consigne se posent
-   sur les briques, de part et d'autre ; les jets passent en colonne. */
+   sur les briques. */
 @media (max-height: 34rem) {
   .tags {
     position: relative;
@@ -734,24 +769,10 @@ function nextCap() {
     pointer-events: auto;
   }
   .tags__msg {
-    z-index: 1;
-    max-width: 96%;
-    align-self: center;
-    margin-top: -1.75rem;
-    margin-bottom: 0.25rem;
-    padding: 0 0.5rem;
-    border-radius: 0.375rem;
-    background: rgb(20 12 16 / 0.85);
-    color: #fff;
-    pointer-events: none;
-  }
-  .tags__tray {
-    height: 5.125rem;
-  }
-  .tags__end {
-    height: 8.125rem;
+    display: none;
   }
 }
+:global(html.reduce-motion .tags__can--rest),
 :global(html.reduce-motion .tags__flash),
 :global(html.reduce-motion .tags__can svg),
 :global(html.reduce-motion .tags__guide.lift) {

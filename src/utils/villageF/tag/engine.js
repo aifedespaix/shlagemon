@@ -10,9 +10,9 @@ export function mountTag(els, opts) {
     [22, 1],
     [36, 1.5],
   ]
-  let color = opts.color; let cap = 1; let paintLeft = 1; let spraying = null; const dens = new Map(); let drips = []; let shaking = 0; let shakeT = 0
-  let target = null; let placing = true; let spot = { x: 0.5, y: 0.45 }; let done = false; let dpr = 1; let width = 0; let height = 0; let box = null; let cover = 0; let checkT = 0
-  let holes = []; let blink = 0; let sheet = null; let lifting = false; let zoom = 1; let angle = 0; let face = null; let obj = null; let raf = 0; let sent = ''; let dead = false
+  let color = opts.color; let cap = 1; let spraying = null; const dens = new Map(); let drips = []; let shaking = 0; let shakeT = 0
+  let target = null; let placing = false; let spot = { x: 0.5, y: 0.45 }; let dpr = 1; let width = 0; let height = 0; let box = null; let cover = 0
+  let sheet = null; let lifting = false; let wet = false; let painted = 0; const past = []; let zoom = 1; let angle = 0; let face = null; let obj = null; let raf = 0; let sent = ''; let dead = false
   const events = new AbortController(); const on = { signal: events.signal }; const timers = []
   const images = new Map()
   const image = (url) => { let i = images.get(url); if (!i) { i = new Image(); i.src = url; images.set(url, i) } return i }
@@ -73,12 +73,15 @@ export function mountTag(els, opts) {
   function home() {
     zoom = 1; angle = 0
     const at = fit(obj)
-    spot = at
-      ? { x: (at.x - box.x) / box.w, y: (at.y - box.y) / box.h }
-      : {
-          x: 0.5,
-          y: obj?.text ? 0.62 : 0.45,
-        }
+    // la signature se propose en bas à droite de l'affiche
+    spot = obj?.stamp
+      ? { x: 0.74, y: 0.83 }
+      : at
+        ? { x: (at.x - box.x) / box.w, y: (at.y - box.y) / box.h }
+        : {
+            x: 0.5,
+            y: obj?.text ? 0.62 : 0.45,
+          }
   }
   // le slogan, sur une ou deux lignes, avec la place de chaque lettre
   function sloganLayout(x) {
@@ -185,7 +188,7 @@ export function mountTag(els, opts) {
     }
     stamp(0)
     G.setTransform(1, 0, 0, 1, 0, 0); G.clearRect(0, 0, guide.width, guide.height); sheet = null
-    if (done || !obj || obj.free)
+    if (!obj)
       return
     const a = M.getImageData(0, 0, mask.width, mask.height).data
     let x0 = mask.width; let y0 = mask.height; let x1 = 0; let y1 = 0
@@ -280,11 +283,25 @@ export function mountTag(els, opts) {
     Y.globalAlpha = 1
     return leaky
   }
-  // pose la peinture sur l'affiche : à travers le trou seulement pour un pochoir
+  /** L'état de l'affiche avant le prochain geste, pour « Annuler » (dix au plus). */
+  function push() {
+    const copy = document.createElement('canvas'); copy.width = art.width; copy.height = art.height
+    copy.getContext('2d').drawImage(art, 0, 0)
+    past.push(copy)
+    if (past.length > 10)
+      past.shift()
+  }
+  function wipe() {
+    P.setTransform(1, 0, 0, 1, 0, 0); P.clearRect(0, 0, paint.width, paint.height); drips = []; dens.clear(); wet = false
+  }
+  // pose la peinture fraîche sur l'affiche : à travers le trou seulement pour un pochoir collé
   function commit() {
+    if (!wet)
+      return
+    push()
     scratch.width = paint.width; scratch.height = paint.height
     X.drawImage(paint, 0, 0)
-    if (obj && !obj.free && sheet) {
+    if (obj && !placing && sheet) {
       keep.width = paint.width; keep.height = paint.height
       K.fillStyle = '#000'; K.fillRect(0, 0, keep.width, keep.height)
       K.globalCompositeOperation = 'destination-out'; card(K, '#000'); K.globalCompositeOperation = 'source-over'
@@ -292,7 +309,7 @@ export function mountTag(els, opts) {
       X.globalCompositeOperation = 'destination-in'; X.drawImage(keep, 0, 0); X.globalCompositeOperation = 'source-over'
     }
     A.drawImage(scratch, 0, 0)
-    P.setTransform(1, 0, 0, 1, 0, 0); P.clearRect(0, 0, paint.width, paint.height); drips = []; dens.clear()
+    wipe()
   }
   // le carton s'en va avec sa peinture
   function lift(then) {
@@ -301,51 +318,49 @@ export function mountTag(els, opts) {
     lifting = true; guide.classList.add('lift')
     timers.push(setTimeout(() => { guide.classList.remove('lift'); G.clearRect(0, 0, guide.width, guide.height); lifting = false; then() }, 700))
   }
+  /** La part du trou couverte de peinture, pour les étoiles. */
   function measure() {
-    const step = Math.max(2, Math.round(3 * dpr)); const tile = Math.round(18 * dpr); const a = M.getImageData(0, 0, mask.width, mask.height).data; const b = P.getImageData(0, 0, paint.width, paint.height).data
+    const step = Math.max(2, Math.round(3 * dpr)); const a = M.getImageData(0, 0, mask.width, mask.height).data; const b = P.getImageData(0, 0, paint.width, paint.height).data
     let need = 0; let hit = 0
-    const tiles = new Map()
     for (let y = 0; y < mask.height; y += step) {
       for (let x = 0; x < mask.width; x += step) {
-        const i = (y * mask.width + x) * 4 + 3; const inside = a[i] > 100; const on = b[i] > 60
-        if (inside) {
-          need++; if (on)
+        const i = (y * mask.width + x) * 4 + 3
+        if (a[i] > 100) {
+          need++; if (b[i] > 60)
             hit++
-          const k = `${Math.floor(x / tile)},${Math.floor(y / tile)}`; const t = tiles.get(k) || [0, 0]
-          t[0]++; if (on)
-            t[1]++; tiles.set(k, t)
         }
       }
     }
-    holes = [...tiles].filter(([, [n, h]]) => n >= 6 && h / n < 0.55).map(([k]) => k.split(',').map(v => (+v + 0.5) * tile / dpr))
     cover = need
       ? hit / need
       : 0
   }
-  const complete = () => !obj || obj.free || (cover >= 0.88 && !holes.length)
   function notify() {
-    const ready = complete(); const percent = ready
-      ? 100
-      : Math.min(99, Math.round(cover / 0.88 * 100))
-    const state = {
-      phase: done
-        ? 'done'
-        : placing ? 'place' : 'paint',
-      ready,
-      percent,
-      zoom: Math.round(zoom * 100),
-      paint: Math.round(paintLeft * 20) * 5,
-      shaking: shaking > 0,
+    // le carton à l'écran, pour que ses boutons le suivent
+    let frame = null
+    if (sheet && obj && !lifting) {
+      const ys = corners().map(c => c[1] / dpr)
+      frame = {
+        x: Math.round(sheet.cx / dpr),
+        top: Math.round(Math.min(...ys)),
+        bottom: Math.round(Math.max(...ys)),
+      }
     }
-    const key = Object.values(state).join()
+    const state = {
+      mode: !obj || lifting
+        ? 'free'
+        : placing ? 'place' : 'stuck',
+      card: frame,
+      shaking: shaking > 0,
+      canUndo: wet || past.length > 0,
+    }
+    const key = JSON.stringify(state)
     if (key !== sent) { sent = key; opts.onState(state) }
   }
-  // où était posé chaque pochoir sur ce mur : on le remet au même endroit
-  let places = new Map()
   function reset() {
-    done = false; holes = []; blink = 0; cover = 0; paintLeft = 1; drips = []; dens.clear(); spraying = null
-    placing = !!obj && !obj.free
-    for (const c of [P, A]) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, paint.width, paint.height) }
+    past.length = 0; painted = 0; spraying = null
+    wipe()
+    A.setTransform(1, 0, 0, 1, 0, 0); A.clearRect(0, 0, art.width, art.height)
     drawWall(); home(); drawGuide(); notify()
   }
   function resize() {
@@ -369,7 +384,8 @@ export function mountTag(els, opts) {
       x: (width - w) / 2,
       y: 8,
     }
-    placeCan(width - 64, height - 110)
+    restCan()
+    past.length = 0
     if (!kept)
       return reset()
     const k = box.w / kept.box.w
@@ -378,10 +394,15 @@ export function mountTag(els, opts) {
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.drawImage(c, (box.x - kept.box.x * k) * dpr, (box.y - kept.box.y * k) * dpr, c.width * size, c.height * size)
     }
-    spraying = null; held = null; sound(false); drips = []; dens.clear(); checkT = 0
+    spraying = null; held = null; sound(false); drips = []; dens.clear()
     drawWall(); drawGuide(); notify()
   }
-  const placeCan = (x, y) => can.style.transform = `translate(${x}px,${y}px)`
+  const placeCan = (x, y, rest = false) => {
+    can.classList.toggle('tags__can--rest', rest)
+    can.style.transform = `translate(${x}px,${y}px)`
+  }
+  /** Au repos, la bombe ne dépasse que du bas : elle ne cache ni le pochoir ni la signature. */
+  const restCan = () => placeCan(stage.clientWidth - 58, stage.clientHeight - 40, true)
   function spray(x, y, amount) {
     const R = CAPS[cap][0]
     P.save(); P.setTransform(dpr, 0, 0, dpr, 0, 0); P.fillStyle = color
@@ -390,6 +411,7 @@ export function mountTag(els, opts) {
     P.globalAlpha = 0.85
     for (let i = 0; i < R * 4 * amount; i++) { const a = Math.random() * 6.283; const r = Math.random() ** 0.65 * R * 1.12; const s = 1 + Math.random() * 1.8; P.fillRect(x + Math.cos(a) * r, y + Math.sin(a) * r, s, s) }
     P.restore()
+    wet = true
     const cell = R * 0.8; const key = `${color + Math.round(x / cell)},${Math.round(y / cell)}`; const d = (dens.get(key) || 0) + amount
     dens.set(key, d)
     if (d > 6 && drips.length < 90) {
@@ -455,15 +477,12 @@ export function mountTag(els, opts) {
       g.gain.setValueAtTime(v * audio.volume, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.08)
     }
   }
-  function refill(amount) {
-    if (shaking <= 0)
-      shakeT = 0
-    paintLeft = Math.min(1, paintLeft + amount); shaking = 0.6
+  /** La bombe s'agite et la bille cogne : changement de couleur ou de jet. */
+  function shake() {
+    shakeT = 0; shaking = 0.45
   }
   const at = (e) => {
-    const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top - (e.pointerType === 'mouse' || placing
-      ? 0
-      : 64) }
+    const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }
   }
   function place(p) {
     spot = {
@@ -491,72 +510,143 @@ export function mountTag(els, opts) {
       if (x >= sheet.x && x <= sheet.x + sheet.w && y >= sheet.y && y <= sheet.y + sheet.h)
         return { dx: cx - p.x, dy: cy - p.y }
     }
-    return { dx: 0, dy: 0 }
+    // un détournement ne bouge pas : le toucher le colle
+    if (sheet && (obj.strike || obj.insert)) {
+      const x = p.x * dpr; const y = p.y * dpr
+      if (x >= sheet.x && x <= sheet.x + sheet.w && y >= sheet.y && y <= sheet.y + sheet.h)
+        return { fixed: true }
+    }
+    return null
   }
   function drag(p) {
+    if (held.fixed)
+      return
     if (!held.turn)
       return place({ x: p.x + held.dx, y: p.y + held.dy })
-    zoom = Math.max(0.4, Math.min(2.5, held.zoom * Math.hypot(p.x - held.cx, p.y - held.cy) / held.d))
-    const a = held.angle + Math.atan2(p.y - held.cy, p.x - held.cx) - held.a
-    // revient d'aplomb tout seul quand on en est proche
+    zoom = clampZoom(held.zoom * Math.hypot(p.x - held.cx, p.y - held.cy) / held.d)
+    tilt(held.angle + Math.atan2(p.y - held.cy, p.x - held.cx) - held.a)
+    drawGuide(); notify()
+  }
+  const clampZoom = z => Math.max(0.4, Math.min(2.5, z))
+  // revient d'aplomb tout seul quand on en est proche
+  const tilt = (a) => {
     angle = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.09
       ? 0
       : a
-    drawGuide(); notify()
   }
   let held = null
+  // deux doigts sur un carton pas encore collé : on l'écarte et on le tourne
+  const fingers = new Map(); let pinch = null
+  const span = () => {
+    const [a, b] = [
+      ...fingers.values(),
+    ]; return {
+      d: Math.max(20, Math.hypot(b.x - a.x, b.y - a.y)),
+      a: Math.atan2(b.y - a.y, b.x - a.x),
+    }
+  }
+  const movable = () => obj && placing && !obj.strike && !obj.insert
   stage.addEventListener('pointerdown', (e) => {
+    if (lifting)
+      return
     stage.setPointerCapture(e.pointerId)
     const p = at(e)
-    if (lifting || done || !obj)
+    fingers.set(e.pointerId, p)
+    if (fingers.size === 2 && movable()) {
+      held = null; spraying = null; sound(false); wipe()
+      pinch = {
+        ...span(),
+        zoom,
+        angle,
+      }
       return
-    if (placing) {
-      held = grab(p)
-      return drag(p)
     }
+    if (obj && placing) {
+      const taken = grab(p)
+      if (taken) {
+        // la peinture fraîche passe sous le carton qu'on déplace
+        commit()
+        held = {
+          ...taken,
+          x: p.x,
+          y: p.y,
+          moved: false,
+        }
+        return
+      }
+    }
+    // un trait libre chaque fois : « Annuler » les reprend un par un
+    if (!obj || placing)
+      commit()
     spraying = { x: p.x, y: p.y, lx: p.x, ly: p.y }; placeCan(p.x + 14, p.y + 10)
-    if (paintLeft > 0)
-      sound(true); else opts.onEmpty()
+    sound(true)
   }, on)
   stage.addEventListener('pointermove', (e) => {
-    const p = at(e); if (placing) {
-      if (held)
-        drag(p); return
-    } placeCan(p.x + 14, p.y + 10); if (spraying) { spraying.x = p.x; spraying.y = p.y }
+    const p = at(e)
+    if (fingers.has(e.pointerId))
+      fingers.set(e.pointerId, p)
+    if (pinch && fingers.size === 2) {
+      const now = span()
+      zoom = clampZoom(pinch.zoom * now.d / pinch.d)
+      tilt(pinch.angle + now.a - pinch.a)
+      drawGuide(); notify()
+      return
+    }
+    if (held) {
+      held.moved ||= Math.hypot(p.x - held.x, p.y - held.y) > 6
+      if (held.moved)
+        drag(p)
+      return
+    }
+    placeCan(p.x + 14, p.y + 10); if (spraying) { spraying.x = p.x; spraying.y = p.y }
   }, on)
-  const stop = () => { held = null; if (spraying) { spraying = null; sound(false) } }
+  const stop = (e) => {
+    const tap = held && !held.moved && e?.type === 'pointerup'
+    if (e)
+      fingers.delete(e.pointerId)
+    else
+      fingers.clear()
+    if (fingers.size < 2)
+      pinch = null
+    held = null; if (spraying) { spraying = null; sound(false) }
+    if (e?.pointerType !== 'mouse')
+      restCan()
+    if (tap)
+      opts.onTap()
+    notify()
+  }
   stage.addEventListener('pointerup', stop, on); stage.addEventListener('pointercancel', stop, on)
-  addEventListener('devicemotion', (e) => {
-    const a = e.acceleration; if (a && Math.hypot(a.x || 0, a.y || 0, a.z || 0) > 13)
-      refill(0.05)
-  }, on)
-  const resizeStencil = (z) => { zoom = Math.max(0.4, Math.min(2.5, z)); drawGuide(); notify() }
+  stage.addEventListener('pointerleave', restCan, on)
   stage.addEventListener('wheel', (e) => {
-    if (!placing)
+    if (!movable())
       return
     e.preventDefault()
     if (e.shiftKey) {
-      angle += Math.sign(e.deltaY || e.deltaX) * 0.09; drawGuide(); return
+      angle += Math.sign(e.deltaY || e.deltaX) * 0.09
     }
-    resizeStencil(zoom * (e.deltaY < 0
-      ? 1.08
-      : 1 / 1.08))
+    else {
+      zoom = clampZoom(zoom * (e.deltaY < 0
+        ? 1.08
+        : 1 / 1.08))
+    }
+    drawGuide(); notify()
   }, { passive: false, signal: events.signal })
   let last = performance.now()
   function frame(now) {
     const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now
-    if (spraying && paintLeft > 0 && !lifting) {
+    if (spraying && !lifting) {
       const R = CAPS[cap][0]; const n = Math.max(1, Math.ceil(Math.hypot(spraying.x - spraying.lx, spraying.y - spraying.ly) / (R * 0.3)))
       for (let i = 1; i <= n; i++) spray(spraying.lx + (spraying.x - spraying.lx) * i / n, spraying.ly + (spraying.y - spraying.ly) * i / n, dt * 60 / n)
       spraying.lx = spraying.x; spraying.ly = spraying.y
-      paintLeft = Math.max(0, paintLeft - dt / 16 * CAPS[cap][1])
-      if (!paintLeft) { sound(false); opts.onEmpty() }
+      // assez de peinture pour dire que le mur est ruiné
+      if (painted < 0.7) {
+        painted += dt
+        if (painted >= 0.7)
+          opts.onPaint()
+      }
     }
     flow(dt)
     if (shaking > 0) { shaking -= dt; shakeT -= dt; if (shakeT <= 0) { clack(); shakeT = 0.16 } }
-    checkT -= dt
-    if (obj && !obj.free && !placing && !done && !lifting && checkT <= 0) { checkT = 0.3; measure() }
-    if (blink > 0 && !done && !lifting) { blink -= dt; drawGuide(); G.setTransform(dpr, 0, 0, dpr, 0, 0); if (blink > 0 && Math.floor(blink * 5) % 2) { G.fillStyle = '#ffcf5c'; G.strokeStyle = '#111'; G.lineWidth = 2; for (const [x, y] of holes) { G.beginPath(); G.arc(x, y, 7, 0, 7); G.fill(); G.stroke() } } }
     notify()
     raf = requestAnimationFrame(frame)
   }
@@ -567,7 +657,9 @@ export function mountTag(els, opts) {
   return {
   /** Change d'affiche : le mur est neuf. */
     async load(next, stencil) {
-      target = next; obj = stencil
+      target = next; obj = stencil && !stencil.free
+        ? stencil
+        : null; placing = !!obj
       const img = image(next.portrait)
       await Promise.all([
         img.decode().catch(() => {}),
@@ -575,64 +667,71 @@ export function mountTag(els, opts) {
       ])
       if (dead)
         return
-      places = new Map(); width = 0; resize()
+      width = 0; resize()
     },
-    /** Change de pochoir à tout moment ; la peinture déjà passée reste telle qu'elle est découpée. */
+    /** Change de pochoir à tout moment (`free` : aucun) ; la peinture passée reste. */
     async choose(stencil) {
       if (stencil.font)
         await document.fonts.load(`40px "${stencil.font}"`, stencil.text.join(' ')).catch(() => {})
       if (dead || lifting)
         return
       spraying = null; held = null; sound(false)
-      if (!done && !placing)
-        commit()
-      if (obj && !obj.free)
-        places.set(obj.id, { spot, zoom, angle })
-      obj = stencil; done = false; holes = []; blink = 0; cover = 0; paintLeft = 1; placing = !stencil.free
-      home()
-      const at = places.get(stencil.id)
-      if (at) {
-        ({ spot, zoom, angle } = at)
-      }
-      drawGuide(); notify()
+      commit()
+      obj = stencil.free ? null : stencil; placing = !!obj
+      home(); drawGuide(); notify()
     },
-    /** Le carton est posé : on peut peindre. */
-    stick() { placing = false; drawGuide(); notify() },
-    /** Retire le pochoir (ou signe le tag libre). `false` s'il manque de la peinture. */
-    finish(then) {
-      if (lifting || done)
-        return false
-      if (obj && !obj.free) {
-        measure()
-        if (!complete()) { blink = 2.4; return false }
-      }
-      const score = !obj || obj.free
-        ? 0
-        : cover >= 0.985
-          ? 3
-          : cover >= 0.94
-            ? 2
-            : 1
-      spraying = null; sound(false); done = true; notify()
-      if (!obj || obj.free) { commit(); timers.push(setTimeout(then, 200, score)) }
-      else {
-        lift(() => then(score))
-      }
-      return true
+    /** Le carton est collé : le jet ne passe plus que par le trou. */
+    stick() { commit(); placing = false; drawGuide(); notify() },
+    /** Retire le pochoir collé, quoi qu'on ait peint, et rend la part du trou couverte. */
+    peel(then) {
+      if (lifting || !obj)
+        return
+      spraying = null; sound(false)
+      const covered = wet
+        ? (measure(), cover)
+        : 0
+      lift(() => { obj = null; placing = false; drawGuide(); notify(); then(covered) })
+      notify()
     },
-    reset,
-    refill,
+    /** La signature : un appui, et elle est sur l'affiche, dans la couleur choisie. */
+    stamp() {
+      if (!obj)
+        return
+      commit(); push()
+      scratch.width = mask.width; scratch.height = mask.height
+      X.drawImage(mask, 0, 0)
+      X.globalCompositeOperation = 'source-in'; X.fillStyle = color; X.fillRect(0, 0, scratch.width, scratch.height); X.globalCompositeOperation = 'source-over'
+      A.drawImage(scratch, 0, 0)
+      obj = null; placing = false; drawGuide(); notify()
+    },
+    /** Annule le dernier geste : le trait encore frais, sinon le précédent. */
+    undo() {
+      if (wet) {
+        wipe()
+      }
+      else if (past.length) {
+        A.setTransform(1, 0, 0, 1, 0, 0); A.clearRect(0, 0, art.width, art.height); A.drawImage(past.pop(), 0, 0)
+      }
+      notify()
+    },
+    /** Rend l'affiche neuve ; « Annuler » la fait revenir. */
+    clear() {
+      commit(); push()
+      A.setTransform(1, 0, 0, 1, 0, 0); A.clearRect(0, 0, art.width, art.height)
+      notify()
+    },
+    shake,
     /** Un autre écran passe devant : la bombe se tait. */
-    hush: stop,
+    hush: () => stop(),
     /** L'affiche telle qu'elle est, en JPEG léger pour la galerie. */
     snapshot() {
+      commit()
       const k = Math.min(1, 720 / Math.max(wall.width, wall.height))
       const out = document.createElement('canvas'); out.width = Math.round(wall.width * k); out.height = Math.round(wall.height * k)
       const o = out.getContext('2d')
       for (const layer of [wall, art, paint]) o.drawImage(layer, 0, 0, out.width, out.height)
       return out.toDataURL('image/jpeg', 0.82)
     },
-    zoom: z => resizeStencil(z / 100),
     color(value) { color = value },
     cap(value) { cap = value },
     dispose() {

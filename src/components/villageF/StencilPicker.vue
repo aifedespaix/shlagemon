@@ -9,6 +9,9 @@ const props = defineProps<{
   /** Toute la collection, dans la langue du joueur. */
   stencils: TagCut[]
   current: TagCut
+  signatures: TagCut[]
+  /** Le détournement de l'affiche en cours, quand elle en a un. */
+  special?: TagCut | null
   /** Étoiles cumulées : elles débloquent les pochoirs. */
   total: number
   name: (cut: TagCut) => string
@@ -21,9 +24,10 @@ const { t } = useI18n()
 const store = useVillageFStore()
 const audio = useAudioStore()
 
-type Group = typeof VF_STENCIL_GROUPS[number]['id'] | 'mine'
+type Group = typeof VF_STENCIL_GROUPS[number]['id'] | 'sign' | 'mine'
 const GROUPS: Group[] = [
   ...VF_STENCIL_GROUPS.map(g => g.id),
+  'sign',
   'mine',
 ]
 const view = ref<'list' | 'text' | 'draw'>('list')
@@ -39,7 +43,9 @@ const mine = computed<TagCut[]>(() => store.drawings.map(d => ({
 })))
 const shown = computed(() => group.value === 'mine'
   ? mine.value
-  : VF_STENCIL_GROUPS.find(g => g.id === group.value)!.items.map(id => byId.value.get(id)!))
+  : group.value === 'sign'
+    ? props.signatures
+    : VF_STENCIL_GROUPS.find(g => g.id === group.value)!.items.map(id => byId.value.get(id)!))
 
 watch(open, (on) => {
   if (!on)
@@ -169,6 +175,9 @@ const title = computed(() => view.value === 'list'
           {{ t(`${k}.draw`) }}
         </button>
       </div>
+      <button v-if="special" type="button" class="pick__tile pick__special" :aria-pressed="current.id === special.id" data-test="vf-tags-twist" @click="pick(special)">
+        {{ name(special) }}
+      </button>
       <div class="pick__tabs" role="tablist">
         <button v-for="g in GROUPS" :key="g" type="button" role="tab" :aria-selected="group === g" :data-test="`vf-tags-group-${g}`" @click="tab(g)">
           {{ t(`${k}.groups.${g}`) }}
@@ -188,7 +197,7 @@ const title = computed(() => view.value === 'list'
             :data-test="`vf-tags-cut-${cut.id}`"
             @click="tap(cut)"
           >
-            <VillageFStencilArt :cut="cut" />
+            <VillageFStencilArt :cut="cut" :class="{ pick__sig: cut.stamp }" />
             <em v-if="cut.need > total">★ {{ cut.need }}</em>
           </button>
           <button v-if="group === 'mine'" type="button" class="pick__erase" :class="{ 'pick__erase--sure': erasing === cut.id }" :aria-label="t(`${k}.erase`)" @click="erase(cut.id)">
@@ -261,6 +270,14 @@ const title = computed(() => view.value === 'list'
   border-color: #8b5cf6;
   background: rgb(139 92 246 / 0.2);
 }
+.pick__special {
+  min-height: 2.75rem;
+  border-style: dashed;
+}
+.pick__sig {
+  font-size: clamp(0.75rem, 3.6vw, 1rem) !important;
+  white-space: nowrap;
+}
 .pick__abc {
   font-family: 'Marqueur', system-ui;
   font-size: 1.25rem;
@@ -275,12 +292,13 @@ const title = computed(() => view.value === 'list'
   min-width: 0;
   min-height: 2.5rem;
   margin-bottom: -2px;
-  padding: 0 0.25rem;
+  padding: 0 0.1875rem;
+  white-space: nowrap;
   border: 0;
   border-bottom: 3px solid transparent;
   background: none;
   color: inherit;
-  font-size: 0.8125rem;
+  font-size: clamp(0.75rem, 3.5vw, 0.8125rem);
   font-weight: 700;
   opacity: 0.65;
   cursor: pointer;
