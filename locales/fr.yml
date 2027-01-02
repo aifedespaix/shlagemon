@@ -7872,6 +7872,12 @@ components:
         - BF Merde TV
         - C Merde
         - i-Télébile
+      good: Bonne décision
+      wrong: Erreur !
+      outChance: −1 chance
+      outLast: Dernière chance !
+      outFired: C’était la faute de trop.
+      outContact: +1 contact
     Tags:
       title: Les tags
       wall: Mur {n}/{total}

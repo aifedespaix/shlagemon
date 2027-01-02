@@ -301,6 +301,8 @@ const DEFS: readonly ArtistDef[] = [
           ['poulailler', 'Poulailler'],
           ['breeding', 'Élevage'],
           ['games/mini-game', 'Mini-jeux'],
+          ['games/douane-guichet', 'Douane : au guichet'],
+          ['games/douane-soupcon', 'Douane : soupçons'],
         ],
       ],
       [

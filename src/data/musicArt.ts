@@ -44,6 +44,8 @@ const SPECIAL: Record<string, MusicArt> = {
   'poulailler': villageIcon('poulailler', 40),
   'breeding': monster('nidononbinaire-f', 330),
   'games/mini-game': villageIcon('minigame', 160),
+  'games/douane-guichet': villageIcon('minigame', 40),
+  'games/douane-soupcon': villageIcon('minigame', 300),
   'laboratory/space': icon('/icons/badges/space-w512.webp', 250),
   'laboratory/battle': monster('psykonaute', 290),
   'anomaly/tragedie': monster('fantomanus', 280),

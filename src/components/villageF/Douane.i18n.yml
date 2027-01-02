@@ -33,6 +33,12 @@ fr:
   admitted: ADMIS
   next: Voyageur suivant
   last: Fin de service
+  good: Bonne décision
+  wrong: Erreur !
+  outChance: −1 chance
+  outLast: Dernière chance !
+  outFired: C’était la faute de trop.
+  outContact: '+1 contact'
   rightBad: 'Bien vu, un infiltré de moins.'
   rightMilit: 'Bien vu : un contact pour la Résistance.'
   rightHonest: 'Bien vu, c’était un honnête voyageur.'
@@ -550,6 +556,12 @@ en:
   admitted: ADMITTED
   next: Next traveller
   last: End of shift
+  good: Right call
+  wrong: Wrong!
+  outChance: −1 chance
+  outLast: Last chance!
+  outFired: One mistake too many.
+  outContact: '+1 contact'
   rightBad: 'Well spotted, one infiltrator less.'
   rightMilit: 'Well spotted: a contact for the Resistance.'
   rightHonest: 'Well spotted, an honest traveller.'

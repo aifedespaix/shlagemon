@@ -11,6 +11,11 @@ export const VF_SFX_KINDS = [
   'vfTalk',
   'vfStampYes',
   'vfStampNo',
+  'vfRight',
+  'vfWrong',
+  'vfContact',
+  'vfPerfect',
+  'vfZoom',
   'vfBarrier',
   'vfShiftEnd',
   'vfFired',
@@ -48,17 +53,28 @@ function footstep(ctx: BaseAudioContext, o: AudioNode, at: number, g: number) {
   sweep(ctx, o, at, 0.09, 1900, 800, 0.2 * g, 0.8)
 }
 
-/** Coup de tampon : le choc du bois, puis le claquement de l'encre. */
-function stamp(ctx: BaseAudioContext, o: AudioNode) {
+/**
+ * Coup de tampon : le choc du bois, puis le claquement du papier. Tout reste
+ * dans les médiums : un choc trop grave disparaît sur un haut-parleur de téléphone.
+ */
+function stamp(ctx: BaseAudioContext, o: AudioNode, at: number, body: number) {
   note(ctx, o, {
-    at: 0,
-    f: 95,
-    to: 42,
-    d: 0.14,
-    wave: 'sine',
+    at,
+    f: body,
+    to: body * 0.45,
+    d: 0.13,
+    wave: 'triangle',
     g: 0.9,
   })
-  sweep(ctx, o, 0, 0.04, 1500, 500, 0.5, 0.7)
+  note(ctx, o, {
+    at,
+    f: body * 2.6,
+    to: body * 1.3,
+    d: 0.05,
+    wave: 'square',
+    g: 0.12,
+  })
+  sweep(ctx, o, at, 0.06, 3200, 900, 0.7, 0.6)
 }
 
 function wallDone(stars: number): Player {
@@ -119,27 +135,80 @@ const PLAYERS: Record<VfSfxKind, Player> = {
       })
     }
   },
+  // Admis : un seul coup, clair, et la carte qui glisse sur le comptoir.
   vfStampYes: (ctx, dest, v) => {
-    const o = bus(ctx, dest, v, 0.8)
-    stamp(ctx, o)
-    ;[3, 7].forEach((s, i) => note(ctx, o, {
-      at: 0.18 + i * 0.1,
-      f: hz(s),
-      d: 0.22,
-      wave: 'triangle',
-      g: 0.26,
-    }))
+    const o = bus(ctx, dest, v, 0.5)
+    stamp(ctx, o, 0, 330)
+    sweep(ctx, o, 0.15, 0.14, 2200, 4200, 0.12, 1)
   },
+  // Refoulé : le tampon tape deux fois, plus lourd.
   vfStampNo: (ctx, dest, v) => {
-    const o = bus(ctx, dest, v, 0.8)
-    stamp(ctx, o)
-    ;[-9, -10].forEach((s, i) => note(ctx, o, {
-      at: 0.18 + i * 0.13,
-      f: hz(s),
-      d: 0.24,
-      wave: 'triangle',
-      g: 0.34,
-    }))
+    const o = bus(ctx, dest, v, 0.5)
+    stamp(ctx, o, 0, 200)
+    stamp(ctx, o, 0.14, 170)
+  },
+  // Le verdict arrive après le tampon. Juste : deux clochettes qui montent.
+  vfRight: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.3)
+    ;[7, 14].forEach((s, i) => {
+      note(ctx, o, {
+        at: 0.42 + i * 0.12,
+        f: hz(s),
+        d: 0.5,
+        wave: 'sine',
+        g: 0.32,
+      })
+      note(ctx, o, {
+        at: 0.42 + i * 0.12,
+        f: hz(s + 12),
+        d: 0.18,
+        wave: 'triangle',
+        g: 0.1,
+      })
+    })
+  },
+  // Raté : le buzzer du guichet, deux fois, qui frotte.
+  vfWrong: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.2)
+    for (const at of [0.42, 0.62]) {
+      for (const f of [196, 208]) {
+        note(ctx, o, {
+          at,
+          f,
+          d: at > 0.5
+            ? 0.38
+            : 0.16,
+          wave: 'sawtooth',
+          g: 0.2,
+        })
+      }
+    }
+  },
+  // Le signal secret d'un contact : toc toc… toc.
+  vfContact: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.5)
+    for (const at of [0.95, 1.08, 1.34]) {
+      note(ctx, o, {
+        at,
+        f: 520,
+        to: 300,
+        d: 0.06,
+        wave: 'triangle',
+        g: 0.6,
+      })
+      sweep(ctx, o, at, 0.02, 2000, 1200, 0.25, 0.8)
+    }
+  },
+  // Service sans une faute : la petite fanfare.
+  vfPerfect: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.6)
+    jingle(ctx, o, [3, 7, 10, 15], 0.12, 'triangle', 0.28, 0.5)
+    jingle(ctx, o, [15, 19], 0.5, 'sine', 0.14, 0.8)
+  },
+  // La carte d'identité qu'on approche des yeux.
+  vfZoom: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    sweep(ctx, o, 0, 0.12, 1800, 4200, 0.25, 0.9)
   },
   // La barrière : un petit moteur poussif, puis la butée.
   vfBarrier: (ctx, dest, v) => {

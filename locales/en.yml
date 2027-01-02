@@ -7865,6 +7865,12 @@ components:
         - BF Crap TV
         - C Crap
         - i-Télédumb
+      good: Right call
+      wrong: Wrong!
+      outChance: −1 chance
+      outLast: Last chance!
+      outFired: One mistake too many.
+      outContact: +1 contact
     Tags:
       title: Tagging
       wall: Wall {n}/{total}

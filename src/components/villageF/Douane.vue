@@ -19,6 +19,7 @@ const k = 'components.villageF.Douane'
 const { t, tm, rt } = useI18n()
 const store = useVillageFStore()
 const audio = useAudioStore()
+const ui = useUIStore()
 
 const bases = new Map(allShlagemons.map(mon => [mon.id, mon]))
 const customs = createCustoms(
@@ -62,6 +63,17 @@ const verdict = ref<null | { refused: boolean, good: boolean, after: Line }>(nul
 const fired = computed(() => errors.value >= MAX_ERRORS)
 const over = computed(() => fired.value || n.value + 1 >= SHIFT)
 const dexType = computed(() => t(bases.get(traveller.value!.mon.id)!.types[0].name))
+
+/* ---- La musique : le tango du guichet, puis les soupçons à la dernière chance. ---- */
+const TRACKS = ['games/douane-guichet', 'games/douane-soupcon']
+const music = computed(() => TRACKS[errors.value >= MAX_ERRORS - 1
+  ? 1
+  : 0])
+watch(music, track => (ui.placeMusic = track), { immediate: true })
+onBeforeUnmount(() => {
+  if (TRACKS.includes(ui.placeMusic!))
+    ui.placeMusic = null
+})
 
 /** Fenêtre basse : le bouton du Dex n'a plus que son icône, donc une infobulle. */
 /** Petit écran : la carte s'agrandit au toucher, sur toute la scène. */
@@ -208,9 +220,12 @@ function judge(refused: boolean) {
   }
   talk.value = 'hello'
   big.value = false
-  // Tampon, feu, barrière, puis départ : un temps après l'autre.
+  // Tampon, verdict, barrière, puis départ : un temps après l'autre.
   speak(say(verdict.value.after), 220)
   audio.playSynthSfx(refused ? 'vfStampNo' : 'vfStampYes')
+  audio.playSynthSfx(good ? 'vfRight' : 'vfWrong')
+  if (p.kind === 'milit' && !refused)
+    audio.playSynthSfx('vfContact')
   if (!refused)
     later(300, () => audio.playSynthSfx('vfBarrier'))
 }
@@ -226,6 +241,25 @@ const feedback = computed(() => {
   }
   return t(`${k}.${p.bad ? 'wrongBad' : 'wrongHonest'}`)
 })
+
+/** Ce que la décision rapporte ou coûte, écrit sous le grand verdict. */
+const outcome = computed(() => {
+  if (!verdict.value!.good) {
+    return t(`${k}.${fired.value
+      ? 'outFired'
+      : errors.value === MAX_ERRORS - 1
+        ? 'outLast'
+        : 'outChance'}`)
+  }
+  return traveller.value!.kind === 'milit' && !verdict.value!.refused
+    ? t(`${k}.outContact`)
+    : ''
+})
+
+function zoom() {
+  big.value = !big.value
+  audio.playSynthSfx('vfZoom')
+}
 
 const stars = computed(() => fired.value
   ? 0
@@ -243,7 +277,9 @@ function proceed() {
     store.winCustoms(props.mission, bonus.value)
   hush()
   step.value = 'end'
-  audio.playSynthSfx(fired.value ? 'vfFired' : 'vfShiftEnd')
+  audio.playSynthSfx(fired.value
+    ? 'vfFired'
+    : errors.value ? 'vfShiftEnd' : 'vfPerfect')
 }
 
 /** La file d'attente de l'accueil : trois silhouettes au hasard. */
@@ -332,12 +368,28 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
           <b class="gantry__sign">{{ t(`${k}.post`) }}</b>
           <span class="gantry__count" :aria-label="t(`${k}.traveller`, { n: n + 1, total: SHIFT, score })">{{ n + 1 }}/{{ SHIFT }}</span>
           <span class="gantry__lives" role="img" :aria-label="t(`${k}.lives`, { n: MAX_ERRORS - errors })">
-            <i v-for="i in MAX_ERRORS" :key="i" :class="{ off: i > MAX_ERRORS - errors }" />
+            <i
+              v-for="i in MAX_ERRORS"
+              :key="i"
+              :class="{ off: i > MAX_ERRORS - errors, lost: verdict && !verdict.good && i === MAX_ERRORS - errors + 1 }"
+            />
           </span>
         </header>
         <button v-tooltip="t(`${k}.restart`)" type="button" class="tool tool--restart" :aria-label="t(`${k}.restart`)" @click="start">
           <span class="i-carbon:restart" aria-hidden="true" />
         </button>
+
+        <!-- Juste ou raté : une forme, un signe et un mot, pas seulement une couleur. -->
+        <template v-if="verdict">
+          <div :key="`frame-${n}`" class="frame" :class="verdict.good ? 'frame--good' : 'frame--wrong'" aria-hidden="true" />
+          <div :key="`result-${n}`" class="result" :class="verdict.good ? 'result--good' : 'result--wrong'" role="status" data-test="vf-douane-result">
+            <span class="result__sign" aria-hidden="true">
+              <span :class="verdict.good ? 'i-carbon:checkmark' : 'i-carbon:close'" />
+            </span>
+            <b class="result__title">{{ t(`${k}.${verdict.good ? 'good' : 'wrong'}`) }}</b>
+            <span v-if="outcome" class="result__out">{{ outcome }}</span>
+          </div>
+        </template>
 
         <div class="desk" aria-hidden="true" />
         <button v-if="!verdict" type="button" class="tool tool--dex" :aria-pressed="talk === 'dex'" data-test="vf-douane-dex" @click="checkDex">
@@ -357,7 +409,7 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
 
         <div :key="`card-${n}`" class="slot slot--card">
           <VillageFCard :traveller="traveller" :say="say" :verdict="verdict" />
-          <button type="button" class="slot__zoom" :aria-pressed="big" :aria-label="t(`${k}.${big ? 'zoomOut' : 'zoom'}`)" @click="big = !big">
+          <button type="button" class="slot__zoom" :aria-pressed="big" :aria-label="t(`${k}.${big ? 'zoomOut' : 'zoom'}`)" @click="zoom">
             <span :class="big ? 'i-carbon:close' : 'i-carbon:zoom-in'" aria-hidden="true" />
           </button>
         </div>
@@ -574,7 +626,13 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
   background: #ff4d5e;
 }
 .gantry__lives i.off {
-  background: #57505f;
+  /* une croix, pas seulement un rond éteint */
+  background:
+    linear-gradient(45deg, transparent 42%, #fbf9f4 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, #fbf9f4 42% 58%, transparent 58%), #57505f;
+}
+.gantry__lives i.lost {
+  animation: life-lost 0.4s ease-in-out 0.45s 3 both;
 }
 .tool {
   position: absolute;
@@ -621,6 +679,73 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
   font-size: 0.8125rem;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* ---- Le verdict : à la place du voyageur, qui s'en va ---- */
+.frame {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  animation: flash 0.25s ease-out 0.42s both;
+}
+.frame--good {
+  border: 6px solid #16a34a;
+  border-radius: 0.625rem;
+}
+.frame--wrong {
+  border: 6px dashed #dc2626;
+  border-radius: 0.625rem;
+}
+.result {
+  position: absolute;
+  bottom: calc(var(--floor) + 0.375rem);
+  left: 0.5rem;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: calc(100% - var(--card-w) - 1.25rem);
+  max-width: 15rem;
+  padding: 0.625rem 0.25rem;
+  border: 3px solid var(--ink);
+  border-radius: 0.875rem;
+  color: #fff;
+  text-align: center;
+  animation: slam 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) 0.42s both;
+}
+.result--good {
+  background: #15803d;
+}
+.result--wrong {
+  background: #b91c1c;
+}
+/* rond si c'est juste, octogone de « stop » si c'est raté */
+.result__sign {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: #fff;
+  font-size: 2.5rem;
+}
+.result--good .result__sign {
+  border-radius: 50%;
+  color: #15803d;
+}
+.result--wrong .result__sign {
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  color: #b91c1c;
+}
+.result__title {
+  font: 400 1.375rem/1.1 var(--poster);
+  text-transform: uppercase;
+}
+.result__out {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 .desk {
   position: absolute;
@@ -968,6 +1093,24 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
   .desk {
     display: none;
   }
+  .result {
+    left: 0.25rem;
+    gap: 0.125rem;
+    width: calc(100% - var(--card-w) - 0.75rem);
+    padding: 0.25rem;
+  }
+  .result__sign {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.375rem;
+  }
+  .result__title {
+    font-size: 0.9375rem;
+  }
+  .result__out {
+    font-size: 0.6875rem;
+    line-height: 1.1;
+  }
   .gantry {
     top: 2.75rem;
     right: auto;
@@ -1305,5 +1448,27 @@ const sprite = (id: string) => `/shlagemons/${id}/${id}.webp`
 :global(html.dark .douane .asks .now) {
   background: #43370f;
   color: #ffe48a;
+}
+@keyframes slam {
+  from {
+    opacity: 0;
+    transform: scale(1.8) rotate(-8deg);
+  }
+}
+@keyframes flash {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes life-lost {
+  50% {
+    transform: scale(1.9);
+    background-color: #fff;
+  }
+}
+:global(html.reduce-motion .douane .result),
+:global(html.reduce-motion .douane .frame),
+:global(html.reduce-motion .douane .gantry__lives i.lost) {
+  animation: none !important;
 }
 </style>
